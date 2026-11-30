@@ -52,17 +52,17 @@ typedef enum
 /*****************************************************************************/
 
 void Box_BoxTableBegin (const char *Title,
-                        void (*FunctionToDrawIcons) (const void *Args),const void *Args,
+                        void (*FuncIcons) (const void *ArgsIcons),const void *ArgsIcons,
                         const char *HelpLink,Box_Closable_t Closable,
                         unsigned CellPadding);
 void Box_BoxBegin (const char *Title,
-                   void (*FunctionToDrawIcons) (const void *Args),const void *Args,
+                   void (*FuncIcons) (const void *ArgsIcons),const void *ArgsIcons,
                    const char *HelpLink,Box_Closable_t Closable);
 void Box_BoxShadowBegin (const char *Title,
-                         void (*FunctionToDrawIcons) (const void *Args),const void *Args,
+                         void (*FuncIcons) (const void *ArgsIcons),const void *ArgsIcons,
                          const char *HelpLink,Box_Closable_t Closable);
 void Box_BoxTableShadowBegin (const char *Title,
-                              void (*FunctionToDrawIcons) (const void *Args),const void *Args,
+                              void (*FuncIcons) (const void *ArgsIcons),const void *ArgsIcons,
                               const char *HelpLink,Box_Closable_t Closable,
                               unsigned CellPadding);
 void Box_BoxTableEnd (void);

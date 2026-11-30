@@ -2147,9 +2147,8 @@ static void Att_ReqListOrPrintUsrsAttendanceCrs (__attribute__((unused)) void *A
 
    /***** List users to select some of them *****/
    Usr_PutFormToSelectUsrsToGoToAct (&Gbl.Usrs.Selected,
-				     ActSeeLstUsrAtt,
-				     NULL,NULL,
-				     Txt_Attendance_list,
+				     ActSeeLstUsrAtt,NULL,NULL,
+				     Txt_Attendance_list,NULL,NULL,
 				     Hlp_USERS_Attendance_attendance_list,
 				     Btn_CONTINUE,
 				     Frm_DONT_PUT_FORM);	// Do not put form with date range

@@ -176,6 +176,7 @@ void Usr_PutFormToSelectUsrsToGoToAct (struct Usr_SelectedUsrs *SelectedUsrs,
 				       Act_Action_t NextAction,
 				       void (*FuncPars) (const void *Args),const void *Args,
 				       const char *Title,
+				       void (*FuncIcons) (const void *ArgsIcons),const void *ArgsIcons,
                                        const char *HelpLink,
                                        Btn_Button_t Button,
 				       Frm_PutForm_t PutFormDateRange);

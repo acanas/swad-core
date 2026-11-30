@@ -1490,7 +1490,7 @@ const char *Txt_all_degrees =
 
 const char *Txt_all_files_inside_the_root_folder =
 #if   L==1	// ca
-	"tots els arxius dins de la carpeta arrel";
+	"tots els fitxers dins de la carpeta arrel";
 #elif L==2	// de
 	"alle Dateien im Stammordner";
 #elif L==3	// en
@@ -3912,7 +3912,7 @@ const char *Txt_BRW_WHICH_FILES[Brw_NUM_WHICH_FILES] =
 	,
 	// Brw_ALL_FILES
 #if   L==1	// ca
-	"Tots els arxius"
+	"Tots els fitxers"
 #elif L==2	// de
 	"Alle Gruppen"
 #elif L==3	// en
@@ -8128,11 +8128,11 @@ const char *Txt_Details =
 
 const char *Txt_Disclaimer_the_files_hosted_here_ =	// Warning: it is very important to include two %s in the following sentences
 #if   L==1	// ca
-	"Av&iacute;s legal: els arxius allotjats aqu&iacute;,"
+	"Av&iacute;s legal: els fitxers allotjats aqu&iacute;,"
 	" salvo que indica el contrari,"
 	" estan subjectes als drets de propietat intel·lectual"
 	" i la seva titularitat correspone als usuaris que han subido."
-	" %s no es responsabilitza de la informaci&oacute; contenida en dichos arxius."
+	" %s no es responsabilitza de la informaci&oacute; contenida en dichos fitxers."
 	" Si vost&egrave; creu convenient retirar qualsevol fitxer"
 	" que contingui contingut li pertenezca"
 	" o que infringeix la llei, pot comunicar-lo a %s.";
@@ -12349,7 +12349,7 @@ const char *Txt_Figures =
 
 const char *Txt_File =
 #if   L==1	// ca
-	"Arxiu";
+	"Fitxer";
 #elif L==2	// de
 	"Datei";
 #elif L==3	// en
@@ -12372,7 +12372,7 @@ const char *Txt_File =
 
 const char *Txt_file =
 #if   L==1	// ca
-	"arxiu";
+	"fitxer";
 #elif L==2	// de
 	"Datei";
 #elif L==3	// en
@@ -12395,7 +12395,7 @@ const char *Txt_file =
 
 const char *Txt_X_file =	// Warning: it is very important to include %s in the following sentences
 #if   L==1	// ca
-	"Arxiu %s";
+	"Fitxer %s";
 #elif L==2	// de
 	"%s-Datei";
 #elif L==3	// en
@@ -12418,7 +12418,7 @@ const char *Txt_X_file =	// Warning: it is very important to include %s in the f
 
 const char *Txt_File_not_found =
 #if   L==1	// ca
-	"Arxiu no trobat";
+	"Fitxer no trobat";
 #elif L==2	// de
 	"Datei nicht gefunden";
 #elif L==3	// en
@@ -12464,7 +12464,7 @@ const char *Txt_FILE_uncompressed =
 
 const char *Txt_Filename =
 #if   L==1	// ca
-	"Nom del arxiu";
+	"Nom del fitxer";
 #elif L==2	// de
 	"Dateiname";
 #elif L==3	// en
@@ -12487,7 +12487,7 @@ const char *Txt_Filename =
 
 const char *Txt_file_folder =
 #if   L==1	// ca
-	"arxiu/carpeta";
+	"fitxer/carpeta";
 #elif L==2	// de
 	"Datei/Verzeichnis";
 #elif L==3	// en
@@ -12602,7 +12602,7 @@ const char *Txt_File_with_the_photo =
 
 const char *Txt_File_zone =
 #if   L==1	// ca
-	"Zona d'arxius";
+	"Zona de fitxers";
 #elif L==2	// de
 	"Dateienbereich";
 #elif L==3	// en
@@ -12625,7 +12625,7 @@ const char *Txt_File_zone =
 
 const char *Txt_File_zones =
 #if   L==1	// ca
-	"Zones d'arxius";
+	"Zones de fitxers";
 #elif L==2	// de
 	"Dateienbereiche";
 #elif L==3	// en
@@ -12648,7 +12648,7 @@ const char *Txt_File_zones =
 
 const char *Txt_File_zones_disabled =
 #if   L==1	// ca
-	"Zones d'arxius inhabilitades";
+	"Zones de fitxers inhabilitades";
 #elif L==2	// de
 	"Dateizonen deaktiviert";
 #elif L==3	// en
@@ -12694,7 +12694,7 @@ const char *Txt_Files =
 
 const char *Txt_files =
 #if   L==1	// ca
-	"arxius";
+	"fitxers";
 #elif L==2	// de
 	"Dateien";
 #elif L==3	// en
@@ -12717,7 +12717,7 @@ const char *Txt_files =
 
 const char *Txt_Files_assignments =
 #if   L==1	// ca
-	"Arxius activitats";
+	"Fitxers activitats";
 #elif L==2	// de
 	"Dateien der Aufgaben";
 #elif L==3	// en
@@ -12740,7 +12740,7 @@ const char *Txt_Files_assignments =
 
 const char *Txt_Files_copied =
 #if   L==1	// ca
-	"Arxius copiats";
+	"Fitxers copiats";
 #elif L==2	// de
 	"Dateien kopiert";
 #elif L==3	// en
@@ -12885,7 +12885,7 @@ const char *Txt_Files_of_marks_must_contain_a_table_in_HTML_format_ =
 
 const char *Txt_Files_removed =
 #if   L==1	// ca
-	"Arxius eliminats";
+	"Fitxers eliminats";
 #elif L==2	// de
 	"Dateien entfernt";
 #elif L==3	// en
@@ -12908,7 +12908,7 @@ const char *Txt_Files_removed =
 
 const char *Txt_Files_works =
 #if   L==1	// ca
-	"Arxius treballs";
+	"Fitxers treballs";
 #elif L==2	// de
 	"Dateien Hausarbeiten";
 #elif L==3	// en
@@ -13115,7 +13115,7 @@ const char *Txt_Folder_X_removed =	// Warning: it is very important to include %
 
 const char *Folder_to_upload_files =
 #if   L==1	// ca
-	"Carpeta per pujar arxius?";
+	"Carpeta per pujar fitxers?";
 #elif L==2	// de
 	"Ordner zum Hochladen von Dateien?";
 #elif L==3	// en
@@ -14001,7 +14001,7 @@ const char *Txt_Forums =
 
 const char *Txt_Found_an_index_html_file =
 #if   L==1	// ca
-	"S'ha trobat un arxiu <em>index.htm/index.html</em>.";
+	"S'ha trobat un fitxer <em>index.htm/index.html</em>.";
 #elif L==2	// de
 	"Eine <em>index.htm/index.html</em>-Datei gefunden.";
 #elif L==3	// en
@@ -14716,6 +14716,75 @@ const char *Txt_Grade =
 	"Nota";
 #elif L==10	// tr
 	"Vas&inodot;f";
+#endif
+
+const char *Txt_Grades_file_management_area =
+#if   L==1	// ca
+	"Zona d'administraci&oacute; de fitxers de qualificacions";
+#elif L==2	// de
+	"Bereich zur Verwaltung von Notendateien";
+#elif L==3	// en
+	"Grades file management area";
+#elif L==4	// es
+	"Zona de administraci&oacute;n de archivos de calificaciones";
+#elif L==5	// fr
+	"Zone de gestion des fichiers de notes";
+#elif L==6	// gn
+	"&Aacute;rea archivo jesarekor&atilde; grado rehegua";
+#elif L==7	// it
+	"Area di gestione dei file di valutazione";
+#elif L==8	// pl
+	"Obszar zarz&aogon;dzania plikami ocen";
+#elif L==9	// pt
+	"&Aacute;rea de gest&atilde;o de ficheiros de notas";
+#elif L==10	// tr
+	"Not dosyas&inodot; y&ouml;netim alan&inodot;";
+#endif
+
+const char *Txt_grades_file_management_area =
+#if   L==1	// ca
+	"zona d'administraci&oacute; de fitxers de qualificacions";
+#elif L==2	// de
+	"Bereich zur Verwaltung von Notendateien";
+#elif L==3	// en
+	"grades file management area";
+#elif L==4	// es
+	"zona de administraci&oacute;n de archivos de calificaciones";
+#elif L==5	// fr
+	"zone de gestion des fichiers de notes";
+#elif L==6	// gn
+	"&aacute;rea archivo jesarekor&atilde; grado rehegua";
+#elif L==7	// it
+	"area di gestione dei file di valutazione";
+#elif L==8	// pl
+	"obszar zarz&aogon;dzania plikami ocen";
+#elif L==9	// pt
+	"&aacute;rea de gest&atilde;o de ficheiros de notas";
+#elif L==10	// tr
+	"not dosyas&inodot; y&ouml;netim alan&inodot;";
+#endif
+
+const char *Txt_Grades_file_area =
+#if   L==1	// ca
+	"Zona de fitxers de qualificacions";
+#elif L==2	// de
+	"Bereich f&uuml;r Notendateien";
+#elif L==3	// en
+	"Grades file area";
+#elif L==4	// es
+	"Zona de archivos de calificaciones";
+#elif L==5	// fr
+	"Zone des fichiers de notes";
+#elif L==6	// gn
+	"&Aacute;rea archivo de grado rehegua";
+#elif L==7	// it
+	"Area file voti";
+#elif L==8	// pl
+	"Obszar pliku ocen";
+#elif L==9	// pt
+	"&Aacute;rea de arquivo de notas";
+#elif L==10	// tr
+	"Not dosyas&inodot; alan&inodot;";
 #endif
 
 const char *Txt_Graph =
@@ -19392,75 +19461,6 @@ const char *Txt_Mark_all_NOTIFICATIONS_as_read =
 	"Mark all as read";			// Çeviri lazim!
 #endif
 
-const char *Txt_Marks_management_area =
-#if   L==1	// ca
-	"Zona d'administraci&oacute; de qualificacions";
-#elif L==2	// de
-	"Bewertungs-Verwaltung";
-#elif L==3	// en
-	"Marks management area";
-#elif L==4	// es
-	"Zona de administraci&oacute;n de calificaciones";
-#elif L==5	// fr
-	"Zone de gestion de notes";
-#elif L==6	// gn
-	"Zona de administraci&oacute;n de calificaciones";	// Okoteve traducción
-#elif L==7	// it
-	"Area di gestione dei risultati";
-#elif L==8	// pl
-	"Obszar zarzadzania znak&oacute;w";
-#elif L==9	// pt
-	"Zona de gest&atilde;o de notas";
-#elif L==10	// tr
-	"Marks management area";				// Çeviri lazim!
-#endif
-
-const char *Txt_marks_management_area =
-#if   L==1	// ca
-	"zona de administraci&oacute;n de calificaciones";	// Necessita traducció
-#elif L==2	// de
-	"Bewertungs-Verwaltung";
-#elif L==3	// en
-	"marks management area";
-#elif L==4	// es
-	"zona de administraci&oacute;n de calificaciones";
-#elif L==5	// fr
-	"zone de gestion de notes";
-#elif L==6	// gn
-	"zona de administraci&oacute;n de calificaciones";	// Okoteve traducción
-#elif L==7	// it
-	"area di gestione dei risultati";
-#elif L==8	// pl
-	"obszar zarzadzania znak&oacute;w";
-#elif L==9	// pt
-	"zona de gest&atilde;o de notas";
-#elif L==10	// tr
-	"marks management area";				// Çeviri lazim!
-#endif
-
-const char *Txt_Marks_area =
-#if   L==1	// ca
-	"Zona de qualificacions";
-#elif L==2	// de
-	"Bewertungs-Bereich";
-#elif L==3	// en
-	"Marks area";
-#elif L==4	// es
-	"Zona de calificaciones";
-#elif L==5	// fr
-	"Zone de notes";
-#elif L==6	// gn
-	"Zona de calificaciones";	// Okoteve traducción
-#elif L==7	// it
-	"Area risultati";
-#elif L==8	// pl
-	"Powierzchnia znak&oacute;w";
-#elif L==9	// pt
-	"Zona de notas";
-#elif L==10	// tr
-	"Marks area";			// Çeviri lazim!
-#endif
-
 const char *Txt_Match =		// of a game
 #if   L==1	// ca
 	"Partida";
@@ -20862,7 +20862,7 @@ const char *Txt_MENU_TITLE[Tab_NUM_TABS][Act_MAX_OPTIONS_IN_MENU_PER_TAB] =
 	"Oyunlar"
 #endif
 	,
-	//  7: ActSeeAllRub
+	//  7: ActReqLstUsrRub
 #if   L==1	// ca
 	"R&uacute;briques"
 #elif L==2	// de
@@ -24334,7 +24334,7 @@ const char *Txt_No_exams =
 const char *Txt_No_file_index_html_found_within_the_ZIP_file =
 #if   L==1	// ca
 	"No s'ha trobat cap fitxer <em>index.htm/index.html</em>"
-	" dins de l'arxiu <em>ZIP</em>.";
+	" dins del fitxer <em>ZIP</em>.";
 #elif L==2	// de
 	"Keine Datei <em>index.htm/index.html</em>"
 	" in der <em>ZIP</em>-Datei gefunden.";
@@ -25794,7 +25794,7 @@ const char *Txt_NOTIFY_EVENTS_PLURAL[Ntf_NUM_NOTIFY_EVENTS] =
 	,
 	[Ntf_EVENT_TEACHERS_FILE] =
 #if   L==1	// ca
-	"Nous arxius de professors"
+	"Nous fitxers de professors"
 #elif L==2	// de
 	"New Lehrer Dateien"
 #elif L==3	// en
@@ -25817,7 +25817,7 @@ const char *Txt_NOTIFY_EVENTS_PLURAL[Ntf_NUM_NOTIFY_EVENTS] =
 	,
 	[Ntf_EVENT_SHARED_FILE] =
 #if   L==1	// ca
-	"Nous arxius compartits"
+	"Nous fitxers compartits"
 #elif L==2	// de
 	"New freigegebene Dateien"
 #elif L==3	// en
@@ -25886,7 +25886,7 @@ const char *Txt_NOTIFY_EVENTS_PLURAL[Ntf_NUM_NOTIFY_EVENTS] =
 	,
 	[Ntf_EVENT_MARKS_FILE] =
 #if   L==1	// ca
-	"Nous arxius de qualificacions"
+	"Nous fitxers de qualificacions"
 #elif L==2	// de
 	"Neue Dateien mit Bewertung"
 #elif L==3	// en
@@ -26280,7 +26280,7 @@ const char *Txt_NOTIFY_EVENTS_SINGULAR[Ntf_NUM_NOTIFY_EVENTS] =
 	,
 	[Ntf_EVENT_TEACHERS_FILE] =
 #if   L==1	// ca
-	"Arxiu de professors"
+	"Fitxer de professors"
 #elif L==2	// de
 	"Lehrer Datei"
 #elif L==3	// en
@@ -26303,7 +26303,7 @@ const char *Txt_NOTIFY_EVENTS_SINGULAR[Ntf_NUM_NOTIFY_EVENTS] =
 	,
 	[Ntf_EVENT_SHARED_FILE] =
 #if   L==1	// ca
-	"Arxiu compartit"
+	"Fitxer compartit"
 #elif L==2	// de
 	"Freigegebene Datei"
 #elif L==3	// en
@@ -26766,7 +26766,7 @@ const char *Txt_Number_of_criteria =
 
 const char *Txt_Number_of_files =
 #if   L==1	// ca
-	"Nombre d'arxius";
+	"Nombre de fitxers";
 #elif L==2	// de
 	"Anzahl der Dateien";
 #elif L==3	// en
@@ -26789,7 +26789,7 @@ const char *Txt_Number_of_files =
 
 const char *Txt_Number_of_files_in_DOCUM_zones =
 #if   L==1	// ca
-	"Nombre d'arxius en zones de documents";
+	"Nombre de fitxers en zones de documents";
 #elif L==2	// de
 	"Anzahl der Dateien im Dokumente-Bereich";
 #elif L==3	// en
@@ -26812,7 +26812,7 @@ const char *Txt_Number_of_files_in_DOCUM_zones =
 
 const char *Txt_Number_of_files_in_SHARE_zones =
 #if   L==1	// ca
-	"Nombre d'arxius compartits";
+	"Nombre de fitxers compartits";
 #elif L==2	// de
 	"Anzahl der freigegebene Dateien";
 #elif L==3	// en
@@ -27042,7 +27042,7 @@ const char *Txt_Number_of_posts_BR_per_user =
 
 const char *Txt_Number_of_private_files =
 #if   L==1	// ca
-	"Nombre d'arxius privats";
+	"Nombre de fitxers privats";
 #elif L==2	// de
 	"Anzahl der private Dateien";
 #elif L==3	// en
@@ -27088,7 +27088,7 @@ const char *Txt_Number_of_BR_program_items =
 
 const char *Txt_Number_of_public_files =
 #if   L==1	// ca
-	"Nombre d'arxius p&uacute;blics";
+	"Nombre de fitxers p&uacute;blics";
 #elif L==2	// de
 	"Anzahl der &ouml;ffentliche Dateien";
 #elif L==3	// en
@@ -28225,7 +28225,7 @@ const char *Txt_or_you_can_create_a_new_link_inside_the_folder_X =	// Warning: i
 
 const char *Txt_or_you_can_make_a_file_copy_to_the_folder_X =	// Warning: it is very important to include %s in the following sentences
 #if   L==1	// ca
-	"&hellip;o pot realitzar una c&ograve;pia d'arxius"
+	"&hellip;o pot realitzar una c&ograve;pia de fitxers"
 	" a la carpeta <strong>%s</strong>:";
 #elif L==2	// de
 	"&hellip;Oder Sie k&ouml;nnen die Kopie einer Datei"
@@ -32573,7 +32573,7 @@ const char *Txt_Remove_all_students =
 
 const char *Txt_Remove_files_older_than_PART_1_OF_2 =
 #if   L==1	// ca
-	"Eliminar els arxius amb m&eacute;s de";
+	"Eliminar els fitxers amb m&eacute;s de";
 #elif L==2	// de
 	"Dateien zu entfernen, die &auml;lter als";
 #elif L==3	// en
@@ -32764,7 +32764,7 @@ const char *Txt_Remove_me_from_THE_COURSE_X =	// Warning: it is very important t
 
 const char *Txt_Remove_old_files =
 #if   L==1	// ca
-	"Eliminar arxius antics";
+	"Eliminar fitxers antics";
 #elif L==2	// de
 	"Sie alte Dateien entfernen";
 #elif L==3	// en
@@ -40350,7 +40350,7 @@ const char *Txt_Select_or_create_one_institution_in_X =	// Warning: it is very i
 
 const char *Txt_Select_one_or_more_files_from_your_computer_or_drag_and_drop_here =
 #if   L==1	// ca
-	"Seleccioneu un o m&eacute;s arxius del seu ordinador<br>"
+	"Seleccioneu un o m&eacute;s fitxers del seu ordinador<br>"
 	"o arrossegueu i deixeu-los anar aqu&iacute;";
 #elif L==2	// de
 	"W&auml;hlen Sie eine oder mehrere Dateien von Ihrem Computer<br>"
@@ -41095,7 +41095,7 @@ const char *Txt_SEX_SINGULAR_Abc[Usr_NUM_SEXS] =
 
 const char *Txt_Shared_files_area =
 #if   L==1	// ca
-	"Zona d'arxius compartits";
+	"Zona de fitxers compartits";
 #elif L==2	// de
 	"Freigegebene Dateien-Bereich";
 #elif L==3	// en
@@ -41118,7 +41118,7 @@ const char *Txt_Shared_files_area =
 
 const char *Txt_shared_files_area =
 #if   L==1	// ca
-	"zona d'arxius compartits";
+	"zona de fitxers compartits";
 #elif L==2	// de
 	"Freigegebene Dateien-Bereich";
 #elif L==3	// en
@@ -43190,7 +43190,7 @@ const char *Txt_FIGURE_TYPES[Fig_NUM_FIGURES] =
 	,
 	[Fig_FOLDERS_AND_FILES] =
 #if   L==1	// ca
-	"Carpetes i arxius"
+	"Carpetes i fitxers"
 #elif L==2	// de
 	"Verzeichnisse und Dateien"
 #elif L==3	// en
@@ -44552,7 +44552,7 @@ const char *Txt_TABLE_Header =
 
 const char *Txt_Table_not_found_in_the_file_of_marks =
 #if   L==1	// ca
-	"No hi ha cap taula al arxiu de qualificacions.";
+	"No hi ha cap taula al fitxer de qualificacions.";
 #elif L==2	// de
 	"Tabelle nicht in der Notendatei gefunden.";
 #elif L==3	// en
@@ -45189,7 +45189,7 @@ const char *Txt_Teachers_comment =
 
 const char *Txt_Teachers_files_area =
 #if   L==1	// ca
-	"Zona d'arxius de professors";
+	"Zona de fitxers de professors";
 #elif L==2	// de
 	"Lehrer Dateien-Bereich";
 #elif L==3	// en
@@ -45212,7 +45212,7 @@ const char *Txt_Teachers_files_area =
 
 const char *Txt_teachers_files_area =
 #if   L==1	// ca
-	"zona d'arxius de professors";
+	"zona de fitxers de professors";
 #elif L==2	// de
 	"Lehrer Dateien-Bereich";
 #elif L==3	// en
@@ -46134,7 +46134,7 @@ const char *Txt_The_file_X_has_been_placed_inside_the_folder_Y =	// Warning: it 
 
 const char *Txt_The_file_is_not_X =	// Warning: it is very important to include %s in the following sentences
 #if   L==1	// ca
-	"L'arxiu no &eacute;s <em>%s</em>.";
+	"El fitxer no &eacute;s <em>%s</em>.";
 #elif L==2	// de
 	"Die Datei ist kein <em>%s</em>.";
 #elif L==3	// en
@@ -46157,7 +46157,7 @@ const char *Txt_The_file_is_not_X =	// Warning: it is very important to include 
 
 const char *Txt_The_file_or_folder_no_longer_exists =
 #if   L==1	// ca
-	"L'arxiu o carpeta ja no existeix.";
+	"El fitxer o carpeta ja no existeix.";
 #elif L==2	// de
 	"Die Datei oder Ordner existiert.";
 #elif L==3	// en
@@ -46203,7 +46203,7 @@ const char *Txt_The_file_type_is_X_and_should_be_HTML_or_ZIP =	// Warning: it is
 
 const char *Txt_The_file_type_should_be_HTML_or_ZIP =
 #if   L==1	// ca
-	"El tipus d'arxiu hauria de ser <em>HTML</em> o <em>ZIP</em>.";
+	"El tipus de fitxer hauria de ser <em>HTML</em> o <em>ZIP</em>.";
 #elif L==2	// de
 	"Der Dateityp sollte <em>HTML</em> oder <em>ZIP</em> sein.";
 #elif L==3	// en
@@ -46397,7 +46397,7 @@ const char *Txt_The_groups_will_not_automatically_open =
 
 const char *Txt_The_HTML_file_has_been_received_successfully =
 #if   L==1	// ca
-	"L'arxiu <em>HTML</em> s'ha rebut correctament.";
+	"El fitxer <em>HTML</em> s'ha rebut correctament.";
 #elif L==2	// de
 	"Die <em>HTML</em>-Datei wurde erfolgreich empfangen.";
 #elif L==3	// en
@@ -46932,7 +46932,7 @@ const char *Txt_The_notice_will_appear_as_a_yellow_note_ =
 	" o d'acc&eacute;s exclusiu per a estudiants,"
 	" pot utilitzar el f&ograve;rum de l'assignatura,"
 	" enviar un missatge a tots,"
-	" o pujar un arxiu amb el text a la zona de documents.";
+	" o pujar un fitxer amb el text a la zona de documents.";
 #elif L==2	// de
 	"Die Ank&uuml;ndigung wird als ein gelber Hinweis"
 	" auf der linken Seite der Seite erscheinen"
@@ -48424,7 +48424,7 @@ const char *Txt_THE_USER_X_is_not_an_administrator_of_Y =	// Warning: it is very
 
 const char *Txt_THE_USER_X_is_not_found_in_the_file_of_marks =	// Warning: it is very important to include %s in the following sentences
 #if   L==1	// ca
-	"<strong>%s</strong> no es troba a l'arxiu de notes.";
+	"<strong>%s</strong> no es troba al fitxer de notes.";
 #elif L==2	// de
 	"<strong>%s</strong> wird in der Markendatei nicht gefunden.";
 #elif L==3	// en
@@ -48562,7 +48562,7 @@ const char *Txt_Theme_SKIN =
 
 const char *Txt_There_are_more_than_one_table_in_the_file_of_marks =
 #if   L==1	// ca
-	"Hi ha m&eacute;s d'una taula a l'arxiu de notes.";
+	"Hi ha m&eacute;s d'una taula al fitxer de notes.";
 #elif L==2	// de
 	"Es gibt mehr als eine Tabelle in der Markendatei.";
 #elif L==3	// en
@@ -48949,7 +48949,7 @@ const char *Txt_There_have_been_X_errors_in_sending_the_message =	// Warning: it
 
 const char *Txt_There_is_already_a_file_named_X =	// Warning: it is very important to include %s in the following sentences
 #if   L==1	// ca
-	"Ja hi ha un arxiu amb el nom <strong>%s</strong>.";
+	"Ja hi ha un fitxer amb el nom <strong>%s</strong>.";
 #elif L==2	// de
 	"Es gibt bereits eine Datei mit dem Namen <strong>%s</strong>.";
 #elif L==3	// en
@@ -49770,7 +49770,7 @@ const char *Txt_TIMELINE_NOTE[Tml_NOT_NUM_NOTE_TYPES] =
 	,
 	[TmlNot_INS_SHA_PUB_FILE] =
 #if   L==1	// ca
-	"Arxiu compartit p&uacute;blic (instituci&oacute;)"
+	"Fitxer compartit p&uacute;blic (instituci&oacute;)"
 #elif L==2	// de
 	"&Ouml;ffentliche Freigegebene Datei (Hochschule)"
 #elif L==3	// en
@@ -49816,7 +49816,7 @@ const char *Txt_TIMELINE_NOTE[Tml_NOT_NUM_NOTE_TYPES] =
 	,
 	[TmlNot_CTR_SHA_PUB_FILE] =
 #if   L==1	// ca
-	"Arxiu compartit p&uacute;blic (center)"
+	"Fitxer compartit p&uacute;blic (center)"
 #elif L==2	// de
 	"&Ouml;ffentliche Freigegebene Datei (Lehrinstitut)"
 #elif L==3	// en
@@ -49862,7 +49862,7 @@ const char *Txt_TIMELINE_NOTE[Tml_NOT_NUM_NOTE_TYPES] =
 	,
 	[TmlNot_DEG_SHA_PUB_FILE] =
 #if   L==1	// ca
-	"Arxiu compartit p&uacute;blic (titulaci&oacute;)"
+	"Fitxer compartit p&uacute;blic (titulaci&oacute;)"
 #elif L==2	// de
 	"&Ouml;ffentliche Freigegebene Datei (Studiengang)"
 #elif L==3	// en
@@ -49908,7 +49908,7 @@ const char *Txt_TIMELINE_NOTE[Tml_NOT_NUM_NOTE_TYPES] =
 	,
 	[TmlNot_CRS_SHA_PUB_FILE] =
 #if   L==1	// ca
-	"Arxiu compartit p&uacute;blic (assignatura)"
+	"Fitxer compartit p&uacute;blic (assignatura)"
 #elif L==2	// de
 	"&Ouml;ffentliche Freigegebene Datei (Kurs)"
 #elif L==3	// en
@@ -52278,7 +52278,7 @@ const char *Txt_UPLOAD_FILE_Invalid_name =
 
 const char *Txt_Upload_file =
 #if   L==1	// ca
-	"Pujar arxiu";
+	"Pujar fitxer";
 #elif L==2	// de
 	"Datei hochladen";
 #elif L==3	// en
@@ -52301,7 +52301,7 @@ const char *Txt_Upload_file =
 
 const char *Txt_Upload_files =
 #if   L==1	// ca
-	"Pujar arxius";
+	"Pujar fitxers";
 #elif L==2	// de
 	"Dateien hochladen";
 #elif L==3	// en
@@ -54178,7 +54178,7 @@ const char *Txt_Write_a_message =
 
 const char *Txt_Wrong_file_type =
 #if   L==1	// ca
-	"Tipus d'arxiu incorrecte.";
+	"Tipus de fitxer incorrecte.";
 #elif L==2	// de
 	"Falsche Dateityp.";
 #elif L==3	// en
@@ -55286,7 +55286,7 @@ const char *Txt_You_can_search_for_courses_select_them_and_request_your_enrolmen
 
 const char *Txt_You_can_send_a_file_with_an_image_in_PNG_format_transparent_background_and_size_X_Y =	// Warning: it is very important to include two %u in the following sentences
 #if   L==1	// ca
-	"Podeu enviar un arxiu amb una imatge en format <em>PNG</em>,"
+	"Podeu enviar un fitxer amb una imatge en format <em>PNG</em>,"
 	" fons transparent i mida %u&times;%u p&iacute;xels.";
 #elif L==2	// de
 	"Sie k&ouml;nnen eine Datei mit einem Bild im <em>PNG</em>-Format,"
@@ -55319,7 +55319,7 @@ const char *Txt_You_can_send_a_file_with_an_image_in_PNG_format_transparent_back
 
 const char *Txt_You_can_send_a_file_with_an_image_in_JPEG_format_ =
 #if   L==1	// ca
-	"Podeu enviar un arxiu amb una imatge en format <em>JPEG</em>.<br>"
+	"Podeu enviar un fitxer amb una imatge en format <em>JPEG</em>.<br>"
 	"La imatge ha de contenir almenys un rostre en posici&oacute; vertical i frontal,"
 	" i amb el fons blanc o molt clar.";
 #elif L==2	// de
@@ -56319,7 +56319,7 @@ const char *Txt_You_must_type_the_question_stem =
 
 const char *Txt_You_need_an_XML_file_containing_a_list_of_questions =
 #if   L==1	// ca
-	"Necessites un arxiu XML"
+	"Necessites un fitxer XML"
 	" que contingui una llista de preguntes.";
 #elif L==2	// de
 	"Sie ben&ouml;tigen eine XML-Datei"

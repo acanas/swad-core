@@ -1186,7 +1186,7 @@ static void Brw_PutIconsFileBrowsersAsgWrkCrs (const void *FileBrowser);
 static void Brw_FormToChangeCrsGrpZone (const struct Brw_FileBrowser *FileBrowser);
 static Usr_Can_t Brw_CheckIfICanAccessToGrpFilezone (long GrpCod);
 static void Brw_ShowDataOwnerAsgWrk (struct Usr_Data *UsrDat);
-static void Brw_ShowFileBrowserOrWorksInternal (__attribute__((unused)) void *FileBrowser);
+static void Brw_ShowFileBrowserOrWorksInternal (__attribute__((unused)) void *Args);
 static void Brw_ShowOneFileBrowser (struct Brw_FileBrowser *FileBrowser);
 
 static void Brw_ShowFormToShowAllFiles (const struct Brw_FileBrowser *FileBrowser);
@@ -1194,7 +1194,7 @@ static void Brw_PutParsWhichFiles (Brw_Zone_t Zone);
 
 static void Brw_PutIconsFileBrowser (const void *FileBrowser);
 static void Brw_PutIconToViewClipboard (const struct Brw_FileBrowser *FileBrowser);
-static void Brw_PutIconShowFigure (__attribute__((unused)) void *Args);
+static void Brw_PutIconShowFigure (__attribute__((unused)) const void *Args);
 
 static void Brw_ShowSettingSelector (struct Brw_FileBrowser *FileBrowser);
 static void Brw_UpdateLastAccess (Brw_Zone_t Zone);
@@ -2660,9 +2660,8 @@ static void Brw_AskEditWorksCrsInternal (__attribute__((unused)) void *Args)
 
    /***** List users to select some of them *****/
    Usr_PutFormToSelectUsrsToGoToAct (&Gbl.Usrs.Selected,
-				     ActAdmAsgWrkCrs,
-				     NULL,NULL,
-				     Txt_Assignments_and_other_works,
+				     ActAdmAsgWrkCrs,NULL,NULL,
+				     Txt_Assignments_and_other_works,NULL,NULL,
 				     Hlp_FILES_Homework_for_teachers,
 				     Btn_CONTINUE,
 				     Frm_DONT_PUT_FORM);	// Do not put form with date range
@@ -3140,8 +3139,8 @@ static void Brw_ShowOneFileBrowser (struct Brw_FileBrowser *FileBrowser)
    extern const char *Txt_Documents_management_area;
    extern const char *Txt_Teachers_files_area;
    extern const char *Txt_Shared_files_area;
-   extern const char *Txt_Marks_area;
-   extern const char *Txt_Marks_management_area;
+   extern const char *Txt_Grades_file_area;
+   extern const char *Txt_Grades_file_management_area;
    extern const char *Txt_Assignments_area;
    extern const char *Txt_Works_area;
    extern const char *Txt_Temporary_private_storage_area;
@@ -3151,18 +3150,18 @@ static void Brw_ShowOneFileBrowser (struct Brw_FileBrowser *FileBrowser)
      {
       [Brw_UNKNOWN     ] = NULL,
       [Brw_SHOW_DOC_CRS] = &Txt_Documents_area,
-      [Brw_SHOW_MRK_CRS] = &Txt_Marks_area,
+      [Brw_SHOW_MRK_CRS] = &Txt_Grades_file_area,
       [Brw_ADMI_DOC_CRS] = &Txt_Documents_management_area,
       [Brw_ADMI_SHR_CRS] = &Txt_Shared_files_area,
       [Brw_ADMI_SHR_GRP] = &Txt_Shared_files_area,
       [Brw_ADMI_WRK_USR] = &Txt_Works_area,
       [Brw_ADMI_WRK_CRS] = &Txt_Works_area,
-      [Brw_ADMI_MRK_CRS] = &Txt_Marks_management_area,
+      [Brw_ADMI_MRK_CRS] = &Txt_Grades_file_management_area,
       [Brw_ADMI_BRF_USR] = &Txt_Temporary_private_storage_area,
       [Brw_SHOW_DOC_GRP] = &Txt_Documents_area,
       [Brw_ADMI_DOC_GRP] = &Txt_Documents_management_area,
-      [Brw_SHOW_MRK_GRP] = &Txt_Marks_area,
-      [Brw_ADMI_MRK_GRP] = &Txt_Marks_management_area,
+      [Brw_SHOW_MRK_GRP] = &Txt_Grades_file_area,
+      [Brw_ADMI_MRK_GRP] = &Txt_Grades_file_management_area,
       [Brw_ADMI_ASG_USR] = &Txt_Assignments_area,
       [Brw_ADMI_ASG_CRS] = &Txt_Assignments_area,
       [Brw_SHOW_DOC_DEG] = &Txt_Documents_area,
@@ -3563,7 +3562,7 @@ static void Brw_PutIconToViewClipboard (const struct Brw_FileBrowser *FileBrowse
 /************************** Put icon to show figure **************************/
 /*****************************************************************************/
 
-static void Brw_PutIconShowFigure (__attribute__((unused)) void *Args)
+static void Brw_PutIconShowFigure (__attribute__((unused)) const void *Args)
   {
    Fig_PutIconToShowFigure (Fig_FOLDERS_AND_FILES);
   }
@@ -5435,7 +5434,7 @@ static void Brw_DoActionShowMyClipboard (struct Brw_FileBrowser *FileBrowser)
    extern const char *Txt_works_area;
    extern const char *Txt_project_documents;
    extern const char *Txt_project_assessment;
-   extern const char *Txt_marks_management_area;
+   extern const char *Txt_grades_file_management_area;
    extern const char *Txt_temporary_private_storage_area;
    extern const char *Txt_HIERARCHY_SINGUL_abc[Hie_NUM_LEVELS];
    extern const char *Txt_group;
@@ -5648,7 +5647,7 @@ static void Brw_DoActionShowMyClipboard (struct Brw_FileBrowser *FileBrowser)
 	 SuccessOrError = Hie_GetDataByCod[Hie_CRS] (&Hie[Hie_CRS]);
          snprintf (TxtClipboardZone,sizeof (TxtClipboardZone),
                    "%s, %s <strong>%s</strong>",
-                   Txt_marks_management_area,
+                   Txt_grades_file_management_area,
                    Txt_HIERARCHY_SINGUL_abc[Hie_CRS],Hie[Hie_CRS].ShrtName);
          break;
       case Brw_ADMI_MRK_GRP:
@@ -5659,7 +5658,7 @@ static void Brw_DoActionShowMyClipboard (struct Brw_FileBrowser *FileBrowser)
 	 SuccessOrError = Hie_GetDataByCod[Hie_CRS] (&Hie[Hie_CRS]);
          snprintf (TxtClipboardZone,sizeof (TxtClipboardZone),
                    "%s, %s <strong>%s</strong>, %s <strong>%s %s</strong>",
-                   Txt_marks_management_area,
+                   Txt_grades_file_management_area,
                    Txt_HIERARCHY_SINGUL_abc[Hie_CRS],Hie[Hie_CRS].ShrtName,
                    Txt_group,GrpTyp.Name,Grp.Name);
          break;
@@ -9566,7 +9565,7 @@ static void Brw_WriteRowDocData (unsigned *NumDocsNotHidden,MYSQL_ROW row)
    extern const char *Txt_Works_area;
    extern const char *Txt_Project_documents;
    extern const char *Txt_Project_assessment;
-   extern const char *Txt_Marks_area;
+   extern const char *Txt_Grades_file_area;
    extern const char *Txt_Temporary_private_storage_area;
    extern const char *Txt_Folder;
    extern const char *Txt_Link;
@@ -9580,12 +9579,12 @@ static void Brw_WriteRowDocData (unsigned *NumDocsNotHidden,MYSQL_ROW row)
       [Brw_ADMI_SHR_GRP] = &Txt_Shared_files_area,
       [Brw_ADMI_WRK_USR] = &Txt_Works_area,
       [Brw_ADMI_WRK_CRS] = NULL,
-      [Brw_ADMI_MRK_CRS] = &Txt_Marks_area,
+      [Brw_ADMI_MRK_CRS] = &Txt_Grades_file_area,
       [Brw_ADMI_BRF_USR] = &Txt_Temporary_private_storage_area,
       [Brw_SHOW_DOC_GRP] = NULL,
       [Brw_ADMI_DOC_GRP] = &Txt_Documents_area,
       [Brw_SHOW_MRK_GRP] = NULL,
-      [Brw_ADMI_MRK_GRP] = &Txt_Marks_area,
+      [Brw_ADMI_MRK_GRP] = &Txt_Grades_file_area,
       [Brw_ADMI_ASG_USR] = &Txt_Assignments_area,
       [Brw_ADMI_ASG_CRS] = NULL,
       [Brw_SHOW_DOC_DEG] = NULL,

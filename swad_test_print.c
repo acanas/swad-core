@@ -641,9 +641,8 @@ static void TstPrn_PutFormToSelectUsrsToViewUsrsPrints (__attribute__((unused)) 
 
    /***** List users to select some of them *****/
    Usr_PutFormToSelectUsrsToGoToAct (&Gbl.Usrs.Selected,
-				     ActSeeUsrTstResCrs,
-				     NULL,NULL,
-				     Act_GetActTxt (ActSeeUsrTstResCrs),
+				     ActSeeUsrTstResCrs,NULL,NULL,
+				     Act_GetActTxt (ActSeeUsrTstResCrs),NULL,NULL,
 				     Hlp_ASSESSMENT_Tests_results,
 				     Btn_VIEW_RESULTS,
 				     Frm_PUT_FORM);	// Put form with date range

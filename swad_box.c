@@ -56,7 +56,7 @@ static struct
 /*****************************************************************************/
 
 static void Box_BoxInternalBegin (const char *Title,
-				  void (*FunctionToDrawIcons) (const void *Args),const void *Args,
+				  void (*FuncIcons) (const void *ArgsIcons),const void *ArgsIcons,
 				  const char *HelpLink,Box_Closable_t Closable,
 				  const char *ClassFrame);
 
@@ -66,25 +66,25 @@ static void Box_BoxInternalBegin (const char *Title,
 // CellPadding must be 0, 1, 2, 4 or 8
 
 void Box_BoxTableBegin (const char *Title,
-                        void (*FunctionToDrawIcons) (const void *Args),const void *Args,
+                        void (*FuncIcons) (const void *Args),const void *Args,
                         const char *HelpLink,Box_Closable_t Closable,
                         unsigned CellPadding)		// CellPadding must be 0, 1, 2, 5 or 10
   {
-   Box_BoxBegin (Title,FunctionToDrawIcons,Args,HelpLink,Closable);
+   Box_BoxBegin (Title,FuncIcons,Args,HelpLink,Closable);
       HTM_TABLE_BeginCenterPadding (CellPadding);
   }
 
 void Box_BoxTableShadowBegin (const char *Title,
-                              void (*FunctionToDrawIcons) (const void *Args),const void *Args,
+                              void (*FuncIcons) (const void *ArgsIcons),const void *ArgsIcons,
                               const char *HelpLink,Box_Closable_t Closable,
                               unsigned CellPadding)	// CellPadding must be 0, 1, 2, 5 or 10
   {
-   Box_BoxShadowBegin (Title,FunctionToDrawIcons,Args,HelpLink,Closable);
+   Box_BoxShadowBegin (Title,FuncIcons,ArgsIcons,HelpLink,Closable);
       HTM_TABLE_BeginPadding (CellPadding);
   }
 
 void Box_BoxBegin (const char *Title,
-                   void (*FunctionToDrawIcons) (const void *Args),const void *Args,
+                   void (*FuncIcons) (const void *ArgsIcons),const void *ArgsIcons,
                    const char *HelpLink,Box_Closable_t Closable)
   {
    char *ClassFrame;
@@ -92,27 +92,27 @@ void Box_BoxBegin (const char *Title,
    /***** Begin box *****/
    if (asprintf (&ClassFrame,"FRAME FRAME_%s",The_GetSuffix ()) < 0)
       Err_NotEnoughMemoryExit ();
-   Box_BoxInternalBegin (Title,FunctionToDrawIcons,Args,
+   Box_BoxInternalBegin (Title,FuncIcons,ArgsIcons,
 			 HelpLink,Closable,ClassFrame);
    free (ClassFrame);
   }
 
 void Box_BoxShadowBegin (const char *Title,
-                         void (*FunctionToDrawIcons) (const void *Args),const void *Args,
+                         void (*FuncIcons) (const void *ArgsIcons),const void *ArgsIcons,
                          const char *HelpLink,Box_Closable_t Closable)
   {
    char *ClassFrame;
 
    if (asprintf (&ClassFrame,"FRAME_SHADOW HIGHLIGHT_%s",The_GetSuffix ()) < 0)
       Err_NotEnoughMemoryExit ();
-   Box_BoxInternalBegin (Title,FunctionToDrawIcons,Args,
+   Box_BoxInternalBegin (Title,FuncIcons,ArgsIcons,
 			 HelpLink,Closable,ClassFrame);
    free (ClassFrame);
   }
 
 // Return pointer to box id string
 static void Box_BoxInternalBegin (const char *Title,
-				  void (*FunctionToDrawIcons) (const void *Args),const void *Args,
+				  void (*FuncIcons) (const void *ArgsIcons),const void *ArgsIcons,
 				  const char *HelpLink,Box_Closable_t Closable,
 				  const char *ClassFrame)
   {
@@ -148,7 +148,7 @@ static void Box_BoxInternalBegin (const char *Title,
       HTM_DIV_Begin ("class=\"%s\"",ClassFrame);
 
    /***** Row for left and right icons *****/
-   if (FunctionToDrawIcons ||
+   if (FuncIcons ||
        HelpLink ||
        Closable == Box_CLOSABLE)
      {
@@ -156,10 +156,10 @@ static void Box_BoxInternalBegin (const char *Title,
       HTM_DIV_Begin ("class=\"FRAME_ICO\"");
 
 	 /* Contextual icons at left */
-	 if (FunctionToDrawIcons)
+	 if (FuncIcons)
 	   {
 	    HTM_DIV_Begin ("class=\"FRAME_ICO_LEFT\"");
-	       FunctionToDrawIcons (Args);
+	       FuncIcons (ArgsIcons);
 	    HTM_DIV_End ();
 	   }
 

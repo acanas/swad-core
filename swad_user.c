@@ -3694,6 +3694,7 @@ void Usr_PutFormToSelectUsrsToGoToAct (struct Usr_SelectedUsrs *SelectedUsrs,
 				       Act_Action_t NextAction,
 				       void (*FuncPars) (const void *Args),const void *Args,
 				       const char *Title,
+				       void (*FuncIcons) (const void *ArgsIcons),const void *ArgsIcons,
                                        const char *HelpLink,
                                        Btn_Button_t Button,
 				       Frm_PutForm_t PutFormDateRange)
@@ -3725,7 +3726,7 @@ void Usr_PutFormToSelectUsrsToGoToAct (struct Usr_SelectedUsrs *SelectedUsrs,
 	     Gbl.Usrs.LstUsrs[Rol_TCH].NumUsrs;
 
    /***** Begin box *****/
-   Box_BoxShadowBegin (Title,NULL,NULL,HelpLink,Box_NOT_CLOSABLE);
+   Box_BoxShadowBegin (Title,FuncIcons,ArgsIcons,HelpLink,Box_NOT_CLOSABLE);
 
       /***** Show form to select the groups *****/
       Grp_ShowFormToSelectSeveralGroups (NextAction,FuncPars,Args,NULL);
@@ -3739,8 +3740,7 @@ void Usr_PutFormToSelectUsrsToGoToAct (struct Usr_SelectedUsrs *SelectedUsrs,
 	 if (NumUsrs)
 	   {
 	    /***** Form to select type of list used for select several users *****/
-	    Usr_ShowFormsToSelectUsrListType (FuncPars,Args,NULL,
-					      ShowPhotos);
+	    Usr_ShowFormsToSelectUsrListType (FuncPars,Args,NULL,ShowPhotos);
 
 	    if (Usr_GetIfShowBigList (NumUsrs,FuncPars,Args,NULL) == Lay_SHOW)
 	      {

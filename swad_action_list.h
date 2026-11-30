@@ -950,12 +950,12 @@ typedef enum
 
    // Rubrics -----------------------------------------------------------------
 
-	ActSeeAllRub,
 	ActReqLstUsrRub,
 	ActSeeLstMyRub,
 	ActPrnLstMyRub,
 	ActSeeLstUsrRub,
 	ActPrnLstUsrRub,
+	ActSeeAllRub,
 	ActSeeOneRub,
 	ActFrmNewRub,
 	ActEdiOneRub,

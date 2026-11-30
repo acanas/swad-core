@@ -74,7 +74,7 @@ void BrwRsc_DoActionGetLinkToDocFil (struct Brw_FileBrowser *FileBrowser)
 void BrwRsc_DoActionGetLinkToMrkFil (struct Brw_FileBrowser *FileBrowser)
   {
    extern const char *Txt_Link_to_resource_X_copied_into_clipboard;
-   extern const char *Txt_Marks_area;
+   extern const char *Txt_Grades_file_area;
    struct Brw_File File;
    Exi_Exist_t FileExistsInDB;
 
@@ -87,7 +87,7 @@ void BrwRsc_DoActionGetLinkToMrkFil (struct Brw_FileBrowser *FileBrowser)
    /***** Write success message *****/
    Ale_ShowAlert (Ale_SUCCESS,Txt_Link_to_resource_X_copied_into_clipboard,
                   FileExistsInDB == Exi_EXISTS ? File.Path.Name :
-                				 Txt_Marks_area);
+                				 Txt_Grades_file_area);
   }
 
 /*****************************************************************************/

@@ -448,7 +448,7 @@ const char *Txt_NOTIFY_EVENTS_SINGULAR_NO_HTML[Ntf_NUM_NOTIFY_EVENTS][1 + Lan_NU
 [Ntf_EVENT_TEACHERS_FILE] =
 	{
 	[Lan_LANGUAGE_UNKNOWN] = "",
-	[Lan_LANGUAGE_CA     ] = "Nou arxiu de professors",
+	[Lan_LANGUAGE_CA     ] = "Nou fitxer de professors",
 	[Lan_LANGUAGE_DE     ] = "Neue Lehrer Datei",
 	[Lan_LANGUAGE_EN     ] = "New teachers' file",
 	[Lan_LANGUAGE_ES     ] = "Nuevo archivo de profesores",
@@ -461,7 +461,7 @@ const char *Txt_NOTIFY_EVENTS_SINGULAR_NO_HTML[Ntf_NUM_NOTIFY_EVENTS][1 + Lan_NU
 [Ntf_EVENT_SHARED_FILE] =
 	{
 	[Lan_LANGUAGE_UNKNOWN] = "",
-	[Lan_LANGUAGE_CA     ] = "Nou arxiu compartit",
+	[Lan_LANGUAGE_CA     ] = "Nou fitxer compartit",
 	[Lan_LANGUAGE_DE     ] = "Neue freigegebene Datei",
 	[Lan_LANGUAGE_EN     ] = "New shared file",
 	[Lan_LANGUAGE_ES     ] = "Nuevo archivo compartido",
@@ -984,7 +984,7 @@ const char *Txt_UPLOAD_FILE_X_extension_not_allowed_NO_HTML =	// Warning: it is 
 
 const char *Txt_UPLOAD_FILE_X_file_already_exists_NO_HTML =	// Warning: it is very important to include %s in the following sentences
 #if   L==1
-	"%s: l'arxiu ja existeix.";
+	"%s: el fitxer ja existeix.";
 #elif L==2
 	"%s: Die Datei existiert bereits.";
 #elif L==3
@@ -1007,7 +1007,7 @@ const char *Txt_UPLOAD_FILE_X_file_already_exists_NO_HTML =	// Warning: it is ve
 
 const char *Txt_UPLOAD_FILE_File_too_large_maximum_X_MiB_NO_HTML =	// Warning: it is very important to include %lu in the following sentences
 #if   L==1
-	"Arxiu massa gran (m‡xim %lu MB) /"
+	"Fitxer massa gran (m‡xim %lu MB) /"
 	" altre problema d'enviament.";
 #elif L==2
 	"Datei zu groﬂ (Maximum %lu MiB) /"

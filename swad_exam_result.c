@@ -293,9 +293,8 @@ static void ExaRes_PutFormToSelUsrsToViewResults (__attribute__((unused)) void *
 
    /***** List users to select some of them *****/
    Usr_PutFormToSelectUsrsToGoToAct (&Gbl.Usrs.Selected,
-				     ActSeeUsrExaResCrs,
-				     NULL,NULL,
-				     Txt_Results,
+				     ActSeeUsrExaResCrs,NULL,NULL,
+				     Txt_Results,NULL,NULL,
 				     Hlp_ASSESSMENT_Exams_results,
 				     Btn_VIEW_RESULTS,
 				     Frm_DONT_PUT_FORM);	// Do not put form with date range

@@ -777,9 +777,8 @@ static void Mai_PutFormToSelectUsrsToListEmails (__attribute__((unused)) void *A
 
    /***** List users to select some of them *****/
    Usr_PutFormToSelectUsrsToGoToAct (&Gbl.Usrs.Selected,
-				     ActMaiUsr,
-				     NULL,NULL,
-				     Txt_Email,
+				     ActMaiUsr,NULL,NULL,
+				     Txt_Email,NULL,NULL,
 				     Hlp_COMMUNICATION_Email,
 				     Btn_CONTINUE,
 				     Frm_DONT_PUT_FORM);	// Do not put form with date range

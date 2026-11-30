@@ -428,9 +428,8 @@ static void Prj_ReqUsrsToSelect (void *Prjs)
 
    /***** List users to select some of them *****/
    Usr_PutFormToSelectUsrsToGoToAct (&Gbl.Usrs.Selected,
-				     ActSeeAllPrj,
-				     Prj_PutCurrentPars,Prjs,
-				     Txt_Projects,
+				     ActSeeAllPrj,Prj_PutCurrentPars,Prjs,
+				     Txt_Projects,NULL,NULL,
 				     Hlp_ASSESSMENT_Projects,
 				     Btn_CONTINUE,
 				     Frm_DONT_PUT_FORM);	// Do not put form with date range
@@ -2924,9 +2923,8 @@ static void Prj_FormToSelectUsrs (struct Prj_Projects *Prjs,
 
    /***** List users to select some of them *****/
    Usr_PutFormToSelectUsrsToGoToAct (&Prj_MembersToAdd,
-				     ActionAddUsr[RoleInPrj],
-				     Prj_PutCurrentPars,Prjs,
-				     TxtButton,
+				     ActionAddUsr[RoleInPrj],Prj_PutCurrentPars,Prjs,
+				     TxtButton,NULL,NULL,
                                      Hlp_ASSESSMENT_Projects_add_user,
                                      Btn_CONTINUE,
 				     Frm_DONT_PUT_FORM);	// Do not put form with date range

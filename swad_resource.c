@@ -130,7 +130,7 @@ void Rsc_PutIconToViewClipboard (void)
       case ActSeePrg:		// Called from program
          NextAction = ActSeeRscCliPrg;
          break;
-      case ActSeeAllRub:	// Called from rubrics
+      case ActReqLstUsrRub:	// Called from rubrics
          NextAction = ActSeeRscCliRub;
          break;
       default:
@@ -461,7 +461,7 @@ static void Rsc_GetResourceTitleFromLink (const struct Rsc_Link *Link,
    extern const char *Txt_Games;
    extern const char *Txt_Rubrics;
    extern const char *Txt_Documents;
-   extern const char *Txt_Marks_area;
+   extern const char *Txt_Grades_file_area;
    extern const char *Txt_Groups;
    extern const char *Txt_ROLES_PLURAL_Abc[Rol_NUM_ROLES][Usr_NUM_SEXS];
    extern const char *Txt_Control_of_class_attendance;
@@ -514,7 +514,7 @@ static void Rsc_GetResourceTitleFromLink (const struct Rsc_Link *Link,
       [Rsc_GAME		] = &Txt_Games,
       [Rsc_RUBRIC	] = &Txt_Rubrics,
       [Rsc_DOCUMENT	] = &Txt_Documents,
-      [Rsc_MARKS	] = &Txt_Marks_area,
+      [Rsc_MARKS	] = &Txt_Grades_file_area,
       [Rsc_GROUPS	] = &Txt_Groups,
       [Rsc_TEACHER	] = &Txt_ROLES_PLURAL_Abc[Rol_TCH][Usr_SEX_ALL],
       [Rsc_ATT_EVENT	] = &Txt_Control_of_class_attendance,

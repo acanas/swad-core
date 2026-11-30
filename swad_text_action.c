@@ -17726,29 +17726,6 @@ const char *Txt_Actions[ActLst_NUM_ACTIONS] =
 	"Copy link to game(s)"	// Çeviri lazim!
 #endif
 	,
-	[ActSeeAllRub] =
-#if   L==1	// ca
-	"See rubrics"		// Necessita traducció
-#elif L==2	// de
-	"See rubrics"		// Need Übersetzung
-#elif L==3	// en
-	"See rubrics"
-#elif L==4	// es
-	"Ver r&uacute;bricas"
-#elif L==5	// fr
-	"See rubrics"		// Besoin de traduction
-#elif L==6	// gn
-	"Ver r&uacute;bricas"	// Okoteve traducción
-#elif L==7	// it
-	"See rubrics"		// Bisogno di traduzione
-#elif L==8	// pl
-	"See rubrics"		// Potrzebujesz tlumaczenie
-#elif L==9	// pt
-	"See rubrics"		// Precisa de tradução
-#elif L==10	// tr
-	"See rubrics"		// Çeviri lazim!
-#endif
-	,
 	[ActReqLstUsrRub] =
 #if   L==1	// ca
 	"Llistat d'assist&egrave;ncia d'estudiants" // !!!! TRADUCIR LAS CINCO ACCIONES SIGUIENTES
@@ -17862,6 +17839,29 @@ const char *Txt_Actions[ActLst_NUM_ACTIONS] =
 	"Print attendance"	// Precisa de tradução
 #elif L==10	// tr
 	"Print attendance"	// Çeviri lazim!
+#endif
+	,
+	[ActSeeAllRub] =
+#if   L==1	// ca
+	"See rubrics"		// Necessita traducció
+#elif L==2	// de
+	"See rubrics"		// Need Übersetzung
+#elif L==3	// en
+	"See rubrics"
+#elif L==4	// es
+	"Ver r&uacute;bricas"
+#elif L==5	// fr
+	"See rubrics"		// Besoin de traduction
+#elif L==6	// gn
+	"Ver r&uacute;bricas"	// Okoteve traducción
+#elif L==7	// it
+	"See rubrics"		// Bisogno di traduzione
+#elif L==8	// pl
+	"See rubrics"		// Potrzebujesz tlumaczenie
+#elif L==9	// pt
+	"See rubrics"		// Precisa de tradução
+#elif L==10	// tr
+	"See rubrics"		// Çeviri lazim!
 #endif
 	,
 	[ActSeeOneRub] =

@@ -336,9 +336,8 @@ static void MchRes_PutFormToSelUsrsToViewMchResults (__attribute__((unused)) voi
 
    /***** List users to select some of them *****/
    Usr_PutFormToSelectUsrsToGoToAct (&Gbl.Usrs.Selected,
-				     ActSeeUsrMchResCrs,
-				     NULL,NULL,
-				     Txt_Results,
+				     ActSeeUsrMchResCrs,NULL,NULL,
+				     Txt_Results,NULL,NULL,
 				     Hlp_ASSESSMENT_Games_results,
 				     Btn_VIEW_RESULTS,
 				     Frm_DONT_PUT_FORM);	// Do not put form with date range

@@ -70,10 +70,11 @@ static unsigned Rub_ColSpan[Pho_NUM_PHOTOS] =
 /***************************** Private prototypes ****************************/
 /*****************************************************************************/
 
+static void Rub_PutIconsReqListUsrs (const void *Rubrics);
 static void Rub_PutIconsListRubrics (const void *Rubrics);
-static void Rub_PutIconToCreateNewRubric (struct Rub_Rubrics *Rubrics);
+static void Rub_PutIconToCreateNewRubric (const struct Rub_Rubrics *Rubrics);
 static void Rub_PutParsToCreateNewRubric (const void *Rubrics);
-static void Rub_PutParsToListUsrsRubrics (const void *Rubrics);
+static void Rub_PutParsToListUsrsRubrics (__attribute__((unused)) const void *Args);
 
 static void Rub_PutIconsViewingOneRubric (const void *Rubrics);
 static void Rub_PutIconsEditingOneRubric (const void *Rubrics);
@@ -285,7 +286,27 @@ Usr_Can_t Rub_CheckIfICanEdit (void)
       return Usr_CAN;
      }
 
-   return Usr_CAN_NOT;	// Questions are not editable
+   return Usr_CAN_NOT;	// Rubrics are not editable
+  }
+
+/*****************************************************************************/
+/*************** Put contextual icons in requesting users box ****************/
+/*****************************************************************************/
+
+static void Rub_PutIconsReqListUsrs (const void *Rubrics)
+  {
+   if (Rubrics)
+     {
+      /***** Icon to edit rubrics *****/
+      if (Rub_CheckIfICanEditRubrics () == Usr_CAN)
+	 Ico_PutContextualIconToEdit (ActSeeAllRub,NULL,NULL,NULL);
+
+      /***** Put icon to get resource link *****/
+      Ico_PutContextualIconToGetLink (ActReqLnkRub,NULL,Rub_PutPars,Rubrics);
+
+      /***** Put icon to show a figure *****/
+      Fig_PutIconToShowFigure (Fig_RUBRICS);
+     }
   }
 
 /*****************************************************************************/
@@ -299,7 +320,7 @@ static void Rub_PutIconsListRubrics (const void *Rubrics)
       if (Rub_CheckIfICanEditRubrics () == Usr_CAN)
 	{
          /***** Put icon to create a new rubric *****/
-	 Rub_PutIconToCreateNewRubric ((struct Rub_Rubrics *) Rubrics);
+	 Rub_PutIconToCreateNewRubric ((const struct Rub_Rubrics *) Rubrics);
 
 	 /***** Put icon to view resource clipboard *****/
 	 Rsc_PutIconToViewClipboard ();
@@ -310,14 +331,13 @@ static void Rub_PutIconsListRubrics (const void *Rubrics)
 	 switch (Gbl.Usrs.Me.Role.Logged)
 	   {
 	    case Rol_STD:
-	       Ico_PutContextualIconToShowCheckList (ActSeeLstMyRub,
-	                                             NULL,NULL);
+	       Ico_PutContextualIconToShowCheckList (ActSeeLstMyRub,NULL,NULL);
 	       break;
 	    case Rol_NET:
 	    case Rol_TCH:
 	    case Rol_SYS_ADM:
 	       Ico_PutContextualIconToShowCheckList (ActReqLstUsrRub,
-						     Rub_PutParsToListUsrsRubrics,Rubrics);
+						     Rub_PutParsToListUsrsRubrics,NULL);
 	       break;
 	    default:
 	       break;
@@ -335,7 +355,7 @@ static void Rub_PutIconsListRubrics (const void *Rubrics)
 /********************** Put icon to create a new rubric **********************/
 /*****************************************************************************/
 
-static void Rub_PutIconToCreateNewRubric (struct Rub_Rubrics *Rubrics)
+static void Rub_PutIconToCreateNewRubric (const struct Rub_Rubrics *Rubrics)
   {
    Ico_PutContextualIconToAdd (ActFrmNewRub,NULL,
                                Rub_PutParsToCreateNewRubric,Rubrics);
@@ -355,15 +375,12 @@ static void Rub_PutParsToCreateNewRubric (const void *Rubrics)
 /***************** Put parameters to list students rubrics *******************/
 /*****************************************************************************/
 
-static void Rub_PutParsToListUsrsRubrics (const void *Rubrics)
+static void Rub_PutParsToListUsrsRubrics (__attribute__((unused)) const void *Args)
   {
    Grp_MyAllGrps_t MyAllGrps;
 
-   if (Rubrics)
-     {
-      MyAllGrps = Grp_GetParMyAllGrps ();
-      Grp_PutParMyAllGrps (&MyAllGrps);
-     }
+   MyAllGrps = Grp_GetParMyAllGrps ();
+   Grp_PutParMyAllGrps (&MyAllGrps);
   }
 
 /*****************************************************************************/
@@ -1262,17 +1279,17 @@ void Rub_ReqListUsrs (void)
 static void Rub_ReqListOrPrintUsrsRubricsCrs (__attribute__((unused)) void *Args)
   {
    extern const char *Hlp_USERS_Attendance_attendance_list;
-   extern const char *Txt_Users;
+   extern const char *Txt_Rubric_based_grading;
    struct Rub_Rubrics Rubrics;
 
-   /***** Reset rubrics context *****/
+   /***** Reset rubrics *****/
    Rub_ResetRubrics (&Rubrics);
 
    /***** List users to select some of them *****/
    Usr_PutFormToSelectUsrsToGoToAct (&Gbl.Usrs.Selected,
-				     ActSeeLstUsrRub,
-				     NULL,NULL,
-				     Txt_Users,
+				     ActSeeLstUsrRub,NULL,NULL,
+				     Txt_Rubric_based_grading,
+				     Rub_PutIconsReqListUsrs,&Rubrics,
 				     Hlp_USERS_Attendance_attendance_list,
 				     Btn_CONTINUE,
 				     Frm_DONT_PUT_FORM);	// Do not put form with date range
@@ -1591,9 +1608,16 @@ static void Rub_WriteRowUsrTableRubrics (struct Rub_Rubrics *Rubrics,
 
 static void Rub_PutIconsUsrsRubrics (__attribute__((unused)) const void *Args)
   {
+   if (Rub_CheckIfICanEditRubrics () == Usr_CAN)
+      /***** Icon to edit rubrics *****/
+      Ico_PutContextualIconToEdit (ActSeeAllRub,NULL,NULL,NULL);
+
    /***** Put icon to print users rubrics *****/
    Ico_PutContextualIconToPrint (ActPrnLstUsrRub,
 				 Rub_PutParsToPrintUsrsRubrics,NULL);
+
+   /***** Put icon to show a figure *****/
+   Fig_PutIconToShowFigure (Fig_RUBRICS);
   }
 
 static void Rub_PutParsToPrintUsrsRubrics (__attribute__((unused)) const void *Args)

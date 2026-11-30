@@ -128,7 +128,7 @@ struct Mnu_Menu Mnu_Menu[Tab_NUM_TABS][Act_MAX_OPTIONS_IN_MENU_PER_TAB] =
 		[ 4] = {ActReqTstAnyTag		,"check"		},
 		[ 5] = {ActSeeAllExa		,"file-signature"	},
 		[ 6] = {ActSeeAllGam		,"gamepad"		},
-		[ 7] = {ActSeeAllRub		,"tasks"		},
+		[ 7] = {ActReqLstUsrRub		,"tasks"		},
 	       },
    [TabFil] =  {
 		[ 0] = {ActSeeAdmDocIns		,"folder-open"		},
