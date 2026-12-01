@@ -347,6 +347,9 @@ static Prj_ReviewStatus_t Prj_GetParReviewStatus (void);
 
 //------------------------------- Rubrics -------------------------------------
 static void Prj_ShowRubrics (struct Prj_Projects *Prjs);
+static void Prj_GetListStdUsrCodsInPrj (struct Prj_Projects *Prjs,
+				        struct Usr_ListCods *ListCods);
+static void Prj_ListOrPrintStdsRubricsCrs (struct Prj_Projects *Prjs);
 static void Prj_ShowRubricsOfType (struct Prj_Projects *Prjs,
                                    PrjCfg_RubricType_t RubricType);
 static Usr_Can_t Prj_CheckIfICanViewRubric (long PrjCod,PrjCfg_RubricType_t WhichRubric);
@@ -4620,6 +4623,9 @@ static void Prj_ShowRubrics (struct Prj_Projects *Prjs)
    HTM_FIELDSET_Begin (NULL);
       HTM_LEGEND (Txt_Assessment);
 
+      /***** Show rubrics ready to fill them *****/
+      Prj_ListOrPrintStdsRubricsCrs (Prjs);
+
       /***** Begin table *****/
       HTM_TABLE_BeginWideMarginPadding (1);
 
@@ -4635,6 +4641,57 @@ static void Prj_ShowRubrics (struct Prj_Projects *Prjs)
 
    /***** End fieldset *****/
    HTM_FIELDSET_End ();
+  }
+
+/*****************************************************************************/
+/************************** List rubrics in project **************************/
+/*****************************************************************************/
+
+static void Prj_ListOrPrintStdsRubricsCrs (struct Prj_Projects *Prjs)
+  {
+   struct Rub_Rubrics Rubrics;
+   struct Usr_ListCods ListCods;
+
+   /***** Reset rubrics *****/
+   Rub_ResetRubrics (&Rubrics);
+
+   /***** Get list of rubrics *****/
+   Rub_GetListRubrics (&Rubrics);
+
+   /***** Get list of students selected to show their rubrics *****/
+   Prj_GetListStdUsrCodsInPrj (Prjs,&ListCods);
+
+      /***** Show table with rubrics for every student in list *****/
+      Rub_ListUsrsRubricsTable (&Rubrics,&ListCods);
+
+   /***** Free list of user codes *****/
+   Usr_FreeListSelectedUsrCods (&ListCods);
+  }
+
+static void Prj_GetListStdUsrCodsInPrj (struct Prj_Projects *Prjs,
+				        struct Usr_ListCods *ListCods)
+  {
+   MYSQL_RES *mysql_res;
+   MYSQL_ROW row;
+   unsigned NumUsr;
+
+   /***** Get users in project from database *****/
+   ListCods->NumUsrs = Prj_DB_GetUsrsInPrj (&mysql_res,Prjs->Prj.PrjCod,Prj_ROLE_STD);
+
+   /***** Create list of user codes *****/
+   if ((ListCods->Lst = calloc ((size_t) ListCods->NumUsrs,
+				sizeof (*ListCods->Lst))) == NULL)
+      Err_NotEnoughMemoryExit ();
+
+   /***** Loop over the list getting users' codes *****/
+   for (NumUsr = 0;
+	NumUsr < ListCods->NumUsrs;
+	NumUsr++)
+     {
+      /* Get user's code */
+      row = mysql_fetch_row (mysql_res);
+      ListCods->Lst[NumUsr] = Str_ConvertStrCodToLongCod (row[0]);
+     }
   }
 
 /*****************************************************************************/

@@ -3030,13 +3030,14 @@ mysql> DESCRIBE rub_scores;
 			"Type ENUM('non','inf','gui','lec','pra','bib','faq',"
 				  "'lnk','ass','tmt','asg','prj','cfe','tst',"
 				  "'exa','gam','rub','doc','mrk','grp','tch',"
-				  "'att','for','svy') NOT NULL DEFAULT 'non',"
-			"Cod INT NOT NULL,"
+				  "'att','for','svy') NOT NULL DEFAULT 'non',"	// TODO: Remove
+			"Cod INT NOT NULL,"					// TODO: Remove
 			"UsrCod INT NOT NULL DEFAULT -1,"
 			"CriCod INT NOT NULL,"
 			"EvlCod INT NOT NULL DEFAULT -1,"
 			"Score DOUBLE PRECISION NOT NULL DEFAULT 0,"
-		   "UNIQUE INDEX(Type,Cod,UsrCod,CriCod)"
+		   "UNIQUE INDEX(Type,Cod,UsrCod,CriCod),"			// TODO: Remove
+		   "UNIQUE INDEX(UsrCod,CriCod)"
 		   ") ENGINE=MyISAM");
 
    /***** Table ses_params *****/

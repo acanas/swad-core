@@ -4403,6 +4403,17 @@ legend {font-size: 12pt; font-weight: bold;}
 .BT_I	{background-color: #642075; border-color: #4b1858;} /* purple */
 .BT_J	{background-color: #f5e800; border-color: #b8ad00;} /* light yellow */
 
+/********************************* Rubrics ***********************************/
+.RubCri_TIT
+	{
+	display: inline-block;
+	max-width: 60px;
+	vertical-align: middle;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	}
+
 /********************************* Surveys ***********************************/
 .SVY_OPT {width: 50px;}
 

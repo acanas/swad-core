@@ -97,8 +97,6 @@ static Err_SuccessOrError_t Rub_CheckIfRecursiveTree (long RubCod,struct Rub_Nod
 static void Rub_ReqListOrPrintUsrsRubricsCrs (__attribute__((unused)) void *Args);
 static void Rub_GetUsrsAndListOrPrintRubricsCrs (Vie_UsrsViewType_t UsrsViewType);
 static void Rub_ListOrPrintUsrsRubricsCrs (void *UsrsViewType);
-static void Rub_ListUsrsRubricsTable (struct Rub_Rubrics *Rubrics,
-	                              const struct Usr_ListCods *ListCods);
 static void Rub_WriteRubricsTableHead (struct Rub_Rubrics *Rubrics,
 				       Pho_ShowPhotos_t ShowPhotos);
 static void Rub_PutLinkRubric (struct Rub_Rubric *Rubric,
@@ -1339,11 +1337,11 @@ static void Rub_ListOrPrintUsrsRubricsCrs (void *UsrsViewType)
 
 	 if (ListCods.NumUsrs)
 	   {
-	    /***** Get list of students selected to show their attendances *****/
-	    Usr_GetListSelectedUsrCods (&Gbl.Usrs.Selected,&ListCods);
-
 	    /***** Get list of rubrics *****/
 	    Rub_GetListRubrics (&Rubrics);
+
+	    /***** Get list of students selected to show their rubrics *****/
+	    Usr_GetListSelectedUsrCods (&Gbl.Usrs.Selected,&ListCods);
 
 	    /***** Begin box *****/
 	    switch (*((Vie_UsrsViewType_t *) UsrsViewType))
@@ -1361,8 +1359,8 @@ static void Rub_ListOrPrintUsrsRubricsCrs (void *UsrsViewType)
 		  Err_WrongTypeExit ();
 	      }
 
-	    /***** Show table with attendances for every student in list *****/
-	    Rub_ListUsrsRubricsTable (&Rubrics,&ListCods);
+	       /***** Show table with rubrics for every student in list *****/
+	       Rub_ListUsrsRubricsTable (&Rubrics,&ListCods);
 
 	    /***** End box *****/
 	    Box_BoxEnd ();
@@ -1384,8 +1382,8 @@ static void Rub_ListOrPrintUsrsRubricsCrs (void *UsrsViewType)
 /************ Show table with attendances for every user in list *************/
 /*****************************************************************************/
 
-static void Rub_ListUsrsRubricsTable (struct Rub_Rubrics *Rubrics,
-	                              const struct Usr_ListCods *ListCods)
+void Rub_ListUsrsRubricsTable (struct Rub_Rubrics *Rubrics,
+	                       const struct Usr_ListCods *ListCods)
   {
    struct Usr_Data UsrDat;
    unsigned NumUsr;

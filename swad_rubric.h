@@ -93,6 +93,9 @@ void Rub_ReqListUsrs (void);
 void Rub_ListUsrsRubrics (void);
 void Rub_PrintUsrsRubrics (void);
 
+void Rub_ListUsrsRubricsTable (struct Rub_Rubrics *Rubrics,
+	                       const struct Usr_ListCods *ListCods);
+
 //-------------------------------- Figures ------------------------------------
 void Rub_GetAndShowRubricsStats (Hie_Level_t HieLvl);
 

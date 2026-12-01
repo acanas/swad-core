@@ -250,6 +250,7 @@ void HTM_Double (double Num);
 void HTM_DoubleFewDigits (double Num);
 void HTM_Double1Decimal (double Num);
 void HTM_Double2Decimals (double Num);
+void HTM_Double3Decimals (double Num);
 void HTM_DoublePartOfUnsigned (double Part,unsigned Whole);
 void HTM_DoublePartOfDouble (double Part,double Whole);
 void HTM_DoubleRange (double Min,double Max);

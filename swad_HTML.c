@@ -2134,6 +2134,11 @@ void HTM_Double2Decimals (double Num)
    HTM_TxtF ("%.2lf",Num);
   }
 
+void HTM_Double3Decimals (double Num)
+  {
+   HTM_TxtF ("%.3lf",Num);
+  }
+
 void HTM_DoublePartOfUnsigned (double Part,unsigned Whole)
   {
    HTM_Double2Decimals (Part);	// Part...
