@@ -642,11 +642,12 @@ TODO: Javier Fernández Baldomero. Contemplar los shorts de Youtube https://youtu
 TODO: José Luis Bernier Villamor: Que al hacer exámenes sólo pueda haber una sesión abierta por usuario.
 TODO: Cuando se elimina una asignatura, ¡no mostrar mensaje para ir a esa asignatura!
 */
-#define Chl_PLATFORM_VERSION	"SWAD 26.51.2 (2026-12-01)"
-#define Chl_CSS_FILE		"swad26.51.2.css"
+#define Chl_PLATFORM_VERSION	"SWAD 26.51.3 (2026-12-01)"
+#define Chl_CSS_FILE		"swad26.51.3.css"
 #define Chl_JS_FILE		"swad24.75.js"
 /*
-	Version 26.51.2:  Dec 01, 2026	Changes in project rubrics. Not finished. (349411 lines)
+	Version 26.51.3:  Dec 01, 2026	Changes in project rubrics. Not finished. (349438 lines)
+	Version 26.51.2:  Dec 01, 2026	Changes in project rubrics. Not finished. (349430 lines)
 	Version 26.51.1:  Dec 01, 2026	Changes in project rubrics. Not finished. (349411 lines)
 	Version 26.51:    Nov 30, 2026	Changes in user rubrics. (349364 lines)
 	Version 26.50:    Nov 27, 2026	Changes in user rubric table. (349352 lines)

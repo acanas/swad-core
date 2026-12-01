@@ -230,7 +230,7 @@ void Exa_ListAllExams (struct Exa_Exams *Exams)
    Exa_Order_t Order;
    struct Pag_Pagination Pagination;
    unsigned NumExam;
-   long SelectedExamCod = Exams->Exam.ExaCod;
+   long SelectedExaCod = Exams->Exam.ExaCod;
 
    /***** Get list of exams *****/
    Exa_GetListExams (Exams,Exams->SelectedOrder);
@@ -294,7 +294,7 @@ void Exa_ListAllExams (struct Exa_Exams *Exams)
 	       Exa_GetExamDataByCod (&Exams->Exam);
 
 	       /* Show exam */
-	       Exa_ShowExamMainData (Exams,SelectedExamCod,Lay_SHOWING_SEVERAL);
+	       Exa_ShowExamMainData (Exams,SelectedExaCod,Lay_SHOWING_SEVERAL);
 	      }
 
 	 /***** End table *****/

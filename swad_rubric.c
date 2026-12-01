@@ -177,6 +177,7 @@ void Rub_ListAllRubrics (struct Rub_Rubrics *Rubrics)
    extern const char *Txt_No_rubrics;
    struct Pag_Pagination Pagination;
    unsigned NumRubric;
+   long SelectedRubCod = Rubrics->Rubric.RubCod;
 
    /***** Get list of rubrics *****/
    Rub_GetListRubrics (Rubrics);
@@ -222,7 +223,7 @@ void Rub_ListAllRubrics (struct Rub_Rubrics *Rubrics)
 		  Rub_GetRubricDataByCod (&Rubrics->Rubric);
 
 		  /***** Show main data of this rubric *****/
-		  Rub_ShowRubricMainData (Rubrics,Lay_SHOWING_SEVERAL);
+		  Rub_ShowRubricMainData (Rubrics,SelectedRubCod,Lay_SHOWING_SEVERAL);
 
 	       /***** Free memory used for rubric *****/
 	       Rub_RubricDestructor (&Rubrics->Rubric);
@@ -329,13 +330,13 @@ static void Rub_PutIconsListRubrics (const void *Rubrics)
 	 switch (Gbl.Usrs.Me.Role.Logged)
 	   {
 	    case Rol_STD:
-	       Ico_PutContextualIconToShowCheckList (ActSeeLstMyRub,NULL,NULL);
+	       Ico_PutContextualIconToShowResults (ActSeeLstMyRub,NULL,NULL,NULL);
 	       break;
 	    case Rol_NET:
 	    case Rol_TCH:
 	    case Rol_SYS_ADM:
-	       Ico_PutContextualIconToShowCheckList (ActReqLstUsrRub,
-						     Rub_PutParsToListUsrsRubrics,NULL);
+	       Ico_PutContextualIconToShowResults (ActReqLstUsrRub,NULL,
+						   Rub_PutParsToListUsrsRubrics,NULL);
 	       break;
 	    default:
 	       break;
@@ -406,6 +407,9 @@ void Rub_SeeOneRubric (void)
 
    /***** Free memory used for rubric *****/
    Rub_RubricDestructor (&Rubrics.Rubric);
+
+   /***** Show rubrics again outside box *****/
+   Rub_ListAllRubrics (&Rubrics);
   }
 
 /*****************************************************************************/
@@ -419,13 +423,13 @@ void Rub_ShowOnlyOneRubric (struct Rub_Rubrics *Rubrics)
    struct Rub_Node *TOS = NULL;
 
    /***** Begin box *****/
-   Box_BoxBegin (Rubrics->Rubric.Title[0] ? Rubrics->Rubric.Title :
-					    Txt_Rubric,
-                 Rub_PutIconsViewingOneRubric,Rubrics,
-		 Hlp_ASSESSMENT_Rubrics,Box_NOT_CLOSABLE);
+   Box_BoxShadowBegin (Rubrics->Rubric.Title[0] ? Rubrics->Rubric.Title :
+						  Txt_Rubric,
+		       Rub_PutIconsViewingOneRubric,Rubrics,
+		       Hlp_ASSESSMENT_Rubrics,Box_NOT_CLOSABLE);
 
       /***** Show main data of this rubric *****/
-      Rub_ShowRubricMainData (Rubrics,Lay_SHOWING_ONLY_ONE);
+      Rub_ShowRubricMainData (Rubrics,-1L,Lay_SHOWING_ONLY_ONE);
 
       /***** Check if rubric tree is correct *****/
       if (Rub_CheckIfRecursiveTree (Rubrics->Rubric.RubCod,&TOS) == Err_ERROR)
@@ -442,10 +446,12 @@ void Rub_ShowOnlyOneRubric (struct Rub_Rubrics *Rubrics)
 /********* Show a pair of rows with the main data of a given rubric **********/
 /*****************************************************************************/
 
-void Rub_ShowRubricMainData (struct Rub_Rubrics *Rubrics,
+void Rub_ShowRubricMainData (struct Rub_Rubrics *Rubrics,long SelectedRubCod,
                              Lay_ShowingOneOrSeveral_t ShowingOneOrSeveral)
   {
    extern const char *Txt_Number_of_criteria;
+   Lay_Highlight_t HighlightRow = Rubrics->Rubric.RubCod == SelectedRubCod ? Lay_HIGHLIGHT :
+									     Lay_DONT_HIGHLIGHT;
 
    /***** Begin box and table *****/
    if (ShowingOneOrSeveral == Lay_SHOWING_ONLY_ONE)
@@ -458,7 +464,7 @@ void Rub_ShowRubricMainData (struct Rub_Rubrics *Rubrics,
 	 HTM_TR_Begin (NULL);
 	 break;
       case Lay_SHOWING_SEVERAL:
-	 HTM_TR_Begin ("class=\"%s\"",The_GetColorRows ());
+	 HTM_TR_Begin ("class=\"%s\"",The_GetColorRowsHighlight (HighlightRow));
 	 break;
      }
 
@@ -501,7 +507,7 @@ void Rub_ShowRubricMainData (struct Rub_Rubrics *Rubrics,
 	 HTM_TR_Begin (NULL);
 	 break;
       case Lay_SHOWING_SEVERAL:
-	 HTM_TR_Begin ("class=\"%s\"",The_GetColorRows ());
+	 HTM_TR_Begin ("class=\"%s\"",The_GetColorRowsHighlight (HighlightRow));
 	 break;
      }
 
@@ -868,10 +874,10 @@ void Rub_PutFormsOneRubric (struct Rub_Rubrics *Rubrics,
    struct Rub_Node *TOS = NULL;
 
    /***** Begin box *****/
-   Box_BoxBegin (Rubrics->Rubric.Title[0] ? Rubrics->Rubric.Title :
-					    Txt_Rubric,
-		 FunctionToDrawIcons[OldNewRubric],Rubrics,
-		 *HelpLink[OldNewRubric],Box_NOT_CLOSABLE);
+   Box_BoxShadowBegin (Rubrics->Rubric.Title[0] ? Rubrics->Rubric.Title :
+						  Txt_Rubric,
+		       FunctionToDrawIcons[OldNewRubric],Rubrics,
+		       *HelpLink[OldNewRubric],Box_NOT_CLOSABLE);
 
       /***** Put form to create/edit a rubric *****/
       Rub_PutFormEditionRubric (Rubrics,OldNewRubric);
@@ -888,11 +894,7 @@ void Rub_PutFormsOneRubric (struct Rub_Rubrics *Rubrics,
    Box_BoxEnd ();
 
    /***** Show rubrics again outside box *****/
-   if (OldNewRubric == OldNew_NEW)
-     {
-      HTM_BR ();
-      Rub_ListAllRubrics (Rubrics);
-     }
+   Rub_ListAllRubrics (Rubrics);
   }
 
 /*****************************************************************************/

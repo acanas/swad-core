@@ -58,7 +58,7 @@ Usr_Can_t Rub_CheckIfICanEditRubrics (void);
 Usr_Can_t Rub_CheckIfICanEdit (void);
 void Rub_SeeOneRubric (void);
 void Rub_ShowOnlyOneRubric (struct Rub_Rubrics *Rubrics);
-void Rub_ShowRubricMainData (struct Rub_Rubrics *Rubrics,
+void Rub_ShowRubricMainData (struct Rub_Rubrics *Rubrics,long SelectedRubCod,
                              Lay_ShowingOneOrSeveral_t ShowingOneOrSeveral);
 
 void Rub_SetCurrentRubCod (long GamCod);

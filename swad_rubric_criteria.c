@@ -66,11 +66,11 @@ static const char *RubCri_ParValues[RubCri_NUM_VALUES] =
    [RubCri_MIN] = "MinVal",
    [RubCri_MAX] = "MaxVal",
   };
-#define RubCri_SCORE_STEP	0.01
+#define RubCri_SCORE_STEP	 0.01
 
-#define RubCri_WEIGHT_MIN	0.0
-#define RubCri_WEIGHT_MAX	1.0
-#define RubCri_WEIGHT_STEP	0.000001
+#define RubCri_WEIGHT_MIN	-1.0
+#define RubCri_WEIGHT_MAX	 1.0
+#define RubCri_WEIGHT_STEP	 0.000001
 
 /*****************************************************************************/
 /***************************** Private prototypes ****************************/
@@ -1215,11 +1215,13 @@ Err_SuccessOrError_t RubCri_ComputeAndShowUsrRubricScore (const struct Usr_Data 
 	       HTM_Colon (); HTM_SP ();
 
 	       /* Minimum value */
+	       /*
 	       HTM_SPAN_Begin ("class=\"DAT_SMALL_LIGHT_%s\"",The_GetSuffix ());
 		  HTM_OpenParenthesis ();
 		  HTM_Double2Decimals (Criterion.Values[RubCri_MIN]);
 		  HTM_Txt ("&le;");
 	       HTM_SPAN_End ();
+	       */
 
 	       switch (Criterion.Link.Type)
 		 {
@@ -1270,16 +1272,20 @@ Err_SuccessOrError_t RubCri_ComputeAndShowUsrRubricScore (const struct Usr_Data 
 		 }
 
 	       /* Maximum value */
+	       /*
 	       HTM_SPAN_Begin ("class=\"DAT_SMALL_LIGHT_%s\"",The_GetSuffix ());
 		  HTM_Txt ("&le;");
 		  HTM_Double2Decimals (Criterion.Values[RubCri_MAX]);
 		  HTM_CloseParenthesis ();
 	       HTM_SPAN_End ();
+	       */
 
 	       /* Wheighted score */
-	       HTM_Txt ("&times;");
-	       HTM_Double3Decimals (Criterion.Weight);
-	       HTM_Char ('=');
+	       HTM_SPAN_Begin ("class=\"DAT_SMALL_LIGHT_%s\"",The_GetSuffix ());
+		  HTM_Txt ("&times;");
+		  HTM_Double2Decimals (Criterion.Weight);
+		  HTM_Char ('=');
+	       HTM_SPAN_End ();
 	       HTM_Double2Decimals (WeightedScore);
 
 	    HTM_DIV_End ();
