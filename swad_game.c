@@ -2073,7 +2073,6 @@ void Gam_RemoveQstFromGame (void)
 
 void Gam_MoveUpQst (void)
   {
-   extern const char *Txt_Movement_not_allowed;
    struct Gam_Games Games;
    unsigned QstIndTop;
    unsigned QstIndBottom;
@@ -2109,7 +2108,7 @@ void Gam_MoveUpQst (void)
       Gam_ExchangeQuestions (Games.Game.GamCod,QstIndTop,QstIndBottom);
      }
    else
-      Ale_ShowAlert (Ale_WARNING,Txt_Movement_not_allowed);
+      Err_MovementNotAllowed ();
 
    /***** Show current game *****/
    Gam_ShowOnlyOneGame (&Games,
@@ -2126,7 +2125,6 @@ void Gam_MoveUpQst (void)
 
 void Gam_MoveDownQst (void)
   {
-   extern const char *Txt_Movement_not_allowed;
    struct Gam_Games Games;
    unsigned QstIndTop;
    unsigned QstIndBottom;
@@ -2166,7 +2164,7 @@ void Gam_MoveDownQst (void)
       Gam_ExchangeQuestions (Games.Game.GamCod,QstIndTop,QstIndBottom);
      }
    else
-      Ale_ShowAlert (Ale_WARNING,Txt_Movement_not_allowed);
+      Err_MovementNotAllowed ();
 
    /***** Show current game *****/
    Gam_ShowOnlyOneGame (&Games,

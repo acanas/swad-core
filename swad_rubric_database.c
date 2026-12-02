@@ -89,6 +89,33 @@ void Rub_DB_UpdateRubric (const struct Rub_Rubric *Rubric)
   }
 
 /*****************************************************************************/
+/************************* Change index of a rubric **************************/
+/*****************************************************************************/
+
+void Rub_DB_UpdateRubricIndex (long RubInd,long RubCod)
+  {
+   DB_QueryUPDATE ("can not update rubric index",
+		   "UPDATE rub_rubrics"
+		     " SET RubInd=%ld"
+		   " WHERE RubCod=%ld"
+		     " AND CrsCod=%ld",	// Extra check
+		   RubInd,
+		   RubCod,
+		   Gbl.Hie.Node[Hie_CRS].HieCod);
+  }
+
+/*****************************************************************************/
+/************* Lock table to make the exchange of rubrics atomic *************/
+/*****************************************************************************/
+
+void Rub_DB_LockTableRubrics (void)
+  {
+   DB_Query ("can not lock table to move rubrics",
+	     "LOCK TABLES rub_rubrics WRITE");
+   DB_SetThereAreLockedTables ();
+  }
+
+/*****************************************************************************/
 /************ Get list of all rubric codes in the current course *************/
 /*****************************************************************************/
 
@@ -99,7 +126,7 @@ unsigned Rub_DB_GetListRubrics (MYSQL_RES **mysql_res)
 		   "SELECT RubCod"		// row[0]
 		    " FROM rub_rubrics"
 		   " WHERE CrsCod=%ld"
-		" ORDER BY Title",
+		" ORDER BY RubInd",
 		   Gbl.Hie.Node[Hie_CRS].HieCod);
   }
 
@@ -114,12 +141,90 @@ Exi_Exist_t Rub_DB_GetRubricDataByCod (MYSQL_RES **mysql_res,long RubCod)
 			 "SELECT RubCod,"	// row[0]
 				"CrsCod,"	// row[1]
 				"UsrCod,"	// row[2]
-				"Title"		// row[3]
+				"RubInd,"	// row[3]
+				"Title"		// row[4]
 			  " FROM rub_rubrics"
 			 " WHERE RubCod=%ld"
 			   " AND CrsCod=%ld",	// Extra check
 			 RubCod,
 			 Gbl.Hie.Node[Hie_CRS].HieCod);
+  }
+
+/*****************************************************************************/
+/************ Get rubric code given rubric index in this course **************/
+/*****************************************************************************/
+
+long Rub_DB_GetRubCodFromRubInd (unsigned RubInd)
+  {
+   long RubCod;
+
+   RubCod = DB_QuerySELECTCode ("can not get rubric code",
+				"SELECT RubCod"
+				 " FROM rub_rubrics"
+				" WHERE CrsCod=%ld"
+				  " AND RubInd=%u",
+				Gbl.Hie.Node[Hie_CRS].HieCod,
+				RubInd);
+   if (RubCod <= 0)
+      Err_WrongRubricExit ();
+
+   return RubCod;
+  }
+/*****************************************************************************/
+/******************** Get rubric index given rubric code *********************/
+/*****************************************************************************/
+// Return 0 is rubric is not present
+
+unsigned Rub_DB_GetRubIndFromRubCod (long RubCod)
+  {
+   return DB_QuerySELECTUnsigned ("can not get rubric index",
+				  "SELECT RubInd"
+				   " FROM rub_rubrics"
+				  " WHERE RubCod=%ld"
+		                    " AND CrsCod=%ld",	// Extra check
+				  RubCod,
+				  Gbl.Hie.Node[Hie_CRS].HieCod);
+  }
+
+/*****************************************************************************/
+/********* Get previous rubric index to a given index in this course *********/
+/*****************************************************************************/
+// Input rubric index can be 1, 2, 3... n-1
+// Return rubric index will be 1, 2, 3... n if previous criterion exists, or 0 if no previous criterion
+
+unsigned Rub_DB_GetPrevRubricIndexInThisCrs (unsigned RubInd)
+  {
+   /***** Get previous rubric index in this course from database *****/
+   // Although indexes are always continuous...
+   // ...this implementation works even with non continuous indexes
+   return DB_QuerySELECTUnsigned ("can not get previous rubric index",
+				  "SELECT COALESCE(MAX(RubInd),0)"
+				   " FROM rub_rubrics"
+				  " WHERE CrsCod=%ld"
+				    " AND RubInd<%u",
+				  Gbl.Hie.Node[Hie_CRS].HieCod,
+				  RubInd);
+  }
+
+/*****************************************************************************/
+/*********** Get next rubric index to a given index in this course ***********/
+/*****************************************************************************/
+// Input rubric index can be 0, 1, 2, 3... n-1
+// Return rubric index will be 1, 2, 3... n if next rubric exists, or big number if no next rubric
+
+unsigned Rub_DB_GetNextRubricIndexInThisCrs (unsigned RubInd)
+  {
+   /***** Get next rubric index in this course from database *****/
+   // Although indexes are always continuous...
+   // ...this implementation works even with non continuous indexes
+   return DB_QuerySELECTUnsigned ("can not get next rubric index",
+				  "SELECT COALESCE(MIN(RubInd),%u)"
+				   " FROM rub_rubrics"
+				  " WHERE CrsCod=%ld"
+				    " AND RubInd>%u",
+				  RubCri_AFTER_LAST_CRITERION,	// End of criteria has been reached
+				  Gbl.Hie.Node[Hie_CRS].HieCod,
+				  RubInd);
   }
 
 /*****************************************************************************/
@@ -168,6 +273,22 @@ Exi_Exist_t Rub_DB_CheckIfSimilarRubricExists (const struct Rub_Rubric *Rubric)
 		   Gbl.Hie.Node[Hie_CRS].HieCod,
 		   Rubric->Title,
 		   Rubric->RubCod);
+  }
+
+
+/*****************************************************************************/
+/**************** Get maximum rubric index in this course ********************/
+/*****************************************************************************/
+// Rubric index can be 1, 2, 3...
+// Return 0 if no rubrics
+
+unsigned Rub_DB_GetMaxRubricIndexInThisCrs (void)
+  {
+   return DB_QuerySELECTUnsigned ("can not get last rubric index",
+				  "SELECT MAX(RubInd)"
+				   " FROM rub_rubrics"
+				  " WHERE CrsCod=%ld",
+				  Gbl.Hie.Node[Hie_CRS].HieCod);
   }
 
 /*****************************************************************************/
@@ -467,7 +588,7 @@ void Rub_DB_UpdateCriteriaIndexesInRubricGreaterThan (const struct RubCri_Criter
 
 void Rub_DB_UpdateCriterionIndex (long CriInd,long CriCod,long RubCod)
   {
-   DB_QueryUPDATE ("can not exchange indexes of criteria",
+   DB_QueryUPDATE ("can not upodate criterion index",
 		   "UPDATE rub_criteria"
 		     " SET CriInd=%ld"
 		   " WHERE CriCod=%ld"
@@ -478,12 +599,12 @@ void Rub_DB_UpdateCriterionIndex (long CriInd,long CriCod,long RubCod)
   }
 
 /*****************************************************************************/
-/************ Lock table to make the exchange of criteria atomic ***********/
+/************* Lock table to make the exchange of criteria atomic ************/
 /*****************************************************************************/
 
-void Rub_DB_LockTable (void)
+void Rub_DB_LockTableCriteria (void)
   {
-   DB_Query ("can not lock tables to move rubric criterion",
+   DB_Query ("can not lock table to move rubric criteria",
 	     "LOCK TABLES rub_criteria WRITE");
    DB_SetThereAreLockedTables ();
   }
@@ -494,7 +615,6 @@ void Rub_DB_LockTable (void)
 
 unsigned Rub_DB_GetNumCriteriaInRubric (long RubCod)
   {
-   /***** Get nuumber of criteria in a rubric from database *****/
    return (unsigned)
    DB_QueryCOUNT ("can not get number of criteria of a rubric",
 		  "SELECT COUNT(*)"
@@ -562,7 +682,6 @@ unsigned Rub_DB_GetCriIndFromCriCod (long RubCod,long CriCod)
 
 unsigned Rub_DB_GetMaxCriterionIndexInRubric (long RubCod)
   {
-   /***** Get maximum criterion index in a rubric from database *****/
    return DB_QuerySELECTUnsigned ("can not get last criterion index",
 				  "SELECT MAX(CriInd)"
 				   " FROM rub_criteria"

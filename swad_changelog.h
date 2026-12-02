@@ -642,10 +642,17 @@ TODO: Javier Fernández Baldomero. Contemplar los shorts de Youtube https://youtu
 TODO: José Luis Bernier Villamor: Que al hacer exámenes sólo pueda haber una sesión abierta por usuario.
 TODO: Cuando se elimina una asignatura, ¡no mostrar mensaje para ir a esa asignatura!
 */
-#define Chl_PLATFORM_VERSION	"SWAD 26.52 (2026-12-02)"
+#define Chl_PLATFORM_VERSION	"SWAD 26.53 (2026-12-02)"
 #define Chl_CSS_FILE		"swad26.51.3.css"
 #define Chl_JS_FILE		"swad24.75.js"
 /*
+	Version 26.53:    Dec 02, 2026	Rubrics can be moved up and down. (349776 lines)
+					4 changes necessary in database:
+ALTER TABLE rub_rubrics ADD COLUMN RubInd INT NOT NULL AFTER UsrCod;
+DROP INDEX CrsCod ON rub_rubrics;
+ALTER TABLE rub_rubrics ADD INDEX (CrsCod,RubInd);
+UPDATE rub_rubrics JOIN (SELECT RubCod,ROW_NUMBER() OVER (PARTITION BY CrsCod ORDER BY RubCod) AS NewRubInd FROM rub_rubrics) AS t ON rub_rubrics.RubCod = t.RubCod SET rub_rubrics.RubInd = t.NewRubInd;
+
 	Version 26.52:    Dec 02, 2026	Code refactoring related to icons. (349436 lines)
 	Version 26.51.3:  Dec 01, 2026	Changes in project rubrics. Not finished. (349438 lines)
 	Version 26.51.2:  Dec 01, 2026	Changes in project rubrics. Not finished. (349430 lines)

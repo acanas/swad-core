@@ -98,6 +98,7 @@ void Err_WrongGameExit (void);
 void Err_WrongMatchExit (void);
 void Err_RecursiveRubric (void);
 void Err_WrongRubricExit (void);
+void Err_WrongRubricIndexExit (void);
 void Err_WrongCriterionExit (void);
 void Err_WrongCriterionIndexExit (void);
 void Err_WrongSurveyExit (void);
@@ -117,6 +118,8 @@ void Err_WrongMessageExit (void);
 void Err_WrongMailDomainExit (void);
 void Err_WrongRoleExit (void);
 void Err_WrongUserExit (void);
+
+void Err_MovementNotAllowed (void);
 
 void Err_FileOrFolderNoLongerExists (void);
 void Err_NoPermission (void);

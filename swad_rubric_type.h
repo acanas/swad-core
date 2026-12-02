@@ -54,6 +54,7 @@ struct Rub_Rubric
    long RubCod;				// Rubric code
    long HieCod;				// Course code
    long UsrCod;				// Author code
+   unsigned RubInd;			// Rubric index (position)
    char Title[Rub_MAX_BYTES_TITLE + 1];	// Title
    char *Txt;				// Text (dynamically allocated)
   };
@@ -76,6 +77,7 @@ struct Rub_Rubrics
    unsigned Num;			// Total number of rubrics
    long *Lst;				// List of rubric codes
    unsigned ThisPage;
+   unsigned MaxRubInd;			// Maximum rubric index in this course
    struct Rub_Rubric Rubric;		// Selected/current rubric
    struct RubCri_Criterion Criterion;	// Selected/current criterion
   };

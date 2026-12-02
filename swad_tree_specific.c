@@ -992,7 +992,6 @@ void TreSpc_HideOrUnhideItem (Inf_Type_t InfoType,
 
 void TreSpc_MoveUpDownItem (Inf_Type_t InfoType,TreSpc_UpDown_t UpDown)
   {
-   extern const char *Txt_Movement_not_allowed;
    struct Tre_Node Node;
    struct Tre_SpcItem Item2;
    Err_SuccessOrError_t SuccessOrError = Err_ERROR;
@@ -1021,7 +1020,7 @@ void TreSpc_MoveUpDownItem (Inf_Type_t InfoType,TreSpc_UpDown_t UpDown)
       SuccessOrError = TreSpc_ExchangeItems (&Node,&Item2);
      }
    if (SuccessOrError == Err_ERROR)
-      Ale_ShowAlert (Ale_WARNING,Txt_Movement_not_allowed);
+      Err_MovementNotAllowed ();
 
    /***** Show current tree nodes, if any *****/
    Tre_ShowAllNodes (Tre_EDIT_SPC_LIST_ITEMS,&Node);

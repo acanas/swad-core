@@ -456,6 +456,11 @@ void Err_WrongRubricExit (void)
    Err_ShowErrorAndExit ("Wrong rubric.");
   }
 
+void Err_WrongRubricIndexExit (void)
+  {
+   Err_ShowErrorAndExit ("Wrong criterion index.");
+  }
+
 /*****************************************************************************/
 /************ Write error message and exit when wrong criterion **************/
 /*****************************************************************************/
@@ -613,6 +618,17 @@ void Err_WrongUserExit (void)
    extern const char *Txt_The_user_does_not_exist;
 
    Err_ShowErrorAndExit (Txt_The_user_does_not_exist);
+  }
+
+/*****************************************************************************/
+/************ Write error message when a movement is not allowed *************/
+/*****************************************************************************/
+
+void Err_MovementNotAllowed (void)
+  {
+   extern const char *Txt_Movement_not_allowed;
+
+   Ale_ShowAlert (Ale_ERROR,Txt_Movement_not_allowed);
   }
 
 /*****************************************************************************/

@@ -2018,7 +2018,6 @@ void Tre_HideOrUnhideNode (Inf_Type_t InfoType,
 
 void Tre_MoveUpDownNode (Inf_Type_t InfoType,Mov_Movement_t Movement)
   {
-   extern const char *Txt_Movement_not_allowed;
    struct Tre_Node Node;
    unsigned NumNode;
    Err_SuccessOrError_t SuccessOrError = Err_ERROR;
@@ -2057,7 +2056,7 @@ void Tre_MoveUpDownNode (Inf_Type_t InfoType,Mov_Movement_t Movement)
 	 break;
       case Err_ERROR:
       default:
-	 Ale_ShowAlert (Ale_WARNING,Txt_Movement_not_allowed);
+	 Err_MovementNotAllowed ();
 	 Node.Hierarchy.NodCod = -1L;
 	 break;
      }
@@ -2209,7 +2208,6 @@ static int Tre_GetNextBrother (int NumNode)
 
 void Tre_MoveLeftRightNode (Inf_Type_t InfoType,Mov_Movement_t Movement)
   {
-   extern const char *Txt_Movement_not_allowed;
    struct Tre_Node Node;
    unsigned NumNode;
    struct Tre_NodeRange ToMove;
@@ -2241,7 +2239,7 @@ void Tre_MoveLeftRightNode (Inf_Type_t InfoType,Mov_Movement_t Movement)
       case DenAll_DENY:
       default:
 	 /* Show course program without highlighting any node */
-	 Ale_ShowAlert (Ale_WARNING,Txt_Movement_not_allowed);
+	 Err_MovementNotAllowed ();
 	 Node.Hierarchy.NodCod = -1L;
 	 break;
      }

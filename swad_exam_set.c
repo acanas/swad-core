@@ -1248,7 +1248,6 @@ void ExaSet_RemoveSet (void)
 
 void ExaSet_MoveUpSet (void)
   {
-   extern const char *Txt_Movement_not_allowed;
    struct Exa_Exams Exams;
    struct ExaSet_Set Set;
    unsigned SetIndTop;
@@ -1281,7 +1280,7 @@ void ExaSet_MoveUpSet (void)
       ExaSet_ExchangeSets (Exams.Exam.ExaCod,SetIndTop,SetIndBottom);
      }
    else
-      Ale_ShowAlert (Ale_WARNING,Txt_Movement_not_allowed);
+      Err_MovementNotAllowed ();
 
    /***** Show current exam and its sets *****/
    Exa_PutFormsOneExam (&Exams,OldNew_OLD);
@@ -1293,7 +1292,6 @@ void ExaSet_MoveUpSet (void)
 
 void ExaSet_MoveDownSet (void)
   {
-   extern const char *Txt_Movement_not_allowed;
    struct Exa_Exams Exams;
    struct ExaSet_Set Set;
    unsigned SetIndTop;
@@ -1330,7 +1328,7 @@ void ExaSet_MoveDownSet (void)
       ExaSet_ExchangeSets (Exams.Exam.ExaCod,SetIndTop,SetIndBottom);
      }
    else
-      Ale_ShowAlert (Ale_WARNING,Txt_Movement_not_allowed);
+      Err_MovementNotAllowed ();
 
    /***** Show current exam and its sets *****/
    Exa_PutFormsOneExam (&Exams,OldNew_OLD);

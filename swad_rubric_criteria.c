@@ -670,7 +670,6 @@ static void RubCri_ListOneOrMoreCriteriaForEdition (struct Rub_Rubrics *Rubrics,
                                                     MYSQL_RES *mysql_res)
   {
    extern const char *Txt_Criteria;
-   extern const char *Txt_Movement_not_allowed;
    // Actions to change minimum/maximum criterion values
    static Act_Action_t RubCri_ActionsValues[RubCri_NUM_VALUES] =
      {
@@ -716,8 +715,7 @@ static void RubCri_ListOneOrMoreCriteriaForEdition (struct Rub_Rubrics *Rubrics,
 					       RubCri_PutParsOneCriterion,Rubrics,
 					       Mov_UP);
 	       else
-		  Ico_PutIconOff ("arrow-up.svg",Ico_BLACK,
-		                  Txt_Movement_not_allowed);
+		  Ico_PutIconMoveNotAllowed (Mov_UP);
 
 	       /* Put icon to move down the criterion */
 	       if (Rubrics->Criterion.CriInd < MaxCriInd)
@@ -725,8 +723,7 @@ static void RubCri_ListOneOrMoreCriteriaForEdition (struct Rub_Rubrics *Rubrics,
 					       RubCri_PutParsOneCriterion,Rubrics,
 					       Mov_DOWN);
 	       else
-		  Ico_PutIconOff ("arrow-down.svg",Ico_BLACK,
-		                  Txt_Movement_not_allowed);
+		  Ico_PutIconMoveNotAllowed (Mov_DOWN);
 
 	    HTM_TD_End ();
 
@@ -1622,7 +1619,6 @@ void RubCri_RemoveCriterion (void)
 
 void RubCri_MoveUpCriterion (void)
   {
-   extern const char *Txt_Movement_not_allowed;
    struct Rub_Rubrics Rubrics;
    unsigned CriIndTop;
    unsigned CriIndBottom;
@@ -1650,13 +1646,13 @@ void RubCri_MoveUpCriterion (void)
 	 /* Indexes of criteria to be exchanged */
 	 CriIndTop = Rub_DB_GetPrevCriterionIndexInRubric (Rubrics.Rubric.RubCod,CriIndBottom);
 	 if (CriIndTop == 0)
-	    Err_ShowErrorAndExit ("Wrong criterion index.");
+	    Err_WrongCriterionIndexExit ();
 
 	 /* Exchange criteria */
 	 RubCri_ExchangeCriteria (Rubrics.Rubric.RubCod,CriIndTop,CriIndBottom);
 	}
       else
-	 Ale_ShowAlert (Ale_WARNING,Txt_Movement_not_allowed);
+	 Err_MovementNotAllowed ();
 
       /***** Show current rubric and its criteria *****/
       Rub_PutFormsOneRubric (&Rubrics,OldNew_OLD);
@@ -1671,7 +1667,6 @@ void RubCri_MoveUpCriterion (void)
 
 void RubCri_MoveDownCriterion (void)
   {
-   extern const char *Txt_Movement_not_allowed;
    struct Rub_Rubrics Rubrics;
    unsigned CriIndTop;
    unsigned CriIndBottom;
@@ -1703,13 +1698,13 @@ void RubCri_MoveDownCriterion (void)
 	 /* Indexes of criteria to be exchanged */
 	 CriIndBottom = Rub_DB_GetNextCriterionIndexInRubric (Rubrics.Rubric.RubCod,CriIndTop);
 	 if (CriIndBottom == 0)	// 0 means error reading from database
-	    Err_ShowErrorAndExit ("Wrong criterion index.");
+	    Err_WrongCriterionIndexExit ();
 
 	 /* Exchange criteria */
 	 RubCri_ExchangeCriteria (Rubrics.Rubric.RubCod,CriIndTop,CriIndBottom);
 	}
       else
-	 Ale_ShowAlert (Ale_WARNING,Txt_Movement_not_allowed);
+	 Err_MovementNotAllowed ();
 
       /***** Show current rubric and its criteria *****/
       Rub_PutFormsOneRubric (&Rubrics,OldNew_OLD);
@@ -1750,7 +1745,7 @@ static void RubCri_ExchangeCriteria (long RubCod,
    long CriCodBottom;
 
    /***** Lock table to make the move atomic *****/
-   Rub_DB_LockTable ();
+   Rub_DB_LockTableCriteria ();
 
    /***** Get criterion codes of the sets to be moved *****/
    CriCodTop    = Rub_DB_GetCriCodFromCriInd (RubCod,CriIndTop   );

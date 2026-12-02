@@ -81,6 +81,8 @@ static void Rub_PutIconsEditingOneRubric (const void *Rubrics);
 static void Rub_PutIconsToRemEditOneRubric (const struct Rub_Rubrics *Rubrics);
 static void Rub_WriteAuthor (const struct Rub_Rubric *Rubric);
 
+static void Rub_ExchangeRubrics (unsigned RubIndTop,unsigned RubIndBottom);
+
 static void Rub_RemoveRubricFromAllTables (long RubCod);
 
 static void Rub_PutFormEditionRubric (struct Rub_Rubrics *Rubrics,
@@ -129,6 +131,7 @@ void Rub_RubricConstructor (struct Rub_Rubric *Rubric)
    Rubric->RubCod   = -1L;
    Rubric->HieCod   = -1L;	// Course code
    Rubric->UsrCod   = -1L;
+   Rubric->RubInd   =  0;
    Rubric->Title[0] = '\0';
 
    /***** Allocate memory for rubric text *****/
@@ -182,6 +185,9 @@ void Rub_ListAllRubrics (struct Rub_Rubrics *Rubrics)
    /***** Get list of rubrics *****/
    Rub_GetListRubrics (Rubrics);
 
+   /***** Get maximum rubric index *****/
+   Rubrics->MaxRubInd = Rub_DB_GetMaxRubricIndexInThisCrs ();
+
    /***** Compute variables related to pagination *****/
    Pagination.NumItems = Rubrics->Num;
    Pagination.ThisPage = Rubrics->ThisPage;
@@ -221,7 +227,8 @@ void Rub_ListAllRubrics (struct Rub_Rubrics *Rubrics)
 		  Rub_GetRubricDataByCod (&Rubrics->Rubric);
 
 		  /***** Show main data of this rubric *****/
-		  Rub_ShowRubricMainData (Rubrics,SelectedRubCod,Lay_SHOWING_SEVERAL);
+		  Rub_ShowRubricMainData (Rubrics,SelectedRubCod,
+					  Lay_SHOWING_SEVERAL);
 
 	       /***** Free memory used for rubric *****/
 	       Rub_RubricDestructor (&Rubrics->Rubric);
@@ -559,13 +566,32 @@ static void Rub_PutIconsEditingOneRubric (const void *Rubrics)
 
 static void Rub_PutIconsToRemEditOneRubric (const struct Rub_Rubrics *Rubrics)
   {
+   char *Anchor;
+
    if (Rub_CheckIfICanEditRubrics () == Usr_CAN)
      {
+      /***** Build anchor string *****/
+      Frm_SetAnchorStr (Rubrics->Rubric.RubCod,&Anchor);
+
       /***** Icon to remove rubric *****/
       Ico_PutContextualIconToRemove (ActReqRemRub,NULL,Rub_PutPars,Rubrics);
 
       /***** Icon to edit rubric *****/
       Ico_PutContextualIconToEdit (ActEdiOneRub,NULL,Rub_PutPars,Rubrics);
+
+      /***** Icon to move up the rubric *****/
+      if (Rubrics->Rubric.RubInd > 1)
+	 Ico_PutContextualIconToMove (ActUp_Rub,Anchor,Rub_PutPars,Rubrics,
+				      Mov_UP);
+      else
+	 Ico_PutIconMoveNotAllowed (Mov_UP);
+
+      /***** Icon to move down the rubric *****/
+      if (Rubrics->Rubric.RubInd < Rubrics->MaxRubInd)
+	 Ico_PutContextualIconToMove (ActDwnRub,Anchor,Rub_PutPars,Rubrics,
+				      Mov_DOWN);
+      else
+	 Ico_PutIconMoveNotAllowed (Mov_DOWN);
 
       /***** Icon to get resource link *****/
       Ico_PutContextualIconToGetLink (ActReqLnkRub,NULL,Rub_PutPars,Rubrics);
@@ -670,14 +696,23 @@ void Rub_GetRubricDataByCod (struct Rub_Rubric *Rubric)
       case Exi_EXISTS:
 	 /* Get row */
 	 row = mysql_fetch_row (mysql_res);
-
+	 /*
+	 row[0]: RubCod
+	 row[1]: CrsCod
+	 row[2]: UsrCod
+	 row[3]: RubInd
+	 row[4]: Title
+	 */
 	 /* Get code of the rubric (row[0]), course (row[1] and author (row[2]) */
 	 Rubric->RubCod = Str_ConvertStrCodToLongCod (row[0]);
 	 Rubric->HieCod = Str_ConvertStrCodToLongCod (row[1]);
 	 Rubric->UsrCod = Str_ConvertStrCodToLongCod (row[2]);
 
-	 /* Get the title of the rubric (row[3]) */
-	 Str_Copy (Rubric->Title,row[3],sizeof (Rubric->Title) - 1);
+	 /* Get rubric index (row[3]) */
+	 Rubric->RubInd = Str_ConvertStrToUnsigned (row[3]);
+
+	 /* Get the title of the rubric (row[4]) */
+	 Str_Copy (Rubric->Title,row[4],sizeof (Rubric->Title) - 1);
 
 	 /* Get rubric text */
 	 Rub_DB_GetRubricTxt (Rubric);
@@ -688,6 +723,7 @@ void Rub_GetRubricDataByCod (struct Rub_Rubric *Rubric)
 	 Rubric->RubCod   = -1L;
 	 Rubric->HieCod   = -1L;
 	 Rubric->UsrCod   = -1L;
+	 Rubric->RubInd   =  0;
 	 Rubric->Title[0] = '\0';
 	 Rubric->Txt[0]   = '\0';
 	 break;
@@ -737,7 +773,7 @@ void Rub_ReqRemRubric (void)
       if (Rub_CheckIfICanEditRubrics () == Usr_CAN_NOT)
 	 Err_NoPermissionExit ();
 
-      /***** Show criterion and button to remove rubric *****/
+      /***** Show button to remove rubric *****/
       Ale_ShowAlertRemove (ActRemRub,NULL,
 			   Rub_PutPars,&Rubrics,
 			   Txt_Do_you_really_want_to_remove_the_rubric_X,
@@ -784,6 +820,149 @@ void Rub_RemoveRubric (void)
 
    /***** Free memory used for rubric *****/
    Rub_RubricDestructor (&Rubrics.Rubric);
+  }
+
+/*****************************************************************************/
+/********************** Move up position of a rubric *************************/
+/*****************************************************************************/
+
+void Rub_MoveUpRubric (void)
+  {
+   struct Rub_Rubrics Rubrics;
+   unsigned RubIndTop;
+   unsigned RubIndBottom;
+
+   /***** Reset rubrics context *****/
+   Rub_ResetRubrics (&Rubrics);
+
+   /***** Allocate memory for rubric *****/
+   Rub_RubricConstructor (&Rubrics.Rubric);
+
+      /***** Get parameters *****/
+      Rub_GetPars (&Rubrics,Rub_CHECK_RUB_COD);
+
+      /***** Get data of the rubric from database *****/
+      Rub_GetRubricDataByCod (&Rubrics.Rubric);
+      if (Rub_CheckIfICanEditRubrics () == Usr_CAN_NOT)
+	 Err_NoPermissionExit ();
+
+      /***** Get rubric index *****/
+      RubIndBottom = Rub_DB_GetRubIndFromRubCod (Rubrics.Rubric.RubCod);
+
+      /***** Move up rubric *****/
+      if (RubIndBottom > 1)
+	{
+	 /* Indexes of rubrics to be exchanged */
+	 RubIndTop = Rub_DB_GetPrevRubricIndexInThisCrs (RubIndBottom);
+	 if (RubIndTop == 0)
+	    Err_WrongRubricIndexExit ();
+
+	 /* Exchange rubrics */
+	 Rub_ExchangeRubrics (RubIndTop,RubIndBottom);
+	}
+      else
+	 Err_MovementNotAllowed ();
+
+      /***** Show rubrics again *****/
+      Rub_ListAllRubrics (&Rubrics);
+
+   /***** Free memory used for rubric *****/
+   Rub_RubricDestructor (&Rubrics.Rubric);
+  }
+
+/*****************************************************************************/
+/********************** Move down position of a rubric ***********************/
+/*****************************************************************************/
+
+void Rub_MoveDownRubric (void)
+  {
+   struct Rub_Rubrics Rubrics;
+   unsigned RubIndTop;
+   unsigned RubIndBottom;
+
+   /***** Reset rubrics context *****/
+   Rub_ResetRubrics (&Rubrics);
+
+   /***** Allocate memory for rubric *****/
+   Rub_RubricConstructor (&Rubrics.Rubric);
+
+      /***** Get parameters *****/
+      Rub_GetPars (&Rubrics,Rub_CHECK_RUB_COD);
+
+      /***** Get data of the rubric from database *****/
+      Rub_GetRubricDataByCod (&Rubrics.Rubric);
+      if (Rub_CheckIfICanEditRubrics () == Usr_CAN_NOT)
+	 Err_NoPermissionExit ();
+
+      /***** Get rubric index *****/
+      RubIndTop = Rub_DB_GetRubIndFromRubCod (Rubrics.Rubric.RubCod);
+
+      /***** Get maximum rubric index in this course *****/
+      Rubrics.MaxRubInd = Rub_DB_GetMaxRubricIndexInThisCrs ();
+
+      /***** Move down rubric *****/
+      if (RubIndTop < Rubrics.MaxRubInd)
+	{
+	 /* Indexes of rubrics to be exchanged */
+	 RubIndBottom = Rub_DB_GetNextRubricIndexInThisCrs (RubIndTop);
+	 if (RubIndBottom == 0)	// 0 means error reading from database
+	    Err_WrongRubricIndexExit ();
+
+	 /* Exchange rubrics */
+	 Rub_ExchangeRubrics (RubIndTop,RubIndBottom);
+	}
+      else
+	 Err_MovementNotAllowed ();
+
+      /***** Show rubrics again *****/
+      Rub_ListAllRubrics (&Rubrics);
+
+   /***** Free memory used for rubric *****/
+   Rub_RubricDestructor (&Rubrics.Rubric);
+  }
+
+/*****************************************************************************/
+/******* Exchange the order of two consecutive rubrics in this course ********/
+/*****************************************************************************/
+
+static void Rub_ExchangeRubrics (unsigned RubIndTop,unsigned RubIndBottom)
+  {
+   long RubCodTop;
+   long RubCodBottom;
+
+   /***** Lock table to make the move atomic *****/
+   Rub_DB_LockTableRubrics ();
+
+   /***** Get rubric codes of the rubrics to be moved *****/
+   RubCodTop    = Rub_DB_GetRubCodFromRubInd (RubIndTop   );
+   RubCodBottom = Rub_DB_GetRubCodFromRubInd (RubIndBottom);
+
+   /***** Exchange indexes of rubrics *****/
+   /*
+   Example:
+   RubIndTop    = 1; RubCodTop    = 218
+   RubIndBottom = 2; RubCodBottom = 220
+                     Step 1              Step 2              Step 3
++--------+--------+ +--------+--------+ +--------+--------+ +--------+--------+
+| RubInd | RubCod | | RubInd | RubCod | | RubInd | RubCod | | RubInd | RubCod |
++--------+--------+ +--------+--------+ +--------+--------+ +--------+--------+
+|      1 |    218 |>|     -2 |    218 |>|     -2 |    218 |>|      2 |    218 |
+|      2 |    220 | |      2 |    220 | |      1 |    220 | |      1 |    220 |
+|      3 |    232 | |      3 |    232 | |      3 |    232 | |      3 |    232 |
++--------+--------+ +--------+--------+ +--------+--------+ +--------+--------+
+   */
+   /* Step 1: change temporarily top index to minus bottom index
+              in order to not repeat unique index (CrsCod,RubInd) */
+   Rub_DB_UpdateRubricIndex (-((long) RubIndBottom),RubCodTop   );
+
+   /* Step 2: change bottom index to old top index  */
+   Rub_DB_UpdateRubricIndex (  (long) RubIndTop    ,RubCodBottom);
+
+   /* Step 3: change top index to old bottom index */
+   Rub_DB_UpdateRubricIndex (  (long) RubIndBottom ,RubCodTop   );
+
+   /***** Unlock table *****/
+   DB_UnlockTables ();
   }
 
 /*****************************************************************************/

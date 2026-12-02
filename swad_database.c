@@ -3005,10 +3005,11 @@ mysql> DESCRIBE rub_rubrics;
 			"RubCod INT NOT NULL AUTO_INCREMENT,"
 			"CrsCod INT NOT NULL DEFAULT -1,"
 			"UsrCod INT NOT NULL,"
+			"RubInd INT NOT NULL,"
 			"Title VARCHAR(2047) NOT NULL,"	// Rub_MAX_BYTES_TITLE
 			"Txt TEXT NOT NULL,"		// Cns_MAX_BYTES_TEXT
 		   "UNIQUE INDEX(RubCod),"
-		   "INDEX(CrsCod)"
+		   "INDEX(CrsCod,RubInd)"
 		   ") ENGINE=MyISAM");
 
    /***** Table rub_scores *****/

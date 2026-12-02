@@ -1034,6 +1034,8 @@ const struct Act_Actions ActLst_Actions[ActLst_NUM_ACTIONS] =
    [ActChgRub		] = {1956, 7,TabAss,NULL			,Rub_ReceiveRubric		,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x220}},Act_NORM,Act_1ST},
    [ActReqRemRub	] = {1957, 7,TabAss,NULL			,Rub_ReqRemRubric		,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x220}},Act_NORM,Act_1ST},
    [ActRemRub		] = {1958, 7,TabAss,NULL			,Rub_RemoveRubric		,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x220}},Act_NORM,Act_1ST},
+   [ActUp_Rub		] = {2265, 7,TabAss,NULL			,Rub_MoveUpRubric		,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x220}},Act_NORM,Act_1ST},
+   [ActDwnRub		] = {2266, 7,TabAss,NULL			,Rub_MoveDownRubric		,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x220}},Act_NORM,Act_1ST},
    [ActReqLnkRub	] = {1969, 7,TabAss,NULL			,RubRsc_GetLinkToRubric		,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x220}},Act_NORM,Act_1ST},
    [ActSeeRscCliRub	] = {1972, 7,TabAss,NULL			,RubRsc_ViewRscClipboard	,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x220}},Act_NORM,Act_1ST},
    [ActRemRscCliRub	] = {1973, 7,TabAss,NULL			,RubRsc_RemoveRscClipboard	,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x220}},Act_NORM,Act_1ST},
@@ -4337,4 +4339,6 @@ Act_Action_t ActLst_FromActCodToAction[1 + ActLst_MAX_ACTION_COD] =	// Do not re
 	ActRemCliBrf,		// #2263
 
 	ActChgScoRubCri,	// #2264
+	ActUp_Rub,		// #2265
+	ActDwnRub,		// #2266
   };

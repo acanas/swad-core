@@ -18025,6 +18025,52 @@ const char *Txt_Actions[ActLst_NUM_ACTIONS] =
 	"Puan anahtar&inodot;n&inodot; kald&inodot;r"
 #endif
 	,
+	[ActUp_Rub] =
+#if   L==1	// ca
+	"Moure cap amunt r&uacute;brica"
+#elif L==2	// de
+	"Rubrik nach oben verschieben"
+#elif L==3	// en
+	"Move up rubric"
+#elif L==4	// es
+	"Mover hacia arriba r&uacute;brica"
+#elif L==5	// fr
+	"Monter rubrique"
+#elif L==6	// gn
+	"O&ntilde;emotenonde r&uacute;brico yvate gotyo"
+#elif L==7	// it
+	"Spostare verso l'alto rubrica"
+#elif L==8	// pl
+	"Przenie&sacute; rubryk w g&oacute;r&eogon;"
+#elif L==9	// pt
+	"Subir rubrica"
+#elif L==10	// tr
+	"Puan anahtar&inodot;n&inodot; yukar&inodot; ta&sogon;&inodot;"
+#endif
+	,
+	[ActDwnRub] =
+#if   L==1	// ca
+	"Moure cap avall r&uacute;brica"
+#elif L==2	// de
+	"Rubrik nach unten verschieben"
+#elif L==3	// en
+	"Move down rubric"
+#elif L==4	// es
+	"Mover hacia abajo r&uacute;brica"
+#elif L==5	// fr
+	"D&eacute;placer vers le bas rubrique"
+#elif L==6	// gn
+	"O&ntilde;emotenonde r&uacute;brico yvate gotyo"
+#elif L==7	// it
+	"Spostare verso il basso rubrica"
+#elif L==8	// pl
+	"Przesu&nacute; w d&oacute;&lstrok; rubryk"
+#elif L==9	// pt
+	"Mover para baixo rubrica"
+#elif L==10	// tr
+	"Puan anahtar&inodot;n&inodot; a&sogon;a&gbreve;&inodot; ta&sogon;&inodot;"
+#endif
+	,
 	[ActReqLnkRub] =
 #if   L==1	// ca
 	"Copiar enlla&ccedil; a r&uacute;brica/r&uacute;briques"
@@ -18175,7 +18221,7 @@ const char *Txt_Actions[ActLst_NUM_ACTIONS] =
 #elif L==5	// fr
 	"Monter crit&egrave;re de rubrique"
 #elif L==6	// gn
-	"Oñemotenonde criterio r&uacute;brico yvate gotyo"
+	"O&ntilde;emotenonde criterio r&uacute;brico yvate gotyo"
 #elif L==7	// it
 	"Spostare verso l'alto criterio di rubrica"
 #elif L==8	// pl
@@ -18198,7 +18244,7 @@ const char *Txt_Actions[ActLst_NUM_ACTIONS] =
 #elif L==5	// fr
 	"D&eacute;placer vers le bas crit&egrave;re de rubrique"
 #elif L==6	// gn
-	"Oñemotenonde criterio r&uacute;brico yvate gotyo"
+	"O&ntilde;emotenonde criterio r&uacute;brico yvate gotyo"
 #elif L==7	// it
 	"Spostare verso il basso criterio di rubrica"
 #elif L==8	// pl

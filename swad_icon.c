@@ -433,6 +433,31 @@ void Ico_PutContextualIconToZIP (Act_Action_t NextAction,const char *Anchor,
 				  "download.svg",Ico_BLACK);
   }
 
+void Ico_PutContextualIconPrivatePublic (Act_Action_t NextAction[PriPub_NUM_PRIVATE_PUBLIC],
+                                         const char *Anchor,
+                                         void (*FuncPars) (const void *Args),const void *Args,
+                                         PriPub_PrivateOrPublic_t PrivateOrPublic)
+  {
+   struct Ico_IconColor Ico_PrivatePublic[CloOpe_NUM_CLOSED_OPEN] =
+     {
+      [PriPub_PRIVAT] =
+	{
+	 .Icon  = "lock.svg",
+	 .Color = Ico_RED
+	},
+      [PriPub_PUBLIC] =
+	{
+	 .Icon = "unlock.svg",
+	 .Color = Ico_GREEN
+	}
+     };
+
+   Lay_PutContextualLinkOnlyIcon (NextAction[PrivateOrPublic],Anchor,
+                                  FuncPars,Args,
+				  Ico_PrivatePublic[PrivateOrPublic].Icon,
+				  Ico_PrivatePublic[PrivateOrPublic].Color);
+  }
+
 /*****************************************************************************/
 /******************** Show contextual icons to open/close ********************/
 /*****************************************************************************/

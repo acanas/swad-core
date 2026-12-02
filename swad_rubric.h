@@ -35,6 +35,7 @@
 /************************** Public types and constants ***********************/
 /*****************************************************************************/
 
+#define Rub_AFTER_LAST_RUBRIC		((unsigned)((1UL << 31) - 1))	// 2^31 - 1, don't change this number because it is used in database
 #define RubCri_AFTER_LAST_CRITERION	((unsigned)((1UL << 31) - 1))	// 2^31 - 1, don't change this number because it is used in database
 
 #define Rub_NUM_CHECK_RUB_COD 2
@@ -71,6 +72,8 @@ void Rub_FreeListRubrics (struct Rub_Rubrics *Rubrics);
 
 void Rub_ReqRemRubric (void);
 void Rub_RemoveRubric (void);
+void Rub_MoveUpRubric (void);
+void Rub_MoveDownRubric (void);
 void Rub_RemoveCrsRubrics (long HieCod);
 
 void Rub_ReqCreatOrEditRubric (void);

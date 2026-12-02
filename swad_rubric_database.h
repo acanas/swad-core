@@ -40,12 +40,19 @@
 //-------------------------------- Rubrics ------------------------------------
 long Rub_DB_CreateRubric (const struct Rub_Rubric *Rubric);
 void Rub_DB_UpdateRubric (const struct Rub_Rubric *Rubric);
+void Rub_DB_UpdateRubricIndex (long RubInd,long RubCod);
+void Rub_DB_LockTableRubrics (void);
 
 unsigned Rub_DB_GetListRubrics (MYSQL_RES **mysql_res);
 Exi_Exist_t Rub_DB_GetRubricDataByCod (MYSQL_RES **mysql_res,long RubCod);
+long Rub_DB_GetRubCodFromRubInd (unsigned RubInd);
+unsigned Rub_DB_GetRubIndFromRubCod (long RubCod);
+unsigned Rub_DB_GetPrevRubricIndexInThisCrs (unsigned RubInd);
+unsigned Rub_DB_GetNextRubricIndexInThisCrs (unsigned RubInd);
 void Rub_DB_GetRubricTitle (long RubCod,char *Title,size_t TitleSize);
 void Rub_DB_GetRubricTxt (struct Rub_Rubric *Rubric);
 Exi_Exist_t Rub_DB_CheckIfSimilarRubricExists (const struct Rub_Rubric *Rubric);
+unsigned Rub_DB_GetMaxRubricIndexInThisCrs (void);
 unsigned Rub_DB_GetNumCoursesWithRubrics (Hie_Level_t HieLvl);
 unsigned Rub_DB_GetNumRubrics (Hie_Level_t HieLvl);
 
@@ -61,7 +68,7 @@ void Rub_DB_UpdateCriterionValue (const struct RubCri_Criterion *Criterion,
 void Rub_DB_UpdateCriterionWeight (const struct RubCri_Criterion *Criterion);
 void Rub_DB_UpdateCriteriaIndexesInRubricGreaterThan (const struct RubCri_Criterion *Criterion);
 void Rub_DB_UpdateCriterionIndex (long CriInd,long CriCod,long RubCod);
-void Rub_DB_LockTable (void);
+void Rub_DB_LockTableCriteria (void);
 
 unsigned Rub_DB_GetNumCriteriaInRubric (long RubCod);
 long Rub_DB_GetRubCodFromCriCod (long CriCod);

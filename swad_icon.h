@@ -127,6 +127,10 @@ void Ico_PutContextualIconToViewAttEvents (Act_Action_t NextAction,
                                            void (*FuncPars) (const void *Args),const void *Args);
 void Ico_PutContextualIconToZIP (Act_Action_t NextAction,const char *Anchor,
                                  void (*FuncPars) (const void *Args),const void *Args);
+void Ico_PutContextualIconPrivatePublic (Act_Action_t NextAction[PriPub_NUM_PRIVATE_PUBLIC],
+                                         const char *Anchor,
+                                         void (*FuncPars) (const void *Args),const void *Args,
+                                         PriPub_PrivateOrPublic_t PrivateOrPublic);
 
 void Ico_PutContextualIconClosedOpen (Act_Action_t NextAction,
                                       const char *Anchor,
