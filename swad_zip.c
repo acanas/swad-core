@@ -95,9 +95,8 @@ static void ZIP_ShowLinkToDownloadZIP (const char *FileName,const char *URL,
 void ZIP_PutIconToCreateZIPAsgWrk (struct Brw_FileBrowser *FileBrowser)
   {
    if (ZIP_GetCreateZIP () == ZIP_DONT_CREATE_ZIP)
-      Lay_PutContextualLinkOnlyIcon (ActAdmAsgWrkCrsZIP,NULL,
-				     ZIP_PutLinkToCreateZIPAsgWrkPars,FileBrowser,
-				     "download.svg",Ico_BLACK);
+      Ico_PutContextualIconToZIP (ActAdmAsgWrkCrsZIP,NULL,
+				  ZIP_PutLinkToCreateZIPAsgWrkPars,FileBrowser);
   }
 
 static void ZIP_PutLinkToCreateZIPAsgWrkPars (const void *FileBrowser)

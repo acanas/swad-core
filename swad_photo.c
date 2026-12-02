@@ -239,9 +239,7 @@ void Pho_PutIconToChangeUsrPhoto (struct Usr_Data *UsrDat)
 static void Pho_PutIconToReqRemMyPhoto (__attribute__((unused)) const void *Args)
   {
    if (Gbl.Usrs.Me.MyPhotoExists == Exi_EXISTS)
-      Lay_PutContextualLinkOnlyIcon (ActReqRemMyPho,NULL,
-				     NULL,NULL,
-				     "trash.svg",Ico_RED);
+      Ico_PutContextualIconToRemove (ActReqRemMyPho,NULL,NULL,NULL);
   }
 
 /*****************************************************************************/
@@ -267,10 +265,9 @@ static void Pho_PutIconToReqRemOtherUsrPhoto (__attribute__((unused)) const void
 
    /***** Link to request the removal of another user's photo *****/
    if (Pho_BuildLinkToPhoto (&Gbl.Usrs.Other.UsrDat,PhotoURL) == Exi_EXISTS)
-      Lay_PutContextualLinkOnlyIcon (NextAction[Gbl.Usrs.Other.UsrDat.Roles.InThisCrs],NULL,
+      Ico_PutContextualIconToRemove (NextAction[Gbl.Usrs.Other.UsrDat.Roles.InThisCrs],NULL,
 				     Usr_PutParOtherUsrCodEncrypted,
-				     Gbl.Usrs.Other.UsrDat.EnUsrCod,
-				     "trash.svg",Ico_RED);
+				     Gbl.Usrs.Other.UsrDat.EnUsrCod);
   }
 
 /*****************************************************************************/

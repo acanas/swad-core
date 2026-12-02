@@ -1419,7 +1419,7 @@ static void Grp_ListGroupTypesForEdition (void)
 	    /* Name of group type */
 	    HTM_TD_Begin ("class=\"CM\"");
 	       Frm_BeginFormAnchor (ActRenGrpTyp,Grp_GROUP_TYPES_SECTION_ID);
-		  ParCod_PutPar (ParCod_GrpTyp,GrpTyp->GrpTypCod);
+		  Grp_PutParGrpTypCod (&GrpTyp->GrpTypCod);
 		  HTM_INPUT_TEXT ("GrpTypName",Grp_MAX_CHARS_GROUP_TYPE_NAME,
 				  GrpTyp->Name,
 				  HTM_SUBMIT_ON_CHANGE,
@@ -1431,7 +1431,7 @@ static void Grp_ListGroupTypesForEdition (void)
 	    /* Is it mandatory to enrol in any group? */
 	    HTM_TD_Begin ("class=\"CM\"");
 	       Frm_BeginFormAnchor (ActChgMdtGrpTyp,Grp_GROUP_TYPES_SECTION_ID);
-		  ParCod_PutPar (ParCod_GrpTyp,GrpTyp->GrpTypCod);
+		  Grp_PutParGrpTypCod (&GrpTyp->GrpTypCod);
 		  HTM_SELECT_Begin (HTM_SUBMIT_ON_CHANGE,NULL,
 				    "name=\"OptionalMandatory\""
 		                    " class=\"INPUT_%s\" style=\"width:150px;\"",
@@ -1450,7 +1450,7 @@ static void Grp_ListGroupTypesForEdition (void)
 	    /* Is it possible to enrol in multiple groups? */
 	    HTM_TD_Begin ("class=\"CM\"");
 	       Frm_BeginFormAnchor (ActChgMulGrpTyp,Grp_GROUP_TYPES_SECTION_ID);
-		  ParCod_PutPar (ParCod_GrpTyp,GrpTyp->GrpTypCod);
+		  Grp_PutParGrpTypCod (&GrpTyp->GrpTypCod);
 		  HTM_SELECT_Begin (HTM_SUBMIT_ON_CHANGE,NULL,
 				    "name=\"SingleMultiple\""
 				    " class=\"INPUT_%s\" style=\"width:150px;\"",
@@ -1469,7 +1469,7 @@ static void Grp_ListGroupTypesForEdition (void)
 	    /* Open time */
 	    HTM_TD_Begin ("class=\"CM\"");
 	       Frm_BeginFormAnchor (ActChgTimGrpTyp,Grp_GROUP_TYPES_SECTION_ID);
-		  ParCod_PutPar (ParCod_GrpTyp,GrpTyp->GrpTypCod);
+		  Grp_PutParGrpTypCod (&GrpTyp->GrpTypCod);
 		  HTM_TABLE_BeginCenterPadding (2);
 		     HTM_TR_Begin (NULL);
 
@@ -1564,18 +1564,17 @@ static void Grp_ListGroupsForEdition (const struct Roo_Rooms *Rooms)
   {
    extern const char *Txt_No_assigned_room;
    extern const char *Txt_Another_room;
-
+   static Act_Action_t NextActionCloseOpen[CloOpe_NUM_CLOSED_OPEN] =
+     {
+      [CloOpe_CLOSED] = ActOpeGrp,	// Group is now closed
+      [CloOpe_OPEN  ] = ActCloGrp,	// Group is now open
+     };
    static struct
      {
       Act_Action_t NextAction;
       const char *Icon;
       Ico_Color_t Color;
-     } ClosedOpen[CloOpe_NUM_CLOSED_OPEN] =
-     {
-      [CloOpe_CLOSED] = {ActOpeGrp,"lock.svg"  ,Ico_RED  },	// Group is now closed
-      [CloOpe_OPEN  ] = {ActCloGrp,"unlock.svg",Ico_GREEN},	// Group is now open
-     },
-       FileZones[Grp_NUM_FILEZONES] =
+     } FileZones[Grp_NUM_FILEZONES] =
      {
       [Grp_HAS_NOT_FILEZONES] = {ActEnaFilZonGrp,"folder.svg"     ,Ico_RED  },	// Group has not filezones
       [Grp_HAS_FILEZONES    ] = {ActDisFilZonGrp,"folder-open.svg",Ico_GREEN},	// Group has filezones
@@ -1619,20 +1618,17 @@ static void Grp_ListGroupsForEdition (const struct Roo_Rooms *Rooms)
 
 	       /***** Icon to open/close group *****/
 	       HTM_TD_Begin ("class=\"BM\"");
-		  Frm_BeginFormAnchor (ClosedOpen[Grp->Open].NextAction,
-				       Grp_GROUPS_SECTION_ID);
-		     ParCod_PutPar (ParCod_Grp,Grp->GrpCod);
-		     Ico_PutIconLink (ClosedOpen[Grp->Open].Icon,
-			              ClosedOpen[Grp->Open].Color,
-			              ClosedOpen[Grp->Open].NextAction);
-		  Frm_EndForm ();
+		  Ico_PutContextualIconClosedOpen (NextActionCloseOpen[Grp->Open],
+						   Grp_GROUPS_SECTION_ID,
+						   Grp_PutParGrpCod,&Grp->GrpCod,
+						   Grp->Open);
 	       HTM_TD_End ();
 
 	       /***** Icon to activate file zones for this group *****/
 	       HTM_TD_Begin ("class=\"BM\"");
 		  Frm_BeginFormAnchor (FileZones[Grp->HasFileZones].NextAction,
 				       Grp_GROUPS_SECTION_ID);
-		     ParCod_PutPar (ParCod_Grp,Grp->GrpCod);
+		     Grp_PutParGrpCod (&Grp->GrpCod);
 		     Ico_PutIconLink (FileZones[Grp->HasFileZones].Icon,
 			              FileZones[Grp->HasFileZones].Color,
 			              FileZones[Grp->HasFileZones].NextAction);
@@ -1643,7 +1639,7 @@ static void Grp_ListGroupsForEdition (const struct Roo_Rooms *Rooms)
 	       /* Begin selector */
 	       HTM_TD_Begin ("class=\"CM\"");
 		  Frm_BeginFormAnchor (ActChgGrpTyp,Grp_GROUPS_SECTION_ID);
-		     ParCod_PutPar (ParCod_Grp,Grp->GrpCod);
+		     Grp_PutParGrpCod (&Grp->GrpCod);
 		     HTM_SELECT_Begin (HTM_SUBMIT_ON_CHANGE,NULL,
 				       "name=\"GrpTypCod\""
 				       " class=\"INPUT_%s\" style=\"width:100px;\"",
@@ -1669,7 +1665,7 @@ static void Grp_ListGroupsForEdition (const struct Roo_Rooms *Rooms)
 	       /***** Group name *****/
 	       HTM_TD_Begin ("class=\"CM\"");
 		  Frm_BeginFormAnchor (ActRenGrp,Grp_GROUPS_SECTION_ID);
-		     ParCod_PutPar (ParCod_Grp,Grp->GrpCod);
+		     Grp_PutParGrpCod (&Grp->GrpCod);
 		     HTM_INPUT_TEXT ("GrpName",Grp_MAX_CHARS_GROUP_NAME,Grp->Name,
 				     HTM_SUBMIT_ON_CHANGE,
 				     "size=\"20\" class=\"INPUT_%s\"",
@@ -1681,7 +1677,7 @@ static void Grp_ListGroupsForEdition (const struct Roo_Rooms *Rooms)
 	       /* Begin selector */
 	       HTM_TD_Begin ("class=\"CM\"");
 		  Frm_BeginFormAnchor (ActChgGrpRoo,Grp_GROUPS_SECTION_ID);
-		     ParCod_PutPar (ParCod_Grp,Grp->GrpCod);
+		     Grp_PutParGrpCod (&Grp->GrpCod);
 		     HTM_SELECT_Begin (HTM_SUBMIT_ON_CHANGE,NULL,
 				       "name=\"RooCod\""
 				       " class=\"INPUT_%s\" style=\"width:100px;\"",
@@ -1729,7 +1725,7 @@ static void Grp_ListGroupsForEdition (const struct Roo_Rooms *Rooms)
 	       /***** Maximum number of students of the group (row[3]) *****/
 	       HTM_TD_Begin ("class=\"CM\"");
 		  Frm_BeginFormAnchor (ActChgMaxStdGrp,Grp_GROUPS_SECTION_ID);
-		     ParCod_PutPar (ParCod_Grp,Grp->GrpCod);
+		     Grp_PutParGrpCod (&Grp->GrpCod);
 		     Grp_WriteMaxStds (StrMaxStudents,Grp->MaxStds);
 		     HTM_INPUT_TEXT ("MaxStudents",Cns_MAX_DIGITS_UINT,StrMaxStudents,
 				     HTM_SUBMIT_ON_CHANGE,
@@ -2748,9 +2744,6 @@ static void Grp_WriteGrpHead (void)
 
 static void Grp_WriteRowGrp (const struct Group *Grp,Lay_Highlight_t Highlight)
   {
-   extern const char *Txt_Group_X_open;
-   extern const char *Txt_Group_X_closed;
-   char *Title;
    int Vacant;
    Rol_Role_t Role;
    char StrMaxStudents[Cns_MAX_DIGITS_UINT + 1];
@@ -2759,29 +2752,10 @@ static void Grp_WriteRowGrp (const struct Group *Grp,Lay_Highlight_t Highlight)
       [Lay_DONT_HIGHLIGHT] = "",
       [Lay_HIGHLIGHT   ] = " BG_HIGHLIGHT",
      };
-   static const char **TitleFormat[CloOpe_NUM_CLOSED_OPEN] =
-     {
-      [CloOpe_CLOSED] = &Txt_Group_X_closed,
-      [CloOpe_OPEN  ] = &Txt_Group_X_open,
-     };
-   static const char *Icon[CloOpe_NUM_CLOSED_OPEN] =
-     {
-      [CloOpe_CLOSED] = "lock.svg",
-      [CloOpe_OPEN  ] = "unlock.svg",
-     };
-   static Ico_Color_t Color[CloOpe_NUM_CLOSED_OPEN] =
-     {
-      [CloOpe_CLOSED] = Ico_RED,
-      [CloOpe_OPEN  ] = Ico_GREEN,
-     };
-
 
    /***** Write icon to show if group is open or closed *****/
    HTM_TD_Begin ("class=\"BM%s\"",HighlightClass[Highlight]);
-      if (asprintf (&Title,*TitleFormat[Grp->Open],Grp->Name) < 0)
-	 Err_NotEnoughMemoryExit ();
-      Ico_PutIconOff (Icon[Grp->Open],Color[Grp->Open],Title);
-      free (Title);
+      Ico_PutIconClosedOpenOff (Grp->Open);
    HTM_TD_End ();
 
    /***** Group name *****/
@@ -2981,7 +2955,6 @@ static void Grp_PutFormToCreateGroup (const struct GroupType *ThisGrpTyp,
 				      const struct Roo_Rooms *Rooms)
   {
    extern const char *Txt_Group;
-   extern const char *Txt_Group_closed;
    extern const char *Txt_File_zones_disabled;
    extern const char *Txt_No_assigned_room;
    extern const char *Txt_Another_room;
@@ -3009,7 +2982,7 @@ static void Grp_PutFormToCreateGroup (const struct GroupType *ThisGrpTyp,
 
 	    /***** Disabled icon to open group *****/
 	    HTM_TD_Begin ("class=\"BM\"");
-	       Ico_PutIconOff ("lock.svg",Ico_RED,Txt_Group_closed);
+	       Ico_PutIconClosedOpenOff (CloOpe_CLOSED);
 	    HTM_TD_End ();
 
 	    /***** Disabled icon for archive zone *****/

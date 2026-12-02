@@ -5438,6 +5438,55 @@ const char *Txt_Close =
 	"Close";	// Çeviri lazim!
 #endif
 
+const char *Txt_ClosedOpen[CloOpe_NUM_CLOSED_OPEN] =
+	{
+	[CloOpe_CLOSED] =
+#if   L==1	// ca
+	"Tancat"
+#elif L==2	// de
+	"Geschlossen"
+#elif L==3	// en
+	"Closed"
+#elif L==4	// es
+	"Cerrado"
+#elif L==5	// fr
+	"Ferm&eacute;"
+#elif L==6	// gn
+	"O&ntilde;emboty"
+#elif L==7	// it
+	"Chiuso"
+#elif L==8	// pl
+	"Zamknieta"
+#elif L==9	// pt
+	"Fechado"
+#elif L==10	// tr
+	"Kapal&inodot;"
+#endif
+	,
+	[CloOpe_OPEN] =
+#if   L==1	// ca
+	"Obert"
+#elif L==2	// de
+	"Ge&ouml;ffneten"
+#elif L==3	// en
+	"Open"
+#elif L==4	// es
+	"Abierto/a"
+#elif L==5	// fr
+	"Ouvert"
+#elif L==6	// gn
+	"Pe'a"
+#elif L==7	// it
+	"Aperto"
+#elif L==8	// pl
+	"Otwarte"
+#elif L==9	// pt
+	"Aberto"
+#elif L==10	// tr
+	"A&ccedil;&inodot;k"
+#endif
+	};
+
 const char *Txt_Closed_survey =
 #if   L==1	// ca
 	"Enquesta tancada";
@@ -14856,52 +14905,6 @@ const char *Txt_group =
 	"group";	// Çeviri lazim!
 #endif
 
-const char *Txt_Group_closed =
-#if   L==1	// ca
-	"Grup tancat";
-#elif L==2	// de
-	"Gruppe geschlossen";
-#elif L==3	// en
-	"Group closed";
-#elif L==4	// es
-	"Grupo cerrado";
-#elif L==5	// fr
-	"Groupe ferm&eacute;";
-#elif L==6	// gn
-	"Grupo cerrado";	// Okoteve traducción
-#elif L==7	// it
-	"Gruppo chiuso";
-#elif L==8	// pl
-	"Grupa zamknieta";
-#elif L==9	// pt
-	"Grupo fechado";
-#elif L==10	// tr
-	"Group closed";		// Çeviri lazim!
-#endif
-
-const char *Txt_Group_X_closed =	// Warning: it is very important to include %s in the following sentences
-#if   L==1	// ca
-	"Grup %s tancat";
-#elif L==2	// de
-	"Gruppe %s geschlossen";
-#elif L==3	// en
-	"Group %s closed";
-#elif L==4	// es
-	"Grupo %s cerrado";
-#elif L==5	// fr
-	"Groupe %s ferm&eacute;";
-#elif L==6	// gn
-	"Grupo %s cerrado";	// Okoteve traducción
-#elif L==7	// it
-	"Gruppo %s chiuso";
-#elif L==8	// pl
-	"Grupa %s zamknieta";
-#elif L==9	// pt
-	"Grupo %s fechado";
-#elif L==10	// tr
-	"Group %s closed";	// Çeviri lazim!
-#endif
-
 const char *Txt_Group_name =
 #if   L==1	// ca
 	"Nom del grup";
@@ -14923,29 +14926,6 @@ const char *Txt_Group_name =
 	"Nome do grupo";
 #elif L==10	// tr
 	"Group name";		// Çeviri lazim!
-#endif
-
-const char *Txt_Group_X_open =	// Warning: it is very important to include %s in the following sentences
-#if   L==1	// ca
-	"Grup %s obert";
-#elif L==2	// de
-	"Gruppe %s &ouml;ffnen";
-#elif L==3	// en
-	"Group %s open";
-#elif L==4	// es
-	"Grupo %s abierto";
-#elif L==5	// fr
-	"Groupe %s ouvert";
-#elif L==6	// gn
-	"Grupo %s abierto";	// Okoteve traducción
-#elif L==7	// it
-	"Gruppo %s aperto";
-#elif L==8	// pl
-	"Grupa %s otwarta";
-#elif L==9	// pt
-	"Grupo %s aberto";
-#elif L==10	// tr
-	"Group %s open";	// Çeviri lazim!
 #endif
 
 const char *Txt_Group_X_removed =	// Warning: it is very important to include %s in the following sentences

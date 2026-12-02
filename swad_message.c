@@ -173,10 +173,10 @@ static void Msg_WriteMsgFrom (struct Msg_Messages *Messages,
                               struct Usr_Data *UsrDat,Msg_Deleted_t Deleted);
 static void Msg_WriteMsgTo (struct Msg_Messages *Messages,long MsgCod);
 
-static void Msg_PutFormToBanSender (struct Msg_Messages *Messages,
-                                    struct Usr_Data *UsrDat);
-static void Msg_PutFormToUnbanSender (struct Msg_Messages *Messages,
-                                      struct Usr_Data *UsrDat);
+static void Msg_PutFormToBanUnbanSender (struct Msg_Messages *Messages,
+				         CloOpe_ClosedOrOpen_t ClosedOrOpen);
+static void Msg_PutParsBanUnban (const void *Messages);
+
 static void Msg_UnbanSender (void);
 
 /*****************************************************************************/
@@ -873,59 +873,63 @@ static void Msg_CreateRcvMsgForEachRecipient (struct Msg_Messages *Messages)
 	      {
 	       case Exi_EXISTS:
 		  /***** Check if recipient has banned me *****/
-		  if (Msg_DB_CheckIfUsrIsBanned (Gbl.Usrs.Me.UsrDat.UsrCod,
-						 UsrDstData.UsrCod))
-		     /***** Show an alert indicating that the message has not been sent successfully *****/
-		     Ale_ShowAlert (Ale_WARNING,Txt_message_not_sent_to_X,
-				    UsrDstData.FullName);
-		  else
+		  switch (Msg_DB_CheckIfUsrIsBanned (Gbl.Usrs.Me.UsrDat.UsrCod,
+						     UsrDstData.UsrCod))
 		    {
-		     /***** Create message *****/
-		     if (!MsgAlreadyInserted)
-		       {
-			// The message is inserted only once in the table of messages sent
-			NewMsgCod = Msg_InsertNewMsg (Messages->Subject,Messages->Content,&Media);
-			MsgAlreadyInserted = true;
-		       }
+		     case CloOpe_CLOSED:
+			/***** Show an alert indicating that the message has not been sent successfully *****/
+			Ale_ShowAlert (Ale_WARNING,Txt_message_not_sent_to_X,
+				       UsrDstData.FullName);
+		        break;
+		     case CloOpe_OPEN:
+		     default:
+			/***** Create message *****/
+			if (!MsgAlreadyInserted)
+			  {
+			   // The message is inserted only once in the table of messages sent
+			   NewMsgCod = Msg_InsertNewMsg (Messages->Subject,Messages->Content,&Media);
+			   MsgAlreadyInserted = true;
+			  }
 
-		     /***** If this recipient is the original sender of a message been replied, set Replied *****/
-		     Messages->Reply.Replied = Messages->Reply.IsReply == Msg_IS_REPLY &&
-					       UsrDstData.UsrCod == Gbl.Usrs.Other.UsrDat.UsrCod ? Msg_REPLIED :
-												   Msg_NOT_REPLIED;
+			/***** If this recipient is the original sender of a message been replied, set Replied *****/
+			Messages->Reply.Replied = Messages->Reply.IsReply == Msg_IS_REPLY &&
+						  UsrDstData.UsrCod == Gbl.Usrs.Other.UsrDat.UsrCod ? Msg_REPLIED :
+												      Msg_NOT_REPLIED;
 
-		     /***** Create received message and optional notification for this recipient *****/
-		     if ((UsrDstData.NtfEvents.CreateNotif & (1 << Ntf_EVENT_MESSAGE)))	// Create notification?
-		       {
-			NotifyByEmail = UsrDstData.UsrCod != Gbl.Usrs.Me.UsrDat.UsrCod &&
-					(UsrDstData.NtfEvents.SendEmail & (1 << Ntf_EVENT_MESSAGE)) ? Ntf_NOTIFY_BY_EMAIL :
-												      Ntf_DONT_NOTIFY_BY_EMAIL;
+			/***** Create received message and optional notification for this recipient *****/
+			if ((UsrDstData.NtfEvents.CreateNotif & (1 << Ntf_EVENT_MESSAGE)))	// Create notification?
+			  {
+			   NotifyByEmail = UsrDstData.UsrCod != Gbl.Usrs.Me.UsrDat.UsrCod &&
+					   (UsrDstData.NtfEvents.SendEmail & (1 << Ntf_EVENT_MESSAGE)) ? Ntf_NOTIFY_BY_EMAIL :
+													 Ntf_DONT_NOTIFY_BY_EMAIL;
 
-			/* Create the received message for this recipient */
-			Msg_DB_CreateRcvMsg (NewMsgCod,UsrDstData.UsrCod,NotifyByEmail);
+			   /* Create the received message for this recipient */
+			   Msg_DB_CreateRcvMsg (NewMsgCod,UsrDstData.UsrCod,NotifyByEmail);
 
-			/* Create notification for this recipient.
-			   If this recipient wants to receive notifications by -mail,
-			   activate the sending of a notification */
-			HieCods[Hie_INS] = Gbl.Hie.Node[Hie_INS].HieCod;
-			HieCods[Hie_CTR] = Gbl.Hie.Node[Hie_CTR].HieCod;
-			HieCods[Hie_DEG] = Gbl.Hie.Node[Hie_DEG].HieCod;
-			HieCods[Hie_CRS] = Gbl.Hie.Node[Hie_CRS].HieCod;
-			Ntf_DB_StoreNotifyEventToUsr (Ntf_EVENT_MESSAGE,
-						      UsrDstData.UsrCod,NewMsgCod,
-						      Ntf_Status[NotifyByEmail],
-						      HieCods);
-		       }
-		     else
-			/* Create the received message for this recipient */
-		        Msg_DB_CreateRcvMsg (NewMsgCod,UsrDstData.UsrCod,
-					     NotifyByEmail = Ntf_DONT_NOTIFY_BY_EMAIL);
+			   /* Create notification for this recipient.
+			      If this recipient wants to receive notifications by -mail,
+			      activate the sending of a notification */
+			   HieCods[Hie_INS] = Gbl.Hie.Node[Hie_INS].HieCod;
+			   HieCods[Hie_CTR] = Gbl.Hie.Node[Hie_CTR].HieCod;
+			   HieCods[Hie_DEG] = Gbl.Hie.Node[Hie_DEG].HieCod;
+			   HieCods[Hie_CRS] = Gbl.Hie.Node[Hie_CRS].HieCod;
+			   Ntf_DB_StoreNotifyEventToUsr (Ntf_EVENT_MESSAGE,
+							 UsrDstData.UsrCod,NewMsgCod,
+							 Ntf_Status[NotifyByEmail],
+							 HieCods);
+			  }
+			else
+			   /* Create the received message for this recipient */
+			   Msg_DB_CreateRcvMsg (NewMsgCod,UsrDstData.UsrCod,
+						NotifyByEmail = Ntf_DONT_NOTIFY_BY_EMAIL);
 
-		     /***** Show an alert indicating that the message has been sent successfully *****/
-		     Ale_ShowAlert (Ale_SUCCESS,
-				    *Msg[NotifyByEmail],UsrDstData.FullName);
+			/***** Show an alert indicating that the message has been sent successfully *****/
+			Ale_ShowAlert (Ale_SUCCESS,
+				       *Msg[NotifyByEmail],UsrDstData.FullName);
 
-		     /***** Increment number of recipients *****/
-		     Messages->Rcv.NumRecipients++;
+			/***** Increment number of recipients *****/
+			Messages->Rcv.NumRecipients++;
+		        break;
 		    }
 		  break;
 	       case Exi_DOES_NOT_EXIST:
@@ -2429,13 +2433,10 @@ static void Msg_WriteMsgFrom (struct Msg_Messages *Messages,
 	       if (Act_GetSuperAction (Gbl.Action.Act) == ActSeeRcvMsg)
 		 {
 		  HTM_NBSP ();
-		  if (Msg_DB_CheckIfUsrIsBanned (UsrDat->UsrCod,
-						 Gbl.Usrs.Me.UsrDat.UsrCod))
-		     // Sender is banned
-		     Msg_PutFormToUnbanSender (Messages,UsrDat);
-		  else
-		     // Sender is not banned
-		     Msg_PutFormToBanSender (Messages,UsrDat);
+		  Messages->UsrDat = UsrDat;
+		  Msg_PutFormToBanUnbanSender (Messages,
+					       Msg_DB_CheckIfUsrIsBanned (UsrDat->UsrCod,
+									  Gbl.Usrs.Me.UsrDat.UsrCod));
 		 }
 	      }
 	    else
@@ -2696,35 +2697,32 @@ void Msg_WriteMsgDate (time_t TimeUTC,const char *ClassTxt)
   }
 
 /*****************************************************************************/
-/***************** Put a form to ban the sender of a message *****************/
+/************** Put a form to ban/unban the sender of a message **************/
 /*****************************************************************************/
 
-static void Msg_PutFormToBanSender (struct Msg_Messages *Messages,
-                                    struct Usr_Data *UsrDat)
+static void Msg_PutFormToBanUnbanSender (struct Msg_Messages *Messages,
+				         CloOpe_ClosedOrOpen_t ClosedOrOpen)
   {
-   Frm_BeginForm (ActBanUsrMsg);
-      Pag_PutParPagNum (Msg_WhatPaginate[Messages->TypeOfMsgs],
-			Messages->ThisPage);
-      Usr_PutParUsrCodEncrypted (UsrDat->EnUsrCod);
-      Msg_PutParsMsgsFilters (Messages);
-	 Ico_PutIconLink ("unlock.svg",Ico_GREEN,ActBanUsrMsg);
-   Frm_EndForm ();
+   static Act_Action_t NextAction[CloOpe_NUM_CLOSED_OPEN] =
+     {
+      [CloOpe_CLOSED] = ActUnbUsrMsg,
+      [CloOpe_OPEN  ] = ActBanUsrMsg,
+     };
+
+   Ico_PutContextualIconClosedOpen (NextAction[ClosedOrOpen],NULL,
+                                    Msg_PutParsBanUnban,Messages,
+                                    ClosedOrOpen);
   }
 
-/*****************************************************************************/
-/**************** Put a form to unban the sender of a message ****************/
-/*****************************************************************************/
-
-static void Msg_PutFormToUnbanSender (struct Msg_Messages *Messages,
-                                      struct Usr_Data *UsrDat)
+static void Msg_PutParsBanUnban (const void *Messages)
   {
-   Frm_BeginForm (ActUnbUsrMsg);
-      Pag_PutParPagNum (Msg_WhatPaginate[Messages->TypeOfMsgs],
-			Messages->ThisPage);
-      Usr_PutParUsrCodEncrypted (UsrDat->EnUsrCod);
-      Msg_PutParsMsgsFilters (Messages);
-	 Ico_PutIconLink ("lock.svg",Ico_RED,ActUnbUsrMsg);
-   Frm_EndForm ();
+   if (Messages)
+     {
+      Pag_PutParPagNum (Msg_WhatPaginate[((struct Msg_Messages *) Messages)->TypeOfMsgs],
+			((struct Msg_Messages *) Messages)->ThisPage);
+      Usr_PutParUsrCodEncrypted (((struct Msg_Messages *) Messages)->UsrDat->EnUsrCod);
+      Msg_PutParsMsgsFilters ((struct Msg_Messages *) Messages);
+     }
   }
 
 /*****************************************************************************/
@@ -2855,10 +2853,9 @@ void Msg_ListBannedUsrs (void)
 
 		     /* Put form to unban user */
 		     HTM_TD_Begin ("class=\"BM\"");
-			Frm_BeginForm (ActUnbUsrLst);
-			   Usr_PutParUsrCodEncrypted (UsrDat.EnUsrCod);
-			   Ico_PutIconLink ("lock.svg",Ico_RED,ActUnbUsrLst);
-			Frm_EndForm ();
+			Ico_PutContextualIconClosedOpen (ActUnbUsrLst,NULL,
+							 Usr_PutParOtherUsrCodEncrypted,UsrDat.EnUsrCod,
+							 CloOpe_CLOSED);
 		     HTM_TD_End ();
 
 		     /* Show photo */

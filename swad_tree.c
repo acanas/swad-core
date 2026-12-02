@@ -155,12 +155,12 @@ static void Tre_PutFormsToRemEditOneNode (Tre_ListingType_t ListingType,
 static DenAll_DenyOrAllow_t Tre_CheckIfMoveUpRightIsAllowed (unsigned NumNode);
 static DenAll_DenyOrAllow_t Tre_CheckIfMoveDownIsAllowed (unsigned NumNode);
 static DenAll_DenyOrAllow_t Tre_CheckIfMoveLeftIsAllowed (unsigned NumNode);
-static DenAll_DenyOrAllow_t (*Tre_CheckIfAllowed[Tre_NUM_MOVEMENTS]) (unsigned NumNode) =
+static DenAll_DenyOrAllow_t (*Tre_CheckIfAllowed[Mov_NUM_MOVEMENTS]) (unsigned NumNode) =
   {
-   [Tre_MOVE_UP   ] = Tre_CheckIfMoveUpRightIsAllowed,
-   [Tre_MOVE_DOWN ] = Tre_CheckIfMoveDownIsAllowed,
-   [Tre_MOVE_LEFT ] = Tre_CheckIfMoveLeftIsAllowed,
-   [Tre_MOVE_RIGHT] = Tre_CheckIfMoveUpRightIsAllowed,
+   [Mov_UP   ] = Tre_CheckIfMoveUpRightIsAllowed,
+   [Mov_DOWN ] = Tre_CheckIfMoveDownIsAllowed,
+   [Mov_LEFT ] = Tre_CheckIfMoveLeftIsAllowed,
+   [Mov_RIGHT] = Tre_CheckIfMoveUpRightIsAllowed,
   };
 
 static void Tre_GetNodeDataByCod (struct Tre_Node *Node);
@@ -992,7 +992,6 @@ static void Tre_PutFormsToRemEditOneNode (Tre_ListingType_t ListingType,
                                           struct Tre_Node *Node,
                                           Lay_Highlight_t HighlightRow)
   {
-   extern const char *Txt_Movement_not_allowed;
    static Act_Action_t ActionsReqRem[Inf_NUM_TYPES] =
      {
       [Inf_UNKNOWN_TYPE	] = ActUnk,
@@ -1068,60 +1067,53 @@ static void Tre_PutFormsToRemEditOneNode (Tre_ListingType_t ListingType,
       [Inf_LINKS	] = ActFrmNewTreNodLnk,
       [Inf_ASSESSMENT	] = ActFrmNewTreNodAss,
      };
-   static Act_Action_t ActionsMove[Tre_NUM_MOVEMENTS][Inf_NUM_TYPES] =
+   static Act_Action_t ActionsMove[Mov_NUM_MOVEMENTS][Inf_NUM_TYPES] =
      {
-      [Tre_MOVE_UP	][Inf_UNKNOWN_TYPE	] = ActUnk,
-      [Tre_MOVE_UP	][Inf_INFORMATION	] = ActUp_TreNodInf,
-      [Tre_MOVE_UP	][Inf_PROGRAM		] = ActUp_TreNodPrg,
-      [Tre_MOVE_UP	][Inf_TEACH_GUIDE	] = ActUp_TreNodGui,
-      [Tre_MOVE_UP	][Inf_SYLLABUS_LEC	] = ActUp_TreNodSyl,
-      [Tre_MOVE_UP	][Inf_SYLLABUS_PRA	] = ActUp_TreNodSyl,
-      [Tre_MOVE_UP	][Inf_BIBLIOGRAPHY	] = ActUp_TreNodBib,
-      [Tre_MOVE_UP	][Inf_FAQ		] = ActUp_TreNodFAQ,
-      [Tre_MOVE_UP	][Inf_LINKS		] = ActUp_TreNodLnk,
-      [Tre_MOVE_UP	][Inf_ASSESSMENT	] = ActUp_TreNodAss,
+      [Mov_UP	][Inf_UNKNOWN_TYPE	] = ActUnk,
+      [Mov_UP	][Inf_INFORMATION	] = ActUp_TreNodInf,
+      [Mov_UP	][Inf_PROGRAM		] = ActUp_TreNodPrg,
+      [Mov_UP	][Inf_TEACH_GUIDE	] = ActUp_TreNodGui,
+      [Mov_UP	][Inf_SYLLABUS_LEC	] = ActUp_TreNodSyl,
+      [Mov_UP	][Inf_SYLLABUS_PRA	] = ActUp_TreNodSyl,
+      [Mov_UP	][Inf_BIBLIOGRAPHY	] = ActUp_TreNodBib,
+      [Mov_UP	][Inf_FAQ		] = ActUp_TreNodFAQ,
+      [Mov_UP	][Inf_LINKS		] = ActUp_TreNodLnk,
+      [Mov_UP	][Inf_ASSESSMENT	] = ActUp_TreNodAss,
 
-      [Tre_MOVE_DOWN	][Inf_UNKNOWN_TYPE	] = ActUnk,
-      [Tre_MOVE_DOWN	][Inf_INFORMATION	] = ActDwnTreNodInf,
-      [Tre_MOVE_DOWN	][Inf_PROGRAM		] = ActDwnTreNodPrg,
-      [Tre_MOVE_DOWN	][Inf_TEACH_GUIDE	] = ActDwnTreNodGui,
-      [Tre_MOVE_DOWN	][Inf_SYLLABUS_LEC	] = ActDwnTreNodSyl,
-      [Tre_MOVE_DOWN	][Inf_SYLLABUS_PRA	] = ActDwnTreNodSyl,
-      [Tre_MOVE_DOWN	][Inf_BIBLIOGRAPHY	] = ActDwnTreNodBib,
-      [Tre_MOVE_DOWN	][Inf_FAQ		] = ActDwnTreNodFAQ,
-      [Tre_MOVE_DOWN	][Inf_LINKS		] = ActDwnTreNodLnk,
-      [Tre_MOVE_DOWN	][Inf_ASSESSMENT	] = ActDwnTreNodAss,
+      [Mov_DOWN	][Inf_UNKNOWN_TYPE	] = ActUnk,
+      [Mov_DOWN	][Inf_INFORMATION	] = ActDwnTreNodInf,
+      [Mov_DOWN	][Inf_PROGRAM		] = ActDwnTreNodPrg,
+      [Mov_DOWN	][Inf_TEACH_GUIDE	] = ActDwnTreNodGui,
+      [Mov_DOWN	][Inf_SYLLABUS_LEC	] = ActDwnTreNodSyl,
+      [Mov_DOWN	][Inf_SYLLABUS_PRA	] = ActDwnTreNodSyl,
+      [Mov_DOWN	][Inf_BIBLIOGRAPHY	] = ActDwnTreNodBib,
+      [Mov_DOWN	][Inf_FAQ		] = ActDwnTreNodFAQ,
+      [Mov_DOWN	][Inf_LINKS		] = ActDwnTreNodLnk,
+      [Mov_DOWN	][Inf_ASSESSMENT	] = ActDwnTreNodAss,
 
-      [Tre_MOVE_LEFT	][Inf_UNKNOWN_TYPE	] = ActUnk,
-      [Tre_MOVE_LEFT	][Inf_INFORMATION	] = ActLftTreNodInf,
-      [Tre_MOVE_LEFT	][Inf_PROGRAM		] = ActLftTreNodPrg,
-      [Tre_MOVE_LEFT	][Inf_TEACH_GUIDE	] = ActLftTreNodGui,
-      [Tre_MOVE_LEFT	][Inf_SYLLABUS_LEC	] = ActLftTreNodSyl,
-      [Tre_MOVE_LEFT	][Inf_SYLLABUS_PRA	] = ActLftTreNodSyl,
-      [Tre_MOVE_LEFT	][Inf_BIBLIOGRAPHY	] = ActLftTreNodBib,
-      [Tre_MOVE_LEFT	][Inf_FAQ		] = ActLftTreNodFAQ,
-      [Tre_MOVE_LEFT	][Inf_LINKS		] = ActLftTreNodLnk,
-      [Tre_MOVE_LEFT	][Inf_ASSESSMENT	] = ActLftTreNodAss,
+      [Mov_LEFT	][Inf_UNKNOWN_TYPE	] = ActUnk,
+      [Mov_LEFT	][Inf_INFORMATION	] = ActLftTreNodInf,
+      [Mov_LEFT	][Inf_PROGRAM		] = ActLftTreNodPrg,
+      [Mov_LEFT	][Inf_TEACH_GUIDE	] = ActLftTreNodGui,
+      [Mov_LEFT	][Inf_SYLLABUS_LEC	] = ActLftTreNodSyl,
+      [Mov_LEFT	][Inf_SYLLABUS_PRA	] = ActLftTreNodSyl,
+      [Mov_LEFT	][Inf_BIBLIOGRAPHY	] = ActLftTreNodBib,
+      [Mov_LEFT	][Inf_FAQ		] = ActLftTreNodFAQ,
+      [Mov_LEFT	][Inf_LINKS		] = ActLftTreNodLnk,
+      [Mov_LEFT	][Inf_ASSESSMENT	] = ActLftTreNodAss,
 
-      [Tre_MOVE_RIGHT	][Inf_UNKNOWN_TYPE	] = ActUnk,
-      [Tre_MOVE_RIGHT	][Inf_INFORMATION	] = ActRgtTreNodInf,
-      [Tre_MOVE_RIGHT	][Inf_PROGRAM		] = ActRgtTreNodPrg,
-      [Tre_MOVE_RIGHT	][Inf_TEACH_GUIDE	] = ActRgtTreNodGui,
-      [Tre_MOVE_RIGHT	][Inf_SYLLABUS_LEC	] = ActRgtTreNodSyl,
-      [Tre_MOVE_RIGHT	][Inf_SYLLABUS_PRA	] = ActRgtTreNodSyl,
-      [Tre_MOVE_RIGHT	][Inf_BIBLIOGRAPHY	] = ActRgtTreNodBib,
-      [Tre_MOVE_RIGHT	][Inf_FAQ		] = ActRgtTreNodFAQ,
-      [Tre_MOVE_RIGHT	][Inf_LINKS		] = ActRgtTreNodLnk,
-      [Tre_MOVE_RIGHT	][Inf_ASSESSMENT	] = ActRgtTreNodAss,
+      [Mov_RIGHT	][Inf_UNKNOWN_TYPE	] = ActUnk,
+      [Mov_RIGHT	][Inf_INFORMATION	] = ActRgtTreNodInf,
+      [Mov_RIGHT	][Inf_PROGRAM		] = ActRgtTreNodPrg,
+      [Mov_RIGHT	][Inf_TEACH_GUIDE	] = ActRgtTreNodGui,
+      [Mov_RIGHT	][Inf_SYLLABUS_LEC	] = ActRgtTreNodSyl,
+      [Mov_RIGHT	][Inf_SYLLABUS_PRA	] = ActRgtTreNodSyl,
+      [Mov_RIGHT	][Inf_BIBLIOGRAPHY	] = ActRgtTreNodBib,
+      [Mov_RIGHT	][Inf_FAQ		] = ActRgtTreNodFAQ,
+      [Mov_RIGHT	][Inf_LINKS		] = ActRgtTreNodLnk,
+      [Mov_RIGHT	][Inf_ASSESSMENT	] = ActRgtTreNodAss,
      };
-   static const char *IconsMove[Tre_NUM_MOVEMENTS] =
-     {
-      [Tre_MOVE_UP   ] = "arrow-up.svg",
-      [Tre_MOVE_DOWN ] = "arrow-down.svg",
-      [Tre_MOVE_LEFT ] = "arrow-left.svg",
-      [Tre_MOVE_RIGHT] = "arrow-right.svg",
-     };
-   Tre_Movement_t Movement;
+   Mov_Movement_t Movement;
    char StrItemIndex[Cns_MAX_DIGITS_UINT + 1];
 
    /***** Initialize node index string *****/
@@ -1156,20 +1148,19 @@ static void Tre_PutFormsToRemEditOneNode (Tre_ListingType_t ListingType,
 	 HTM_BR ();
 
 	 /***** Icons to move up/down/left/right the node *****/
-	 for (Movement  = (Tre_Movement_t) 0;
-	      Movement <= (Tre_Movement_t) (Tre_NUM_MOVEMENTS - 1);
+	 for (Movement  = (Mov_Movement_t) 0;
+	      Movement <= (Mov_Movement_t) (Mov_NUM_MOVEMENTS - 1);
 	      Movement++)
 	    switch (Tre_CheckIfAllowed[Movement] (NumNode))
 	      {
 	       case DenAll_ALLOW:
-		  Lay_PutContextualLinkOnlyIcon (ActionsMove[Movement][Node->InfoType],
-						 Tre_NODE_SECTION_ID,Tre_PutPars,Node,
-						 IconsMove[Movement],Ico_BLACK);
+		  Ico_PutContextualIconToMove (ActionsMove[Movement][Node->InfoType],
+					       Tre_NODE_SECTION_ID,Tre_PutPars,Node,
+					       Movement);
 		  break;
 	       case DenAll_DENY:
 	       default:
-		  Ico_PutIconOff (IconsMove[Movement],Ico_BLACK,
-				  Txt_Movement_not_allowed);
+		  Ico_PutIconMoveNotAllowed (Movement);
 		  break;
 	      }
 	 break;
@@ -2025,7 +2016,7 @@ void Tre_HideOrUnhideNode (Inf_Type_t InfoType,
 /*********** Move up/down position of a subtree in a course tree *************/
 /*****************************************************************************/
 
-void Tre_MoveUpDownNode (Inf_Type_t InfoType,Tre_Movement_t Movement)
+void Tre_MoveUpDownNode (Inf_Type_t InfoType,Mov_Movement_t Movement)
   {
    extern const char *Txt_Movement_not_allowed;
    struct Tre_Node Node;
@@ -2047,10 +2038,10 @@ void Tre_MoveUpDownNode (Inf_Type_t InfoType,Tre_Movement_t Movement)
       /* Exchange subtrees */
       switch (Movement)
         {
-	 case Tre_MOVE_UP:
+	 case Mov_UP:
             SuccessOrError = Tre_ExchangeNodeRanges (InfoType,Tre_GetPrevBrother (NumNode),NumNode);
             break;
-	 case Tre_MOVE_DOWN:
+	 case Mov_DOWN:
             SuccessOrError = Tre_ExchangeNodeRanges (InfoType,NumNode,Tre_GetNextBrother (NumNode));
             break;
 	 default:
@@ -2216,7 +2207,7 @@ static int Tre_GetNextBrother (int NumNode)
 /************** Move a subtree to left/right in a course program *************/
 /*****************************************************************************/
 
-void Tre_MoveLeftRightNode (Inf_Type_t InfoType,Tre_Movement_t Movement)
+void Tre_MoveLeftRightNode (Inf_Type_t InfoType,Mov_Movement_t Movement)
   {
    extern const char *Txt_Movement_not_allowed;
    struct Tre_Node Node;

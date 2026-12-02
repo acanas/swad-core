@@ -900,10 +900,15 @@ static void Agd_PutFormsToRemEditOneEvent (struct Agd_Agenda *Agenda,
       [HidVis_HIDDEN] = ActUnhEvtMyAgd,	// Hidden  ==> action to unhide
       [HidVis_VISIBL] = ActHidEvtMyAgd,	// Visible ==> action to hide
      };
-   static Act_Action_t ActionPrivatePublic[PriPub_NUM_PRIVATE_PUBLIC] =
+   static Act_Action_t ActionPrivatePublic[CloOpe_NUM_CLOSED_OPEN] =
      {
-      [PriPub_PRIVAT] = ActPubEvtMyAgd,	// Private ==> action to make public
-      [PriPub_PUBLIC] = ActPrvEvtMyAgd,	// Public  ==> action to make private
+      [CloOpe_CLOSED] = ActPubEvtMyAgd,	// Private ==> action to make public
+      [CloOpe_OPEN  ] = ActPrvEvtMyAgd,	// Public  ==> action to make private
+     };
+   static CloOpe_ClosedOrOpen_t ClosedOrOpen[PriPub_NUM_PRIVATE_PUBLIC] =
+     {
+      [PriPub_PRIVAT] = CloOpe_CLOSED,	// Private ==> put icon closed
+      [PriPub_PUBLIC] = CloOpe_OPEN,	// Public  ==> put icon open
      };
 
    Agenda->AgdCod = AgdEvent->AgdCod;	// Used as parameter in contextual links
@@ -922,9 +927,9 @@ static void Agd_PutFormsToRemEditOneEvent (struct Agd_Agenda *Agenda,
                                 Agd_PutCurrentParsMyAgenda,Agenda);
 
    /***** Icon to make event public/private *****/
-   Ico_PutContextualIconToPrivatePublic (ActionPrivatePublic,Anchor,
-				         Agd_PutCurrentParsMyAgenda,Agenda,
-				         AgdEvent->Public);
+   Ico_PutContextualIconClosedOpen (ActionPrivatePublic[ClosedOrOpen[AgdEvent->Public]],Anchor,
+				    Agd_PutCurrentParsMyAgenda,Agenda,
+				    ClosedOrOpen[AgdEvent->Public]);
   }
 
 /*****************************************************************************/

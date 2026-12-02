@@ -203,14 +203,14 @@ void Tre_DB_MoveDownNodes (Inf_Type_t InfoType,unsigned Index)
 
 void Tre_DB_MoveLeftRightNodeRange (Inf_Type_t InfoType,
 				    const struct Tre_NodeRange *ToMove,
-                                    Tre_Movement_t Movement)
+                                    Mov_Movement_t Movement)
   {
-   static char IncDec[Tre_NUM_MOVEMENTS] =
+   static char IncDec[Mov_NUM_MOVEMENTS] =
      {
-      [Tre_MOVE_UP   ] = '\0',
-      [Tre_MOVE_DOWN ] = '\0',
-      [Tre_MOVE_LEFT ] = '-',
-      [Tre_MOVE_RIGHT] = '+',
+      [Mov_UP   ] = '\0',
+      [Mov_DOWN ] = '\0',
+      [Mov_LEFT ] = '-',
+      [Mov_RIGHT] = '+',
      };
 
    /***** Trivial check *****/

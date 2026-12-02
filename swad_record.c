@@ -2251,7 +2251,6 @@ static void Rec_PutIconsCommands (__attribute__((unused)) const void *Args)
   {
    Usr_MeOrOther_t MeOrOther = Usr_ItsMe (Rec_Record.UsrDat->UsrCod);
    Usr_Can_t ICanViewUsrProfile;
-   bool RecipientHasBannedMe;
    static Act_Action_t NextAction[Rol_NUM_ROLES] =
      {
       [Rol_UNK	  ] = ActReqMdfOth,
@@ -2408,9 +2407,8 @@ static void Rec_PutIconsCommands (__attribute__((unused)) const void *Args)
 				  Rec_PutParUsrCodEncrypted,NULL);
 
 	 /***** Button to send a message *****/
-	 RecipientHasBannedMe = Msg_DB_CheckIfUsrIsBanned (Gbl.Usrs.Me.UsrDat.UsrCod,	// From:
-							   Rec_Record.UsrDat->UsrCod);	// To:
-	 if (!RecipientHasBannedMe)
+	 if (Msg_DB_CheckIfUsrIsBanned (Gbl.Usrs.Me.UsrDat.UsrCod,			// From:
+					Rec_Record.UsrDat->UsrCod) == CloOpe_OPEN)	// To:
 	    Lay_PutContextualLinkOnlyIcon (ActReqMsgUsr,NULL,
 					   Rec_PutParsMsgUsr,NULL,
 					   "envelope.svg",Ico_BLACK);

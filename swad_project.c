@@ -2188,9 +2188,8 @@ static void Prj_ShowProjectMembersWithARole (struct Prj_Projects *Prjs,
 			if (Prjs->View == Prj_EDIT_ONE_PROJECT)
 			  {
 			   HTM_TD_Begin ("class=\"PRJ_MEMBER_ICO\"");
-			      Lay_PutContextualLinkOnlyIcon (ActionReqRemUsr[RoleInPrj],NULL,
-							     Prj_PutCurrentPars,Prjs,
-							     "trash.svg",Ico_RED);
+			      Ico_PutContextualIconToRemove (ActionReqRemUsr[RoleInPrj],NULL,
+							     Prj_PutCurrentPars,Prjs);
 			   HTM_TD_End ();
 			  }
 
@@ -4270,15 +4269,20 @@ static void Prj_UpdatePrj (struct Prj_Project *Prj)
 
 static void Prj_PutIconsToLockUnlockAllPrjs (struct Prj_Projects *Prjs)
   {
-   /***** Put icon to lock all projects *****/
-   Lay_PutContextualLinkOnlyIcon (ActReqLckAllPrj,NULL,
-                                  Prj_PutCurrentPars,Prjs,
-			          "lock.svg",Ico_RED);
+   static Act_Action_t NextAction[CloOpe_NUM_CLOSED_OPEN] =
+     {
+      [CloOpe_CLOSED] = ActReqLckAllPrj,
+      [CloOpe_OPEN  ] = ActReqUnlAllPrj,
+     };
+   CloOpe_ClosedOrOpen_t ClosedOrOpen;
 
-   /***** Put icon to unlock all projects *****/
-   Lay_PutContextualLinkOnlyIcon (ActReqUnlAllPrj,NULL,
-                                  Prj_PutCurrentPars,Prjs,
-			          "unlock.svg",Ico_GREEN);
+   /***** Put icon to lock/unlock all projects *****/
+   for (ClosedOrOpen  = CloOpe_CLOSED;
+        ClosedOrOpen <= CloOpe_OPEN;
+        ClosedOrOpen++)
+      Ico_PutContextualIconClosedOpen (NextAction[ClosedOrOpen],NULL,
+				       Prj_PutCurrentPars,Prjs,
+				       ClosedOrOpen);
   }
 
 /*****************************************************************************/

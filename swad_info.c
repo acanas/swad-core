@@ -560,7 +560,7 @@ void Inf_MoveUpNode (void)
    struct Inf_Info Info;
 
    Inf_BeforeTree (&Info,Vie_EDIT,Inf_EDITOR);
-      Tre_MoveUpDownNode (Info.Type,Tre_MOVE_UP);
+      Tre_MoveUpDownNode (Info.Type,Mov_UP);
    Inf_AfterTree ();
   }
 
@@ -569,7 +569,7 @@ void Inf_MoveDownNode (void)
    struct Inf_Info Info;
 
    Inf_BeforeTree (&Info,Vie_EDIT,Inf_EDITOR);
-      Tre_MoveUpDownNode (Info.Type,Tre_MOVE_DOWN);
+      Tre_MoveUpDownNode (Info.Type,Mov_DOWN);
    Inf_AfterTree ();
   }
 
@@ -582,7 +582,7 @@ void Inf_MoveLeftNode (void)
    struct Inf_Info Info;
 
    Inf_BeforeTree (&Info,Vie_EDIT,Inf_EDITOR);
-      Tre_MoveLeftRightNode (Info.Type,Tre_MOVE_LEFT);
+      Tre_MoveLeftRightNode (Info.Type,Mov_LEFT);
    Inf_AfterTree ();
   }
 
@@ -591,7 +591,7 @@ void Inf_MoveRightNode (void)
    struct Inf_Info Info;
 
    Inf_BeforeTree (&Info,Vie_EDIT,Inf_EDITOR);
-      Tre_MoveLeftRightNode (Info.Type,Tre_MOVE_RIGHT);
+      Tre_MoveLeftRightNode (Info.Type,Mov_RIGHT);
    Inf_AfterTree ();
   }
 

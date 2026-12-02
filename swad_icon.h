@@ -29,6 +29,7 @@
 
 #include "swad_closed_open.h"
 #include "swad_hidden_visible.h"
+#include "swad_move.h"
 #include "swad_private_public.h"
 
 /*****************************************************************************/
@@ -99,10 +100,6 @@ void Ico_PutContextualIconToHideUnhide (Act_Action_t NextAction[HidVis_NUM_HIDDE
                                         const char *Anchor,
                                         void (*FuncPars) (const void *Args),const void *Args,
                                         HidVis_HiddenOrVisible_t HiddenOrVisible);
-void Ico_PutContextualIconToPrivatePublic (Act_Action_t NextAction[PriPub_NUM_PRIVATE_PUBLIC],
-                                           const char *Anchor,
-                                           void (*FuncPars) (const void *Args),const void *Args,
-                                           PriPub_PrivateOrPublic_t PrivateOrPublic);
 void Ico_PutContextualIconToExpand (Act_Action_t NextAction,const char *Anchor,
                                     void (*FuncPars) (const void *Args),const void *Args);
 void Ico_PutContextualIconToContract (Act_Action_t NextAction,const char *Anchor,
@@ -130,6 +127,17 @@ void Ico_PutContextualIconToViewAttEvents (Act_Action_t NextAction,
                                            void (*FuncPars) (const void *Args),const void *Args);
 void Ico_PutContextualIconToZIP (Act_Action_t NextAction,const char *Anchor,
                                  void (*FuncPars) (const void *Args),const void *Args);
+
+void Ico_PutContextualIconClosedOpen (Act_Action_t NextAction,
+                                      const char *Anchor,
+                                      void (*FuncPars) (const void *Args),const void *Args,
+                                      CloOpe_ClosedOrOpen_t ClosedOrOpen);
+void Ico_PutIconClosedOpenOff (CloOpe_ClosedOrOpen_t ClosedOrOpen);
+
+void Ico_PutContextualIconToMove (Act_Action_t NextAction,const char *Anchor,
+				  void (*FuncPars) (const void *Args),const void *Args,
+				  Mov_Movement_t Movement);
+void Ico_PutIconMoveNotAllowed (Mov_Movement_t Movement);
 
 void Ico_PutDivIcon (const char *DivClass,
                      const char *Icon,Ico_Color_t Color,const char *Title);

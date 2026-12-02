@@ -89,7 +89,7 @@ void Msg_DB_RemoveAllRecAndSntMsgsUsr (long UsrCod);
 void Msg_DB_CreateUsrsPairIntoBanned (long FromUsrCod,long ToUsrCod);
 unsigned Msg_DB_GetNumUsrsBannedBy (long UsrCod);
 unsigned Msg_DB_GetUsrsBannedBy (MYSQL_RES **mysql_res,long UsrCod);
-bool Msg_DB_CheckIfUsrIsBanned (long FromUsrCod,long ToUsrCod);
+CloOpe_ClosedOrOpen_t Msg_DB_CheckIfUsrIsBanned (long FromUsrCod,long ToUsrCod);
 
 void Msg_DB_RemoveUsrsPairFromBanned (long FromUsrCod,long ToUsrCod);
 void Msg_DB_RemoveUsrFromBanned (long UsrCod);

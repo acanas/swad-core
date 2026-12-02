@@ -1313,9 +1313,8 @@ static void ExaSes_ListOneOrMoreSessionsResultStd (struct Exa_Exams *Exams,
 	 /* Result is visible by me */
 	 Exams->Exam.ExaCod = Session->ExaCod;
 	 Exams->SesCod = Session->SesCod;
-	 Lay_PutContextualLinkOnlyIcon (ActSeeMyExaResSes,ExaRes_RESULTS_BOX_ID,
-					Exa_PutParsOneExam,Exams,
-					"trophy.svg",Ico_BLACK);
+	 Ico_PutContextualIconToShowResults (ActSeeMyExaResSes,ExaRes_RESULTS_BOX_ID,
+					     Exa_PutParsOneExam,Exams);
 	 break;
       case Lay_DONT_SHOW:
       default:
@@ -1358,9 +1357,8 @@ static void ExaSes_ListOneOrMoreSessionsResultTch (struct Exa_Exams *Exams,
 
    /***** Show exam session results *****/
    if (ExaSes_CheckIfICanEditThisSession (Session->UsrCod) == Usr_CAN)
-      Lay_PutContextualLinkOnlyIcon (ActSeeUsrExaResSes,ExaRes_RESULTS_BOX_ID,
-				     Exa_PutParsOneExam,Exams,
-				     "trophy.svg",Ico_BLACK);
+      Ico_PutContextualIconToShowResults (ActSeeUsrExaResSes,ExaRes_RESULTS_BOX_ID,
+				          Exa_PutParsOneExam,Exams);
 
    /***** Check if visibility of session results can be changed *****/
    switch (ExaSes_CheckIfICanChangeVisibilityOfResults (Session))

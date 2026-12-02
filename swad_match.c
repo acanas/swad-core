@@ -826,9 +826,8 @@ static void Mch_ListOneOrMoreMatchesResultStd (struct Gam_Games *Games,
      {
       case Lay_SHOW:
 	 /* Result is visible by me */
-	 Lay_PutContextualLinkOnlyIcon (ActSeeMyMchResMch,MchRes_RESULTS_BOX_ID,
-					Mch_PutParsEdit,Games,
-					"trophy.svg",Ico_BLACK);
+	 Ico_PutContextualIconToShowResults (ActSeeMyMchResMch,MchRes_RESULTS_BOX_ID,
+					     Mch_PutParsEdit,Games);
 	 break;
       case Lay_DONT_SHOW:
       default:
@@ -867,9 +866,8 @@ static void Mch_ListOneOrMoreMatchesResultTch (struct Gam_Games *Games,
 
    /***** Show match results *****/
    if (Mch_CheckIfICanEditThisMatch (Match) == Usr_CAN)
-      Lay_PutContextualLinkOnlyIcon (ActSeeUsrMchResMch,MchRes_RESULTS_BOX_ID,
-				     Mch_PutParsEdit,Games,
-				     "trophy.svg",Ico_BLACK);
+      Ico_PutContextualIconToShowResults (ActSeeUsrMchResMch,MchRes_RESULTS_BOX_ID,
+				          Mch_PutParsEdit,Games);
 
    /***** Check if visibility of session results can be changed *****/
    switch (Mch_CheckIfICanChangeVisibilityOfResults (Match))

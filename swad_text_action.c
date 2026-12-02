@@ -12783,94 +12783,94 @@ const char *Txt_Actions[ActLst_NUM_ACTIONS] =
 	,
 	[ActReqLckAllPrj] =
 #if   L==1	// ca
-	"Request locking of all projects"		// Necessita traducció
+	"Sol·licitar el bloqueig dels projectes seleccionats"
 #elif L==2	// de
-	"Request locking of all projects"		// Need Übersetzung
+	"Sperrung der ausgew&auml;hlten Projekte beantragen"
 #elif L==3	// en
-	"Request locking of all projects"
+	"Request to lock the selected projects"
 #elif L==4	// es
-	"Solicitar el bloqueo de todos los proyectos"
+	"Solicitar el bloqueo de los proyectos seleccionados"
 #elif L==5	// fr
-	"Request locking of all projects"		// Besoin de traduction
+	"Demander le verrouillage des projets s&eacute;lectionn&eacute;s"
 #elif L==6	// gn
-	"Solicitar el bloqueo de todos los proyectos"	// Okoteve traducción
+	"Ojerure ojejoko hagu&atilde; umi proyecto ojeporav&oacute;va"
 #elif L==7	// it
-	"Request locking of all projects"		// Bisogno di traduzione
+	"Richiedi il blocco di progetti selezionati"
 #elif L==8	// pl
-	"Request locking of all projects"		// Potrzebujesz tlumaczenie
+	"Popro&sacute; o zablokowanie wybranych projekt&oacute;w"
 #elif L==9	// pt
-	"Request locking of all projects"		// Precisa de tradução
+	"Solicitar o bloqueio de projetos selecionados"
 #elif L==10	// tr
-	"Request locking of all projects"		// Çeviri lazim!
+	"Se&ccedil;ilen projelerin engellenmesini talep edin"
 #endif
 	,
 	[ActReqUnlAllPrj] =
 #if   L==1	// ca
-	"Request unlocking of all projects"			// Necessita traducció
+	"Sol·licitar el desbloqueig dels projectes seleccionats"
 #elif L==2	// de
-	"Request unlocking of all projects"			// Need Übersetzung
+	"Die Entsperrung der ausgewählten Projekte beantragen"
 #elif L==3	// en
-	"Request unlocking of all projects"
+	"Request the unlocking of the selected projects"
 #elif L==4	// es
-	"Solicitar el desbloqueo de todos los proyectos"
+	"Solicitar el desbloqueo de los proyectos seleccionados"
 #elif L==5	// fr
-	"Request unlocking of all projects"			// Besoin de traduction
+	"Demander le d&eacute;verrouillage des projets s&eacute;lectionn&eacute;s"
 #elif L==6	// gn
-	"Solicitar el desbloqueo de todos los proyectos"	// Okoteve traducción
+	"Ejerure ojedesblokea hag&uacute;a umi proyecto ojeporav&oacute;va"
 #elif L==7	// it
-	"Request unlocking of all projects"			// Bisogno di traduzione
+	"Richiedi lo sblocco di progetti selezionati"
 #elif L==8	// pl
-	"Request unlocking of all projects"			// Potrzebujesz tlumaczenie
+	"Popro&sacute; o odblokowanie wybranych projekt&oacute;w"
 #elif L==9	// pt
-	"Request unlocking of all projects"			// Precisa de tradução
+	"Solicitar o desbloqueio de projetos selecionados"
 #elif L==10	// tr
-	"Request unlocking of all projects"			// Çeviri lazim!
+	"Se&ccedil;ilen projelerin kilidinin a&ccedil;&inodot;lmas&inodot;n&inodot; talep edin"
 #endif
 	,
 	[ActLckAllPrj] =
 #if   L==1	// ca
-	"Lock all projects"		// Necessita traducció
+	"Bloquejar els projectes seleccionats"
 #elif L==2	// de
-	"Lock all projects"		// Need Übersetzung
+	"Ausgew&auml;hlte Projekte sperren"
 #elif L==3	// en
-	"Lock all projects"
+	"Lock the selected projects"
 #elif L==4	// es
-	"Bloquear todos los proyectos"
+	"Bloquear los proyectos seleccionados"
 #elif L==5	// fr
-	"Lock all projects"		// Besoin de traduction
+	"Verrouiller les projets s&eacute;lectionn&eacute;s"
 #elif L==6	// gn
-	"Bloquear todos los proyectos"	// Okoteve traducción
+	"Ojejoko umi proyecto ojeporav&oacute;va"
 #elif L==7	// it
-	"Lock all projects"		// Bisogno di traduzione
+	"Blocca i progetti selezionati"
 #elif L==8	// pl
-	"Lock all projects"		// Potrzebujesz tlumaczenie
+	"Zablokuj wybrane projekty"
 #elif L==9	// pt
-	"Lock all projects"		// Precisa de tradução
+	"Bloquear projetos selecionados"
 #elif L==10	// tr
-	"Lock all projects"		// Çeviri lazim!
+	"Se&ccedil;ilen projeleri engelle"
 #endif
 	,
 	[ActUnlAllPrj] =
 #if   L==1	// ca
-	"Unlock all projects"			// Necessita traducció
+	"Desbloquejar els projectes seleccionats"
 #elif L==2	// de
-	"Unlock all projects"			// Need Übersetzung
+	"Ausgew&auml;hlte Projekte entsperren"
 #elif L==3	// en
-	"Unlock all projects"
+	"Unlock the selected projects"
 #elif L==4	// es
-	"Desbloquear todos los proyectos"
+	"Desbloquear los proyectos seleccionados"
 #elif L==5	// fr
-	"Unlock all projects"			// Besoin de traduction
+	"D&eacute;verrouiller les projets s&eacute;lectionn&eacute;s"
 #elif L==6	// gn
-	"Desbloquear todos los proyectos"	// Okoteve traducción
+	"Emboguejy umi proyecto ojeporav&oacute;va"
 #elif L==7	// it
-	"Unlock all projects"			// Bisogno di traduzione
+	"Sblocca i progetti selezionati"
 #elif L==8	// pl
-	"Unlock all projects"			// Potrzebujesz tlumaczenie
+	"Odblokuj wybrane projekty"
 #elif L==9	// pt
-	"Unlock all projects"			// Precisa de tradução
+	"Desbloquear projetos selecionados"
 #elif L==10	// tr
-	"Unlock all projects"			// Çeviri lazim!
+	"Se&ccedil;ilen projelerin kilidini a&ccedil;&inodot;n"
 #endif
 	,
 	[ActFrmNewPrj] =

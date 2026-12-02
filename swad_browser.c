@@ -4880,7 +4880,6 @@ static void Brw_WriteFileName (struct Brw_FileBrowser *FileBrowser,
 			       Brw_BelongToClipboard_t RowBelongToClipboard,
 			       const char *TxtStyle,const char *InputStyle)
   {
-   extern const char *Txt_Public_open_educational_resource_OER_for_everyone;
    char FileNameToShow[NAME_MAX + 1];
    const struct Asg_Assignment *Asg;
 
@@ -4963,8 +4962,7 @@ static void Brw_WriteFileName (struct Brw_FileBrowser *FileBrowser,
 
 	    /* Put icon to indicate public file */
 	    if (File->Metadata.PrivateOrPublic == PriPub_PUBLIC)
-	       Ico_PutIconOff ("unlock.svg",Ico_GREEN,
-			       Txt_Public_open_educational_resource_OER_for_everyone);
+	       Ico_PutIconClosedOpenOff (CloOpe_OPEN);
 
 	 HTM_TD_End ();
 	 break;

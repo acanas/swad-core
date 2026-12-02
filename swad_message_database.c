@@ -1677,7 +1677,7 @@ unsigned Msg_DB_GetUsrsBannedBy (MYSQL_RES **mysql_res,long UsrCod)
 /**************** Chech if a user is banned by another user ******************/
 /*****************************************************************************/
 
-bool Msg_DB_CheckIfUsrIsBanned (long FromUsrCod,long ToUsrCod)
+CloOpe_ClosedOrOpen_t Msg_DB_CheckIfUsrIsBanned (long FromUsrCod,long ToUsrCod)
   {
    return
    DB_QueryEXISTS ("can not check if a user is banned",
@@ -1687,7 +1687,8 @@ bool Msg_DB_CheckIfUsrIsBanned (long FromUsrCod,long ToUsrCod)
 		    " WHERE FromUsrCod=%ld"
 		      " AND ToUsrCod=%ld)",
 		   FromUsrCod,
-		   ToUsrCod) == Exi_EXISTS;
+		   ToUsrCod) == Exi_EXISTS ? CloOpe_CLOSED :	// User is banned
+					     CloOpe_OPEN;	// User is unbanned
   }
 
 /*****************************************************************************/

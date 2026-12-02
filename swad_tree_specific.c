@@ -599,6 +599,7 @@ static void TreSpc_WriteRowNewItem (struct Tre_Node *Node,unsigned NumItems)
 static void TreSpc_PutFormsToEditItem (struct Tre_Node *Node,
 				       unsigned NumItem,unsigned NumItems)
   {
+   extern const char *Txt_Visible;
    static Act_Action_t ActionsReqRem[Inf_NUM_TYPES] =
      {
       [Inf_UNKNOWN_TYPE	] = ActUnk,
@@ -672,9 +673,6 @@ static void TreSpc_PutFormsToEditItem (struct Tre_Node *Node,
       [Inf_ASSESSMENT	][TreSpc_DOWN] = ActUnk,
      };
 
-   extern const char *Txt_Movement_not_allowed;
-   extern const char *Txt_Visible;
-
    switch (Gbl.Usrs.Me.Role.Logged)
      {
       case Rol_TCH:
@@ -695,7 +693,7 @@ static void TreSpc_PutFormsToEditItem (struct Tre_Node *Node,
 	 else
 	    Ico_PutIconOff ("eye.svg",Ico_GREEN,Txt_Visible);
 
-	 /***** Put icon to edit the question & answer *****/
+	 /***** Icon to edit the question & answer *****/
 	 if (NumItem < NumItems)
 	    Ico_PutContextualIconToEdit (ActionsFrmChg[Node->InfoType],
 					 TreSpc_LIST_ITEMS_SECTION_ID,
@@ -707,21 +705,21 @@ static void TreSpc_PutFormsToEditItem (struct Tre_Node *Node,
 
 	 /***** Icon to move up the question & answer *****/
 	 if (NumItem > 0 && NumItem < NumItems)
-	    Lay_PutContextualLinkOnlyIcon (ActionUpDown[Node->InfoType][TreSpc_UP],
-					   TreSpc_LIST_ITEMS_SECTION_ID,
-	                                   TreSpc_PutParItmCod,&Node->Item.Cod,
-	 			           "arrow-up.svg",Ico_BLACK);
+	    Ico_PutContextualIconToMove (ActionUpDown[Node->InfoType][TreSpc_UP],
+					 TreSpc_LIST_ITEMS_SECTION_ID,
+	                                 TreSpc_PutParItmCod,&Node->Item.Cod,
+	                                 Mov_UP);
 	 else
-	    Ico_PutIconOff ("arrow-up.svg",Ico_BLACK,Txt_Movement_not_allowed);
+	    Ico_PutIconMoveNotAllowed (Mov_UP);
 
-	 /***** Put icon to move down the question & answer *****/
+	 /***** Icon to move down the question & answer *****/
 	 if (NumItem < NumItems - 1)
-	    Lay_PutContextualLinkOnlyIcon (ActionUpDown[Node->InfoType][TreSpc_DOWN],
-					   TreSpc_LIST_ITEMS_SECTION_ID,
-	                                   TreSpc_PutParItmCod,&Node->Item.Cod,
-	                                   "arrow-down.svg",Ico_BLACK);
+	    Ico_PutContextualIconToMove (ActionUpDown[Node->InfoType][TreSpc_DOWN],
+					 TreSpc_LIST_ITEMS_SECTION_ID,
+	                                 TreSpc_PutParItmCod,&Node->Item.Cod,
+	                                 Mov_DOWN);
 	 else
-	    Ico_PutIconOff ("arrow-down.svg",Ico_BLACK,Txt_Movement_not_allowed);
+	    Ico_PutIconMoveNotAllowed (Mov_DOWN);
 	 break;
       case Rol_STD:
       case Rol_NET:

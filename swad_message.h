@@ -107,7 +107,8 @@ struct Msg_Messages
      } Rcv;
    bool OnlyOneRecipient;	// Shown only a selected recipient or also other potential recipients?
    unsigned ThisPage;
-   long MsgCod;	// Used as parameter with message to be removed
+   long MsgCod;			// Used as parameter with message to be removed
+   struct Usr_Data *UsrDat;	// Used as parameter to ban/unban user
   };
 
 struct Msg_Status

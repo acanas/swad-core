@@ -206,8 +206,6 @@ void Rub_ListAllRubrics (struct Rub_Rubrics *Rubrics)
                HTM_TH_Span (NULL	,HTM_HEAD_CENTER,1,1,"CONTEXT_COL");	// Column for contextual icons
 	       HTM_TH_Span (Txt_Rubric	,HTM_HEAD_LEFT	,1,2,NULL);
 
-	       // HTM_TH (Txt_Criteria,HTM_HEAD_RIGHT);
-
 	    HTM_TR_End ();
 
 	    /***** Write all rubrics *****/

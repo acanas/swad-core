@@ -178,14 +178,14 @@ void Prg_UnhideNode (void)
 void Prg_MoveUpNode (void)
   {
    Prg_BeforeTree (Tre_EDIT_NODES);
-      Tre_MoveUpDownNode (Inf_PROGRAM,Tre_MOVE_UP);
+      Tre_MoveUpDownNode (Inf_PROGRAM,Mov_UP);
    Prg_AfterTree ();
   }
 
 void Prg_MoveDownNode (void)
   {
    Prg_BeforeTree (Tre_EDIT_NODES);
-      Tre_MoveUpDownNode (Inf_PROGRAM,Tre_MOVE_DOWN);
+      Tre_MoveUpDownNode (Inf_PROGRAM,Mov_DOWN);
    Prg_AfterTree ();
   }
 
@@ -196,14 +196,14 @@ void Prg_MoveDownNode (void)
 void Prg_MoveLeftNode (void)
   {
    Prg_BeforeTree (Tre_EDIT_NODES);
-      Tre_MoveLeftRightNode (Inf_PROGRAM,Tre_MOVE_LEFT);
+      Tre_MoveLeftRightNode (Inf_PROGRAM,Mov_LEFT);
    Prg_AfterTree ();
   }
 
 void Prg_MoveRightNode (void)
   {
    Prg_BeforeTree (Tre_EDIT_NODES);
-      Tre_MoveLeftRightNode (Inf_PROGRAM,Tre_MOVE_RIGHT);
+      Tre_MoveLeftRightNode (Inf_PROGRAM,Mov_RIGHT);
    Prg_AfterTree ();
   }
 

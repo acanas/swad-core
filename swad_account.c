@@ -621,9 +621,8 @@ void Acc_ShowFormsChgOthAccount (void)
 void Acc_PutLinkToRemoveMyAccount (__attribute__((unused)) const void *Args)
   {
    if (Acc_CheckIfICanEliminateAccount (Gbl.Usrs.Me.UsrDat.UsrCod) == Usr_CAN)
-      Lay_PutContextualLinkOnlyIcon (ActReqRemMyAcc,NULL,
-				     Acc_PutParsToRemoveMyAccount,Gbl.Usrs.Me.UsrDat.EnUsrCod,
-				     "trash.svg",Ico_RED);
+      Ico_PutContextualIconToRemove (ActReqRemMyAcc,NULL,
+				     Acc_PutParsToRemoveMyAccount,Gbl.Usrs.Me.UsrDat.EnUsrCod);
   }
 
 static void Acc_PutParsToRemoveMyAccount (const void *EncryptedUsrCod)
@@ -1180,15 +1179,13 @@ void Acc_PutIconToChangeUsrAccount (struct Usr_Data *UsrDat)
    switch (Usr_ItsMe (UsrDat->UsrCod))
      {
       case Usr_ME:
-	 Lay_PutContextualLinkOnlyIcon (ActFrmMyAcc,NULL,NULL,NULL,
-					"pen.svg",Ico_BLACK);
+	 Ico_PutContextualIconToEdit (ActFrmMyAcc,NULL,NULL,NULL);
          break;
       case Usr_OTHER:
       default:
 	 if (Usr_CheckIfICanEditOtherUsr (UsrDat) == Usr_CAN)
-	    Lay_PutContextualLinkOnlyIcon (ActFrmAccOth,NULL,
-					   Rec_PutParUsrCodEncrypted,NULL,
-					   "pen.svg",Ico_BLACK);
+	    Ico_PutContextualIconToEdit (ActFrmAccOth,NULL,
+					 Rec_PutParUsrCodEncrypted,NULL);
 	 break;
      }
   }

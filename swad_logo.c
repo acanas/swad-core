@@ -289,9 +289,7 @@ static void Lgo_PutIconToRemoveLogoDeg (__attribute__((unused)) const void *Args
 
 static void Lgo_PutIconToRemoveLogo (Act_Action_t ActionRem)
   {
-   Lay_PutContextualLinkOnlyIcon (ActionRem,NULL,
-                                  NULL,NULL,
-				  "trash.svg",Ico_RED);
+   Ico_PutContextualIconToRemove (ActionRem,NULL,NULL,NULL);
   }
 
 /*****************************************************************************/

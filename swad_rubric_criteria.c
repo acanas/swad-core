@@ -710,20 +710,20 @@ static void RubCri_ListOneOrMoreCriteriaForEdition (struct Rub_Rubrics *Rubrics,
 	       Ico_PutContextualIconToRemove (ActReqRemRubCri,NULL,
 					      RubCri_PutParsOneCriterion,Rubrics);
 
-	       /* Put icon to move up the question */
+	       /* Put icon to move up the criterion */
 	       if (Rubrics->Criterion.CriInd > 1)
-		  Lay_PutContextualLinkOnlyIcon (ActUp_RubCri,Anchor,
-						 RubCri_PutParsOneCriterion,Rubrics,
-						 "arrow-up.svg",Ico_BLACK);
+	          Ico_PutContextualIconToMove (ActUp_RubCri,Anchor,
+					       RubCri_PutParsOneCriterion,Rubrics,
+					       Mov_UP);
 	       else
 		  Ico_PutIconOff ("arrow-up.svg",Ico_BLACK,
 		                  Txt_Movement_not_allowed);
 
 	       /* Put icon to move down the criterion */
 	       if (Rubrics->Criterion.CriInd < MaxCriInd)
-		  Lay_PutContextualLinkOnlyIcon (ActDwnRubCri,Anchor,
-						 RubCri_PutParsOneCriterion,Rubrics,
-						 "arrow-down.svg",Ico_BLACK);
+		  Ico_PutContextualIconToMove (ActDwnRubCri,Anchor,
+					       RubCri_PutParsOneCriterion,Rubrics,
+					       Mov_DOWN);
 	       else
 		  Ico_PutIconOff ("arrow-down.svg",Ico_BLACK,
 		                  Txt_Movement_not_allowed);

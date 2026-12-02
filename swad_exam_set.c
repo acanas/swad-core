@@ -539,7 +539,6 @@ static void ExaSet_ListOneOrMoreSetsForEdition (struct Exa_Exams *Exams,
                                                 MYSQL_RES *mysql_res,
                                                 Usr_Can_t ICanEditSets)
   {
-   extern const char *Txt_Movement_not_allowed;
    unsigned NumSet;
    struct ExaSet_Set Set;
    Lay_Highlight_t HighlightRow;
@@ -593,21 +592,19 @@ static void ExaSet_ListOneOrMoreSetsForEdition (struct Exa_Exams *Exams,
 
 	       /* Put icon to move up the question */
 	       if (ICanEditSets == Usr_CAN && Set.SetInd > 1)
-		  Lay_PutContextualLinkOnlyIcon (ActUp_ExaSet,Anchor,
-						 ExaSet_PutParsOneSet,Exams,
-						 "arrow-up.svg",Ico_BLACK);
+		  Ico_PutContextualIconToMove (ActUp_ExaSet,Anchor,
+					       ExaSet_PutParsOneSet,Exams,
+					       Mov_UP);
 	       else
-		  Ico_PutIconOff ("arrow-up.svg",Ico_BLACK,
-		                  Txt_Movement_not_allowed);
+		  Ico_PutIconMoveNotAllowed (Mov_UP);
 
 	       /* Put icon to move down the set */
 	       if (ICanEditSets && Set.SetInd < MaxSetInd)
-		  Lay_PutContextualLinkOnlyIcon (ActDwnExaSet,Anchor,
-						 ExaSet_PutParsOneSet,Exams,
-						 "arrow-down.svg",Ico_BLACK);
+		  Ico_PutContextualIconToMove (ActDwnExaSet,Anchor,
+					       ExaSet_PutParsOneSet,Exams,
+					       Mov_DOWN);
 	       else
-		  Ico_PutIconOff ("arrow-down.svg",Ico_BLACK,
-		                  Txt_Movement_not_allowed);
+		  Ico_PutIconMoveNotAllowed (Mov_DOWN);
 
 	    HTM_TD_End ();
 

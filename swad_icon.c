@@ -86,14 +86,14 @@ struct Ico_IconColor Ico_HiddenVisible[HidVis_NUM_HIDDEN_VISIBLE] =
      }
   };
 
-struct Ico_IconColor Ico_PrivatePublic[PriPub_NUM_PRIVATE_PUBLIC] =
+struct Ico_IconColor Ico_ClosedOpen[CloOpe_NUM_CLOSED_OPEN] =
   {
-   [PriPub_PRIVAT] =
+   [CloOpe_CLOSED] =
      {
       .Icon  = "lock.svg",
       .Color = Ico_RED
      },
-   [PriPub_PUBLIC] =
+   [CloOpe_OPEN] =
      {
       .Icon = "unlock.svg",
       .Color = Ico_GREEN
@@ -334,17 +334,6 @@ void Ico_PutContextualIconToHideUnhide (Act_Action_t NextAction[HidVis_NUM_HIDDE
 				  Ico_HiddenVisible[HiddenOrVisible].Color);
   }
 
-void Ico_PutContextualIconToPrivatePublic (Act_Action_t NextAction[PriPub_NUM_PRIVATE_PUBLIC],
-                                           const char *Anchor,
-                                           void (*FuncPars) (const void *Args),const void *Args,
-                                           PriPub_PrivateOrPublic_t PrivateOrPublic)
-  {
-   Lay_PutContextualLinkOnlyIcon (NextAction[PrivateOrPublic],Anchor,
-                                  FuncPars,Args,
-				  Ico_PrivatePublic[PrivateOrPublic].Icon,
-				  Ico_PrivatePublic[PrivateOrPublic].Color);
-  }
-
 void Ico_PutContextualIconToExpand (Act_Action_t NextAction,const char *Anchor,
                                     void (*FuncPars) (const void *Args),const void *Args)
   {
@@ -442,6 +431,57 @@ void Ico_PutContextualIconToZIP (Act_Action_t NextAction,const char *Anchor,
   {
    Lay_PutContextualLinkOnlyIcon (NextAction,Anchor,FuncPars,Args,
 				  "download.svg",Ico_BLACK);
+  }
+
+/*****************************************************************************/
+/******************** Show contextual icons to open/close ********************/
+/*****************************************************************************/
+
+void Ico_PutContextualIconClosedOpen (Act_Action_t NextAction,
+                                      const char *Anchor,
+                                      void (*FuncPars) (const void *Args),const void *Args,
+                                      CloOpe_ClosedOrOpen_t ClosedOrOpen)
+  {
+   Lay_PutContextualLinkOnlyIcon (NextAction,Anchor,
+                                  FuncPars,Args,
+				  Ico_ClosedOpen[ClosedOrOpen].Icon,
+				  Ico_ClosedOpen[ClosedOrOpen].Color);
+  }
+
+void Ico_PutIconClosedOpenOff (CloOpe_ClosedOrOpen_t ClosedOrOpen)
+  {
+   extern const char *Txt_ClosedOpen[CloOpe_NUM_CLOSED_OPEN];
+
+   Ico_PutIconOff (Ico_ClosedOpen[ClosedOrOpen].Icon,
+		   Ico_ClosedOpen[ClosedOrOpen].Color,
+		   Txt_ClosedOpen[ClosedOrOpen]);
+  }
+
+/*****************************************************************************/
+/*********************** Show contextual icons to move ***********************/
+/*****************************************************************************/
+
+static const char *Ico_IconsMove[Mov_NUM_MOVEMENTS] =
+  {
+   [Mov_UP   ] = "arrow-up.svg",
+   [Mov_DOWN ] = "arrow-down.svg",
+   [Mov_LEFT ] = "arrow-left.svg",
+   [Mov_RIGHT] = "arrow-right.svg",
+  };
+
+void Ico_PutContextualIconToMove (Act_Action_t NextAction,const char *Anchor,
+				  void (*FuncPars) (const void *Args),const void *Args,
+				  Mov_Movement_t Movement)
+  {
+   Lay_PutContextualLinkOnlyIcon (NextAction,Anchor,FuncPars,Args,
+				  Ico_IconsMove[Movement],Ico_BLACK);
+  }
+
+void Ico_PutIconMoveNotAllowed (Mov_Movement_t Movement)
+  {
+   extern const char *Txt_Movement_not_allowed;
+
+   Ico_PutIconOff (Ico_IconsMove[Movement],Ico_BLACK,Txt_Movement_not_allowed);
   }
 
 /*****************************************************************************/

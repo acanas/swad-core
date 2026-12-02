@@ -1674,7 +1674,6 @@ static void Gam_ListOneOrMoreQuestionsForEdition (struct Gam_Games *Games,
    extern const char *Txt_Code;
    extern const char *Txt_Tags;
    extern const char *Txt_Question;
-   extern const char *Txt_Movement_not_allowed;
    unsigned NumQst;
    MYSQL_ROW row;
    struct Qst_Question Qst;
@@ -1752,21 +1751,19 @@ static void Gam_ListOneOrMoreQuestionsForEdition (struct Gam_Games *Games,
 
 		  /* Put icon to move up the question */
 		  if (ICanEditQuestions == Usr_CAN && Games->QstInd > 1)
-		     Lay_PutContextualLinkOnlyIcon (ActUp_GamQst,Anchor,
-						    Gam_PutParsOneQst,Games,
-						    "arrow-up.svg",Ico_BLACK);
+		     Ico_PutContextualIconToMove (ActUp_GamQst,Anchor,
+						  Gam_PutParsOneQst,Games,
+						  Mov_UP);
 		  else
-		     Ico_PutIconOff ("arrow-up.svg",Ico_BLACK,
-				     Txt_Movement_not_allowed);
+		     Ico_PutIconMoveNotAllowed (Mov_UP);
 
 		  /* Put icon to move down the question */
 		  if (ICanEditQuestions == Usr_CAN && Games->QstInd < MaxQstInd)
-		     Lay_PutContextualLinkOnlyIcon (ActDwnGamQst,Anchor,
-						    Gam_PutParsOneQst,Games,
-						    "arrow-down.svg",Ico_BLACK);
+		     Ico_PutContextualIconToMove (ActDwnGamQst,Anchor,
+						  Gam_PutParsOneQst,Games,
+						  Mov_DOWN);
 		  else
-		     Ico_PutIconOff ("arrow-down.svg",Ico_BLACK,
-				     Txt_Movement_not_allowed);
+		     Ico_PutIconMoveNotAllowed (Mov_DOWN);
 
 		  /* Put icon to edit the question */
 		  if (ICanEditQuestions == Usr_CAN)
