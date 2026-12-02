@@ -42,12 +42,14 @@
 #define RubCri_MAX_CHARS_TITLE	(256 - 1)	// 255
 #define RubCri_MAX_BYTES_TITLE	((RubCri_MAX_CHARS_TITLE + 1) * Cns_MAX_BYTES_PER_CHAR - 1)	// 4095
 
-#define RubCri_NUM_VALUES 2
+#define Rub_SCORE_STEP	 0.01
+
+#define Rub_NUM_VALUES 2
 typedef enum
   {
-   RubCri_MIN = 0,
-   RubCri_MAX = 1,
-  } RubCri_ValueRange_t;
+   Rub_MIN = 0,
+   Rub_MAX = 1,
+  } Rub_ValueRange_t;
 
 struct Rub_Rubric
   {
@@ -55,6 +57,7 @@ struct Rub_Rubric
    long HieCod;				// Course code
    long UsrCod;				// Author code
    unsigned RubInd;			// Rubric index (position)
+   double Values[Rub_NUM_VALUES];	// Minimum and maximum
    char Title[Rub_MAX_BYTES_TITLE + 1];	// Title
    char *Txt;				// Text (dynamically allocated)
   };
@@ -65,7 +68,7 @@ struct RubCri_Criterion
    long CriCod;				// Criterion code
    unsigned CriInd;			// Criterion index (position in the rubric)
    struct Rsc_Link Link;
-   double Values[RubCri_NUM_VALUES];
+   double Values[Rub_NUM_VALUES];	// Minimum and maximum
    double Weight;			// Relative weight (from 0.0 to 1.0)
    char Title[RubCri_MAX_BYTES_TITLE + 1];	// Title of the criterion
   };

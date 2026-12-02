@@ -646,6 +646,11 @@ TODO: Cuando se elimina una asignatura, ¡no mostrar mensaje para ir a esa asigna
 #define Chl_CSS_FILE		"swad26.51.3.css"
 #define Chl_JS_FILE		"swad24.75.js"
 /*
+	Version 26.53.1:  Dec 02, 2026	Minimum and maximum values in a rubric. Not finished. (349849 lines)
+					2 changes necessary in database:
+ALTER TABLE rub_rubrics ADD COLUMN MinVal DOUBLE PRECISION NOT NULL DEFAULT 0 AFTER RubInd;
+ALTER TABLE rub_rubrics ADD COLUMN MaxVal DOUBLE PRECISION NOT NULL DEFAULT 1 AFTER MinVal;
+
 	Version 26.53:    Dec 02, 2026	Rubrics can be moved up and down. (349776 lines)
 					4 changes necessary in database:
 ALTER TABLE rub_rubrics ADD COLUMN RubInd INT NOT NULL AFTER UsrCod;

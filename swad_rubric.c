@@ -25,6 +25,7 @@
 /********************************* Headers ***********************************/
 /*****************************************************************************/
 
+#include <float.h>		// For DBL_MAX
 #include <stddef.h>		// For NULL
 #include <stdlib.h>		// For free, malloc
 
@@ -52,6 +53,32 @@
 /*****************************************************************************/
 
 extern struct Globals Gbl;
+
+/*****************************************************************************/
+/******************************* Public constants ****************************/
+/*****************************************************************************/
+
+// Default values minimum/maximum values
+double Rub_DefaultValues[Rub_NUM_VALUES] =
+  {
+   [Rub_MIN] =  0.0,
+   [Rub_MAX] = 10.0,
+  };
+
+extern const char *Txt_Minimum;
+extern const char *Txt_Maximum;
+const char **Rub_LabelValues[Rub_NUM_VALUES] =
+  {
+   [Rub_MIN] = &Txt_Minimum,
+   [Rub_MAX] = &Txt_Maximum,
+  };
+
+// Form parameters for minimum/maximum criterion values
+const char *Rub_ParValues[Rub_NUM_VALUES] =
+  {
+   [Rub_MIN] = "MinVal",
+   [Rub_MAX] = "MaxVal",
+  };
 
 /*****************************************************************************/
 /****************************** Private constants ****************************/
@@ -127,11 +154,17 @@ void Rub_ResetRubrics (struct Rub_Rubrics *Rubrics)
 
 void Rub_RubricConstructor (struct Rub_Rubric *Rubric)
   {
+   Rub_ValueRange_t ValueRange;
+
    /***** Initialize to empty rubric *****/
-   Rubric->RubCod   = -1L;
-   Rubric->HieCod   = -1L;	// Course code
-   Rubric->UsrCod   = -1L;
-   Rubric->RubInd   =  0;
+   Rubric->RubCod = -1L;
+   Rubric->HieCod = -1L;	// Course code
+   Rubric->UsrCod = -1L;
+   Rubric->RubInd =  0;
+   for (ValueRange  = (Rub_ValueRange_t) 0;
+	ValueRange <= (Rub_ValueRange_t) (Rub_NUM_VALUES - 1);
+	ValueRange++)
+      Rubric->Values[ValueRange] = Rub_DefaultValues[ValueRange];
    Rubric->Title[0] = '\0';
 
    /***** Allocate memory for rubric text *****/
@@ -689,6 +722,7 @@ void Rub_GetRubricDataByCod (struct Rub_Rubric *Rubric)
   {
    MYSQL_RES *mysql_res;
    MYSQL_ROW row;
+   Rub_ValueRange_t ValueRange;
 
    /***** Get data of rubric from database *****/
    switch (Rub_DB_GetRubricDataByCod (&mysql_res,Rubric->RubCod))
@@ -701,7 +735,9 @@ void Rub_GetRubricDataByCod (struct Rub_Rubric *Rubric)
 	 row[1]: CrsCod
 	 row[2]: UsrCod
 	 row[3]: RubInd
-	 row[4]: Title
+	 row[4]: MinVal
+	 row[5]: MaxVal
+	 row[6]: Title
 	 */
 	 /* Get code of the rubric (row[0]), course (row[1] and author (row[2]) */
 	 Rubric->RubCod = Str_ConvertStrCodToLongCod (row[0]);
@@ -711,8 +747,16 @@ void Rub_GetRubricDataByCod (struct Rub_Rubric *Rubric)
 	 /* Get rubric index (row[3]) */
 	 Rubric->RubInd = Str_ConvertStrToUnsigned (row[3]);
 
-	 /* Get the title of the rubric (row[4]) */
-	 Str_Copy (Rubric->Title,row[4],sizeof (Rubric->Title) - 1);
+	 /* Get rubric minimum and maximum values (row[4], row[5]) *****/
+	 for (ValueRange  = (Rub_ValueRange_t) 0;
+	      ValueRange <= (Rub_ValueRange_t) (Rub_NUM_VALUES - 1);
+	      ValueRange++)
+	     if (Str_GetDoubleFromStr (row[4 + ValueRange],
+				       &Rubric->Values[ValueRange]) == Err_ERROR)
+		Rubric->Values[ValueRange] = 0.0;
+
+	 /* Get the title of the rubric (row[6]) */
+	 Str_Copy (Rubric->Title,row[6],sizeof (Rubric->Title) - 1);
 
 	 /* Get rubric text */
 	 Rub_DB_GetRubricTxt (Rubric);
@@ -724,6 +768,10 @@ void Rub_GetRubricDataByCod (struct Rub_Rubric *Rubric)
 	 Rubric->HieCod   = -1L;
 	 Rubric->UsrCod   = -1L;
 	 Rubric->RubInd   =  0;
+	 for (ValueRange  = (Rub_ValueRange_t) 0;
+	      ValueRange <= (Rub_ValueRange_t) (Rub_NUM_VALUES - 1);
+	      ValueRange++)
+	    Rubric->Values[ValueRange] = Rub_DefaultValues[ValueRange];
 	 Rubric->Title[0] = '\0';
 	 Rubric->Txt[0]   = '\0';
 	 break;
@@ -1092,6 +1140,7 @@ static void Rub_PutFormEditionRubric (struct Rub_Rubrics *Rubrics,
       [OldNew_OLD] = {ActChgRub,Btn_SAVE_CHANGES},
       [OldNew_NEW] = {ActNewRub,Btn_CREATE      }
      };
+   Rub_ValueRange_t ValueRange;
 
    /***** Begin form *****/
    Frm_BeginForm (Forms[OldNewRubric].Action);
@@ -1115,6 +1164,29 @@ static void Rub_PutFormEditionRubric (struct Rub_Rubrics *Rubrics,
 	    HTM_TD_End ();
 
 	 HTM_TR_End ();
+
+	 /***** Minimum and maximum values of criterion *****/
+	 for (ValueRange  = (Rub_ValueRange_t) 0;
+	      ValueRange <= (Rub_ValueRange_t) (Rub_NUM_VALUES - 1);
+	      ValueRange++)
+	   {
+	    HTM_TR_Begin (NULL);
+
+	       /* Label */
+	       Frm_LabelColumn ("Frm_C1 RT","Title",*Rub_LabelValues[ValueRange]);
+
+	       /* Data */
+	       HTM_TD_Begin ("class=\"Frm_C2 LT\"");
+		  HTM_INPUT_FLOAT (Rub_ParValues[ValueRange],
+				   -DBL_MAX,DBL_MAX,Rub_SCORE_STEP,
+				   Rubrics->Rubric.Values[ValueRange],
+				   HTM_REQUIRED,
+				   " class=\"INPUT_FLOAT INPUT_%s\"",
+				   The_GetSuffix ());
+	       HTM_TD_End ();
+
+	    HTM_TR_End ();
+	   }
 
 	 /***** Rubric text *****/
 	 HTM_TR_Begin (NULL);

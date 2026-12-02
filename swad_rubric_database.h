@@ -64,7 +64,7 @@ long Rub_DB_CreateCriterion (const struct RubCri_Criterion *Criterion);
 void Rub_DB_UpdateCriterionTitle (const struct RubCri_Criterion *Criterion);
 void Rub_DB_UpdateCriterionLink (const struct RubCri_Criterion *Criterion);
 void Rub_DB_UpdateCriterionValue (const struct RubCri_Criterion *Criterion,
-                                  RubCri_ValueRange_t ValueRange);
+                                  Rub_ValueRange_t ValueRange);
 void Rub_DB_UpdateCriterionWeight (const struct RubCri_Criterion *Criterion);
 void Rub_DB_UpdateCriteriaIndexesInRubricGreaterThan (const struct RubCri_Criterion *Criterion);
 void Rub_DB_UpdateCriterionIndex (long CriInd,long CriCod,long RubCod);

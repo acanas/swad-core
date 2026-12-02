@@ -39,11 +39,11 @@
 
 #define RubCri_AFTER_LAST_CRITERION	((unsigned)((1UL << 31) - 1))	// 2^31 - 1, don't change this number because it is used in database
 
-// Fields in database for minimum/maximum criterion values
-static const char *RubCri_ValuesFields[RubCri_NUM_VALUES] =
+// Fields in database for minimum/maximum values
+const char *Rub_DB_ValuesFields[Rub_NUM_VALUES] =
   {
-   [RubCri_MIN] = "MinVal",
-   [RubCri_MAX] = "MaxVal",
+   [Rub_MIN] = "MinVal",
+   [Rub_MAX] = "MaxVal",
   };
 
 /*****************************************************************************/
@@ -61,11 +61,15 @@ long Rub_DB_CreateRubric (const struct Rub_Rubric *Rubric)
    return
    DB_QueryINSERTandReturnCode ("can not create new rubric",
 				"INSERT INTO rub_rubrics"
-				" (CrsCod,UsrCod,Title,Txt)"
+				" (CrsCod,UsrCod,%s,%s,Title,Txt)"
 				" VALUES"
-				" (%ld,%ld,'%s','%s')",
+				" (%ld,%ld,%.15lg,%.15lg,'%s','%s')",
+				Rub_DB_ValuesFields[Rub_MIN],
+				Rub_DB_ValuesFields[Rub_MAX],
 				Gbl.Hie.Node[Hie_CRS].HieCod,
 				Gbl.Usrs.Me.UsrDat.UsrCod,
+				Rubric->Values[Rub_MIN],
+				Rubric->Values[Rub_MAX],
 				Rubric->Title,
 				Rubric->Txt);
   }
@@ -142,10 +146,14 @@ Exi_Exist_t Rub_DB_GetRubricDataByCod (MYSQL_RES **mysql_res,long RubCod)
 				"CrsCod,"	// row[1]
 				"UsrCod,"	// row[2]
 				"RubInd,"	// row[3]
-				"Title"		// row[4]
+				"%s,"		// row[4]
+				"%s,"		// row[5]
+				"Title"		// row[6]
 			  " FROM rub_rubrics"
 			 " WHERE RubCod=%ld"
 			   " AND CrsCod=%ld",	// Extra check
+			 Rub_DB_ValuesFields[Rub_MIN],
+			 Rub_DB_ValuesFields[Rub_MAX],
 			 RubCod,
 			 Gbl.Hie.Node[Hie_CRS].HieCod);
   }
@@ -481,14 +489,14 @@ long Rub_DB_CreateCriterion (const struct RubCri_Criterion *Criterion)
 				" (RubCod,CriInd,Type,Cod,%s,%s,Weight,Title)"
 				" VALUES"
 				" (%ld,%u,'%s',%ld,%.15lg,%.15lg,%.15lg,'%s')",
-				RubCri_ValuesFields[RubCri_MIN],
-				RubCri_ValuesFields[RubCri_MAX],
+				Rub_DB_ValuesFields[Rub_MIN],
+				Rub_DB_ValuesFields[Rub_MAX],
 				Criterion->RubCod,
 				Criterion->CriInd,
 				Rsc_DB_Types[Criterion->Link.Type],
 				Criterion->Link.Cod,
-				Criterion->Values[RubCri_MIN],
-				Criterion->Values[RubCri_MAX],
+				Criterion->Values[Rub_MIN],
+				Criterion->Values[Rub_MAX],
 				Criterion->Weight,
 				Criterion->Title);
    Str_SetDecimalPointToLocal ();	// Return to local system
@@ -535,7 +543,7 @@ void Rub_DB_UpdateCriterionLink (const struct RubCri_Criterion *Criterion)
 /*****************************************************************************/
 
 void Rub_DB_UpdateCriterionValue (const struct RubCri_Criterion *Criterion,
-                                  RubCri_ValueRange_t ValueRange)
+                                  Rub_ValueRange_t ValueRange)
   {
    Str_SetDecimalPointToUS ();		// To write the decimal point as a dot
    DB_QueryUPDATE ("can not update the value of a criterion",
@@ -543,7 +551,7 @@ void Rub_DB_UpdateCriterionValue (const struct RubCri_Criterion *Criterion,
 		     " SET %s=%.15lg"
 		   " WHERE CriCod=%ld"
 		     " AND RubCod=%ld",	// Extra check
-	           RubCri_ValuesFields[ValueRange],Criterion->Values[ValueRange],
+	           Rub_DB_ValuesFields[ValueRange],Criterion->Values[ValueRange],
 	           Criterion->CriCod,
 	           Criterion->RubCod);
    Str_SetDecimalPointToLocal ();	// Return to local system
@@ -765,8 +773,8 @@ unsigned Rub_DB_GetCriteria (MYSQL_RES **mysql_res,long RubCod)
 		    " FROM rub_criteria"
 		   " WHERE RubCod=%ld"
 		" ORDER BY CriInd",
-		   RubCri_ValuesFields[RubCri_MIN],
-		   RubCri_ValuesFields[RubCri_MAX],
+		   Rub_DB_ValuesFields[Rub_MIN],
+		   Rub_DB_ValuesFields[Rub_MAX],
 		   RubCod);
   }
 
@@ -789,8 +797,8 @@ Exi_Exist_t Rub_DB_GetCriterionDataByCod (MYSQL_RES **mysql_res,long CriCod)
 				"Title"		// row[8]
 			  " FROM rub_criteria"
 			 " WHERE CriCod=%ld",
-			 RubCri_ValuesFields[RubCri_MIN],
-			 RubCri_ValuesFields[RubCri_MAX],
+			 Rub_DB_ValuesFields[Rub_MIN],
+			 Rub_DB_ValuesFields[Rub_MAX],
 			 CriCod);
   }
 

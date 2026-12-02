@@ -60,14 +60,6 @@ extern struct Globals Gbl;
 /***************************** Private constants *****************************/
 /*****************************************************************************/
 
-// Form parameters for minimum/maximum criterion values
-static const char *RubCri_ParValues[RubCri_NUM_VALUES] =
-  {
-   [RubCri_MIN] = "MinVal",
-   [RubCri_MAX] = "MaxVal",
-  };
-#define RubCri_SCORE_STEP	 0.01
-
 #define RubCri_WEIGHT_MIN	-1.0
 #define RubCri_WEIGHT_MAX	 1.0
 #define RubCri_WEIGHT_STEP	 0.000001
@@ -84,7 +76,7 @@ static void RubCri_ReceiveCriterionFieldsFromForm (struct RubCri_Criterion *Crit
 static Err_SuccessOrError_t RubCri_CheckCriterionTitleReceivedFromForm (const struct RubCri_Criterion *Criterion,
                                      					const char NewTitle[RubCri_MAX_BYTES_TITLE + 1]);
 
-static void RubCri_ChangeValueCriterion (RubCri_ValueRange_t ValueRange);
+static void RubCri_ChangeValueCriterion (Rub_ValueRange_t ValueRange);
 
 static void RubCri_CreateCriterion (struct RubCri_Criterion *Criterion);
 
@@ -176,7 +168,8 @@ void RubCri_GetCriterionDataByCod (struct RubCri_Criterion *Criterion)
 static void RubCri_PutFormNewCriterion (struct Rub_Rubrics *Rubrics,
 				        unsigned MaxCriInd)
   {
-   RubCri_ValueRange_t ValueRange;
+   extern const char *Rub_ParValues[Rub_NUM_VALUES];
+   Rub_ValueRange_t ValueRange;
 
    /***** Begin form to create *****/
    Frm_BeginFormTable (ActNewRubCri,NULL,Rub_PutPars,Rubrics,"TBL_SCROLL");
@@ -210,13 +203,13 @@ static void RubCri_PutFormNewCriterion (struct Rub_Rubrics *Rubrics,
 	 HTM_TD_End ();
 
 	 /***** Minimum and maximum values of the criterion *****/
-	 for (ValueRange  = (RubCri_ValueRange_t) 0;
-	      ValueRange <= (RubCri_ValueRange_t) (RubCri_NUM_VALUES - 1);
+	 for (ValueRange  = (Rub_ValueRange_t) 0;
+	      ValueRange <= (Rub_ValueRange_t) (Rub_NUM_VALUES - 1);
 	      ValueRange++)
 	   {
 	    HTM_TD_Begin ("class=\"RT\"");
-	       HTM_INPUT_FLOAT (RubCri_ParValues[ValueRange],
-				-DBL_MAX,DBL_MAX,RubCri_SCORE_STEP,
+	       HTM_INPUT_FLOAT (Rub_ParValues[ValueRange],
+				-DBL_MAX,DBL_MAX,Rub_SCORE_STEP,
 				Rubrics->Criterion.Values[ValueRange],
 				HTM_REQUIRED,
 				" class=\"INPUT_FLOAT INPUT_%s\"",The_GetSuffix ());
@@ -283,7 +276,8 @@ void RubCri_ReceiveCriterion (void)
 
 static void RubCri_ReceiveCriterionFieldsFromForm (struct RubCri_Criterion *Criterion)
   {
-   RubCri_ValueRange_t ValueRange;
+   extern const char *Rub_ParValues[Rub_NUM_VALUES];
+   Rub_ValueRange_t ValueRange;
    char ValueStr[64];
    char WeightStr[64];
 
@@ -296,11 +290,11 @@ static void RubCri_ReceiveCriterionFieldsFromForm (struct RubCri_Criterion *Crit
       Rsc_DB_RemoveLinkFromClipboard (&Criterion->Link);
 
    /***** Get minimum and maximum values of criterion *****/
-   for (ValueRange  = (RubCri_ValueRange_t) 0;
-	ValueRange <= (RubCri_ValueRange_t) (RubCri_NUM_VALUES - 1);
+   for (ValueRange  = (Rub_ValueRange_t) 0;
+	ValueRange <= (Rub_ValueRange_t) (Rub_NUM_VALUES - 1);
 	ValueRange++)
      {
-      Par_GetParText (RubCri_ParValues[ValueRange],ValueStr,sizeof (ValueStr) - 1);
+      Par_GetParText (Rub_ParValues[ValueRange],ValueStr,sizeof (ValueStr) - 1);
       if (Str_GetDoubleFromStr (ValueStr,
 				&Criterion->Values[ValueRange]) == Err_ERROR)
 	 Criterion->Values[ValueRange] = 0.0;
@@ -391,16 +385,17 @@ void RubCri_ChangeTitle (void)
 
 void RubCri_ChangeMinValue (void)
   {
-   RubCri_ChangeValueCriterion (RubCri_MIN);
+   RubCri_ChangeValueCriterion (Rub_MIN);
   }
 
 void RubCri_ChangeMaxValue (void)
   {
-   RubCri_ChangeValueCriterion (RubCri_MAX);
+   RubCri_ChangeValueCriterion (Rub_MAX);
   }
 
-static void RubCri_ChangeValueCriterion (RubCri_ValueRange_t ValueRange)
+static void RubCri_ChangeValueCriterion (Rub_ValueRange_t ValueRange)
   {
+   extern const char *Rub_ParValues[Rub_NUM_VALUES];
    struct Rub_Rubrics Rubrics;
    char ValueStr[64];
 
@@ -424,7 +419,7 @@ static void RubCri_ChangeValueCriterion (RubCri_ValueRange_t ValueRange)
 	 Err_NoPermissionExit ();
 
       /***** Receive new value from form *****/
-      Par_GetParText (RubCri_ParValues[ValueRange],ValueStr,sizeof (ValueStr) - 1);
+      Par_GetParText (Rub_ParValues[ValueRange],ValueStr,sizeof (ValueStr) - 1);
       if (Str_GetDoubleFromStr (ValueStr,
 				&Rubrics.Criterion.Values[ValueRange]) == Err_ERROR)
 	 Rubrics.Criterion.Values[ValueRange] = 0.0;
@@ -669,16 +664,17 @@ static void RubCri_ListOneOrMoreCriteriaForEdition (struct Rub_Rubrics *Rubrics,
 					            unsigned NumCriteria,
                                                     MYSQL_RES *mysql_res)
   {
+   extern const char *Rub_ParValues[Rub_NUM_VALUES];
    extern const char *Txt_Criteria;
    // Actions to change minimum/maximum criterion values
-   static Act_Action_t RubCri_ActionsValues[RubCri_NUM_VALUES] =
+   static Act_Action_t RubCri_ActionsValues[Rub_NUM_VALUES] =
      {
-      [RubCri_MIN] = ActChgMinRubCri,
-      [RubCri_MAX] = ActChgMaxRubCri,
+      [Rub_MIN] = ActChgMinRubCri,
+      [Rub_MAX] = ActChgMaxRubCri,
      };
    unsigned NumCriterion;
    char *Anchor;
-   RubCri_ValueRange_t ValueRange;
+   Rub_ValueRange_t ValueRange;
    double SumOfWeights = 0.0;
 
    /***** Begin table *****/
@@ -752,15 +748,15 @@ static void RubCri_ListOneOrMoreCriteriaForEdition (struct Rub_Rubrics *Rubrics,
 	    HTM_TD_End ();
 
 	    /***** Minimum and maximum values of criterion *****/
-	    for (ValueRange  = (RubCri_ValueRange_t) 0;
-		 ValueRange <= (RubCri_ValueRange_t) (RubCri_NUM_VALUES - 1);
+	    for (ValueRange  = (Rub_ValueRange_t) 0;
+		 ValueRange <= (Rub_ValueRange_t) (Rub_NUM_VALUES - 1);
 		 ValueRange++)
 	      {
 	       HTM_TD_Begin ("class=\"RT\"");
 		  Frm_BeginFormAnchor (RubCri_ActionsValues[ValueRange],Anchor);
 		     RubCri_PutParsOneCriterion (Rubrics);
-		     HTM_INPUT_FLOAT (RubCri_ParValues[ValueRange],
-		                      -DBL_MAX,DBL_MAX,RubCri_SCORE_STEP,
+		     HTM_INPUT_FLOAT (Rub_ParValues[ValueRange],
+		                      -DBL_MAX,DBL_MAX,Rub_SCORE_STEP,
 				      Rubrics->Criterion.Values[ValueRange],
 				      HTM_REQUIRED | HTM_SUBMIT_ON_CHANGE,
 				      " class=\"INPUT_FLOAT INPUT_%s\"",
@@ -848,7 +844,7 @@ static void RubCri_ListOneOrMoreCriteriaToFill (Rsc_Type_t RscType,long RscCod,U
 
 	    /* Minimum value */
 	    HTM_SPAN_Begin ("class=\"DAT_LIGHT_%s\"",The_GetSuffix ());
-	       HTM_Double (Criterion.Values[RubCri_MIN]);
+	       HTM_Double (Criterion.Values[Rub_MIN]);
 	       HTM_Txt ("&le;");
 	       HTM_NBSP ();
 	    HTM_SPAN_End ();
@@ -865,9 +861,9 @@ static void RubCri_ListOneOrMoreCriteriaToFill (Rsc_Type_t RscType,long RscCod,U
 			      FuncPars (Args);
 			   ParCod_PutPar (ParCod_Cri,Criterion.CriCod);
 			   HTM_INPUT_FLOAT ("Score",
-					    Criterion.Values[RubCri_MIN],
-					    Criterion.Values[RubCri_MAX],
-					    RubCri_SCORE_STEP,
+					    Criterion.Values[Rub_MIN],
+					    Criterion.Values[Rub_MAX],
+					    Rub_SCORE_STEP,
 					    CriterionScore,
 					    HTM_REQUIRED | HTM_SUBMIT_ON_CHANGE,
 					    " class=\"INPUT_FLOAT INPUT_%s\"",
@@ -907,7 +903,7 @@ static void RubCri_ListOneOrMoreCriteriaToFill (Rsc_Type_t RscType,long RscCod,U
 	    HTM_SPAN_Begin ("class=\"DAT_LIGHT_%s\"",The_GetSuffix ());
 	       HTM_NBSP ();
 	       HTM_Txt ("&le;");
-	       HTM_Double (Criterion.Values[RubCri_MAX]);
+	       HTM_Double (Criterion.Values[Rub_MAX]);
 	    HTM_SPAN_End ();
 
 	 HTM_TD_End ();
@@ -987,10 +983,10 @@ static void RubCri_WriteLink (const struct RubCri_Criterion *Criterion)
 
 static void RubCri_WriteMinimumMaximum (const struct RubCri_Criterion *Criterion)
   {
-   RubCri_ValueRange_t ValueRange;
+   Rub_ValueRange_t ValueRange;
 
-   for (ValueRange  = (RubCri_ValueRange_t) 0;
-	ValueRange <= (RubCri_ValueRange_t) (RubCri_NUM_VALUES - 1);
+   for (ValueRange  = (Rub_ValueRange_t) 0;
+	ValueRange <= (Rub_ValueRange_t) (Rub_NUM_VALUES - 1);
 	ValueRange++)
      {
       HTM_TD_Begin ("class=\"RT DAT_%s\"",The_GetSuffix ());
@@ -1193,10 +1189,10 @@ Err_SuccessOrError_t RubCri_ComputeAndShowUsrRubricScore (const struct Usr_Data 
 	   }
 
 	 /***** Compute weighted score of this criterion *****/
-	 if (CriterionScore < Criterion.Values[RubCri_MIN])
-	    CriterionScore = Criterion.Values[RubCri_MIN];
-	 else if (CriterionScore > Criterion.Values[RubCri_MAX])
-	    CriterionScore = Criterion.Values[RubCri_MAX];
+	 if (CriterionScore < Criterion.Values[Rub_MIN])
+	    CriterionScore = Criterion.Values[Rub_MIN];
+	 else if (CriterionScore > Criterion.Values[Rub_MAX])
+	    CriterionScore = Criterion.Values[Rub_MAX];
 	 WeightedScore = Criterion.Weight * CriterionScore;
 	 *RubricScore += WeightedScore;	// Update weighted sum
 
@@ -1234,9 +1230,9 @@ Err_SuccessOrError_t RubCri_ComputeAndShowUsrRubricScore (const struct Usr_Data 
 			      Usr_PutParUsrCodEncrypted (UsrDat->EnUsrCod);
 			      ParCod_PutPar (ParCod_Cri,Criterion.CriCod);
 			      HTM_INPUT_FLOAT ("Score",
-					       Criterion.Values[RubCri_MIN],
-					       Criterion.Values[RubCri_MAX],
-					       RubCri_SCORE_STEP,
+					       Criterion.Values[Rub_MIN],
+					       Criterion.Values[Rub_MAX],
+					       Rub_SCORE_STEP,
 					       CriterionScore,
 					       HTM_REQUIRED | HTM_SUBMIT_ON_CHANGE,
 					       " class=\"INPUT_FLOAT_SMALL INPUT_SMALL_%s\"",
@@ -1373,7 +1369,7 @@ void RubCri_GetCriterionDataFromRow (MYSQL_RES *mysql_res,
                                      struct RubCri_Criterion *Criterion)
   {
    MYSQL_ROW row;
-   RubCri_ValueRange_t ValueRange;
+   Rub_ValueRange_t ValueRange;
 
    /***** Get next row from result *****/
    row = mysql_fetch_row (mysql_res);
@@ -1402,20 +1398,20 @@ void RubCri_GetCriterionDataFromRow (MYSQL_RES *mysql_res,
    Criterion->Link.Cod  = Str_ConvertStrCodToLongCod (row[4]);
 
    /***** Get criterion minimum and maximum values (row[5], row[6]) *****/
-   for (ValueRange  = (RubCri_ValueRange_t) 0;
-	ValueRange <= (RubCri_ValueRange_t) (RubCri_NUM_VALUES - 1);
+   for (ValueRange  = (Rub_ValueRange_t) 0;
+	ValueRange <= (Rub_ValueRange_t) (Rub_NUM_VALUES - 1);
 	ValueRange++)
        if (Str_GetDoubleFromStr (row[5 + ValueRange],
 				 &Criterion->Values[ValueRange]) == Err_ERROR)
 	  Criterion->Values[ValueRange] = 0.0;
 
    /***** Get criterion weight (row[7]) *****/
-   if (Str_GetDoubleFromStr (row[5 + RubCri_NUM_VALUES],
+   if (Str_GetDoubleFromStr (row[5 + Rub_NUM_VALUES],
 			     &Criterion->Weight) == Err_ERROR)
       Criterion->Weight = 0.0;
 
    /***** Get the title of the criterion (row[8]) *****/
-   Str_Copy (Criterion->Title,row[5 + RubCri_NUM_VALUES + 1],
+   Str_Copy (Criterion->Title,row[5 + Rub_NUM_VALUES + 1],
              sizeof (Criterion->Title) - 1);
   }
 
@@ -1512,23 +1508,18 @@ static void RubCri_PutTableHeadingForScoring (void)
 
 void RubCri_ResetCriterion (struct RubCri_Criterion *Criterion)
   {
-   // Default values minimum/maximum criterion values
-   static double RubCri_DefaultValues[RubCri_NUM_VALUES] =
-     {
-      [RubCri_MIN] =  0.0,
-      [RubCri_MAX] = 10.0,
-     };
-   RubCri_ValueRange_t ValueRange;
+   extern double Rub_DefaultValues[Rub_NUM_VALUES];
+   Rub_ValueRange_t ValueRange;
 
    Criterion->RubCod = -1L;
    Criterion->CriCod = -1L;
    Criterion->CriInd = 0;
    Criterion->Link.Type = Rsc_NONE;
    Criterion->Link.Cod  = -1L;
-   for (ValueRange  = (RubCri_ValueRange_t) 0;
-	ValueRange <= (RubCri_ValueRange_t) (RubCri_NUM_VALUES - 1);
+   for (ValueRange  = (Rub_ValueRange_t) 0;
+	ValueRange <= (Rub_ValueRange_t) (Rub_NUM_VALUES - 1);
 	ValueRange++)
-      Criterion->Values[ValueRange] = RubCri_DefaultValues[ValueRange];
+      Criterion->Values[ValueRange] = Rub_DefaultValues[ValueRange];
    Criterion->Weight = RubCri_WEIGHT_MAX;;
    Criterion->Title[0] = '\0';
   }
