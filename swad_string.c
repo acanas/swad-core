@@ -635,10 +635,8 @@ Err_SuccessOrError_t Str_GetDoubleFromStr (const char *Str,double *Value)
       /***** The string is "scanned" in floating point
 	     (it must have a point, not a comma as decimal separator) *****/
       Str_ConvertStrFloatCommaToStrFloatPoint (StrPoint);
-      Str_SetDecimalPointToUS ();	// To get the decimal point as a dot
-	 if (sscanf (StrPoint,"%lf",Value) == 1)	// If the string hold a valid number...
-	    SuccessOrError = Err_SUCCESS;
-      Str_SetDecimalPointToLocal ();	// Return to local system
+      if (sscanf (StrPoint,"%lf",Value) == 1)	// If the string hold a valid number...
+	 SuccessOrError = Err_SUCCESS;
 
       /***** Free temporary string *****/
       free (StrPoint);
@@ -656,17 +654,6 @@ void Str_SetDecimalPointToUS (void)
    if (!setlocale (LC_NUMERIC,"C"))	// To get/print the floating point as a dot
       if (Lay_GetLayoutStatus () >= Lay_HTML_START_WRITTEN)
          Ale_ShowAlert (Ale_ERROR,"Can not set locale to en_US.");
-  }
-
-/*****************************************************************************/
-/****************** Change decimal point to local system *********************/
-/*****************************************************************************/
-
-void Str_SetDecimalPointToLocal (void)
-  {
-   if (!setlocale (LC_NUMERIC,""))	// Return to local system
-      if (Lay_GetLayoutStatus () >= Lay_HTML_START_WRITTEN)
-         Ale_ShowAlert (Ale_ERROR,"Can not set locale to es_ES.");
   }
 
 /*****************************************************************************/

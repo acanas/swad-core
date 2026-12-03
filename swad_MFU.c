@@ -349,8 +349,6 @@ void MFU_UpdateMFUActions (void)
 
    ActCod = Act_GetActCod (SuperAction);
 
-   Str_SetDecimalPointToUS ();	// To get the decimal point as a dot
-
    /***** Get current score *****/
    switch (MFU_DB_GetScoreForThisAction (&mysql_res,ActCod))
      {
@@ -376,6 +374,4 @@ void MFU_UpdateMFUActions (void)
 
    /***** Update score for other actions *****/
    MFU_DB_UpdateScoreForOtherActions (ActCod);
-
-   Str_SetDecimalPointToLocal ();	// Return to local system
   }

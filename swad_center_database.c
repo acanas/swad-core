@@ -595,7 +595,6 @@ void Ctr_DB_UpdateCtrPhotoAttribution (long HieCod,
 void Ctr_DB_UpdateCtrCoordinate (long HieCod,
 				 const char *CoordField,double NewCoord)
   {
-   Str_SetDecimalPointToUS ();		// To write the decimal point as a dot
    DB_QueryUPDATE ("can not update a coordinate of a center",
 		   "UPDATE ctr_centers"
 		     " SET %s='%.15lg'"
@@ -603,7 +602,6 @@ void Ctr_DB_UpdateCtrCoordinate (long HieCod,
 	           CoordField,
 	           NewCoord,
 	           HieCod);
-   Str_SetDecimalPointToLocal ();	// Return to local system
   }
 
 /*****************************************************************************/

@@ -1541,10 +1541,8 @@ void TstPrn_GetPrintDataByPrnCod (struct TstPrn_Print *Print)
 	 Print->DenyOrAllowTchs = DenAll_GetAllowFromYN (row[6][0]);
 
 	 /* Get score (row[7]) */
-	 Str_SetDecimalPointToUS ();	// To get the decimal point as a dot
 	 if (sscanf (row[7],"%lf",&Print->Score) != 1)
 	    Print->Score = 0.0;
-	 Str_SetDecimalPointToLocal ();	// Return to local system
 	 break;
       case Exi_DOES_NOT_EXIST:
       default:
@@ -1583,10 +1581,8 @@ Err_SuccessOrError_t TstPrn_GetPrintQuestionsFromDB (struct TstPrn_Print *Print)
 	    Err_WrongQuestionExit ();
 
 	 /* Get score (row[1]) */
-	 Str_SetDecimalPointToUS ();	// To get the decimal point as a dot
          if (sscanf (row[1],"%lf",&Print->PrintedQsts[QstInd].Answer.Score) != 1)
             Err_ShowErrorAndExit ("Wrong question score.");
-         Str_SetDecimalPointToLocal ();	// Return to local system
 
 	 /* Get indexes for this question (row[2])
 	    and answers selected by user for this question (row[3]) */

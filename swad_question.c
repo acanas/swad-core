@@ -2137,10 +2137,8 @@ Exi_Exist_t Qst_GetQstDataByCod (struct Qst_Question *Qst)
 	 Qst->NumHitsNotBlank = 0;
 
       /* Get the acumulated score of the question (row[8]) */
-      Str_SetDecimalPointToUS ();	// To get the decimal point as a dot
       if (sscanf (row[8],"%lf",&Qst->Score) != 1)
 	 Qst->Score = 0.0;
-      Str_SetDecimalPointToLocal ();	// Return to local system
 
       /***** Get the tags from the database *****/
       Tag_GetQstTagsByCod (Qst);
@@ -2998,10 +2996,8 @@ unsigned Qst_GetNumQuestions (Hie_Level_t HieLvl,Qst_AnswerType_t AnsType,
 	 if (sscanf (row[1],"%lu",&(Stats->NumHits)) != 1)
 	    Err_ShowErrorAndExit ("Error when getting total number of hits in test questions.");
 
-	 Str_SetDecimalPointToUS ();	// To get the decimal point as a dot
 	 if (sscanf (row[2],"%lf",&(Stats->TotalScore)) != 1)
 	    Err_ShowErrorAndExit ("Error when getting total score in test questions.");
-	 Str_SetDecimalPointToLocal ();	// Return to local system
 	}
      }
 

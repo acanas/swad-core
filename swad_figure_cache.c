@@ -117,10 +117,8 @@ Exi_Exist_t FigCch_GetFigureFromCache (FigCch_FigureCached_t Figure,
 		  FigureExists = Exi_EXISTS;
 	       break;
 	    case FigCch_DOUBLE:
-               Str_SetDecimalPointToUS ();	// To write the decimal point as a dot
 	       if (sscanf (row[0],"%lf",(double *) ValuePtr) == 1)
 		  FigureExists = Exi_EXISTS;
-               Str_SetDecimalPointToLocal ();	// Return to local system
 	       break;
 	   }
 	}

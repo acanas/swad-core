@@ -1334,7 +1334,6 @@ void HTM_INPUT_FLOAT (const char *Name,double Min,double Max,
    int NumBytesPrinted;
    char *Attr;
 
-   Str_SetDecimalPointToUS ();		// To print the floating point as a dot
    HTM_TxtF ("<input type=\"number\" name=\"%s\""
 	     " min=\"%.15lg\" max=\"%.15lg\"",
 	     Name,Min,Max);
@@ -1343,7 +1342,6 @@ void HTM_INPUT_FLOAT (const char *Name,double Min,double Max,
    else
       HTM_TxtF (" step=\"%.15lg\"",Step);
    HTM_TxtF (" value=\"%.15lg\"",Value);
-   Str_SetDecimalPointToLocal ();	// Return to local system
 
    if (fmt)
      {

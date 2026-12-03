@@ -488,6 +488,7 @@ void Rub_ShowRubricMainData (struct Rub_Rubrics *Rubrics,long SelectedRubCod,
                              Lay_ShowingOneOrSeveral_t ShowingOneOrSeveral)
   {
    extern const char *Txt_Number_of_criteria;
+   Rub_ValueRange_t ValueRange;
    Lay_Highlight_t HighlightRow = Rubrics->Rubric.RubCod == SelectedRubCod ? Lay_HIGHLIGHT :
 									     Lay_DONT_HIGHLIGHT;
 
@@ -532,6 +533,17 @@ void Rub_ShowRubricMainData (struct Rub_Rubrics *Rubrics,long SelectedRubCod,
 	    HTM_Txt (Txt_Number_of_criteria); HTM_Colon (); HTM_NBSP ();
 	    HTM_Unsigned (Rub_DB_GetNumCriteriaInRubric (Rubrics->Rubric.RubCod));
 	 HTM_DIV_End ();
+
+	 /* Minimum and maximum values of rubric */
+	 for (ValueRange  = (Rub_ValueRange_t) 0;
+	      ValueRange <= (Rub_ValueRange_t) (Rub_NUM_VALUES - 1);
+	      ValueRange++)
+	   {
+	    HTM_DIV_Begin ("class=\"ASG_GRP_%s\"",The_GetSuffix ());
+	       HTM_Txt (*Rub_LabelValues[ValueRange]); HTM_Colon (); HTM_NBSP ();
+	       HTM_DoubleFewDigits (Rubrics->Rubric.Values[ValueRange]);
+	    HTM_DIV_End ();
+	   }
 
       HTM_TD_End ();
 
@@ -1276,8 +1288,22 @@ void Rub_ReceiveRubric (void)
 
 static void Rub_ReceiveRubricFieldsFromForm (struct Rub_Rubric *Rubric)
   {
+   Rub_ValueRange_t ValueRange;
+   char ValueStr[64];
+
    /***** Get rubric title *****/
    Par_GetParText ("Title",Rubric->Title,Rub_MAX_BYTES_TITLE);
+
+   /***** Get minimum and maximum values of rubric *****/
+   for (ValueRange  = (Rub_ValueRange_t) 0;
+	ValueRange <= (Rub_ValueRange_t) (Rub_NUM_VALUES - 1);
+	ValueRange++)
+     {
+      Par_GetParText (Rub_ParValues[ValueRange],ValueStr,sizeof (ValueStr) - 1);
+      if (Str_GetDoubleFromStr (ValueStr,
+				&Rubric->Values[ValueRange]) == Err_ERROR)
+	 Rubric->Values[ValueRange] = 0.0;
+     }
 
    /***** Get rubric text *****/
    Par_GetParHTML ("Txt",Rubric->Txt,Cns_MAX_BYTES_TEXT);	// Store in HTML format (not rigorous)

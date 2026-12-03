@@ -82,14 +82,18 @@ void Rub_DB_UpdateRubric (const struct Rub_Rubric *Rubric)
   {
    DB_QueryUPDATE ("can not update rubric",
 		   "UPDATE rub_rubrics"
-		     " SET CrsCod=%ld,"
+		     " SET %s=%.15lg,"
+			  "%s=%.15lg,"
 		          "Title='%s',"
 		          "Txt='%s'"
-		   " WHERE RubCod=%ld",
-		   Gbl.Hie.Node[Hie_CRS].HieCod,
+		   " WHERE RubCod=%ld"
+		     " AND CrsCod=%ld",	// Extra check
+		   Rub_DB_ValuesFields[Rub_MIN],Rubric->Values[Rub_MIN],
+		   Rub_DB_ValuesFields[Rub_MAX],Rubric->Values[Rub_MAX],
 	           Rubric->Title,
 	           Rubric->Txt,
-	           Rubric->RubCod);
+	           Rubric->RubCod,
+		   Gbl.Hie.Node[Hie_CRS].HieCod);
   }
 
 /*****************************************************************************/
@@ -480,10 +484,8 @@ void Rub_DB_RemoveCrsRubrics (long HieCod)
 long Rub_DB_CreateCriterion (const struct RubCri_Criterion *Criterion)
   {
    extern const char *Rsc_DB_Types[Rsc_NUM_TYPES];
-   long CriCod;
 
-   Str_SetDecimalPointToUS ();		// To write the decimal point as a dot
-   CriCod =
+   return
    DB_QueryINSERTandReturnCode ("can not create new criterion",
 				"INSERT INTO rub_criteria"
 				" (RubCod,CriInd,Type,Cod,%s,%s,Weight,Title)"
@@ -499,9 +501,6 @@ long Rub_DB_CreateCriterion (const struct RubCri_Criterion *Criterion)
 				Criterion->Values[Rub_MAX],
 				Criterion->Weight,
 				Criterion->Title);
-   Str_SetDecimalPointToLocal ();	// Return to local system
-
-   return CriCod;
   }
 
 /*****************************************************************************/
@@ -545,7 +544,6 @@ void Rub_DB_UpdateCriterionLink (const struct RubCri_Criterion *Criterion)
 void Rub_DB_UpdateCriterionValue (const struct RubCri_Criterion *Criterion,
                                   Rub_ValueRange_t ValueRange)
   {
-   Str_SetDecimalPointToUS ();		// To write the decimal point as a dot
    DB_QueryUPDATE ("can not update the value of a criterion",
 		   "UPDATE rub_criteria"
 		     " SET %s=%.15lg"
@@ -554,7 +552,6 @@ void Rub_DB_UpdateCriterionValue (const struct RubCri_Criterion *Criterion,
 	           Rub_DB_ValuesFields[ValueRange],Criterion->Values[ValueRange],
 	           Criterion->CriCod,
 	           Criterion->RubCod);
-   Str_SetDecimalPointToLocal ();	// Return to local system
   }
 
 /*****************************************************************************/
@@ -563,7 +560,6 @@ void Rub_DB_UpdateCriterionValue (const struct RubCri_Criterion *Criterion,
 
 void Rub_DB_UpdateCriterionWeight (const struct RubCri_Criterion *Criterion)
   {
-   Str_SetDecimalPointToUS ();		// To write the decimal point as a dot
    DB_QueryUPDATE ("can not update the value of a criterion",
 		   "UPDATE rub_criteria"
 		     " SET Weight=%.15lg"
@@ -572,7 +568,6 @@ void Rub_DB_UpdateCriterionWeight (const struct RubCri_Criterion *Criterion)
 	           Criterion->Weight,
 	           Criterion->CriCod,
 	           Criterion->RubCod);
-   Str_SetDecimalPointToLocal ();	// Return to local system
   }
 
 /*****************************************************************************/
@@ -975,7 +970,6 @@ void Rub_DB_UpdateScore (Rsc_Type_t RscType,long RscCod,long UsrCod,long CriCod,
   {
    extern const char *Rsc_DB_Types[Rsc_NUM_TYPES];
 
-   Str_SetDecimalPointToUS ();		// To write the decimal point as a dot
    DB_QueryREPLACE ("can not save score",
 		    "REPLACE INTO rub_scores"
                     " (Type,Cod,UsrCod,CriCod,EvlCod,Score)"
@@ -983,7 +977,6 @@ void Rub_DB_UpdateScore (Rsc_Type_t RscType,long RscCod,long UsrCod,long CriCod,
                     " ('%s',%ld,%ld,%ld,%ld,%.15lg)",
                     Rsc_DB_Types[RscType],RscCod,UsrCod,CriCod,
                     Gbl.Usrs.Me.UsrDat.UsrCod,Score);
-   Str_SetDecimalPointToLocal ();	// Return to local system
   }
 
 /*****************************************************************************/

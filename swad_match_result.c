@@ -724,10 +724,8 @@ double MchRes_GetUsrTotalGradeInGame (long UsrCod,long GamCod)
 	    NumQsts = 0;
 
 	 /* Get score (row[2]) */
-	 Str_SetDecimalPointToUS ();	// To get the decimal point as a dot
 	 if (sscanf (row[2],"%lf",&Score) != 1)
 	    Score = 0.0;
-	 Str_SetDecimalPointToLocal ();	// Return to local system
 
 	 /* Get data of match */
 	 Mch_GetMatchDataByCod (&Match);

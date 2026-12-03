@@ -964,8 +964,6 @@ Exi_Exist_t Mch_DB_GetElapsedTimeInMatch (MYSQL_RES **mysql_res,long MchCod)
 
 void Mch_DB_CreateMatchPrint (const struct MchPrn_Print *Print)
   {
-   Str_SetDecimalPointToUS ();		// To print the floating point as a dot
-
    DB_QueryINSERT ("can not create match result",
 		    "INSERT mch_results "
 		    "(MchCod,UsrCod,StartTime,EndTime,NumQsts,NumQstsNotBlank,Score)"
@@ -982,8 +980,6 @@ void Mch_DB_CreateMatchPrint (const struct MchPrn_Print *Print)
 		    Print->NumQsts.All,
 		    Print->NumQsts.NotBlank,
 		    Print->Score);
-
-   Str_SetDecimalPointToLocal ();	// Return to local system
   }
 
 /*****************************************************************************/
@@ -992,8 +988,6 @@ void Mch_DB_CreateMatchPrint (const struct MchPrn_Print *Print)
 
 void Mch_DB_UpdateMatchPrint (const struct MchPrn_Print *Print)
   {
-   Str_SetDecimalPointToUS ();		// To print the floating point as a dot
-
    DB_QueryUPDATE ("can not update match print",
 		    "UPDATE mch_results"
 		      " SET EndTime=NOW(),"
@@ -1007,8 +1001,6 @@ void Mch_DB_UpdateMatchPrint (const struct MchPrn_Print *Print)
 		    Print->Score,
 		    Print->MchCod,
 		    Print->UsrCod);
-
-   Str_SetDecimalPointToLocal ();	// Return to local system
   }
 
 /*****************************************************************************/

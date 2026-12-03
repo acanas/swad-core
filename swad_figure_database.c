@@ -57,7 +57,6 @@ void Fig_DB_UpdateDoubleFigureIntoCache (FigCch_FigureCached_t Figure,
                                          Hie_Level_t HieLvl,long HieCod,
                                          double Value)
   {
-   Str_SetDecimalPointToUS ();	// To write the decimal point as a dot
    DB_QueryREPLACE ("can not update cached figure value",
 		    "REPLACE INTO fig_figures"
 		    " (Figure,Scope,Cod,ValueInt,ValueDouble)"
@@ -67,7 +66,6 @@ void Fig_DB_UpdateDoubleFigureIntoCache (FigCch_FigureCached_t Figure,
 		    Hie_GetDBStrFromLevel (HieLvl),
 		    HieCod,
 		    Value);
-   Str_SetDecimalPointToLocal ();	// Return to local system
   }
 
 /*****************************************************************************/

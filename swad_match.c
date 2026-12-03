@@ -3017,10 +3017,8 @@ static void Mch_ShowMatchScore (const struct Mch_Match *Match)
 	 row = mysql_fetch_row (mysql_res);
 
 	 /* Get score (row[0]) */
-	 Str_SetDecimalPointToUS ();	// To get the decimal point as a dot
 	 if (sscanf (row[0],"%lf",&Score) != 1)
 	    Score = 0.0;
-	 Str_SetDecimalPointToLocal ();	// Return to local system
 
 	 /* Get number of users (row[1]) *****/
 	 if (sscanf (row[1],"%u",&NumUsrs) != 1)

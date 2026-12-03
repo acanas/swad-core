@@ -72,10 +72,7 @@ static void Exa_DB_RemoveUsrSesResultsInCrs (long UsrCod,long HieCod,const char 
 
 long Exa_DB_CreateExam (const struct Exa_Exam *Exam,const char *Txt)
   {
-   long ExaCod;
-
-   Str_SetDecimalPointToUS ();		// To write the decimal point as a dot
-   ExaCod =
+   return
    DB_QueryINSERTandReturnCode ("can not create new exam",
 				"INSERT INTO exa_exams"
 				" (CrsCod,Hidden,UsrCod,MaxGrade,Visibility,"
@@ -89,9 +86,6 @@ long Exa_DB_CreateExam (const struct Exa_Exam *Exam,const char *Txt)
 				Exam->Visibility,
 				Exam->Title,
 				Txt);
-   Str_SetDecimalPointToLocal ();	// Return to local system
-
-   return ExaCod;
   }
 
 /*****************************************************************************/
@@ -100,7 +94,6 @@ long Exa_DB_CreateExam (const struct Exa_Exam *Exam,const char *Txt)
 
 void Exa_DB_UpdateExam (const struct Exa_Exam *Exam,const char *Txt)
   {
-   Str_SetDecimalPointToUS ();		// To write the decimal point as a dot
    DB_QueryUPDATE ("can not update exam",
 		   "UPDATE exa_exams"
 		     " SET CrsCod=%ld,"
@@ -115,7 +108,6 @@ void Exa_DB_UpdateExam (const struct Exa_Exam *Exam,const char *Txt)
 	           Exam->Title,
 	           Txt,
 	           Exam->ExaCod);
-   Str_SetDecimalPointToLocal ();	// Return to local system
   }
 
 /*****************************************************************************/
@@ -1880,36 +1872,32 @@ long Exa_DB_CreatePrint (const struct ExaPrn_Print *Print,
 void Exa_DB_UpdatePrint (const struct ExaPrn_Print *Print)
   {
    /***** Update exam print in database *****/
-   Str_SetDecimalPointToUS ();		// To print the floating point as a dot
+   /* Update end time, number of questions not blank, and score */
+   DB_QueryUPDATE ("can not update exam print",
+		   "UPDATE exa_prints"
+		   " SET EndTime=NOW(),"
+			"NumQstsNotBlank=%u,"
+			"Score='%.15lg'"
+		   " WHERE PrnCod=%ld"
+		     " AND SesCod=%ld"
+		     " AND UsrCod=%ld",	// Extra checks
+		   Print->NumQsts.NotBlank,
+		   Print->Score,
+		   Print->PrnCod,
+		   Print->SesCod,
+		   Print->UsrCod);
 
-      /* Update end time, number of questions not blank, and score */
-      DB_QueryUPDATE ("can not update exam print",
-		      "UPDATE exa_prints"
-		      " SET EndTime=NOW(),"
-			   "NumQstsNotBlank=%u,"
-			   "Score='%.15lg'"
-		      " WHERE PrnCod=%ld"
-			" AND SesCod=%ld"
-			" AND UsrCod=%ld",	// Extra checks
-		      Print->NumQsts.NotBlank,
-		      Print->Score,
-		      Print->PrnCod,
-		      Print->SesCod,
-		      Print->UsrCod);
-
-      /* Update start time on first update */
-      DB_QueryUPDATE ("can not update exam print",
-		      "UPDATE exa_prints"
-		      " SET StartTime=EndTime"
-		      " WHERE PrnCod=%ld"
-			" AND SesCod=%ld"
-			" AND UsrCod=%ld"	// Extra checks
-			" AND StartTime=FROM_UNIXTIME(0)",
-		      Print->PrnCod,
-		      Print->SesCod,
-		      Print->UsrCod);
-
-   Str_SetDecimalPointToLocal ();	// Return to local system
+   /* Update start time on first update */
+   DB_QueryUPDATE ("can not update exam print",
+		   "UPDATE exa_prints"
+		   " SET StartTime=EndTime"
+		   " WHERE PrnCod=%ld"
+		     " AND SesCod=%ld"
+		     " AND UsrCod=%ld"	// Extra checks
+		     " AND StartTime=FROM_UNIXTIME(0)",
+		   Print->PrnCod,
+		   Print->SesCod,
+		   Print->UsrCod);
   }
 
 /*****************************************************************************/
@@ -2039,7 +2027,6 @@ void Exa_DB_RemoveAllPrintsFromCrs (long HieCod)
 void Exa_DB_StoreOneQstOfPrint (const struct ExaPrn_Print *Print,
                                 unsigned QstInd)
   {
-   Str_SetDecimalPointToUS ();	// To print the floating point as a dot
    DB_QueryREPLACE ("can not update a question in an exam print",
 		    "REPLACE INTO exa_print_questions"
 		    " (PrnCod,QstCod,QstInd,SetCod,Score,Indexes,Answers)"
@@ -2052,7 +2039,6 @@ void Exa_DB_StoreOneQstOfPrint (const struct ExaPrn_Print *Print,
 		    Print->PrintedQsts[QstInd].Answer.Score,
 		    Print->PrintedQsts[QstInd].StrIndexes,
 		    Print->PrintedQsts[QstInd].Answer.Str);
-   Str_SetDecimalPointToLocal ();	// Return to local system
   }
 
 /*****************************************************************************/

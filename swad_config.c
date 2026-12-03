@@ -40,9 +40,10 @@
 
 static struct
   {
-   char Database[Cfg_MAX_BYTES_DATABASE_PASSWORD + 1];
-   char SMTP[Cfg_MAX_BYTES_SMTP_PASSWORD + 1];
-  } Cfg_Passwords;
+   char DatabasePassword[Cfg_MAX_BYTES_DATABASE_PASSWORD + 1];
+   char SMTPPassword[Cfg_MAX_BYTES_SMTP_PASSWORD + 1];
+   char MapboxAccessToken[Cfg_MAX_BYTES_MAPBOX_ACCESS_TOKEN + 1];
+  } Cfg_Secrets;
 
 /*****************************************************************************/
 /******************* Get SMTP password from config file **********************/
@@ -87,29 +88,41 @@ void Cfg_GetConfigFromFile (void)
    fclose (FileCfg);
 
    /***** Search passwords *****/
-   Cfg_Passwords.Database[0] =
-   Cfg_Passwords.SMTP[0]     = '\0';
+   Cfg_Secrets.DatabasePassword[0]	=
+   Cfg_Secrets.SMTPPassword[0]		=
+   Cfg_Secrets.MapboxAccessToken[0]	='\0';
    for (Ptr = Config;
         *Ptr;
        )
      {
       Str_GetNextStringUntilSpace (&Ptr,Str,Cfg_MAX_BYTES_STR);
       if (!strcasecmp (Str,"DATABASE_PASSWORD"))
-          Str_GetNextStringUntilSpace (&Ptr,Cfg_Passwords.Database,Cfg_MAX_BYTES_DATABASE_PASSWORD);
+          Str_GetNextStringUntilSpace (&Ptr,Cfg_Secrets.DatabasePassword,
+        			       Cfg_MAX_BYTES_DATABASE_PASSWORD);
       else if (!strcasecmp (Str,"SMTP_PASSWORD"))
-          Str_GetNextStringUntilSpace (&Ptr,Cfg_Passwords.SMTP    ,Cfg_MAX_BYTES_SMTP_PASSWORD);
+          Str_GetNextStringUntilSpace (&Ptr,Cfg_Secrets.SMTPPassword,
+        			       Cfg_MAX_BYTES_SMTP_PASSWORD);
+      else if (!strcasecmp (Str,"MAPBOX_ACCESS_TOKEN"))
+          Str_GetNextStringUntilSpace (&Ptr,Cfg_Secrets.MapboxAccessToken,
+        			       Cfg_MAX_BYTES_MAPBOX_ACCESS_TOKEN);
      }
-   if (!Cfg_Passwords.Database[0] ||
-       !Cfg_Passwords.SMTP[0])
+   if (!Cfg_Secrets.DatabasePassword[0]	||
+       !Cfg_Secrets.SMTPPassword[0]	||
+       !Cfg_Secrets.MapboxAccessToken[0])
       Err_ShowErrorAndExit ("Bad config format.");
   }
 
 const char *Cfg_GetDatabasePassword (void)
   {
-   return Cfg_Passwords.Database;
+   return Cfg_Secrets.DatabasePassword;
   }
 
 const char *Cfg_GetSMTPPassword (void)
   {
-   return Cfg_Passwords.SMTP;
+   return Cfg_Secrets.SMTPPassword;
+  }
+
+const char *Cfg_GetMapboxAccessToken (void)
+  {
+   return Cfg_Secrets.MapboxAccessToken;
   }

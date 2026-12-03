@@ -47,10 +47,7 @@ extern struct Globals Gbl;
 
 long Gam_DB_CreateGame (const struct Gam_Game *Game,const char *Txt)
   {
-   long GamCod;
-
-   Str_SetDecimalPointToUS ();		// To write the decimal point as a dot
-   GamCod =
+   return
    DB_QueryINSERTandReturnCode ("can not create new game",
 				"INSERT INTO gam_games"
 				" (CrsCod,Hidden,UsrCod,MaxGrade,"
@@ -64,9 +61,6 @@ long Gam_DB_CreateGame (const struct Gam_Game *Game,const char *Txt)
 				Game->Visibility,
 				Game->Title,
 				Txt);
-   Str_SetDecimalPointToLocal ();	// Return to local system
-
-   return GamCod;
   }
 
 /*****************************************************************************/
@@ -75,8 +69,6 @@ long Gam_DB_CreateGame (const struct Gam_Game *Game,const char *Txt)
 
 void Gam_DB_UpdateGame (const struct Gam_Game *Game,const char *Txt)
   {
-   Str_SetDecimalPointToUS ();		// To write the decimal point as a dot
-
    DB_QueryUPDATE ("can not update game",
 		   "UPDATE gam_games"
 		     " SET CrsCod=%ld,"
@@ -91,8 +83,6 @@ void Gam_DB_UpdateGame (const struct Gam_Game *Game,const char *Txt)
 	           Game->Title,
 	           Txt,
 	           Game->GamCod);
-
-   Str_SetDecimalPointToLocal ();	// Return to local system
   }
 
 /*****************************************************************************/

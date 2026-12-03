@@ -642,10 +642,14 @@ TODO: Javier Fernández Baldomero. Contemplar los shorts de Youtube https://youtu
 TODO: José Luis Bernier Villamor: Que al hacer exámenes sólo pueda haber una sesión abierta por usuario.
 TODO: Cuando se elimina una asignatura, ¡no mostrar mensaje para ir a esa asignatura!
 */
-#define Chl_PLATFORM_VERSION	"SWAD 26.53 (2026-12-02)"
+
+#define Chl_PLATFORM_VERSION	"SWAD 26.54.1 (2026-12-03)"
 #define Chl_CSS_FILE		"swad26.51.3.css"
 #define Chl_JS_FILE		"swad24.75.js"
 /*
+	Version 26.54.1:  Dec 03, 2026	Mapbox access token moved to config file. (349798 lines)
+	Version 26.54:    Dec 03, 2026	Minimum and maximum values in a rubric.
+					setlocale removed. (349783 lines)
 	Version 26.53.1:  Dec 02, 2026	Minimum and maximum values in a rubric. Not finished. (349849 lines)
 					2 changes necessary in database:
 ALTER TABLE rub_rubrics ADD COLUMN MinVal DOUBLE PRECISION NOT NULL DEFAULT 0 AFTER RubInd;

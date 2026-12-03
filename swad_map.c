@@ -25,6 +25,7 @@
 /********************************* Headers ***********************************/
 /*****************************************************************************/
 
+#include "swad_config.h"
 #include "swad_database.h"
 #include "swad_HTML.h"
 #include "swad_map.h"
@@ -71,11 +72,9 @@ void Map_CreateMap (const char *ContainerId,
 		    const struct Map_Coordinates *Coord,unsigned Zoom)
   {
    /* Let's create a map with pretty Mapbox Streets tiles */
-   Str_SetDecimalPointToUS ();		// To write the decimal point as a dot
-      HTM_TxtF ("\t"
-		"var mymap = L.map('%s').setView([%.15lg, %.15lg], %u);\n",
-		ContainerId,Coord->Latitude,Coord->Longitude,Zoom);
-   Str_SetDecimalPointToLocal ();	// Return to local system
+   HTM_TxtF ("\t"
+	     "var mymap = L.map('%s').setView([%.15lg, %.15lg], %u);\n",
+	     ContainerId,Coord->Latitude,Coord->Longitude,Zoom);
   }
 
 /*****************************************************************************/
@@ -83,7 +82,6 @@ void Map_CreateMap (const char *ContainerId,
 /*****************************************************************************/
 
 #define Map_MAX_ZOOM 20
-#define Map_MAPBOX_ACCESS_TOKEN "pk.eyJ1IjoiYWNhbmFzIiwiYSI6ImNrNGFoNXFxOTAzdHozcnA4d3Y0M3BwOGkifQ.uSg754Lv2iZEJg0W2pjiOQ"
 
 void Map_AddTileLayer (void)
   {
@@ -108,7 +106,7 @@ void Map_AddTileLayer (void)
              "accessToken: '%s'"
              "}).addTo(mymap);\n",
 	     Map_MAX_ZOOM,
-	     Map_MAPBOX_ACCESS_TOKEN);
+	     Cfg_GetMapboxAccessToken ());
   }
 
 /*****************************************************************************/
@@ -117,11 +115,9 @@ void Map_AddTileLayer (void)
 
 void Map_AddMarker (const struct Map_Coordinates *Coord)
   {
-   Str_SetDecimalPointToUS ();		// To write the decimal point as a dot
-      HTM_TxtF ("\t"
-		"var marker = L.marker([%.15lg, %.15lg]).addTo(mymap);\n",
-		Coord->Latitude,Coord->Longitude);
-   Str_SetDecimalPointToLocal ();	// Return to local system
+   HTM_TxtF ("\t"
+	     "var marker = L.marker([%.15lg, %.15lg]).addTo(mymap);\n",
+	     Coord->Latitude,Coord->Longitude);
   }
 
 /*****************************************************************************/

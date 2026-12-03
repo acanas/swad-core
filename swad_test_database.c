@@ -221,7 +221,6 @@ void Tst_DB_UpdatePrint (const struct TstPrn_Print *Print)
   {
    extern const char DenAll_Allow_YN[DenAll_NUM_DENY_ALLOW];
 
-   Str_SetDecimalPointToUS ();		// To print the floating point as a dot
    DB_QueryUPDATE ("can not update test",
 		   "UPDATE tst_exams"
 	             " SET EndTime=NOW(),"
@@ -240,7 +239,6 @@ void Tst_DB_UpdatePrint (const struct TstPrn_Print *Print)
 		   Print->PrnCod,
 		   Gbl.Hie.Node[Hie_CRS].HieCod,
 		   Gbl.Usrs.Me.UsrDat.UsrCod);
-   Str_SetDecimalPointToLocal ();	// Return to local system
   }
 
 /*****************************************************************************/
@@ -363,7 +361,6 @@ void Tst_DB_RemovePrintsMadeByInCrs (long HieCod)
 void Tst_DB_StoreOneQstOfPrint (const struct TstPrn_Print *Print,unsigned QstInd)
   {
    /***** Insert question and user's answers into database *****/
-   Str_SetDecimalPointToUS ();	// To print the floating point as a dot
    DB_QueryREPLACE ("can not update a question of a test",
 		    "REPLACE INTO tst_exam_questions"
 		    " (ExaCod,QstCod,QstInd,Score,Indexes,Answers)"
@@ -375,7 +372,6 @@ void Tst_DB_StoreOneQstOfPrint (const struct TstPrn_Print *Print,unsigned QstInd
 		    Print->PrintedQsts[QstInd].Answer.Score,
 		    Print->PrintedQsts[QstInd].StrIndexes,
 		    Print->PrintedQsts[QstInd].Answer.Str);
-   Str_SetDecimalPointToLocal ();	// Return to local system
   }
 
 /*****************************************************************************/

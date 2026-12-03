@@ -769,10 +769,8 @@ double ExaRes_GetUsrTotalGradeInExam (long UsrCod,long ExaCod)
 	    NumQsts = 0;
 
 	 /* Get score (row[2]) */
-	 Str_SetDecimalPointToUS ();	// To get the decimal point as a dot
 	 if (sscanf (row[2],"%lf",&Score) != 1)
 	    Score = 0.0;
-	 Str_SetDecimalPointToLocal ();	// Return to local system
 
 	 /* Get data of session */
 	 ExaSes_GetSessionDataByCod (&Session);

@@ -328,14 +328,12 @@ static void QstImp_WriteAnswersOfAQstXML (const struct Qst_Question *Qst,
          fprintf (FileXML,"%ld",Qst->Answer.Integer);
          break;
       case Qst_ANS_FLOAT:
-	 Str_SetDecimalPointToUS ();	// To write the decimal point as a dot
          fprintf (FileXML,"%s"
                           "<lower>%.15lg</lower>%s"
                           "<upper>%.15lg</upper>%s",
                   Txt_NEW_LINE,
                   Qst->Answer.FloatingPoint[0],Txt_NEW_LINE,
                   Qst->Answer.FloatingPoint[1],Txt_NEW_LINE);
-	 Str_SetDecimalPointToLocal ();	// Return to local system
          break;
       case Qst_ANS_TRUE_FALSE:
          fprintf (FileXML,"%s",

@@ -262,8 +262,9 @@
 
 /* Config file */
 #define Cfg_FILE_CONFIG				"swad.cfg"
-#define Cfg_MAX_BYTES_DATABASE_PASSWORD		256
-#define Cfg_MAX_BYTES_SMTP_PASSWORD		256
+#define Cfg_MAX_BYTES_DATABASE_PASSWORD		(256 - 1)
+#define Cfg_MAX_BYTES_SMTP_PASSWORD		(256 - 1)
+#define Cfg_MAX_BYTES_MAPBOX_ACCESS_TOKEN	(256 - 1)
 
 /* Folders for institutions, inside public and private swad directories */
 #define Cfg_FOLDER_INS				"ins"			// If not exists, it should be created during installation inside swad private and public directory!
@@ -492,5 +493,6 @@ void Cfg_GetConfigFromFile (void);
 
 const char *Cfg_GetDatabasePassword (void);
 const char *Cfg_GetSMTPPassword (void);
+const char *Cfg_GetMapboxAccessToken (void);
 
 #endif

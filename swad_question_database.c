@@ -134,23 +134,21 @@ void Qst_DB_UpdateQst (const struct Qst_Question *Qst)
 
 void Qst_DB_UpdateQstScore (const struct TstPrn_Print *Print,unsigned QstInd)
   {
-   Str_SetDecimalPointToUS ();		// To print the floating point as a dot
-      if (Print->PrintedQsts[QstInd].Answer.Str[0] != '\0')		// User's answer is not blank
-	 DB_QueryUPDATE ("can not update the score of a question",
-			 "UPDATE tst_questions"
-			   " SET NumHits=NumHits+1,"
-				"NumHitsNotBlank=NumHitsNotBlank+1,"
-				"Score=Score+(%.15lg)"
-			 " WHERE QstCod=%ld",
-			 Print->PrintedQsts[QstInd].Answer.Score,
-			 Print->PrintedQsts[QstInd].QstCod);
-      else					// User's answer is blank
-	 DB_QueryUPDATE ("can not update the score of a question",
-			 "UPDATE tst_questions"
-			   " SET NumHits=NumHits+1"
-			 " WHERE QstCod=%ld",
-			 Print->PrintedQsts[QstInd].QstCod);
-   Str_SetDecimalPointToLocal ();	// Return to local system
+   if (Print->PrintedQsts[QstInd].Answer.Str[0] != '\0')		// User's answer is not blank
+      DB_QueryUPDATE ("can not update the score of a question",
+		      "UPDATE tst_questions"
+			" SET NumHits=NumHits+1,"
+			     "NumHitsNotBlank=NumHitsNotBlank+1,"
+			     "Score=Score+(%.15lg)"
+		      " WHERE QstCod=%ld",
+		      Print->PrintedQsts[QstInd].Answer.Score,
+		      Print->PrintedQsts[QstInd].QstCod);
+   else					// User's answer is blank
+      DB_QueryUPDATE ("can not update the score of a question",
+		      "UPDATE tst_questions"
+			" SET NumHits=NumHits+1"
+		      " WHERE QstCod=%ld",
+		      Print->PrintedQsts[QstInd].QstCod);
   }
 
 /*****************************************************************************/
@@ -194,7 +192,6 @@ void Qst_DB_CreateFltAnswer (const struct Qst_Question *Qst)
   {
    unsigned i;
 
-   Str_SetDecimalPointToUS ();		// To print the floating point as a dot
    for (i = 0;
 	i < 2;
 	i++)
@@ -206,7 +203,6 @@ void Qst_DB_CreateFltAnswer (const struct Qst_Question *Qst)
 		      Qst->QstCod,
 		      i,
 		      Qst->Answer.FloatingPoint[i]);
-   Str_SetDecimalPointToLocal ();	// Return to local system
   }
 
 /*****************************************************************************/
@@ -509,11 +505,7 @@ unsigned Qst_DB_GetTrivialQst (MYSQL_RES **mysql_res,
                                char DegreesStr[API_MAX_BYTES_DEGREES_STR + 1],
                                float lowerScore,float upperScore)
   {
-   unsigned NumQsts;
-
-   Str_SetDecimalPointToUS ();	// To print the floating point as a dot
-
-   NumQsts = (unsigned)
+   return (unsigned)
    DB_QuerySELECT (mysql_res,"can not get test questions",
 		   "SELECT DISTINCT "
 			  "tst_questions.QstCod,"				// row[0]
@@ -545,10 +537,6 @@ unsigned Qst_DB_GetTrivialQst (MYSQL_RES **mysql_res,
 		   DegreesStr,
 		   lowerScore,
 		   upperScore);
-
-   Str_SetDecimalPointToLocal ();	// Return to local system
-
-   return NumQsts;
   }
 
 /*****************************************************************************/

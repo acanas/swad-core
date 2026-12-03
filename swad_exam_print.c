@@ -305,10 +305,8 @@ static void ExaPrn_GetPrintDataFromRow (MYSQL_RES **mysql_res,
 	    Print->NumQsts.NotBlank = 0;
 
 	 /* Get score (row[7]) */
-	 Str_SetDecimalPointToUS ();	// To get the decimal point as a dot
 	 if (sscanf (row[7],"%lf",&Print->Score.All) != 1)
 	    Print->Score.All = 0.0;
-	 Str_SetDecimalPointToLocal ();	// Return to local system
 	 break;
       case Exi_DOES_NOT_EXIST:
       default:
@@ -551,10 +549,8 @@ void ExaPrn_GetPrintQuestionsFromDB (struct ExaPrn_Print *Print)
 	    Err_WrongSetExit ();
 
          /* Get score (row[2]) */
-	 Str_SetDecimalPointToUS ();	// To get the decimal point as a dot
          if (sscanf (row[2],"%lf",&Print->PrintedQsts[QstInd].Answer.Score) != 1)
             Err_ShowErrorAndExit ("Wrong question score.");
-         Str_SetDecimalPointToLocal ();	// Return to local system
 
 	 /* Get indexes for this question (row[3])
 	    and answers selected by user for this question (row[4]) */

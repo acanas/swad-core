@@ -161,10 +161,8 @@ void MchPrn_GetMatchPrintDataByMchCodAndUsrCod (struct MchPrn_Print *Print)
 	    Print->NumQsts.NotBlank = 0;
 
 	 /* Get score (row[4]) */
-	 Str_SetDecimalPointToUS ();	// To get the decimal point as a dot
 	 if (sscanf (row[4],"%lf",&Print->Score) != 1)
 	    Print->Score = 0.0;
-	 Str_SetDecimalPointToLocal ();	// Return to local system
 	 break;
       case Exi_DOES_NOT_EXIST:
       default:
