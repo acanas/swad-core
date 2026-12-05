@@ -1122,6 +1122,7 @@ static Err_SuccessOrError_t RubCri_ComputeRubricScore (Rsc_Type_t RscType,long R
 // Return Err_ERROR if rubric tree is recursive
 
 Err_SuccessOrError_t RubCri_ComputeAndShowUsrRubricScore (const struct Usr_Data *UsrDat,long RubCod,
+							  Lay_Show_t ShowRubric,
 							  struct Rub_Node **TOS,
 							  double *RubricScore)
   {
@@ -1138,8 +1139,6 @@ Err_SuccessOrError_t RubCri_ComputeAndShowUsrRubricScore (const struct Usr_Data 
    char *Anchor;
    double CriterionScore;
    double WeightedScore;
-   Lay_Show_t ShowCriteriaScore = *TOS == NULL ? Lay_SHOW : 	// Direct call (first level)
-						 Lay_DONT_SHOW;	// Recursive call
    Usr_Can_t ICanFill = Usr_CAN;	// TODO: Pass as an argument
 
    /***** Initialize rubric score *****/
@@ -1181,6 +1180,7 @@ Err_SuccessOrError_t RubCri_ComputeAndShowUsrRubricScore (const struct Usr_Data 
 	    case Rsc_RUBRIC:
 	       if (RubCri_ComputeAndShowUsrRubricScore (UsrDat,
 							Criterion.Link.Cod, // Rubric code
+							Lay_DONT_SHOW,
 							TOS,&CriterionScore) == Err_ERROR)
 		  RecursiveTree = Err_ERROR;
 	       break;
@@ -1197,7 +1197,7 @@ Err_SuccessOrError_t RubCri_ComputeAndShowUsrRubricScore (const struct Usr_Data 
 	 *RubricScore += WeightedScore;	// Update weighted sum
 
 	 /***** Show table column with this criterion score *****/
-	 if (ShowCriteriaScore == Lay_SHOW)
+	 if (ShowRubric == Lay_SHOW)
 	   {
 	    /****** Column with the score ******/
 	    HTM_DIV_Begin ("class=\"RM DAT_SMALL_NOBR_%s\"",The_GetSuffix ());

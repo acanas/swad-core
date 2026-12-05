@@ -643,10 +643,11 @@ TODO: José Luis Bernier Villamor: Que al hacer exámenes sólo pueda haber una ses
 TODO: Cuando se elimina una asignatura, ¡no mostrar mensaje para ir a esa asignatura!
 */
 
-#define Chl_PLATFORM_VERSION	"SWAD 26.55 (2026-12-05)"
+#define Chl_PLATFORM_VERSION	"SWAD 26.55.1 (2026-12-05)"
 #define Chl_CSS_FILE		"swad26.51.3.css"
 #define Chl_JS_FILE		"swad24.75.js"
 /*
+	Version 24.55.1:  Dec 05, 2024  Show only selected rubrics. (350086 lines)
 	Version 24.55:    Dec 05, 2024  Selection of rubrics to be shown in user rubric table. (350066 lines)
 					1 change necessary in database:
 CREATE TABLE IF NOT EXISTS rub_selected (UsrCod INT NOT NULL,RubCod INT NOT NULL,UNIQUE INDEX(UsrCod,RubCod)) ENGINE=MyISAM;

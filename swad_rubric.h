@@ -97,6 +97,7 @@ void Rub_ListUsrsRubrics (void);
 void Rub_PrintUsrsRubrics (void);
 
 void Rub_ListUsrsRubricsTable (struct Rub_Rubrics *Rubrics,
+			       struct Rub_ListRubCods *LstRubsSel,
 	                       const struct Usr_ListUsrCods *ListCods);
 
 //-------------------------------- Figures ------------------------------------

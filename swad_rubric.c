@@ -129,17 +129,20 @@ static void Rub_ListOrPrintUsrsRubricsCrs (void *UsrsViewType);
 
 static void Rub_SelectRubrics (struct Rub_Rubrics *Rubrics,
 			       struct Rub_ListRubCods *LstRubsSel);
-static HTM_Attributes_t Rub_Checked (struct Rub_ListRubCods *LstRubsSel,long RubCod);
+static HTM_Attributes_t Rub_Checked (const struct Rub_ListRubCods *LstRubsSel,
+				     long RubCod);
 static void Rub_GetParCodsSeveralRubs (struct Rub_Rubrics *Rubrics,
 				       struct Rub_ListRubCods *LstRubsSel);
 static void Rub_FreeListCodSelectedRubs (struct Rub_ListRubCods *LstRubsSel);
 static void Rub_GetMyRubCodsInThisCrsFromDB (struct Rub_ListRubCods *LstRubsSel);
 
 static void Rub_WriteRubricsTableHead (struct Rub_Rubrics *Rubrics,
+				       const struct Rub_ListRubCods *LstRubsSel,
 				       Pho_ShowPhotos_t ShowPhotos);
 static void Rub_PutLinkRubric (struct Rub_Rubric *Rubric,
 			       const char *Title,const char *Txt);
 static void Rub_WriteRowUsrTableRubrics (struct Rub_Rubrics *Rubrics,
+					 struct Rub_ListRubCods *LstRubsSel,
 					 unsigned NumUsr,struct Usr_Data *UsrDat,
 					 Pho_ShowPhotos_t ShowPhotos);
 static void Rub_PutIconsUsrsRubrics (__attribute__((unused)) const void *Args);
@@ -1667,7 +1670,7 @@ static void Rub_ListOrPrintUsrsRubricsCrs (void *UsrsViewType)
 	       Rub_SelectRubrics (&Rubrics,&LstRubsSel);
 
 	       /***** Show table with rubrics for every student in list *****/
-	       Rub_ListUsrsRubricsTable (&Rubrics,&ListCods);
+	       Rub_ListUsrsRubricsTable (&Rubrics,&LstRubsSel,&ListCods);
 
 	       /***** Free list of my selected rubric codes in this course *****/
 	       Rub_FreeListCodSelectedRubs (&LstRubsSel);
@@ -1753,7 +1756,8 @@ static void Rub_SelectRubrics (struct Rub_Rubrics *Rubrics,
 /******* The checkbox associated to a given rubric should be checked? ********/
 /*****************************************************************************/
 
-static HTM_Attributes_t Rub_Checked (struct Rub_ListRubCods *LstRubsSel,long RubCod)
+static HTM_Attributes_t Rub_Checked (const struct Rub_ListRubCods *LstRubsSel,
+				     long RubCod)
   {
    unsigned NumRubSel;
 
@@ -1882,6 +1886,7 @@ static void Rub_GetMyRubCodsInThisCrsFromDB (struct Rub_ListRubCods *LstRubsSel)
 /*****************************************************************************/
 
 void Rub_ListUsrsRubricsTable (struct Rub_Rubrics *Rubrics,
+			       struct Rub_ListRubCods *LstRubsSel,
 	                       const struct Usr_ListUsrCods *ListCods)
   {
    struct Usr_Data UsrDat;
@@ -1901,14 +1906,14 @@ void Rub_ListUsrsRubricsTable (struct Rub_Rubrics *Rubrics,
       HTM_TABLE_Begin ("TBL_SCROLL");
 
 	 /***** Heading row *****/
-	 Rub_WriteRubricsTableHead (Rubrics,ShowPhotos);
+	 Rub_WriteRubricsTableHead (Rubrics,LstRubsSel,ShowPhotos);
 
 	 /***** List the users *****/
 	 for (NumUsr = 0;
 	      NumUsr < ListCods->NumUsrs;
 	      NumUsr++)
 	   {
-	    /* Get student data from database */
+	    /* Get user data from database */
 	    UsrDat.UsrCod = ListCods->Lst[NumUsr];
 	    if (Usr_ChkUsrCodAndGetAllUsrDataFromUsrCod (&UsrDat,
 	 						 Usr_DONT_GET_PREFS,
@@ -1919,7 +1924,8 @@ void Rub_ListUsrsRubricsTable (struct Rub_Rubrics *Rubrics,
 	 	  UsrDat.Accepted = Enr_CheckIfUsrHasAcceptedInThisCrs (&UsrDat);
 
 	 	  /* Write table row of a table with the student attendance */
-		  Rub_WriteRowUsrTableRubrics (Rubrics,NumUsr,&UsrDat,ShowPhotos);
+		  Rub_WriteRowUsrTableRubrics (Rubrics,LstRubsSel,
+					       NumUsr,&UsrDat,ShowPhotos);
 	 	 }
 	    }
 
@@ -1938,6 +1944,7 @@ void Rub_ListUsrsRubricsTable (struct Rub_Rubrics *Rubrics,
 /*****************************************************************************/
 
 static void Rub_WriteRubricsTableHead (struct Rub_Rubrics *Rubrics,
+				       const struct Rub_ListRubCods *LstRubsSel,
 				       Pho_ShowPhotos_t ShowPhotos)
   {
    extern const char *Txt_ROLES_SINGUL_Abc[Rol_NUM_ROLES][Usr_NUM_SEXS];
@@ -1952,23 +1959,24 @@ static void Rub_WriteRubricsTableHead (struct Rub_Rubrics *Rubrics,
       for (NumRubric = 0;
 	   NumRubric < Rubrics->Num;
 	   NumRubric++)
-	{
-	 /***** Allocate memory for rubric *****/
-	 Rub_RubricConstructor (&Rubrics->Rubric);
+	 if (Rub_Checked (LstRubsSel,Rubrics->Lst[NumRubric]) == HTM_CHECKED)
+	   {
+	    /***** Allocate memory for rubric *****/
+	    Rub_RubricConstructor (&Rubrics->Rubric);
 
-	    /***** Get rubric data *****/
-	    Rubrics->Rubric.RubCod = Rubrics->Lst[NumRubric];
-	    Rub_GetRubricDataByCod (&Rubrics->Rubric);
+	       /***** Get rubric data *****/
+	       Rubrics->Rubric.RubCod = Rubrics->Lst[NumRubric];
+	       Rub_GetRubricDataByCod (&Rubrics->Rubric);
 
-	    /***** Put link to this rubric *****/
-	    HTM_TH_Span_Begin (HTM_HEAD_RIGHT,1,1,"LINE_BOTTOM LINE_RIGHT");
-	       Rub_PutLinkRubric (&Rubrics->Rubric,
-				  Rubrics->Rubric.Title,Rubrics->Rubric.Title);
-	    HTM_TH_End ();
+	       /***** Put link to this rubric *****/
+	       HTM_TH_Span_Begin (HTM_HEAD_RIGHT,1,1,"LINE_BOTTOM LINE_RIGHT");
+		  Rub_PutLinkRubric (&Rubrics->Rubric,
+				     Rubrics->Rubric.Title,Rubrics->Rubric.Title);
+	       HTM_TH_End ();
 
-	 /***** Free memory used for rubric *****/
-	 Rub_RubricDestructor (&Rubrics->Rubric);
-	}
+	    /***** Free memory used for rubric *****/
+	    Rub_RubricDestructor (&Rubrics->Rubric);
+	   }
 
    HTM_TR_End ();
   }
@@ -1999,6 +2007,7 @@ static void Rub_PutLinkRubric (struct Rub_Rubric *Rubric,
 /*****************************************************************************/
 
 static void Rub_WriteRowUsrTableRubrics (struct Rub_Rubrics *Rubrics,
+					 struct Rub_ListRubCods *LstRubsSel,
 					 unsigned NumUsr,struct Usr_Data *UsrDat,
 					 Pho_ShowPhotos_t ShowPhotos)
   {
@@ -2012,6 +2021,7 @@ static void Rub_WriteRowUsrTableRubrics (struct Rub_Rubrics *Rubrics,
       [PhoSha_SHAPE_RECTANGLE] = "PHOTOR21x28",
      };
    unsigned NumRubric;
+   Lay_Show_t ShowRubric;
    struct Rub_Node *TOS = NULL;
    double RubricScore;
    Err_SuccessOrError_t RecursiveTree;
@@ -2058,6 +2068,8 @@ static void Rub_WriteRowUsrTableRubrics (struct Rub_Rubrics *Rubrics,
 	   NumRubric < Rubrics->Num;
 	   NumRubric++)
 	{
+	 ShowRubric = Rub_Checked (LstRubsSel,Rubrics->Lst[NumRubric]) == HTM_CHECKED ? Lay_SHOW :
+										        Lay_DONT_SHOW;
 	 /***** Allocate memory for rubric *****/
 	 Rub_RubricConstructor (&Rubrics->Rubric);
 
@@ -2066,32 +2078,36 @@ static void Rub_WriteRowUsrTableRubrics (struct Rub_Rubrics *Rubrics,
 	    Rub_GetRubricDataByCod (&Rubrics->Rubric);
 
 	    /***** Show table column with the criteria and the total rubric score *****/
-	    HTM_TD_Begin ("class=\"RB DAT_SMALL_NOBR_%s LINE_BOTTOM LINE_RIGHT\"",
-			  The_GetSuffix ());
+	    if (ShowRubric == Lay_SHOW)
+	       HTM_TD_Begin ("class=\"RB DAT_SMALL_NOBR_%s LINE_BOTTOM LINE_RIGHT\"",
+			     The_GetSuffix ());
 
-	       /* Compute and write the criteria of this rubric */
-	       RecursiveTree = RubCri_ComputeAndShowUsrRubricScore (UsrDat,
-								    Rubrics->Rubric.RubCod,
-								    &TOS,&RubricScore);
-	       /* Total rubric score */
-	       HTM_DIV_Begin ("class=\"DAT_STRONG_%s LINE_TOP\"",The_GetSuffix ());
-		  switch (RecursiveTree)
-		    {
-		     case Err_SUCCESS:
-			if (RubricScore < Rubrics->Rubric.Values[Rub_MIN])
-			   RubricScore = Rubrics->Rubric.Values[Rub_MIN];
-			else if (RubricScore > Rubrics->Rubric.Values[Rub_MAX])
-			   RubricScore = Rubrics->Rubric.Values[Rub_MAX];
-			HTM_Double2Decimals (RubricScore);
-			break;
-		     case Err_ERROR:
-		     default:
-			Err_RecursiveRubric ();
-			break;
-		    }
-		HTM_DIV_End ();
-
-	    HTM_TD_End ();
+	    /* Compute and write the criteria of this rubric */
+	    RecursiveTree = RubCri_ComputeAndShowUsrRubricScore (UsrDat,
+								 Rubrics->Rubric.RubCod,
+								 ShowRubric,
+								 &TOS,&RubricScore);
+	    /* Total rubric score */
+	    if (ShowRubric == Lay_SHOW)
+	      {
+		  HTM_DIV_Begin ("class=\"DAT_STRONG_%s LINE_TOP\"",The_GetSuffix ());
+		     switch (RecursiveTree)
+		       {
+			case Err_SUCCESS:
+			   if (RubricScore < Rubrics->Rubric.Values[Rub_MIN])
+			      RubricScore = Rubrics->Rubric.Values[Rub_MIN];
+			   else if (RubricScore > Rubrics->Rubric.Values[Rub_MAX])
+			      RubricScore = Rubrics->Rubric.Values[Rub_MAX];
+			   HTM_Double2Decimals (RubricScore);
+			   break;
+			case Err_ERROR:
+			default:
+			   Err_RecursiveRubric ();
+			   break;
+		       }
+		   HTM_DIV_End ();
+	       HTM_TD_End ();
+	      }
 
 	 /***** Free memory used for rubric *****/
 	 Rub_RubricDestructor (&Rubrics->Rubric);
