@@ -69,7 +69,7 @@ static void ExaShe_ShowMultipleSheets (struct Exa_Exams *Exams,
 				       const struct ExaSes_Session *Session,
 				       ExaShe_BlankOrSolved_t BlankOrSolved,
 				       Vie_ViewType_t ViewType,
-				       const struct Usr_ListCods *ListCods);
+				       const struct Usr_ListUsrCods *ListCods);
 
 //------------------------------- Questions -----------------------------------
 
@@ -147,7 +147,7 @@ static void ExaShe_ListOrPrintSheets (Act_Action_t NextAction,
    struct ExaSes_Session Session;
    unsigned NumColsFromForm;
    Pho_ShowPhotos_t ShowPhotosFromForm;
-   struct Usr_ListCods ListCods;
+   struct Usr_ListUsrCods ListCods;
 
    /***** Reset exams context *****/
    Exa_ResetExams (&Exams);
@@ -278,7 +278,7 @@ static void ExaShe_ShowMultipleSheets (struct Exa_Exams *Exams,
 				       const struct ExaSes_Session *Session,
 				       ExaShe_BlankOrSolved_t BlankOrSolved,
 				       Vie_ViewType_t ViewType,
-				       const struct Usr_ListCods *ListCods)
+				       const struct Usr_ListUsrCods *ListCods)
   {
    struct Usr_Data UsrDat;
    unsigned NumUsr;

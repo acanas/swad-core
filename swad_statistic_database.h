@@ -38,6 +38,6 @@
 unsigned Sta_DB_GetHits (MYSQL_RES **mysql_res,
                          const struct Sta_Stats *Stats,
                          const char *LogTable,
-                         const struct Usr_ListCods *ListCods);
+                         const struct Usr_ListUsrCods *ListCods);
 
 #endif

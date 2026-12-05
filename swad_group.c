@@ -103,14 +103,14 @@ static void Grp_PutIconsEditingGroups (__attribute__((unused)) const void *Args)
 
 static void Grp_PutCheckboxAllGrps (void);
 
-static Err_SuccessOrError_t Grp_CheckIfNotClosedOrFull (struct ListCodGrps *LstGrpsWant,
-						        struct ListCodGrps *LstGrpsBelong);
+static Err_SuccessOrError_t Grp_CheckIfNotClosedOrFull (struct ListGrpCods *LstGrpsWant,
+						        struct ListGrpCods *LstGrpsBelong);
 static void Grp_RemoveUsrFromGrps (Usr_MeOrOther_t MeOrOther,
-				   struct ListCodGrps *LstGrpsWant,
-				   struct ListCodGrps *LstGrpsBelong);
+				   struct ListGrpCods *LstGrpsWant,
+				   struct ListGrpCods *LstGrpsBelong);
 static void Grp_EnrolUsrInGrps (Usr_MeOrOther_t MeOrOther,
-				struct ListCodGrps *LstGrpsWant,
-				struct ListCodGrps *LstGrpsBelong);
+				struct ListGrpCods *LstGrpsWant,
+				struct ListGrpCods *LstGrpsBelong);
 
 static void Grp_ConstructorListGrpAlreadySelec (struct ListGrpsAlreadySelec **AlreadyExistsGroupOfType);
 static void Grp_DestructorListGrpAlreadySelec (struct ListGrpsAlreadySelec **AlreadyExistsGroupOfType);
@@ -154,9 +154,9 @@ static Grp_MustBeOpened_t Grp_MustBeOpenedFromYN (char Ch);
 static Grp_HasFileZones_t Grp_GetHasFileZonesFromYN (char Ch);
 
 static void Grp_GetLstCodGrpsUsrBelongs (long UsrCod,long GrpTypCod,
-                                         struct ListCodGrps *LstGrps,
+                                         struct ListGrpCods *LstGrps,
                                          Grp_ClosedOpenGrps_t ClosedOpenGroups);
-static Exi_Exist_t Grp_CheckIfGrpExistsInList (long GrpCod,struct ListCodGrps *LstGrps);
+static Exi_Exist_t Grp_CheckIfGrpExistsInList (long GrpCod,struct ListGrpCods *LstGrps);
 static Grp_MustBeOpened_t Grp_CheckIfOpenTimeInTheFuture (time_t OpenTimeUTC);
 
 static void Grp_AskConfirmRemGrp (long GrpCod);
@@ -620,7 +620,7 @@ void Grp_PutParsCodGrpsAssociated (Grp_Association_t Association,long Cod)
 
 void Grp_GetParCodsSeveralGrpsToShowUsrs (void)
   {
-   struct ListCodGrps LstGrpsIBelong;
+   struct ListGrpCods LstGrpsIBelong;
    unsigned NumGrp;
 
    if (++Gbl.Crs.Grps.LstGrpsSel.NestedCalls > 1) // If list is created yet, there's nothing to do
@@ -671,7 +671,7 @@ void Grp_GetParCodsSeveralGrpsToShowUsrs (void)
 
 void Grp_GetParCodsSeveralGrps (void)
   {
-   char *ParLstCodGrps;
+   char *ParLstRubCods;
    const char *Ptr;
    char LongStr[Cns_MAX_DIGITS_LONG + 1];
    unsigned NumGrp;
@@ -685,16 +685,16 @@ void Grp_GetParCodsSeveralGrps (void)
       MaxSizeLstGrpCods = ((Cns_MAX_DIGITS_LONG + 1) * Gbl.Crs.Grps.NumGrps) - 1;
 
       /***** Allocate memory for the list of group codes selected *****/
-      if ((ParLstCodGrps = malloc (MaxSizeLstGrpCods + 1)) == NULL)
+      if ((ParLstRubCods = malloc (MaxSizeLstGrpCods + 1)) == NULL)
 	 Err_NotEnoughMemoryExit ();
 
-      /***** Get parameter with list of groups to list *****/
-      Par_GetParMultiToText ("GrpCods",ParLstCodGrps,MaxSizeLstGrpCods);
+      /***** Get parameter with list of selected groups *****/
+      Par_GetParMultiToText ("GrpCods",ParLstRubCods,MaxSizeLstGrpCods);
 
-      if (ParLstCodGrps[0])
+      if (ParLstRubCods[0])
 	{
-	 /***** Count number of groups selected from LstCodGrps *****/
-	 for (Ptr = ParLstCodGrps, NumGrp = 0;
+	 /***** Count number of selected groups *****/
+	 for (Ptr = ParLstRubCods, NumGrp = 0;
 	      *Ptr;
 	      NumGrp++)
 	    Par_GetNextStrUntilSeparParMult (&Ptr,LongStr,Cns_MAX_DIGITS_LONG);
@@ -703,11 +703,11 @@ void Grp_GetParCodsSeveralGrps (void)
 	 /***** If I have selected any group... *****/
 	 if (Gbl.Crs.Grps.LstGrpsSel.NumGrps)
 	   {
-	    /***** ...create a list of groups selected *****/
+	    /***** ...create a list of selected groups *****/
 	    if ((Gbl.Crs.Grps.LstGrpsSel.GrpCods = calloc ((size_t) Gbl.Crs.Grps.LstGrpsSel.NumGrps,
 	                                                   sizeof (*Gbl.Crs.Grps.LstGrpsSel.GrpCods))) == NULL)
 	       Err_NotEnoughMemoryExit ();
-	    for (Ptr = ParLstCodGrps, NumGrp = 0;
+	    for (Ptr = ParLstRubCods, NumGrp = 0;
 		 *Ptr;
 		 NumGrp++)
 	      {
@@ -717,8 +717,8 @@ void Grp_GetParCodsSeveralGrps (void)
 	   }
 	}
 
-      /***** Free memory used for the list of groups to show *****/
-      free (ParLstCodGrps);
+      /***** Free memory used for the list of groups *****/
+      free (ParLstRubCods);
      }
   }
 
@@ -764,7 +764,7 @@ void Grp_ChangeUsrGrps (Usr_MeOrOther_t MeOrOther,Cns_Verbose_t Verbose)
    extern const char *Txt_There_has_been_no_change_in_groups;
    extern const char *Txt_In_a_type_of_group_with_single_enrolment_students_can_not_be_enroled_in_more_than_one_group;
    extern struct Usr_Data *Usr_UsrDat[Usr_NUM_ME_OR_OTHER];
-   struct ListCodGrps LstGrpsUsrWants;
+   struct ListGrpCods LstGrpsUsrWants;
    Err_SuccessOrError_t SelectionIsValid = Err_SUCCESS;
    Err_SuccessOrError_t ChangesMade;
 
@@ -838,10 +838,10 @@ void Grp_ChangeUsrGrps (Usr_MeOrOther_t MeOrOther,Cns_Verbose_t Verbose)
 // Return Err_SUCCESS if desired changes are made
 
 Err_SuccessOrError_t Grp_ChangeGrpsAtomically (Usr_MeOrOther_t MeOrOther,
-					       struct ListCodGrps *LstGrpsUsrWants)
+					       struct ListGrpCods *LstGrpsUsrWants)
   {
    extern struct Usr_Data *Usr_UsrDat[Usr_NUM_ME_OR_OTHER];
-   struct ListCodGrps LstGrpsUsrBelongs;
+   struct ListGrpCods LstGrpsUsrBelongs;
    Err_SuccessOrError_t SelectionIsValid;
 
    /***** Lock tables to make the enrolment atomic *****/
@@ -894,8 +894,8 @@ Err_SuccessOrError_t Grp_ChangeGrpsAtomically (Usr_MeOrOther_t MeOrOther,
 /*****************************************************************************/
 // Return Err_SUCCESS is selection is valid
 
-static Err_SuccessOrError_t Grp_CheckIfNotClosedOrFull (struct ListCodGrps *LstGrpsWant,
-						        struct ListCodGrps *LstGrpsBelong)
+static Err_SuccessOrError_t Grp_CheckIfNotClosedOrFull (struct ListGrpCods *LstGrpsWant,
+						        struct ListGrpCods *LstGrpsBelong)
   {
    unsigned NumGrpWant;
    long GrpCodWant;
@@ -950,8 +950,8 @@ static Err_SuccessOrError_t Grp_CheckIfNotClosedOrFull (struct ListCodGrps *LstG
 /*****************************************************************************/
 
 static void Grp_RemoveUsrFromGrps (Usr_MeOrOther_t MeOrOther,
-				   struct ListCodGrps *LstGrpsWant,
-				   struct ListCodGrps *LstGrpsBelong)
+				   struct ListGrpCods *LstGrpsWant,
+				   struct ListGrpCods *LstGrpsBelong)
   {
    extern struct Usr_Data *Usr_UsrDat[Usr_NUM_ME_OR_OTHER];
    unsigned NumGrpBelong;
@@ -1010,8 +1010,8 @@ static void Grp_RemoveUsrFromGrps (Usr_MeOrOther_t MeOrOther,
 /*****************************************************************************/
 
 static void Grp_EnrolUsrInGrps (Usr_MeOrOther_t MeOrOther,
-				   struct ListCodGrps *LstGrpsWant,
-				   struct ListCodGrps *LstGrpsBelong)
+				   struct ListGrpCods *LstGrpsWant,
+				   struct ListGrpCods *LstGrpsBelong)
   {
    extern struct Usr_Data *Usr_UsrDat[Usr_NUM_ME_OR_OTHER];
    unsigned NumGrpWant;
@@ -1035,9 +1035,9 @@ static void Grp_EnrolUsrInGrps (Usr_MeOrOther_t MeOrOther,
  // Return Err_SUCCESS if the selection of groups is valid
 
 Err_SuccessOrError_t Grp_CheckIfAtMostOneSingleEnrolmentGrpIsSelected (Usr_MeOrOther_t MeOrOther,
-								       struct ListCodGrps *LstGrps)
+								       struct ListGrpCods *LstGrps)
   {
-   struct ListCodGrps LstClosedGrpsIBelong;
+   struct ListGrpCods LstClosedGrpsIBelong;
    struct ListGrpsAlreadySelec *AlreadyExistsGroupOfType;
    unsigned NumCodGrp;
    unsigned NumGrpTyp;
@@ -1149,11 +1149,11 @@ static void Grp_DestructorListGrpAlreadySelec (struct ListGrpsAlreadySelec **Alr
 /*****************************************************************************/
 
 void Grp_EnrolUsrIntoGroups (struct Usr_Data *UsrDat,Rol_Role_t Role,
-			     struct ListCodGrps *LstGrps)
+			     struct ListGrpCods *LstGrps)
   {
    extern const char *Txt_THE_USER_X_has_been_removed_from_the_group_of_type_Y_to_which_it_belonged;
    extern const char *Txt_THE_USER_X_has_been_enroled_in_the_group_of_type_Y_Z;
-   struct ListCodGrps LstGrpsBelong;
+   struct ListGrpCods LstGrpsBelong;
    unsigned NumGrpTyp;
    unsigned NumGrpSel;
    unsigned NumGrpThisType;
@@ -1248,12 +1248,12 @@ void Grp_EnrolUsrIntoGroups (struct Usr_Data *UsrDat,Rol_Role_t Role,
 /*****************************************************************************/
 // Returns NumGrpsHeIsRemoved
 
-unsigned Grp_RemoveUsrFromGroups (struct Usr_Data *UsrDat,struct ListCodGrps *LstGrps)
+unsigned Grp_RemoveUsrFromGroups (struct Usr_Data *UsrDat,struct ListGrpCods *LstGrps)
   {
    extern const char *Txt_THE_USER_X_has_not_been_removed_from_any_group;
    extern const char *Txt_THE_USER_X_has_been_removed_from_one_group;
    extern const char *Txt_THE_USER_X_has_been_removed_from_Y_groups;
-   struct ListCodGrps LstGrpsBelong;
+   struct ListGrpCods LstGrpsBelong;
    unsigned NumGrpSel;
    unsigned NumGrpsUsrIsRemoved = 0;
    long GrpCodSel;
@@ -1889,7 +1889,7 @@ static void Grp_ListGrpsOfATypeToEditAsgAttSvyEvtMch (Grp_WhichIsAssociatedToGrp
       [Exi_DOES_NOT_EXIST] = HTM_NO_ATTR,
       [Exi_EXISTS        ] = HTM_CHECKED,
      };
-   struct ListCodGrps LstGrpsIBelong;
+   struct ListGrpCods LstGrpsIBelong;
    unsigned NumGrpThisType;
    Usr_Belong_t IBelongToThisGroup;
    struct Group *Grp;
@@ -2135,7 +2135,7 @@ static Usr_Can_t Grp_ListGrpsForChangeMySelection (const struct GroupType *GrpTy
       [Usr_CAN_NOT] = HTM_DISABLED,
       [Usr_CAN    ] = HTM_NO_ATTR,
      };
-   struct ListCodGrps LstGrpsIBelong;
+   struct ListGrpCods LstGrpsIBelong;
    unsigned NumGrpThisType;
    struct Group *Grp;
    Usr_Belong_t IBelongToThisGroup;
@@ -2445,7 +2445,7 @@ static void Grp_ListGrpsToAddOrRemUsrs (const struct GroupType *GrpTyp,long UsrC
          .Highlight = Lay_HIGHLIGHT
         }
      };
-   struct ListCodGrps LstGrpsUsrBelongs;
+   struct ListGrpCods LstGrpsUsrBelongs;
    unsigned NumGrpThisType;
    Usr_Belong_t UsrBelongsToThisGroup;
    struct Group *Grp;
@@ -2544,7 +2544,7 @@ static void Grp_ListGrpsForMultipleSelection (const struct GroupType *GrpTyp)
       [Usr_CAN    ] = {.OnClick = " onclick=\"checkParent(this,'AllGroups')\""	,.Attributes = HTM_NO_ATTR	}
      };
    unsigned NumGrpThisType;
-   struct ListCodGrps LstGrpsIBelong;
+   struct ListGrpCods LstGrpsIBelong;
    Usr_Belong_t IBelongToThisGroup;
    Usr_Can_t ICanSelUnselGroup;
    struct Group *Grp;
@@ -3622,7 +3622,7 @@ Usr_Share_t Grp_CheckIfUsrSharesAnyOfMyGrpsInThisCrs (const struct Usr_Data *Usr
 // If GrpTypCod < 0 ==> get the groups of any type
 
 static void Grp_GetLstCodGrpsUsrBelongs (long UsrCod,long GrpTypCod,
-                                         struct ListCodGrps *LstGrps,
+                                         struct ListGrpCods *LstGrps,
                                          Grp_ClosedOpenGrps_t ClosedOpenGroups)
   {
    MYSQL_RES *mysql_res;
@@ -3658,7 +3658,7 @@ static void Grp_GetLstCodGrpsUsrBelongs (long UsrCod,long GrpTypCod,
 /********** Query list of group codes with file zones I belong to ************/
 /*****************************************************************************/
 
-void Grp_GetLstCodGrpsWithFileZonesIBelong (struct ListCodGrps *LstGrps)
+void Grp_GetLstCodGrpsWithFileZonesIBelong (struct ListGrpCods *LstGrps)
   {
    MYSQL_RES *mysql_res;
    unsigned NumGrp;
@@ -3689,7 +3689,7 @@ void Grp_GetLstCodGrpsWithFileZonesIBelong (struct ListCodGrps *LstGrps)
 /******** Check if a group is in a list of groups which I belong to **********/
 /*****************************************************************************/
 
-static Exi_Exist_t Grp_CheckIfGrpExistsInList (long GrpCod,struct ListCodGrps *LstGrps)
+static Exi_Exist_t Grp_CheckIfGrpExistsInList (long GrpCod,struct ListGrpCods *LstGrps)
   {
    unsigned NumGrp;
 
@@ -4567,7 +4567,7 @@ static void Grp_PutParGrpCod (const void *GrpCod)
 /************************ Get list of group codes selected *******************/
 /*****************************************************************************/
 
-void Grp_GetLstCodsGrpWanted (struct ListCodGrps *LstGrpsWanted)
+void Grp_GetLstCodsGrpWanted (struct ListGrpCods *LstGrpsWanted)
   {
    unsigned NumGrpTyp;
    char Par[6 + Cns_MAX_DIGITS_LONG + 1];
@@ -4647,7 +4647,7 @@ void Grp_GetLstCodsGrpWanted (struct ListCodGrps *LstGrpsWanted)
 /************************** Free list of group codes *************************/
 /*****************************************************************************/
 
-void Grp_FreeListCodGrp (struct ListCodGrps *LstGrps)
+void Grp_FreeListCodGrp (struct ListGrpCods *LstGrps)
   {
    if (LstGrps->NumGrps && LstGrps->GrpCods)
       free (LstGrps->GrpCods);

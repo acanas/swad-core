@@ -3014,7 +3014,25 @@ mysql> DESCRIBE rub_rubrics;
 			"Title VARCHAR(2047) NOT NULL,"	// Rub_MAX_BYTES_TITLE
 			"Txt TEXT NOT NULL,"		// Cns_MAX_BYTES_TEXT
 		   "UNIQUE INDEX(RubCod),"
+		   "INDEX(CrsCod,RubCod),"
 		   "INDEX(CrsCod,RubInd)"
+		   ") ENGINE=MyISAM");
+
+   /***** Table rub_selected *****/
+/*
+mysql> DESCRIBE rub_selected;
++--------+------+------+-----+---------+-------+
+| Field  | Type | Null | Key | Default | Extra |
++--------+------+------+-----+---------+-------+
+| UsrCod | int  | NO   | PRI | NULL    |       |
+| RubCod | int  | NO   | PRI | NULL    |       |
++--------+------+------+-----+---------+-------+
+2 rows in set (0,00 sec)
+*/
+   DB_CreateTable ("CREATE TABLE IF NOT EXISTS rub_selected ("
+			"UsrCod INT NOT NULL,"
+			"RubCod INT NOT NULL,"
+		   "UNIQUE INDEX(UsrCod,RubCod)"
 		   ") ENGINE=MyISAM");
 
    /***** Table rub_scores *****/

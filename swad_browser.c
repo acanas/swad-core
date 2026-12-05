@@ -2902,7 +2902,7 @@ static void Brw_FormToChangeCrsGrpZone (const struct Brw_FileBrowser *FileBrowse
    extern const char *Par_CodeStr[Par_NUM_PAR_COD];
    Brw_WhichFiles_t ParWhichFiles = FileBrowser->WhichFiles;
    long ThisGrpCod;
-   struct ListCodGrps LstMyGrps;
+   struct ListGrpCods LstMyGrps;
    unsigned NumGrp;
    long HieCod;
    struct GroupType GrpTyp;

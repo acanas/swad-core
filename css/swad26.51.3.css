@@ -2708,7 +2708,6 @@ table.CELLS_PAD_10	> tbody > tr > td {padding: 10px;}
 	display: inline-block;
 	list-style-type: none;
 	padding: 0;
-	/* margin: 12px 0; */
 	margin: 0;
 	text-align: left;
 	vertical-align: middle;
@@ -2716,7 +2715,6 @@ table.CELLS_PAD_10	> tbody > tr > td {padding: 10px;}
 .LIST_TREE li
 	{
 	box-sizing: border-box;
-	/* max-width: 500px; */
 	height: 25px;
 	text-align: left;
 	vertical-align: middle;

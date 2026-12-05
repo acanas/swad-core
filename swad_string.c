@@ -2610,7 +2610,7 @@ void Str_Concat (char *Dst,const char *Src,size_t DstSize)
    DstLength = strlen (Dst);
    if (DstLength > DstSize)
      {
-      snprintf (ErrorTxt,sizeof (ErrorTxt),"%lu-chars buffer has %lu chars!",
+      snprintf (ErrorTxt,sizeof (ErrorTxt),"%zu-chars buffer has %zu chars!",
                 DstSize,DstLength);
       Err_ShowErrorAndExit (ErrorTxt);
      }

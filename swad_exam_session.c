@@ -161,7 +161,7 @@ static void ExaSes_CreateSession (struct ExaSes_Session *Session);
 static void ExaSes_UpdateSession (struct ExaSes_Session *Session);
 
 static void ExaSes_CreateGrpsAssociatedToExamSession (long SesCod,
-                                                      const struct ListCodGrps *LstGrpsSel);
+                                                      const struct ListGrpCods *LstGrpsSel);
 
 /*****************************************************************************/
 /***************************** Reset exam session ****************************/
@@ -2005,7 +2005,7 @@ static void ExaSes_UpdateSession (struct ExaSes_Session *Session)
 /*****************************************************************************/
 
 static void ExaSes_CreateGrpsAssociatedToExamSession (long SesCod,
-                                                      const struct ListCodGrps *LstGrpsSel)
+                                                      const struct ListGrpCods *LstGrpsSel)
   {
    unsigned NumGrpSel;
 

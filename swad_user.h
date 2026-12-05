@@ -153,10 +153,10 @@ unsigned Usr_CountNumUsrsInListOfSelectedEncryptedUsrCods (const struct Usr_Sele
 void Usr_FreeListsSelectedEncryptedUsrsCods (struct Usr_SelectedUsrs *SelectedUsrs);
 
 void Usr_GetListSelectedUsrCods (struct Usr_SelectedUsrs *SelectedUsrs,
-				 struct Usr_ListCods *ListCods);
-void Usr_FreeListSelectedUsrCods (struct Usr_ListCods *ListCods);
+				 struct Usr_ListUsrCods *ListCods);
+void Usr_FreeListSelectedUsrCods (struct Usr_ListUsrCods *ListCods);
 
-void Usr_CreateSubqueryUsrCods (const struct Usr_ListCods *ListCods,
+void Usr_CreateSubqueryUsrCods (const struct Usr_ListUsrCods *ListCods,
 				char **UsrsSubQuery);
 void Usr_FreeSubqueryUsrCods (char *SubQueryUsrs);
 

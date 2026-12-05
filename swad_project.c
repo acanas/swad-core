@@ -348,7 +348,7 @@ static Prj_ReviewStatus_t Prj_GetParReviewStatus (void);
 //------------------------------- Rubrics -------------------------------------
 static void Prj_ShowRubrics (struct Prj_Projects *Prjs);
 static void Prj_GetListStdUsrCodsInPrj (struct Prj_Projects *Prjs,
-				        struct Usr_ListCods *ListCods);
+				        struct Usr_ListUsrCods *ListCods);
 static void Prj_ListOrPrintStdsRubricsCrs (struct Prj_Projects *Prjs);
 static void Prj_ShowRubricsOfType (struct Prj_Projects *Prjs,
                                    PrjCfg_RubricType_t RubricType);
@@ -3346,7 +3346,7 @@ static Usr_Can_t Prj_CheckIfICanEditPrj (const struct Prj_Project *Prj)
 static void Prj_GetListPrjs (struct Prj_Projects *Prjs)
   {
    MYSQL_RES *mysql_res = NULL;	// Initialized to avoid freeing when not assigned
-   struct Usr_ListCods ListCods =
+   struct Usr_ListUsrCods ListCods =
      {
       .Lst = NULL,
       .NumUsrs = 0
@@ -4654,7 +4654,7 @@ static void Prj_ShowRubrics (struct Prj_Projects *Prjs)
 static void Prj_ListOrPrintStdsRubricsCrs (struct Prj_Projects *Prjs)
   {
    struct Rub_Rubrics Rubrics;
-   struct Usr_ListCods ListCods;
+   struct Usr_ListUsrCods ListCods;
 
    /***** Reset rubrics *****/
    Rub_ResetRubrics (&Rubrics);
@@ -4673,7 +4673,7 @@ static void Prj_ListOrPrintStdsRubricsCrs (struct Prj_Projects *Prjs)
   }
 
 static void Prj_GetListStdUsrCodsInPrj (struct Prj_Projects *Prjs,
-				        struct Usr_ListCods *ListCods)
+				        struct Usr_ListUsrCods *ListCods)
   {
    MYSQL_RES *mysql_res;
    MYSQL_ROW row;

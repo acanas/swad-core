@@ -116,7 +116,7 @@ static void Att_WriteRowUsrToCallTheRoll (unsigned NumUsr,
 static void Att_PutLinkEvent (struct Att_Event *Event,
 			      const char *Title,const char *Txt);
 static unsigned Att_GetNumUsrsFromAListWhoAreInEvent (long AttCod,
-						      const struct Usr_ListCods *ListCods);
+						      const struct Usr_ListUsrCods *ListCods);
 static Att_AbsentOrPresent_t Att_CheckIfUsrIsPresentInEvent (long AttCod,long UsrCod);
 static Att_AbsentOrPresent_t Att_CheckIfUsrIsPresentInEventAndGetComments (long AttCod,long UsrCod,
 									   char CommentStd[Cns_MAX_BYTES_TEXT + 1],
@@ -141,7 +141,7 @@ static void Att_PutIconToViewAttEvents (__attribute__((unused)) const void *Args
 static void Att_PutIconToEditAttEvents (__attribute__((unused)) const void *Args);
 static void Att_ListUsrsAttendanceTable (struct Att_Events *Events,
                                          Vie_UsrsViewType_t UsrsViewType,
-	                                 const struct Usr_ListCods *ListCods);
+	                                 const struct Usr_ListUsrCods *ListCods);
 static void Att_WriteTableHeadSeveralAttEvents (struct Att_Events *Events,
 						Pho_ShowPhotos_t ShowPhotos);
 static void Att_WriteRowUsrSeveralAttEvents (const struct Att_Events *Events,
@@ -149,7 +149,7 @@ static void Att_WriteRowUsrSeveralAttEvents (const struct Att_Events *Events,
                                              Pho_ShowPhotos_t ShowPhotos);
 static void Att_PutCheckOrCross (Att_AbsentOrPresent_t Present);
 static void Att_ListStdsWithAttEventsDetails (struct Att_Events *Events,
-                                              const struct Usr_ListCods *ListCods);
+                                              const struct Usr_ListUsrCods *ListCods);
 static void Att_ListAttEventsForAStd (struct Att_Events *Events,
                                       unsigned NumUsr,struct Usr_Data *UsrDat);
 
@@ -2038,7 +2038,7 @@ void Att_RegisterStudentsInEvent (void)
 /*****************************************************************************/
 
 static unsigned Att_GetNumUsrsFromAListWhoAreInEvent (long AttCod,
-						      const struct Usr_ListCods *ListCods)
+						      const struct Usr_ListUsrCods *ListCods)
   {
    char *SubQueryUsrs;
    unsigned NumUsrsInAttEvent;
@@ -2177,7 +2177,7 @@ static void Att_ListOrPrintMyAttendanceCrs (Vie_UsrsViewType_t UsrsViewType)
    extern const char *Txt_Attendance;
    struct Att_Events Events;
    unsigned NumAttEvent;
-   struct Usr_ListCods ListCods;
+   struct Usr_ListUsrCods ListCods;
 
    switch (UsrsViewType)
      {
@@ -2280,7 +2280,7 @@ static void Att_ListOrPrintUsrsAttendanceCrs (void *UsrsViewType)
    extern const char *Hlp_USERS_Attendance_attendance_list;
    extern const char *Txt_Attendance_list;
    struct Att_Events Events;
-   struct Usr_ListCods ListCods;
+   struct Usr_ListUsrCods ListCods;
    unsigned NumAttEvent;
 
    switch (*((Vie_UsrsViewType_t *) UsrsViewType))
@@ -2699,7 +2699,7 @@ static void Att_PutIconToEditAttEvents (__attribute__((unused)) const void *Args
 
 static void Att_ListUsrsAttendanceTable (struct Att_Events *Events,
                                          Vie_UsrsViewType_t UsrsViewType,
-	                                 const struct Usr_ListCods *ListCods)
+	                                 const struct Usr_ListUsrCods *ListCods)
   {
    extern const char *Txt_Number_of_users;
    struct Usr_Data UsrDat;
@@ -2948,7 +2948,7 @@ static void Att_PutCheckOrCross (Att_AbsentOrPresent_t Present)
 /*****************************************************************************/
 
 static void Att_ListStdsWithAttEventsDetails (struct Att_Events *Events,
-                                              const struct Usr_ListCods *ListCods)
+                                              const struct Usr_ListUsrCods *ListCods)
   {
    extern const char *Txt_Details;
    struct Usr_Data UsrDat;

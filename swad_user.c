@@ -3501,7 +3501,7 @@ void Usr_FreeListsSelectedEncryptedUsrsCods (struct Usr_SelectedUsrs *SelectedUs
 /*****************************************************************************/
 
 void Usr_GetListSelectedUsrCods (struct Usr_SelectedUsrs *SelectedUsrs,
-				 struct Usr_ListCods *ListCods)
+				 struct Usr_ListUsrCods *ListCods)
   {
    unsigned NumUsr;
    const char *Ptr;
@@ -3530,7 +3530,7 @@ void Usr_GetListSelectedUsrCods (struct Usr_SelectedUsrs *SelectedUsrs,
    Usr_UsrDataDestructor (&UsrDat);
   }
 
-void Usr_FreeListSelectedUsrCods (struct Usr_ListCods *ListCods)
+void Usr_FreeListSelectedUsrCods (struct Usr_ListUsrCods *ListCods)
   {
    if (ListCods->NumUsrs && ListCods->Lst)
      {
@@ -3545,7 +3545,7 @@ void Usr_FreeListSelectedUsrCods (struct Usr_ListCods *ListCods)
 /******** from list of users' codes                                    *******/
 /*****************************************************************************/
 
-void Usr_CreateSubqueryUsrCods (const struct Usr_ListCods *ListCods,
+void Usr_CreateSubqueryUsrCods (const struct Usr_ListUsrCods *ListCods,
 				char **UsrsSubQuery)
   {
    char SubQueryOneUsr[1 + Cns_MAX_DIGITS_LONG + 1];

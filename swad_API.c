@@ -2105,7 +2105,7 @@ int swad__sendMyGroups (struct soap *soap,
                         struct swad__sendMyGroupsOutput *SendMyGroupsOut)	// output
   {
    int ReturnCode;
-   struct ListCodGrps LstGrpsIWant;
+   struct ListGrpCods LstGrpsIWant;
    const char *Ptr;
    char LongStr[Cns_MAX_DIGITS_LONG + 1];
    unsigned NumGrps;

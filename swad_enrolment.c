@@ -143,16 +143,16 @@ static void Enr_UpdateLstUsrsToBeRemovedUsingSelectedUsrs (Rol_Role_t Role,
 static void Enr_RemoveUsrsMarkedToBeRemoved (Rol_Role_t Role,
 					     const struct Enr_WhatToDo *WhatToDo,
 					     struct Usr_Data *UsrDat,
-					     struct ListCodGrps *LstGrps,
+					     struct ListGrpCods *LstGrps,
 					     unsigned *NumUsrsRemoved);
 static void Enr_EnrolUsrsFoundInTextarea (Rol_Role_t Role,
 					  char *ListUsrsIDs,
 					  struct Usr_Data *UsrDat,
-					  struct ListCodGrps *LstGrps,
+					  struct ListGrpCods *LstGrps,
 					  unsigned *NumUsrsEnroled);
 static void Enr_EnrolSelectedUsrs (Rol_Role_t Role,
 				   struct Usr_Data *UsrDat,
-				   struct ListCodGrps *LstGrps,
+				   struct ListGrpCods *LstGrps,
 				   unsigned *NumUsrsEnroled);
 static void Enr_ShowMessageRemoved (unsigned NumUsrsRemoved,
 				    const struct Enr_WhatToDo *WhatToDo);
@@ -184,7 +184,7 @@ static void Enr_EnrRemOneUsrActionBegin (Enr_EnrRemOneUsrAction_t EnrRemOneUsrAc
 static void Enr_EnrRemOneUsrActionEnd (void);
 
 static void Enr_EnrolUsr (struct Usr_Data *UsrDat,Rol_Role_t Role,
-                          struct ListCodGrps *LstGrps,unsigned *NumUsrsEnroled);
+                          struct ListGrpCods *LstGrps,unsigned *NumUsrsEnroled);
 
 static void Enr_PutLinkToRemAllStdsThisCrs (void);
 
@@ -985,7 +985,7 @@ static void Enr_ReceiveUsrsCrs (Rol_Role_t Role)
    char *ListUsrsIDs;
    unsigned NumUsrsEnroled = 0;
    unsigned NumUsrsRemoved = 0;
-   struct ListCodGrps LstGrps;
+   struct ListGrpCods LstGrps;
    struct Usr_Data UsrDat;
    Enr_EnrRemUsrsAction_t EnrRemUsrsAction;
    Err_SuccessOrError_t SelectionIsValid = Err_SUCCESS;
@@ -1330,7 +1330,7 @@ static void Enr_UpdateLstUsrsToBeRemovedUsingSelectedUsrs (Rol_Role_t Role,
 static void Enr_RemoveUsrsMarkedToBeRemoved (Rol_Role_t Role,
 					     const struct Enr_WhatToDo *WhatToDo,
 					     struct Usr_Data *UsrDat,
-					     struct ListCodGrps *LstGrps,
+					     struct ListGrpCods *LstGrps,
 					     unsigned *NumUsrsRemoved)
   {
    unsigned NumUsr;
@@ -1387,7 +1387,7 @@ static void Enr_RemoveUsrsMarkedToBeRemoved (Rol_Role_t Role,
 static void Enr_EnrolUsrsFoundInTextarea (Rol_Role_t Role,
 					  char *ListUsrsIDs,
 					  struct Usr_Data *UsrDat,
-					  struct ListCodGrps *LstGrps,
+					  struct ListGrpCods *LstGrps,
 					  unsigned *NumUsrsEnroled)
   {
    const char *Ptr;
@@ -1478,7 +1478,7 @@ static void Enr_EnrolUsrsFoundInTextarea (Rol_Role_t Role,
 
 static void Enr_EnrolSelectedUsrs (Rol_Role_t Role,
 				   struct Usr_Data *UsrDat,
-				   struct ListCodGrps *LstGrps,
+				   struct ListGrpCods *LstGrps,
 				   unsigned *NumUsrsEnroled)
   {
    const char *Ptr;
@@ -1947,7 +1947,7 @@ static void Enr_EnrRemOneUsrActionEnd (void)
 // If user does not exists, UsrDat->IDs must hold the user's ID
 
 static void Enr_EnrolUsr (struct Usr_Data *UsrDat,Rol_Role_t Role,
-                          struct ListCodGrps *LstGrps,unsigned *NumUsrsEnroled)
+                          struct ListGrpCods *LstGrps,unsigned *NumUsrsEnroled)
   {
    /***** Check if I can enrol this user *****/
    if (Gbl.Usrs.Me.Role.Logged == Rol_TCH &&	// A teacher only can enrol several users...

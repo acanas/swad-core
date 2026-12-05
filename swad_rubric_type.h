@@ -92,4 +92,10 @@ struct Rub_Node
    struct Rub_Node *Prev;
   };
 
+struct Rub_ListRubCods
+  {
+   long *RubCods;
+   unsigned NumRubs;
+  };
+
 #endif

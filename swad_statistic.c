@@ -771,7 +771,7 @@ static void Sta_GetPars (struct Sta_Stats *Stats,Sta_GlobalOrCourseAccesses_t Gl
    extern const char *Txt_The_date_range_must_be_less_than_or_equal_to_X_days;
    unsigned AllowedLvls;
    Sta_ClicksDetailedOrGrouped_t DetailedOrGrouped = Sta_CLICKS_GROUPED;
-   struct Usr_ListCods ListCods =
+   struct Usr_ListUsrCods ListCods =
      {
       .Lst = NULL,
       .NumUsrs = 0
@@ -958,7 +958,7 @@ static void Sta_ShowHits (struct Sta_Stats *Stats)
    MYSQL_RES *mysql_res;
    unsigned NumHits;
    const char *LogTable;
-   struct Usr_ListCods ListCods =
+   struct Usr_ListUsrCods ListCods =
      {
       .Lst = NULL,
       .NumUsrs = 0

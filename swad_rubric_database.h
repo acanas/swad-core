@@ -53,6 +53,11 @@ void Rub_DB_GetRubricTitle (long RubCod,char *Title,size_t TitleSize);
 void Rub_DB_GetRubricTxt (struct Rub_Rubric *Rubric);
 Exi_Exist_t Rub_DB_CheckIfSimilarRubricExists (const struct Rub_Rubric *Rubric);
 unsigned Rub_DB_GetMaxRubricIndexInThisCrs (void);
+
+unsigned Rub_DB_GetMyRubCodsInThisCrs (MYSQL_RES **mysql_res);
+void Rub_DB_RemoveMyRubCodsInThisCrs (void);
+void Rub_DB_InsertMyRubCodsInThisCrs (const struct Rub_ListRubCods *LstRubsSel);
+
 unsigned Rub_DB_GetNumCoursesWithRubrics (Hie_Level_t HieLvl);
 unsigned Rub_DB_GetNumRubrics (Hie_Level_t HieLvl);
 

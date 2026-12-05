@@ -318,7 +318,7 @@ struct Usr_ListUsrs
    unsigned NumUsrs;		// Number of users in the list
   };
 
-struct Usr_ListCods
+struct Usr_ListUsrCods
   {
    long *Lst;			// List of codes of users
    unsigned NumUsrs;		// Number of users in the list

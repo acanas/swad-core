@@ -126,6 +126,15 @@ static Err_SuccessOrError_t Rub_CheckIfRecursiveTree (long RubCod,struct Rub_Nod
 static void Rub_ReqListOrPrintUsrsRubricsCrs (__attribute__((unused)) void *Args);
 static void Rub_GetUsrsAndListOrPrintRubricsCrs (Vie_UsrsViewType_t UsrsViewType);
 static void Rub_ListOrPrintUsrsRubricsCrs (void *UsrsViewType);
+
+static void Rub_SelectRubrics (struct Rub_Rubrics *Rubrics,
+			       struct Rub_ListRubCods *LstRubsSel);
+static HTM_Attributes_t Rub_Checked (struct Rub_ListRubCods *LstRubsSel,long RubCod);
+static void Rub_GetParCodsSeveralRubs (struct Rub_Rubrics *Rubrics,
+				       struct Rub_ListRubCods *LstRubsSel);
+static void Rub_FreeListCodSelectedRubs (struct Rub_ListRubCods *LstRubsSel);
+static void Rub_GetMyRubCodsInThisCrsFromDB (struct Rub_ListRubCods *LstRubsSel);
+
 static void Rub_WriteRubricsTableHead (struct Rub_Rubrics *Rubrics,
 				       Pho_ShowPhotos_t ShowPhotos);
 static void Rub_PutLinkRubric (struct Rub_Rubric *Rubric,
@@ -1596,7 +1605,8 @@ static void Rub_ListOrPrintUsrsRubricsCrs (void *UsrsViewType)
    extern const char *Hlp_ASSESSMENT_Rubrics;
    extern const char *Txt_Rubric_based_grading;
    struct Rub_Rubrics Rubrics;
-   struct Usr_ListCods ListCods;
+   struct Usr_ListUsrCods ListCods;
+   struct Rub_ListRubCods LstRubsSel;
 
    switch (*((Vie_UsrsViewType_t *) UsrsViewType))
      {
@@ -1636,8 +1646,31 @@ static void Rub_ListOrPrintUsrsRubricsCrs (void *UsrsViewType)
 		  Err_WrongTypeExit ();
 	      }
 
+	       /***** Get list of my selected rubrics in this course *****/
+	       /* Reset list */
+	       LstRubsSel.RubCods = NULL;
+	       LstRubsSel.NumRubs = 0;
+
+	       /* Get list from form */
+	       Rub_GetParCodsSeveralRubs (&Rubrics,&LstRubsSel);
+	       if (LstRubsSel.NumRubs)	// List got from form
+	         {
+		  /* Update my selection in database */
+		  Rub_DB_RemoveMyRubCodsInThisCrs ();
+		  Rub_DB_InsertMyRubCodsInThisCrs (&LstRubsSel);
+		 }
+	       else
+	          /* Get list from database */
+	          Rub_GetMyRubCodsInThisCrsFromDB (&LstRubsSel);
+
+	       /***** Put selector of rubrics *****/
+	       Rub_SelectRubrics (&Rubrics,&LstRubsSel);
+
 	       /***** Show table with rubrics for every student in list *****/
 	       Rub_ListUsrsRubricsTable (&Rubrics,&ListCods);
+
+	       /***** Free list of my selected rubric codes in this course *****/
+	       Rub_FreeListCodSelectedRubs (&LstRubsSel);
 
 	    /***** End box *****/
 	    Box_BoxEnd ();
@@ -1656,11 +1689,200 @@ static void Rub_ListOrPrintUsrsRubricsCrs (void *UsrsViewType)
   }
 
 /*****************************************************************************/
+/**************************** Selector of rubrics ****************************/
+/*****************************************************************************/
+
+static void Rub_SelectRubrics (struct Rub_Rubrics *Rubrics,
+			       struct Rub_ListRubCods *LstRubsSel)
+  {
+   extern const char *Txt_Rubrics;
+   unsigned NumRubric;
+   HTM_Attributes_t Attributes;
+
+   /***** Begin fieldset *****/
+   HTM_FIELDSET_Begin (NULL);
+      HTM_LEGEND (Txt_Rubrics);
+
+      /***** Begin form *****/
+      Frm_BeginForm (ActSeeLstUsrRub);
+
+	 /***** Begin list *****/
+	 HTM_UL_Begin ("class=\"LIST_LEFT\"");
+
+	    /***** Display the list of rubrics to select several of them *****/
+	    for (NumRubric = 0;
+		 NumRubric < Rubrics->Num;
+		 NumRubric++)
+	      {
+	       /***** Allocate memory for rubric *****/
+	       Rub_RubricConstructor (&Rubrics->Rubric);
+
+		  /***** Get rubric data *****/
+		  Rubrics->Rubric.RubCod = Rubrics->Lst[NumRubric];
+		  Rub_GetRubricDataByCod (&Rubrics->Rubric);
+
+		  /***** Show checkbox and title of this rubric *****/
+		  Attributes = Rub_Checked (LstRubsSel,Rubrics->Rubric.RubCod);
+		  if (Attributes == HTM_CHECKED)
+		     HTM_LI_Begin ("class=\"DAT_STRONG_%s BG_HIGHLIGHT\"",The_GetSuffix ());
+		  else
+		     HTM_LI_Begin ("class=\"DAT_%s\"",The_GetSuffix ());
+		  HTM_LABEL_Begin (NULL);
+		     HTM_INPUT_CHECKBOX ("RubCods",
+					 Attributes | HTM_SUBMIT_ON_CLICK,
+					 "value=\"%ld\"",Rubrics->Rubric.RubCod);
+		     HTM_Txt (Rubrics->Rubric.Title);
+		  HTM_LABEL_End ();
+		  HTM_LI_End ();
+
+	       /***** Free memory used for rubric *****/
+	       Rub_RubricDestructor (&Rubrics->Rubric);
+	      }
+
+	 /***** End list *****/
+	 HTM_UL_End ();
+
+      /***** End form *****/
+      Frm_EndForm ();
+
+   /***** End fieldset *****/
+   HTM_FIELDSET_End ();
+  }
+
+/*****************************************************************************/
+/******* The checkbox associated to a given rubric should be checked? ********/
+/*****************************************************************************/
+
+static HTM_Attributes_t Rub_Checked (struct Rub_ListRubCods *LstRubsSel,long RubCod)
+  {
+   unsigned NumRubSel;
+
+   if (!LstRubsSel->NumRubs)	// If no rubric checked ==> check all
+      return HTM_CHECKED;
+
+   for (NumRubSel = 0;
+	NumRubSel < LstRubsSel->NumRubs;
+	NumRubSel++)
+      if (LstRubsSel->RubCods[NumRubSel] == RubCod)
+	 return HTM_CHECKED;
+
+   return HTM_NO_ATTR;
+  }
+
+/*****************************************************************************/
+/*********** Get parameter with my selected rubrics in this course ***********/
+/*****************************************************************************/
+
+static void Rub_GetParCodsSeveralRubs (struct Rub_Rubrics *Rubrics,
+				       struct Rub_ListRubCods *LstRubsSel)
+  {
+   char *ParLstRubCods;
+   const char *Ptr;
+   char LongStr[Cns_MAX_DIGITS_LONG + 1];
+   unsigned NumRub;
+   unsigned long MaxSizeLstRubCods;
+
+   if (Rubrics->Num)	// If course has rubrics
+     {
+      MaxSizeLstRubCods = ((Cns_MAX_DIGITS_LONG + 1) * Rubrics->Num) - 1;
+
+      /***** Allocate memory for the list of rubric codes selected *****/
+      if ((ParLstRubCods = malloc (MaxSizeLstRubCods + 1)) == NULL)
+	 Err_NotEnoughMemoryExit ();
+
+      /***** Get parameter with list of selected rubrics *****/
+      Par_GetParMultiToText ("RubCods",ParLstRubCods,MaxSizeLstRubCods);
+
+      if (ParLstRubCods[0])
+	{
+	 /***** Count number of selected rubrics *****/
+	 for (Ptr = ParLstRubCods, NumRub = 0;
+	      *Ptr;
+	      NumRub++)
+	    Par_GetNextStrUntilSeparParMult (&Ptr,LongStr,Cns_MAX_DIGITS_LONG);
+	 LstRubsSel->NumRubs = NumRub;
+
+	 /***** If I have selected any rubric... *****/
+	 if (LstRubsSel->NumRubs)
+	   {
+	    /***** ...create a list of selected rubrics *****/
+	    if ((LstRubsSel->RubCods = calloc ((size_t) LstRubsSel->NumRubs,
+	                                       sizeof (*LstRubsSel->RubCods))) == NULL)
+	       Err_NotEnoughMemoryExit ();
+	    for (Ptr = ParLstRubCods, NumRub = 0;
+		 *Ptr;
+		 NumRub++)
+	      {
+	       Par_GetNextStrUntilSeparParMult (&Ptr,LongStr,Cns_MAX_DIGITS_LONG);
+	       LstRubsSel->RubCods[NumRub] = Str_ConvertStrCodToLongCod (LongStr);
+	      }
+	   }
+	}
+
+      /***** Free memory used for the list of rubrics *****/
+      free (ParLstRubCods);
+     }
+  }
+
+/*****************************************************************************/
+/**** Free memory used for the list of my selected rubrics in this course ****/
+/*****************************************************************************/
+
+static void Rub_FreeListCodSelectedRubs (struct Rub_ListRubCods *LstRubsSel)
+  {
+   if (LstRubsSel->RubCods)
+     {
+      free (LstRubsSel->RubCods);
+      LstRubsSel->RubCods = NULL;
+      LstRubsSel->NumRubs = 0;
+     }
+  }
+
+/*****************************************************************************/
+/************ Get my selected rubrics in this course from database ***********/
+/*****************************************************************************/
+
+static void Rub_GetMyRubCodsInThisCrsFromDB (struct Rub_ListRubCods *LstRubsSel)
+  {
+   MYSQL_RES *mysql_res;
+   MYSQL_ROW row;
+   unsigned NumRub;
+
+   /***** Get my selected rubrics in current course from database *****/
+   LstRubsSel->NumRubs = Rub_DB_GetMyRubCodsInThisCrs (&mysql_res);
+
+   /***** If I have selected any rubric... *****/
+   if (LstRubsSel->NumRubs)
+     {
+      /***** ...create a list of selected rubrics *****/
+      if ((LstRubsSel->RubCods = calloc ((size_t) LstRubsSel->NumRubs,
+					 sizeof (*LstRubsSel->RubCods))) == NULL)
+	 Err_NotEnoughMemoryExit ();
+
+      /***** Get rubric codes *****/
+      for (NumRub = 0;
+	   NumRub < LstRubsSel->NumRubs;
+	   NumRub++)
+	{
+	 /* Get next rubric */
+	 row = mysql_fetch_row (mysql_res);
+
+	 /* Get rubric code (row[0]) */
+	 if ((LstRubsSel->RubCods[NumRub] = Str_ConvertStrCodToLongCod (row[0])) < 0)
+	    Err_WrongRubricExit ();
+	}
+     }
+
+   /***** Free structure that stores the query result *****/
+   DB_FreeMySQLResult (&mysql_res);
+  }
+
+/*****************************************************************************/
 /************ Show table with attendances for every user in list *************/
 /*****************************************************************************/
 
 void Rub_ListUsrsRubricsTable (struct Rub_Rubrics *Rubrics,
-	                       const struct Usr_ListCods *ListCods)
+	                       const struct Usr_ListUsrCods *ListCods)
   {
    struct Usr_Data UsrDat;
    unsigned NumUsr;
@@ -1852,11 +2074,14 @@ static void Rub_WriteRowUsrTableRubrics (struct Rub_Rubrics *Rubrics,
 								    Rubrics->Rubric.RubCod,
 								    &TOS,&RubricScore);
 	       /* Total rubric score */
-	       HTM_DIV_Begin ("class=\"DAT_STRONG_%s LINE_TOP\"",
-			      The_GetSuffix ());
+	       HTM_DIV_Begin ("class=\"DAT_STRONG_%s LINE_TOP\"",The_GetSuffix ());
 		  switch (RecursiveTree)
 		    {
 		     case Err_SUCCESS:
+			if (RubricScore < Rubrics->Rubric.Values[Rub_MIN])
+			   RubricScore = Rubrics->Rubric.Values[Rub_MIN];
+			else if (RubricScore > Rubrics->Rubric.Values[Rub_MAX])
+			   RubricScore = Rubrics->Rubric.Values[Rub_MAX];
 			HTM_Double2Decimals (RubricScore);
 			break;
 		     case Err_ERROR:

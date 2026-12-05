@@ -146,7 +146,7 @@ struct GroupTypes
    int NestedCalls;				// Number of nested calls to the function that allocates memory for this list
   };
 
-struct ListCodGrps
+struct ListGrpCods
   {
    long *GrpCods;
    unsigned NumGrps;
@@ -173,7 +173,7 @@ struct Grp_Groups
   {
    unsigned NumGrps;
    struct GroupTypes GrpTypes;
-   struct ListCodGrps LstGrpsSel;
+   struct ListGrpCods LstGrpsSel;
    bool AllGrpsSel;		// All groups selected?
   };
 
@@ -198,12 +198,12 @@ void Grp_FreeListCodSelectedGrps (void);
 void Grp_ChangeMyGrpsAndShowChanges (void);
 void Grp_ChangeUsrGrps (Usr_MeOrOther_t MeOrOther,Cns_Verbose_t Verbose);
 Err_SuccessOrError_t Grp_ChangeGrpsAtomically (Usr_MeOrOther_t MeOrOther,
-					       struct ListCodGrps *LstGrpsUsrWants);
+					       struct ListGrpCods *LstGrpsUsrWants);
 Err_SuccessOrError_t Grp_CheckIfAtMostOneSingleEnrolmentGrpIsSelected (Usr_MeOrOther_t MeOrOther,
-								       struct ListCodGrps *LstGrps);
+								       struct ListGrpCods *LstGrps);
 void Grp_EnrolUsrIntoGroups (struct Usr_Data *UsrDat,Rol_Role_t Role,
-			     struct ListCodGrps *LstGrps);
-unsigned Grp_RemoveUsrFromGroups (struct Usr_Data *UsrDat,struct ListCodGrps *LstGrps);
+			     struct ListGrpCods *LstGrps);
+unsigned Grp_RemoveUsrFromGroups (struct Usr_Data *UsrDat,struct ListGrpCods *LstGrps);
 void Grp_RemUsrFromAllGrpsInCrs (long UsrCod,long HieCod);
 void Grp_RemUsrFromAllGrps (long UsrCod);
 
@@ -229,7 +229,7 @@ Usr_Belong_t Grp_GetIfIBelongToGrp (long GrpCod);
 void Grp_FlushCacheUsrSharesAnyOfMyGrpsInThisCrs (void);
 Usr_Share_t Grp_CheckIfUsrSharesAnyOfMyGrpsInThisCrs (const struct Usr_Data *UsrDat);
 
-void Grp_GetLstCodGrpsWithFileZonesIBelong (struct ListCodGrps *LstGrps);
+void Grp_GetLstCodGrpsWithFileZonesIBelong (struct ListGrpCods *LstGrps);
 void Grp_GetNamesGrpsUsrBelongsTo (long UsrCod,long GrpTypCod,char *GroupNames);
 void Grp_ReceiveNewGrpTyp (void);
 void Grp_ReceiveNewGrp (void);
@@ -252,8 +252,8 @@ void Grp_ChangeMaxStdsGrp (void);
 unsigned Grp_ConvertToNumMaxStdsGrp (const char *StrMaxStudents);
 void Grp_RenameGroupType (void);
 void Grp_RenameGroup (void);
-void Grp_GetLstCodsGrpWanted (struct ListCodGrps *LstGrpsWanted);
-void Grp_FreeListCodGrp (struct ListCodGrps *LstGrps);
+void Grp_GetLstCodsGrpWanted (struct ListGrpCods *LstGrpsWanted);
+void Grp_FreeListCodGrp (struct ListGrpCods *LstGrps);
 void Grp_PutParAllGroups (void);
 
 void Grp_PutParMyAllGrps (const void *WhichGrps);

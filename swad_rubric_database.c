@@ -287,7 +287,6 @@ Exi_Exist_t Rub_DB_CheckIfSimilarRubricExists (const struct Rub_Rubric *Rubric)
 		   Rubric->RubCod);
   }
 
-
 /*****************************************************************************/
 /**************** Get maximum rubric index in this course ********************/
 /*****************************************************************************/
@@ -301,6 +300,71 @@ unsigned Rub_DB_GetMaxRubricIndexInThisCrs (void)
 				   " FROM rub_rubrics"
 				  " WHERE CrsCod=%ld",
 				  Gbl.Hie.Node[Hie_CRS].HieCod);
+  }
+
+/*****************************************************************************/
+/************* Get list of my selected rubrics in this course ****************/
+/*****************************************************************************/
+
+unsigned Rub_DB_GetMyRubCodsInThisCrs (MYSQL_RES **mysql_res)
+  {
+   return (unsigned)
+   DB_QuerySELECT (mysql_res,"can not set selected rubrics",
+		   "SELECT rub_selected.RubCod"		// row[0]
+		    " FROM rub_selected,"
+			  "rub_rubrics"
+		   " WHERE rub_selected.UsrCod=%ld"
+		     " AND rub_selected.RubCod=rub_rubrics.RubCod"
+		     " AND rub_rubrics.CrsCod=%ld",
+		   Gbl.Usrs.Me.UsrDat.UsrCod,
+		   Gbl.Hie.Node[Hie_CRS].HieCod);
+  }
+
+/*****************************************************************************/
+/***************** Update my selected rubrics in this course *****************/
+/*****************************************************************************/
+
+#define PAIR_MAX_SIZE (1 + 1 + Cns_MAX_DIGITS_LONG + 1 + Cns_MAX_DIGITS_LONG + 1)
+//                     ,   (           UsrCod        ,           RubCod        )
+
+void Rub_DB_InsertMyRubCodsInThisCrs (const struct Rub_ListRubCods *LstRubsSel)
+  {
+   char *Query;
+   size_t QuerySize = 256 + PAIR_MAX_SIZE * LstRubsSel->NumRubs;
+   unsigned NumRub;
+   char Pair[PAIR_MAX_SIZE];
+
+   if ((Query = malloc (QuerySize + 1)) == NULL)
+      Err_NotEnoughMemoryExit ();
+
+   Str_Copy (Query,"INSERT INTO rub_selected (UsrCod,RubCod) VALUES",QuerySize);
+   for (NumRub = 0;
+        NumRub < LstRubsSel->NumRubs;
+        NumRub++)
+     {
+      sprintf (Pair,"%c(%ld,%ld)",
+	       NumRub ? ',' :
+			' ',
+	       Gbl.Usrs.Me.UsrDat.UsrCod,LstRubsSel->RubCods[NumRub]);
+      Str_Concat (Query,Pair,QuerySize);
+     }
+   DB_QueryINSERT ("can not set selected rubrics","%s",Query);
+  }
+
+/*****************************************************************************/
+/***************** Remove my selected rubrics in this course *****************/
+/*****************************************************************************/
+
+void Rub_DB_RemoveMyRubCodsInThisCrs (void)
+  {
+   DB_QueryDELETE ("can not remove selected rubrics",
+		   "DELETE FROM rub_selected"
+		        " USING rub_selected,rub_rubrics"
+		        " WHERE rub_selected.UsrCod=%ld"
+		          " AND rub_selected.RubCod=rub_rubrics.RubCod"
+		          " AND rub_rubrics.CrsCod=%ld",
+		   Gbl.Usrs.Me.UsrDat.UsrCod,
+		   Gbl.Hie.Node[Hie_CRS].HieCod);
   }
 
 /*****************************************************************************/
