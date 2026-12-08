@@ -823,6 +823,7 @@ const struct Act_Actions ActLst_Actions[ActLst_NUM_ACTIONS] =
    [ActRemEvlPrj	] = {1695, 1,TabAss,NULL			,Prj_RemEvl			,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x230}},Act_NORM,Act_1ST},
    [ActChgScoPrj	] = {1974, 1,TabAss,NULL			,Prj_ChangeCriterionScore	,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x220}},Act_NORM,Act_1ST},
    [ActReqLnkPrj	] = {1948, 1,TabAss,NULL			,PrjRsc_GetLinkToProject	,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x220}},Act_NORM,Act_1ST},
+   [ActChgScoCriPrj	] = {2267, 1,TabAss,NULL			,RubCri_ChangeCriScoreInPrjs	,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x220}},Act_NORM,Act_1ST},
 
    [ActReqRemFilDocPrj	] = {1698, 1,TabAss,NULL			,Brw_ReqRemFile			,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x238}},Act_NORM,Act_1ST},
    [ActRemFilDocPrj	] = {1699, 1,TabAss,NULL			,Brw_RemFile			,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x238}},Act_NORM,Act_1ST},
@@ -1039,17 +1040,17 @@ const struct Act_Actions ActLst_Actions[ActLst_NUM_ACTIONS] =
    [ActReqLnkRub	] = {1969, 7,TabAss,NULL			,RubRsc_GetLinkToRubric		,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x220}},Act_NORM,Act_1ST},
    [ActSeeRscCliRub	] = {1972, 7,TabAss,NULL			,RubRsc_ViewRscClipboard	,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x220}},Act_NORM,Act_1ST},
    [ActRemRscCliRub	] = {1973, 7,TabAss,NULL			,RubRsc_RemoveRscClipboard	,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x220}},Act_NORM,Act_1ST},
-   [ActNewRubCri	] = {1959, 7,TabAss,NULL			,RubCri_ReceiveCriterion	,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x220}},Act_NORM,Act_1ST},
-   [ActReqRemRubCri	] = {1960, 7,TabAss,NULL			,RubCri_ReqRemCriterion		,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x220}},Act_NORM,Act_1ST},
-   [ActRemRubCri	] = {1961, 7,TabAss,NULL			,RubCri_RemoveCriterion		,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x220}},Act_NORM,Act_1ST},
-   [ActUp_RubCri	] = {1962, 7,TabAss,NULL			,RubCri_MoveUpCriterion		,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x220}},Act_NORM,Act_1ST},
-   [ActDwnRubCri	] = {1963, 7,TabAss,NULL			,RubCri_MoveDownCriterion	,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x220}},Act_NORM,Act_1ST},
-   [ActChgTitRubCri	] = {1964, 7,TabAss,NULL			,RubCri_ChangeTitle		,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x220}},Act_NORM,Act_1ST},
-   [ActChgLnkRubCri	] = {1968, 7,TabAss,NULL			,RubCri_ChangeLink		,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x220}},Act_NORM,Act_1ST},
-   [ActChgMinRubCri	] = {1965, 7,TabAss,NULL			,RubCri_ChangeMinValue		,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x220}},Act_NORM,Act_1ST},
-   [ActChgMaxRubCri	] = {1966, 7,TabAss,NULL			,RubCri_ChangeMaxValue		,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x220}},Act_NORM,Act_1ST},
-   [ActChgWeiRubCri	] = {1967, 7,TabAss,NULL			,RubCri_ChangeWeight		,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x220}},Act_NORM,Act_1ST},
-   [ActChgScoRubCri	] = {2264, 7,TabAss,NULL			,RubCri_ChangeCriterionScore	,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x220}},Act_NORM,Act_1ST},
+   [ActNewCri		] = {1959, 7,TabAss,NULL			,RubCri_ReceiveCriterion	,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x220}},Act_NORM,Act_1ST},
+   [ActReqRemCri	] = {1960, 7,TabAss,NULL			,RubCri_ReqRemCriterion		,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x220}},Act_NORM,Act_1ST},
+   [ActRemCri		] = {1961, 7,TabAss,NULL			,RubCri_RemoveCriterion		,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x220}},Act_NORM,Act_1ST},
+   [ActUp_Cri		] = {1962, 7,TabAss,NULL			,RubCri_MoveUpCriterion		,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x220}},Act_NORM,Act_1ST},
+   [ActDwnCri		] = {1963, 7,TabAss,NULL			,RubCri_MoveDownCriterion	,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x220}},Act_NORM,Act_1ST},
+   [ActChgTitCri	] = {1964, 7,TabAss,NULL			,RubCri_ChangeTitle		,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x220}},Act_NORM,Act_1ST},
+   [ActChgLnkCri	] = {1968, 7,TabAss,NULL			,RubCri_ChangeLink		,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x220}},Act_NORM,Act_1ST},
+   [ActChgMinCri	] = {1965, 7,TabAss,NULL			,RubCri_ChangeMinValue		,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x220}},Act_NORM,Act_1ST},
+   [ActChgMaxCri	] = {1966, 7,TabAss,NULL			,RubCri_ChangeMaxValue		,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x220}},Act_NORM,Act_1ST},
+   [ActChgWeiCri	] = {1967, 7,TabAss,NULL			,RubCri_ChangeWeight		,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x220}},Act_NORM,Act_1ST},
+   [ActChgScoCriRub	] = {2264, 7,TabAss,NULL			,RubCri_ChangeCriScoreInRubs	,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x220}},Act_NORM,Act_1ST},
 
    // TabFil ******************************************************************
    // Documents of institution
@@ -4030,16 +4031,16 @@ Act_Action_t ActLst_FromActCodToAction[1 + ActLst_MAX_ACTION_COD] =	// Do not re
 	ActChgRub,		// #1956
 	ActReqRemRub,		// #1957
 	ActRemRub,		// #1958
-	ActNewRubCri,		// #1959
-	ActReqRemRubCri,	// #1960
-	ActRemRubCri,		// #1961
-	ActUp_RubCri,		// #1962
-	ActDwnRubCri,		// #1963
-	ActChgTitRubCri,	// #1964
-	ActChgMinRubCri,	// #1965
-	ActChgMaxRubCri,	// #1966
-	ActChgWeiRubCri,	// #1967
-	ActChgLnkRubCri,	// #1968
+	ActNewCri,		// #1959
+	ActReqRemCri,		// #1960
+	ActRemCri,		// #1961
+	ActUp_Cri,		// #1962
+	ActDwnCri,		// #1963
+	ActChgTitCri,		// #1964
+	ActChgMinCri,		// #1965
+	ActChgMaxCri,		// #1966
+	ActChgWeiCri,		// #1967
+	ActChgLnkCri,		// #1968
 	ActReqLnkRub,		// #1969
 	ActSeeRscCliPrg,	// #1970
 	ActRemRscCliPrg,	// #1971
@@ -4338,7 +4339,8 @@ Act_Action_t ActLst_FromActCodToAction[1 + ActLst_MAX_ACTION_COD] =	// Do not re
 	ActRemCliMrkGrp,	// #2262
 	ActRemCliBrf,		// #2263
 
-	ActChgScoRubCri,	// #2264
+	ActChgScoCriRub,	// #2264
 	ActUp_Rub,		// #2265
 	ActDwnRub,		// #2266
+	ActChgScoCriPrj,	// #2267
   };

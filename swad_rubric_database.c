@@ -1040,7 +1040,7 @@ void Rub_DB_UpdateScore (Rsc_Type_t RscType,long RscCod,long UsrCod,long CriCod,
                     " VALUES"
                     " ('%s',%ld,%ld,%ld,%ld,%.15lg)",
                     Rsc_DB_Types[RscType],RscCod,UsrCod,CriCod,
-                    Gbl.Usrs.Me.UsrDat.UsrCod,Score);
+                    UsrCod,Score);
   }
 
 /*****************************************************************************/

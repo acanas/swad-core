@@ -1741,6 +1741,29 @@ const char *Txt_Already_existed_a_project_with_the_folder_X =	// Warning: it is 
 	"There is already a project with folder <strong>%s</strong>.";		// Çeviri lazim!
 #endif
 
+const char *Txt_Already_existed_a_rubric_with_the_title_X =	// Warning: it is very important to include %s in the following sentences
+#if   L==1	// ca
+	"Ja existia una r&uacute;brica amb el t&iacute;tol <strong>%s</strong>.";
+#elif L==2	// de
+	"Es existierte bereits eine Rubrik mit dem Titel <strong>%s</strong>.";
+#elif L==3	// en
+	"Already existed a rubric with the title <strong>%s</strong>.";
+#elif L==4	// es
+	"Ya exist&iacute;a una r&uacute;brica con el t&iacute;tulo <strong>%s</strong>.";
+#elif L==5	// fr
+	"Il existait d&eacute;j&agrave; une rubrique intitul&eacute;e <strong>%s</strong>.";
+#elif L==6	// gn
+	"O&icirc;ma kuri pete&icirc; r&uacute;brica orek&oacute;va título <strong>%s</strong>.";
+#elif L==7	// it
+	"Esisteva gi&agrave; una rubrica con il titolo <strong>%s</strong>.";
+#elif L==8	// pl
+	"Istnia&lstrok;a ju&zdot; rubryka o tytule <strong>%s</strong>.";
+#elif L==9	// pt
+	"J&aacute; existe uma rubrica com o t&iacute;tulo <strong>%s</strong>.";
+#elif L==10	// tr
+	"<strong>%s</strong> ba&scedil;l&inodot;&gbreve;&inodot;n&inodot; ta&scedil;&inodot;yan bir rubrik zaten mevcuttu.";
+#endif
+
 const char *Txt_Already_existed_a_set_of_questions_in_this_exam_with_the_title_X =	// Warning: it is very important to include %s in the following sentences
 #if   L==1	// ca
 	"Ja existia un conjunt de preguntes en aquest examen amb el t&iacute;tol <strong>%s</strong>.";

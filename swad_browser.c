@@ -1860,6 +1860,8 @@ static Brw_Zone_t Brw_GetZoneDependingOnAction (long GrpCod)
 
       /***** Documents and assessment in a project *****/
       case ActSeeOnePrj:
+      case ActChgScoCriPrj:
+      case ActChgScoPrj:	// TODO: Remove?
 
       /***** Documents in a project *****/
       case ActReqRemFilDocPrj:	case ActRemFilDocPrj:
@@ -1887,7 +1889,6 @@ static Brw_Zone_t Brw_GetZoneDependingOnAction (long GrpCod)
       case ActZIPAssPrj:
       case ActShoDatAssPrj:	case ActChgDatAssPrj:
       case ActDowAssPrj:
-      case ActChgScoPrj:
          return Brw_ADMI_ASS_PRJ;
 
       /***** Marks *****/

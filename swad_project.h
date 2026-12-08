@@ -194,6 +194,7 @@ struct Prj_Projects
    unsigned NumIndex;		// Index shown in first column of projects list
    struct Prj_Project Prj;	// Current project
    long SelectedPrjCod;		// Selected project code
+   const char *EnUsrCod;	// Pointer to encrypted user code used as parameter to remove member
   };
 
 /*****************************************************************************/
@@ -218,6 +219,7 @@ void Prj_PutPars (const struct Prj_Filter *Filter,
                   Prj_Order_t Order,
                   unsigned NumPage,
                   long PrjCod,
+                  const char *EncryptedUsrCod,
                   Usr_UseListSelectedUsrs UseListSelectedUsrs);
 void Prj_GetPars (struct Prj_Projects *Prjs,
 		  Usr_UseListSelectedUsrs UseListSelectedUsrs);

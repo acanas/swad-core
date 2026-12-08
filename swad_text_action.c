@@ -13494,6 +13494,29 @@ const char *Txt_Actions[ActLst_NUM_ACTIONS] =
 	"Copy link to project(s)"		// Çeviri lazim!
 #endif
 	,
+	[ActChgScoCriPrj] =
+#if   L==1	// ca
+	"Canviar la puntuaci&oacute; d'un criteri als projectes"
+#elif L==2	// de
+	"Die Bewertung eines Kriteriums in Projekten &uuml;ndern"
+#elif L==3	// en
+	"Change the score of a criterion in projects"
+#elif L==4	// es
+	"Cambiar la puntuaci&oacute;n de un criterio en proyectos"
+#elif L==5	// fr
+	"Modifier la note d'un crit&egrave;re dans les projets"
+#elif L==6	// gn
+	"Omoambue puntuaci&oacute;n pete&icirc; criterio umi proyecto-pe"
+#elif L==7	// it
+	"Modificare il punteggio di un criterio nei progetti"
+#elif L==8	// pl
+	"Zmie&nacute; ocen&eogon; kryterium w projektach"
+#elif L==9	// pt
+	"Alterar a pontua&ccedil;&atilde;o de um crit&eacute;rio em projetos"
+#elif L==10	// tr
+	"Projelerdeki bir kriterin puan&inodot;n&inodot; de&gbreve;i&scedil;tirin"
+#endif
+	,
 	[ActReqRemFilDocPrj] =
 #if   L==1	// ca
 	"Request removal of file from documents zone of a project"			// Necessita traducció
@@ -18140,7 +18163,7 @@ const char *Txt_Actions[ActLst_NUM_ACTIONS] =
 	"De&gbreve;erlendirme listelerinde kaynak panosunu kald&inodot;r"
 #endif
 	,
-	[ActNewRubCri] =
+	[ActNewCri] =
 #if   L==1	// ca
 	"Crear criteri"
 #elif L==2	// de
@@ -18163,7 +18186,7 @@ const char *Txt_Actions[ActLst_NUM_ACTIONS] =
 	"&Ouml;l&ccedil;&uuml;t olu&scedil;tur"
 #endif
 	,
-	[ActReqRemRubCri] =
+	[ActReqRemCri] =
 #if   L==1	// ca
 	"Sol&middot;licitar eliminaci&oacute; de criteri de r&uacute;brica"
 #elif L==2	// de
@@ -18186,7 +18209,7 @@ const char *Txt_Actions[ActLst_NUM_ACTIONS] =
 	"Dereceli puanlama anahtar&inodot; kriterlerinin kald&inodot;r&inodot;lmas&inodot;n&inodot; talep edin"
 #endif
 	,
-	[ActRemRubCri] =
+	[ActRemCri] =
 #if   L==1	// ca
 	"Eliminar criteri de r&uacute;brica"
 #elif L==2	// de
@@ -18209,7 +18232,7 @@ const char *Txt_Actions[ActLst_NUM_ACTIONS] =
 	"Dereceli puanlama anahtar&inodot; &ouml;l&ccedil;&uuml;t&uuml;n&uuml; kald&inodot;rma"
 #endif
 	,
-	[ActUp_RubCri] =
+	[ActUp_Cri] =
 #if   L==1	// ca
 	"Moure cap amunt criteri de r&uacute;brica"
 #elif L==2	// de
@@ -18232,7 +18255,7 @@ const char *Txt_Actions[ActLst_NUM_ACTIONS] =
 	"Dereceli puanlama anahtar&inodot; &ouml;l&ccedil;&uuml;tlerini yukar&inodot; ta&scedil;&inodot;"
 #endif
 	,
-	[ActDwnRubCri] =
+	[ActDwnCri] =
 #if   L==1	// ca
 	"Moure cap avall criteri de r&uacute;brica"
 #elif L==2	// de
@@ -18255,7 +18278,7 @@ const char *Txt_Actions[ActLst_NUM_ACTIONS] =
 	"Dereceli puanlama anahtar&inodot; &ouml;l&ccedil;&uuml;tlerini a&scedil;a&gbreve;&inodot; ta&scedil;&inodot;"
 #endif
 	,
-	[ActChgTitRubCri] =
+	[ActChgTitCri] =
 #if   L==1	// ca
 	"Canviar t&iacute;tol de criteri de r&uacute;brica"
 #elif L==2	// de
@@ -18278,7 +18301,7 @@ const char *Txt_Actions[ActLst_NUM_ACTIONS] =
 	"Puan anahtar&inodot; &ouml;l&ccedil;&uuml;t ba&scedil;l&inodot;&gbreve;&inodot;n&inodot; de&gbreve;i&scedil;tir"				// Çeviri lazim!
 #endif
 	,
-	[ActChgLnkRubCri] =
+	[ActChgLnkCri] =
 #if   L==1	// ca
 	"Canviar enlla&ccedil; a recurs des de r&uacute;brica"
 #elif L==2	// de
@@ -18301,7 +18324,7 @@ const char *Txt_Actions[ActLst_NUM_ACTIONS] =
 	"Puan anahtar&inodot;ndan kayna&gbreve;a ba&gbreve;lant&inodot;y&inodot; de&gbreve;i&scedil;tir"
 #endif
 	,
-	[ActChgMinRubCri] =
+	[ActChgMinCri] =
 #if   L==1	// ca
 	"Canviar valor m&iacute;nim de criteri de r&uacute;brica"
 #elif L==2	// de
@@ -18324,7 +18347,7 @@ const char *Txt_Actions[ActLst_NUM_ACTIONS] =
 	"Dereceli puanlama anahtar&inodot; &ouml;l&ccedil;&uuml;t&uuml; minimum de&gbreve;erini de&gbreve;i&scedil;tir"
 #endif
 	,
-	[ActChgMaxRubCri] =
+	[ActChgMaxCri] =
 #if   L==1	// ca
 	"Canviar valor m&agrave;xim de criteri de r&uacute;brica"
 #elif L==2	// de
@@ -18347,7 +18370,7 @@ const char *Txt_Actions[ActLst_NUM_ACTIONS] =
 	"Puan anahtar&inodot; &ouml;l&ccedil;&uuml;t&uuml; maksimum de&gbreve;erini de&gbreve;i&scedil;tir"
 #endif
 	,
-	[ActChgWeiRubCri] =
+	[ActChgWeiCri] =
 #if   L==1	// ca
 	"Canviar pes de criteri de r&uacute;brica"
 #elif L==2	// de
@@ -18370,27 +18393,27 @@ const char *Txt_Actions[ActLst_NUM_ACTIONS] =
 	"Puan anahtar&inodot; &ouml;l&ccedil;&uuml;t a&gbreve;&inodot;rl&inodot;&gbreve;&inodot;n&inodot; de&gbreve;i&scedil;tir"
 #endif
 	,
-	[ActChgScoRubCri] =
+	[ActChgScoCriRub] =
 #if   L==1	// ca
-	"Canviar la puntuaci&oacute; d'un criteri de r&uacute;brica"
+	"Canviar la puntuaci&oacute; d'un criteri a les r&uacute;briques"
 #elif L==2	// de
-	"&Auml;ndern Sie die Punktzahl eines Rubrikkriteriums"
+	"Die Bewertung eines Kriteriums in Rubriken &auml;ndern"
 #elif L==3	// en
-	"Change the score of a rubric criterion"
+	"Change the score of a criterion in rubrics"
 #elif L==4	// es
-	"Cambiar la puntuaci&oacute;n de un criterio de r&uacute;brica"
+	"Cambiar la puntuaci&oacute;n de un criterio en r&uacute;bricas"
 #elif L==5	// fr
-	"Modifier le score d'un crit&egrave;re de rubrique"
+	"Modifier la note d'un crit&egrave;re dans les grilles d'&eacute;valuation"
 #elif L==6	// gn
-	"Omoambue puntuaci&oacute;n pete&icirc; criterio r&uacute;brico rehegua"
+	"Omoambue puntuaci&oacute;n pete&icirc; criterio rehegua umi r&uacute;brica-pe"
 #elif L==7	// it
-	"Modificare il punteggio di un criterio di rubrica"
+	"Modificare il punteggio di un criterio nelle rubriche"
 #elif L==8	// pl
-	"Zmie&nacute; wynik kryterium rubryki"
+	"Zmie&nacute; ocen&eogon; kryterium w arkuszach ocen"
 #elif L==9	// pt
-	"Alterar a pontua&ccedil;&atilde;o de um crit&eacute;rio de rubrica"
+	"Alterar a pontua&ccedil;&atilde;o de um crit&eacute;rio em rubricas"
 #elif L==10	// tr
-	"Bir dereceli puanlama anahtar&inodot; &ouml;l&ccedil;&uuml;t&uuml;n&uuml;n puan&inodot;n&inodot; de&gbreve;i&scedil;tirme"
+	"Dereceli puanlama anahtarlar&inodot;ndaki (rubric) bir kriterin puan&inodot;n&inodot; de&gbreve;i&scedil;tirin"
 #endif
 	,
 	[ActSeeAdmDocIns] =

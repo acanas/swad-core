@@ -42,18 +42,23 @@ void RubCri_ChangeMinValue (void);
 void RubCri_ChangeMaxValue (void);
 void RubCri_ChangeWeight (void);
 
-void RubCri_ListCriteriaForSeeing (const struct Rub_Rubrics *Rubrics);
-void RubCri_ListCriteriaForEdition (struct Rub_Rubrics *Rubrics);
+void RubCri_ListCriteriaForSeeing (long RubCod);
+void RubCri_ListCriteriaForEdition (struct Rub_Rubrics *Rubrics,
+				    const struct Rub_Rubric *Rubric);
 void RubCri_ListCriteriaToFill (Rsc_Type_t RscType,long RscCod,Usr_Can_t ICanFill,
 				Act_Action_t NextAction,
                                 void (*FuncPars) (const void *Args),const void *Args,
                                 long RubCod);
 
-Err_SuccessOrError_t RubCri_ComputeAndShowUsrRubricScore (const struct Usr_Data *UsrDat,long RubCod,
+Err_SuccessOrError_t RubCri_ComputeAndShowUsrRubricScore (const struct Usr_Data *UsrDat,
+							  long RubCod,
 							  Lay_Show_t ShowRubric,
 							  struct Rub_Node **TOS,
+							  Act_Action_t ActionChgSco,
+							  void (*FuncPars) (const void *Args),const void *Args,
 							  double *RubricScore);
-void RubCri_ChangeCriterionScore (void);
+void RubCri_ChangeCriScoreInPrjs (void);
+void RubCri_ChangeCriScoreInRubs (void);
 
 double RubCri_GetParScore (void);
 

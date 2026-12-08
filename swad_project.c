@@ -401,6 +401,7 @@ void Prj_ResetPrjsAndReadConfig (struct Prj_Projects *Prjs)
    Prjs->NumIndex	= 0;	// 0 ==> selected project shown before list of projects
    Prjs->Prj.PrjCod	=
    Prjs->SelectedPrjCod	= -1L;
+   Prjs->EnUsrCod	= NULL;
 
    /***** Read project configuration from database *****/
    PrjCfg_GetConfig (&Prjs->Config);
@@ -717,6 +718,7 @@ static void Prj_ShowFormToFilterByUsrs (const struct Prj_Projects *Prjs)
 			    Prjs->SelectedOrder,
 			    Prjs->ThisPage,
 			    -1L,
+			    NULL,	// Selected encrypted user code
 			    Usr_DONT_USE_LIST_SELECTED_USERS);
 	       Usr_PutWhoIcon (Who);
 	    Frm_EndForm ();
@@ -751,6 +753,7 @@ static void Prj_ShowFormToFilterByRoleInPrj (const struct Prj_Projects *Prjs)
 			 Prjs->SelectedOrder,
 			 Prjs->ThisPage,
 			 -1L,
+			 NULL,	// Selected encrypted user code
 			 Usr_USE_LIST_SELECTED_USERS);
 	    Ico_PutSettingIconLink (RoleIcon[RoleInPrj],Ico_BLACK,
 				    Txt_PROJECT_ROLES_SINGUL_Abc[RoleInPrj]);
@@ -786,6 +789,7 @@ static void Prj_ShowFormToFilterByAssignation (const struct Prj_Projects *Prjs)
 			 Prjs->SelectedOrder,
 			 Prjs->ThisPage,
 			 -1L,
+			 NULL,	// Selected encrypted user code
 			 Usr_USE_LIST_SELECTED_USERS);
 	    Ico_PutSettingIconLink (AssignedNonassigIcon[Assign],Ico_BLACK,
 				    Txt_PROJECT_NONASSIGNED_ASSIGNED_PLURAL[Assign]);
@@ -822,6 +826,7 @@ static void Prj_ShowFormToFilterByVisibility (const struct Prj_Projects *Prjs)
 			 Prjs->SelectedOrder,
 			 Prjs->ThisPage,
 			 -1L,
+			 NULL,	// Selected encrypted user code
 			 Usr_USE_LIST_SELECTED_USERS);
 	    Ico_PutSettingIconLink (Ico_HiddenVisible[HidVis].Icon,
 				    Ico_HiddenVisible[HidVis].Color,
@@ -867,6 +872,7 @@ static void Prj_ShowFormToFilterByFaultiness (const struct Prj_Projects *Prjs)
 			 Prjs->SelectedOrder,
 			 Prjs->ThisPage,
 			 -1L,
+			 NULL,	// Selected encrypted user code
 			 Usr_USE_LIST_SELECTED_USERS);
 	    Ico_PutSettingIconLink (FaultinessIcon[Faultiness].Icon,
 				    FaultinessIcon[Faultiness].Color,
@@ -903,6 +909,7 @@ static void Prj_ShowFormToFilterByReview (const struct Prj_Projects *Prjs)
 			 Prjs->SelectedOrder,
 			 Prjs->ThisPage,
 			 -1L,
+			 NULL,	// Selected encrypted user code
 			 Usr_USE_LIST_SELECTED_USERS);
 	    Ico_PutSettingIconLink (ReviewIcon[ReviewStatus].Icon,
 				    ReviewIcon[ReviewStatus].Color,
@@ -935,6 +942,7 @@ static void Prj_ShowFormToFilterByDepartment (const struct Prj_Projects *Prjs)
 		   Prjs->SelectedOrder,
 		   Prjs->ThisPage,
 		   -1L,
+		   NULL,	// Selected encrypted user code
 		   Usr_USE_LIST_SELECTED_USERS);
 
       /***** Write selector with departments *****/
@@ -1025,6 +1033,7 @@ void Prj_PutCurrentPars (const void *Prjs)
 		    ((struct Prj_Projects *) Prjs)->SelectedOrder,
 		    ((struct Prj_Projects *) Prjs)->ThisPage,
 		    ((struct Prj_Projects *) Prjs)->Prj.PrjCod,
+		    ((struct Prj_Projects *) Prjs)->EnUsrCod,
 		   Usr_USE_LIST_SELECTED_USERS);
   }
 
@@ -1036,6 +1045,7 @@ void Prj_PutPars (const struct Prj_Filter *Filter,
                   Prj_Order_t Order,
                   unsigned NumPage,
                   long PrjCod,
+                  const char *EncryptedUsrCod,
                   Usr_UseListSelectedUsrs UseListSelectedUsrs)
   {
    /***** Put filter parameters (which projects to show) *****/
@@ -1080,8 +1090,9 @@ void Prj_PutPars (const struct Prj_Filter *Filter,
    ParCod_PutPar (ParCod_Prj,PrjCod);
 
    /***** Put another user's code *****/
-   if (Gbl.Usrs.Other.UsrDat.UsrCod > 0)
-      Usr_PutParOtherUsrCodEncrypted (Gbl.Usrs.Other.UsrDat.EnUsrCod);
+   if (EncryptedUsrCod)
+      if (EncryptedUsrCod[0])
+         Usr_PutParOtherUsrCodEncrypted (EncryptedUsrCod);
 
    /***** Put selected users' codes *****/
    if (Filter->Who == Usr_WHO_SELECTED &&
@@ -1287,6 +1298,7 @@ static void Prj_ShowProjectsHead (struct Prj_Projects *Prjs)
 				  Order,
 				  Prjs->ThisPage,
 				  -1L,
+				  NULL,	// Selected encrypted user code
 				  Usr_USE_LIST_SELECTED_USERS);
 		     HTM_BUTTON_Submit_Begin (Txt_PROJECT_ORDER_HELP[Order],NULL,
 		                              "class=\"BT_LINK\"");
@@ -1389,12 +1401,10 @@ void Prj_PutIconsListPrjs (const void *Prjs)
 
       /***** Put form to go to configuration of projects *****/
       if (ICanConfigAllProjects == Usr_CAN)
-	 Ico_PutContextualIconToConfigure (ActCfgPrj,NULL,
-	                                   NULL,NULL);
+	 Ico_PutContextualIconToConfigure (ActCfgPrj,NULL,NULL,NULL);
 
       /***** Link to get resource link *****/
-      Ico_PutContextualIconToGetLink (ActReqLnkPrj,NULL,
-				      Prj_PutCurrentPars,Prjs);
+      Ico_PutContextualIconToGetLink (ActReqLnkPrj,NULL,Prj_PutCurrentPars,Prjs);
 
       /***** Put icon to show a figure *****/
       Fig_PutIconToShowFigure (Fig_PROJECTS);
@@ -1721,11 +1731,8 @@ static void Prj_ShowFirstRow (struct Prj_Projects *Prjs,
 	 HTM_ARTICLE_Begin (Anchor);
 	    if (Prjs->Prj.Title[0])
 	      {
-	       // NextAction = NextActions[Prj_CheckIfICanViewPrjFiles (Prjs->Prj.PrjCod)];
-	       // Frm_BeginForm (NextAction);
 	       Frm_BeginForm (ActSeeOnePrj);
 		  Prj_PutCurrentPars (Prjs);
-		  // HTM_BUTTON_Submit_Begin (Act_GetActionText (NextAction),NULL,
 		  HTM_BUTTON_Submit_Begin (Act_GetActTxt (ActSeeOnePrj),NULL,
 					   "class=\"LT BT_LINK %s_%s\"",
 					   HidVis_TitleClass[Prjs->Prj.Hidden],
@@ -2104,6 +2111,7 @@ static void Prj_ShowProjectMembersWithARole (struct Prj_Projects *Prjs,
 									     Lay_DONT_HIGHLIGHT;
    MYSQL_RES *mysql_res;
    MYSQL_ROW row;
+   struct Usr_Data UsrDat;
    unsigned NumUsr;
    unsigned NumUsrs;
 
@@ -2112,6 +2120,9 @@ static void Prj_ShowProjectMembersWithARole (struct Prj_Projects *Prjs,
 
    if (NumUsrs || Prjs->View == Prj_EDIT_ONE_PROJECT)	// Show row
      {
+      /***** Initialize structure with user's data *****/
+      Usr_UsrDataConstructor (&UsrDat);
+
       /***** Begin row with label and listing of users *****/
       switch (Prjs->View)
 	{
@@ -2174,10 +2185,10 @@ static void Prj_ShowProjectMembersWithARole (struct Prj_Projects *Prjs,
 		 {
 		  /* Get user's code */
 		  row = mysql_fetch_row (mysql_res);
-		  Gbl.Usrs.Other.UsrDat.UsrCod = Str_ConvertStrCodToLongCod (row[0]);
+		  UsrDat.UsrCod = Str_ConvertStrCodToLongCod (row[0]);
 
 		  /* Get user's data */
-		  if (Usr_ChkUsrCodAndGetAllUsrDataFromUsrCod (&Gbl.Usrs.Other.UsrDat,
+		  if (Usr_ChkUsrCodAndGetAllUsrDataFromUsrCod (&UsrDat,
 							       Usr_DONT_GET_PREFS,
 							       Usr_DONT_GET_ROLE_IN_CRS) == Exi_EXISTS)
 		    {
@@ -2188,22 +2199,25 @@ static void Prj_ShowProjectMembersWithARole (struct Prj_Projects *Prjs,
 			if (Prjs->View == Prj_EDIT_ONE_PROJECT)
 			  {
 			   HTM_TD_Begin ("class=\"PRJ_MEMBER_ICO\"");
+			      Prjs->EnUsrCod = UsrDat.EnUsrCod;	// Used as parameter
 			      Ico_PutContextualIconToRemove (ActionReqRemUsr[RoleInPrj],NULL,
 							     Prj_PutCurrentPars,Prjs);
+			      Prjs->EnUsrCod = NULL;
 			   HTM_TD_End ();
 			  }
 
 			/* Put user's photo */
 			HTM_TD_Begin ("class=\"PRJ_MEMBER_PHO\"");
-			   Pho_ShowUsrPhotoIfAllowed (&Gbl.Usrs.Other.UsrDat,
-			                              ClassPhoto[Gbl.Prefs.PhotoShape],Pho_ZOOM);
+			   Pho_ShowUsrPhotoIfAllowed (&UsrDat,
+			                              ClassPhoto[Gbl.Prefs.PhotoShape],
+			                              Pho_ZOOM);
 			HTM_TD_End ();
 
 			/* Write user's name */
 			HTM_TD_Begin ("class=\"LM %s_%s\"",
 				      HidVis_MsgClass[Prjs->Prj.Hidden],
 			              The_GetSuffix ());
-			   HTM_Txt (Gbl.Usrs.Other.UsrDat.FullName);
+			   HTM_Txt (UsrDat.FullName);
 			HTM_TD_End ();
 
 		     /* End row for this user */
@@ -2240,6 +2254,9 @@ static void Prj_ShowProjectMembersWithARole (struct Prj_Projects *Prjs,
 	 /***** End row with label and listing of users *****/
 	 HTM_TD_End ();
       HTM_TR_End ();
+
+      /***** Free memory used for user's data *****/
+      Usr_UsrDataDestructor (&UsrDat);
      }
 
    /***** Free structure that stores the query result *****/
@@ -4654,6 +4671,7 @@ static void Prj_ShowRubrics (struct Prj_Projects *Prjs)
 static void Prj_ListOrPrintStdsRubricsCrs (struct Prj_Projects *Prjs)
   {
    struct Rub_Rubrics Rubrics;
+   struct Rub_ListRubCods LstRubsSel;
    struct Usr_ListUsrCods ListCods;
 
    /***** Reset rubrics *****/
@@ -4665,8 +4683,18 @@ static void Prj_ListOrPrintStdsRubricsCrs (struct Prj_Projects *Prjs)
    /***** Get list of students selected to show their rubrics *****/
    Prj_GetListStdUsrCodsInPrj (Prjs,&ListCods);
 
+      /***** Get list of my selected rubrics in this course *****/
+      Rub_GetListMyRubCods (&Rubrics,&LstRubsSel);
+
+      /***** Put selector of rubrics *****/
+      Rub_PutSelectorMyRubrics (&Rubrics,&LstRubsSel);
+
       /***** Show table with rubrics for every student in list *****/
-      Rub_ListUsrsRubricsTable (&Rubrics,&ListCods);
+      Rub_ListUsrsRubricsTable (&Rubrics,&LstRubsSel,&ListCods,
+				ActChgScoCriPrj,Prj_PutCurrentPars,Prjs);
+
+      /***** Free list of my selected rubric codes in this course *****/
+      Rub_FreeListMyRubCods (&LstRubsSel);
 
    /***** Free list of user codes *****/
    Usr_FreeListSelectedUsrCods (&ListCods);

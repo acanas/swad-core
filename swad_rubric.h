@@ -58,13 +58,16 @@ void Rub_ListAllRubrics (struct Rub_Rubrics *Rubrics);
 Usr_Can_t Rub_CheckIfICanEditRubrics (void);
 Usr_Can_t Rub_CheckIfICanEdit (void);
 void Rub_SeeOneRubric (void);
-void Rub_ShowOnlyOneRubric (struct Rub_Rubrics *Rubrics);
-void Rub_ShowRubricMainData (struct Rub_Rubrics *Rubrics,long SelectedRubCod,
+void Rub_ShowOnlyOneRubric (struct Rub_Rubrics *Rubrics,
+			    struct Rub_Rubric *Rubric);
+void Rub_ShowRubricMainData (struct Rub_Rubrics *Rubrics,
+			     struct Rub_Rubric *Rubric,long SelectedRubCod,
                              Lay_ShowingOneOrSeveral_t ShowingOneOrSeveral);
 
 void Rub_SetCurrentRubCod (long GamCod);
 void Rub_PutPars (const void *Rubrics);
-void Rub_GetPars (struct Rub_Rubrics *Rubrics,Rub_CheckRubCod_t CheckRubCod);
+void Rub_GetPars (struct Rub_Rubrics *Rubrics,struct Rub_Rubric *Rubric,
+		  Rub_CheckRubCod_t CheckRubCod);
 
 void Rub_GetListRubrics (struct Rub_Rubrics *Rubrics);
 void Rub_GetRubricDataByCod (struct Rub_Rubric *Rubric);
@@ -78,6 +81,7 @@ void Rub_RemoveCrsRubrics (long HieCod);
 
 void Rub_ReqCreatOrEditRubric (void);
 void Rub_PutFormsOneRubric (struct Rub_Rubrics *Rubrics,
+			    struct Rub_Rubric *Rubric,
 			    OldNew_OldNew_t OldNewRubric);
 
 void Rub_ReceiveRubric (void);
@@ -96,9 +100,17 @@ void Rub_ReqListUsrs (void);
 void Rub_ListUsrsRubrics (void);
 void Rub_PrintUsrsRubrics (void);
 
+void Rub_GetListMyRubCods (const struct Rub_Rubrics *Rubrics,
+			   struct Rub_ListRubCods *LstRubsSel);
+void Rub_PutSelectorMyRubrics (const struct Rub_Rubrics *Rubrics,
+			       const struct Rub_ListRubCods *LstRubsSel);
+void Rub_FreeListMyRubCods (struct Rub_ListRubCods *LstRubsSel);
+
 void Rub_ListUsrsRubricsTable (struct Rub_Rubrics *Rubrics,
 			       struct Rub_ListRubCods *LstRubsSel,
-	                       const struct Usr_ListUsrCods *ListCods);
+	                       const struct Usr_ListUsrCods *ListCods,
+	                       Act_Action_t ActionChgSco,
+	                       void (*FuncPars) (const void *Args),const void *Args);
 
 //-------------------------------- Figures ------------------------------------
 void Rub_GetAndShowRubricsStats (Hie_Level_t HieLvl);

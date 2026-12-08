@@ -53,33 +53,35 @@ void RubRsc_GetLinkToRubric (void)
    extern const char *Txt_Link_to_resource_X_copied_into_clipboard;
    extern const char *Txt_Rubrics;
    struct Rub_Rubrics Rubrics;
+   struct Rub_Rubric Rubric;
 
    /***** Reset rubrics context *****/
    Rub_ResetRubrics (&Rubrics);
 
    /***** Allocate memory for rubric *****/
-   Rub_RubricConstructor (&Rubrics.Rubric);
+   Rub_RubricConstructor (&Rubric);
 
       /***** Get parameters *****/
-      Rub_GetPars (&Rubrics,Rub_DONT_CHECK_RUB_COD);
+      Rub_GetPars (&Rubrics,&Rubric,Rub_DONT_CHECK_RUB_COD);
 
       /***** Get rubric data *****/
-      if (Rubrics.Rubric.RubCod > 0)
-	 Rub_GetRubricDataByCod (&Rubrics.Rubric);
+      if (Rubric.RubCod > 0)
+	 Rub_GetRubricDataByCod (&Rubric);
 
       /***** Copy link to rubric into resource clipboard *****/
-      Rsc_DB_CopyToClipboard (Rsc_RUBRIC,Rubrics.Rubric.RubCod);
+      Rsc_DB_CopyToClipboard (Rsc_RUBRIC,Rubric.RubCod);
 
       /***** Write success message *****/
       Ale_ShowAlert (Ale_SUCCESS,Txt_Link_to_resource_X_copied_into_clipboard,
-		     Rubrics.Rubric.RubCod > 0 ? Rubrics.Rubric.Title :
-						 Txt_Rubrics);
+		     Rubric.RubCod > 0 ? Rubric.Title :
+					 Txt_Rubrics);
 
       /***** Show rubrics again *****/
+      Rubrics.RubCod = Rubric.RubCod;
       Rub_ListAllRubrics (&Rubrics);
 
    /***** Free memory used for rubric *****/
-   Rub_RubricDestructor (&Rubrics.Rubric);
+   Rub_RubricDestructor (&Rubric);
   }
 
 /*****************************************************************************/

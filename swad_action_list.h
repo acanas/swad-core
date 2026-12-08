@@ -746,6 +746,7 @@ typedef enum
 	ActRemEvlPrj,
 	ActChgScoPrj,
 	ActReqLnkPrj,
+	ActChgScoCriPrj,
 
 	ActReqRemFilDocPrj,
 	ActRemFilDocPrj,
@@ -968,17 +969,17 @@ typedef enum
 	ActReqLnkRub,
 	ActSeeRscCliRub,
 	ActRemRscCliRub,
-	ActNewRubCri,
-	ActReqRemRubCri,
-	ActRemRubCri,
-	ActUp_RubCri,
-	ActDwnRubCri,
-	ActChgTitRubCri,
-	ActChgLnkRubCri,
-	ActChgMinRubCri,
-	ActChgMaxRubCri,
-	ActChgWeiRubCri,
-	ActChgScoRubCri,
+	ActNewCri,
+	ActReqRemCri,
+	ActRemCri,
+	ActUp_Cri,
+	ActDwnCri,
+	ActChgTitCri,
+	ActChgLnkCri,
+	ActChgMinCri,
+	ActChgMaxCri,
+	ActChgWeiCri,
+	ActChgScoCriRub,
 
    /****************************** Files tab *********************************/
 
@@ -2052,7 +2053,7 @@ typedef enum
 
 #define ActLst_NUM_ACTIONS		((unsigned) ActChgNtfPrf + 1)
 
-#define ActLst_MAX_ACTION_COD		2266
+#define ActLst_MAX_ACTION_COD		2267
 
 #define ActLst_DEFAULT_ACTION_AFTER_LOGIN ActSeeGblTL
 
