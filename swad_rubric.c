@@ -32,6 +32,7 @@
 #include "swad_action_list.h"
 #include "swad_autolink.h"
 #include "swad_box.h"
+#include "swad_browser.h"
 #include "swad_constant.h"
 #include "swad_database.h"
 #include "swad_error.h"
@@ -84,6 +85,7 @@ const char *Rub_ParValues[Rub_NUM_VALUES] =
 /****************************** Private constants ****************************/
 /*****************************************************************************/
 
+#define Rub_RUBRICS_SELECTOR_ID		"rub_selector"
 #define Rub_RUBRICS_TABLE_ID		"rub_table"
 
 static unsigned Rub_ColSpan[Pho_NUM_PHOTOS] =
@@ -142,7 +144,7 @@ static void Rub_WriteRowUsrTableRubrics (struct Rub_Rubrics *Rubrics,
 					 struct Rub_ListRubCods *LstRubsSel,
 					 unsigned NumUsr,struct Usr_Data *UsrDat,
 					 Pho_ShowPhotos_t ShowPhotos,
-					 Act_Action_t ActionChgSco,
+					 Act_Action_t NextAction,
 					 void (*FuncPars) (const void *Args),const void *Args);
 static void Rub_PutIconsUsrsRubrics (__attribute__((unused)) const void *Args);
 static void Rub_PutParsToPrintUsrsRubrics (__attribute__((unused)) const void *Args);
@@ -1610,12 +1612,18 @@ static void Rub_ReqListOrPrintUsrsRubricsCrs (__attribute__((unused)) void *Args
 /*************** List attendance of users to several events ******************/
 /*****************************************************************************/
 
-void Rub_ListUsrsRubrics (void)
+void Rub_ListUsrsRubricsInPrjs (void)
+  {
+   /***** Show again the project *****/
+   Brw_ShowFileBrowsers ();
+  }
+
+void Rub_ListUsrsRubricsInRubs (void)
   {
    Rub_GetUsrsAndListOrPrintRubricsCrs (Vie_VIEW_SEL_USR);
   }
 
-void Rub_PrintUsrsRubrics (void)
+void Rub_PrintUsrsRubricsInRubs (void)
   {
    Rub_GetUsrsAndListOrPrintRubricsCrs (Vie_PRNT_SEL_USR);
   }
@@ -1677,7 +1685,8 @@ static void Rub_ListOrPrintUsrsRubricsCrs (void *UsrsViewType)
 	       Rub_GetListMyRubCods (&Rubrics,&LstRubsSel);
 
 	       /***** Put selector of rubrics *****/
-	       Rub_PutSelectorMyRubrics (&Rubrics,&LstRubsSel);
+	       Rub_PutSelectorMyRubrics (&Rubrics,&LstRubsSel,
+					 ActSeeLstUsrRub,NULL,NULL);
 
 	       /***** Show table with rubrics for every student in list *****/
 	       Rub_ListUsrsRubricsTable (&Rubrics,&LstRubsSel,&ListCods,
@@ -1825,7 +1834,9 @@ static void Rub_GetMyRubCodsInThisCrsFromDB (struct Rub_ListRubCods *LstRubsSel)
 /*****************************************************************************/
 
 void Rub_PutSelectorMyRubrics (const struct Rub_Rubrics *Rubrics,
-			       const struct Rub_ListRubCods *LstRubsSel)
+			       const struct Rub_ListRubCods *LstRubsSel,
+			       Act_Action_t NextAction,
+			       void (*FuncPars) (const void *Args),const void *Args)
   {
    extern const char *Txt_Rubrics;
    struct Rub_Rubric Rubric;
@@ -1833,11 +1844,13 @@ void Rub_PutSelectorMyRubrics (const struct Rub_Rubrics *Rubrics,
    HTM_Attributes_t Attributes;
 
    /***** Begin fieldset *****/
-   HTM_FIELDSET_Begin (NULL);
+   HTM_FIELDSET_Begin ("id=\"%s\"",Rub_RUBRICS_SELECTOR_ID);
       HTM_LEGEND (Txt_Rubrics);
 
       /***** Begin form *****/
-      Frm_BeginForm (ActSeeLstUsrRub);
+      Frm_BeginFormAnchor (NextAction,Rub_RUBRICS_SELECTOR_ID);
+	 if (FuncPars)
+	    FuncPars (Args);
 
 	 /***** Begin list *****/
 	 HTM_UL_Begin ("class=\"LIST_LEFT\"");
@@ -1924,7 +1937,7 @@ void Rub_FreeListMyRubCods (struct Rub_ListRubCods *LstRubsSel)
 void Rub_ListUsrsRubricsTable (struct Rub_Rubrics *Rubrics,
 			       struct Rub_ListRubCods *LstRubsSel,
 	                       const struct Usr_ListUsrCods *ListCods,
-	                       Act_Action_t ActionChgSco,
+	                       Act_Action_t NextAction,
 	                       void (*FuncPars) (const void *Args),const void *Args)
   {
    struct Usr_Data UsrDat;
@@ -1964,7 +1977,7 @@ void Rub_ListUsrsRubricsTable (struct Rub_Rubrics *Rubrics,
 	 	  /* Write table row of a table with the student attendance */
 		  Rub_WriteRowUsrTableRubrics (Rubrics,LstRubsSel,
 					       NumUsr,&UsrDat,ShowPhotos,
-					       ActionChgSco,FuncPars,Args);
+					       NextAction,FuncPars,Args);
 	 	 }
 	    }
 
@@ -2031,8 +2044,8 @@ static void Rub_PutLinkRubric (const struct Rub_Rubric *Rubric)
       ParCod_PutPar (ParCod_Rub,Rubric->RubCod);
 
       /***** Link to view rubric *****/
-      HTM_BUTTON_Submit_Begin (Rubric->Title,NULL,"class=\"LT BT_LINK\"");
-	 HTM_Txt (Rubric->Txt);
+      HTM_BUTTON_Submit_Begin (Rubric->Txt,NULL,"class=\"LT BT_LINK\"");
+	 HTM_Txt (Rubric->Title);
       HTM_BUTTON_End ();
 
    /***** End form *****/
@@ -2047,7 +2060,7 @@ static void Rub_WriteRowUsrTableRubrics (struct Rub_Rubrics *Rubrics,
 					 struct Rub_ListRubCods *LstRubsSel,
 					 unsigned NumUsr,struct Usr_Data *UsrDat,
 					 Pho_ShowPhotos_t ShowPhotos,
-					 Act_Action_t ActionChgSco,
+					 Act_Action_t NextAction,
 					 void (*FuncPars) (const void *Args),const void *Args)
   {
    extern const char *Usr_ClassNum[Usr_NUM_ACCEPTED];
@@ -2131,7 +2144,7 @@ static void Rub_WriteRowUsrTableRubrics (struct Rub_Rubrics *Rubrics,
 	    RecursiveTree = RubCri_ComputeAndShowUsrRubricScore (UsrDat,
 								 Rubric.RubCod,
 								 ShowRubric,&TOS,
-								 ActionChgSco,Anchor,
+								 NextAction,Anchor,
 								 FuncPars,Args,
 								 &RubricScore);
 	    /* Total rubric score */

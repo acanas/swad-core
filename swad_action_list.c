@@ -823,6 +823,7 @@ const struct Act_Actions ActLst_Actions[ActLst_NUM_ACTIONS] =
    [ActRemEvlPrj	] = {1695, 1,TabAss,NULL			,Prj_RemEvl			,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x230}},Act_NORM,Act_1ST},
    [ActChgScoPrj	] = {1974, 1,TabAss,NULL			,Prj_ChangeCriterionScore	,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x220}},Act_NORM,Act_1ST},
    [ActReqLnkPrj	] = {1948, 1,TabAss,NULL			,PrjRsc_GetLinkToProject	,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x220}},Act_NORM,Act_1ST},
+   [ActSeeLstUsrRubPrj	] = {2268, 1,TabAss,NULL			,Rub_ListUsrsRubricsInPrjs	,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x230}},Act_NORM,Act_1ST},
    [ActChgScoCriPrj	] = {2267, 1,TabAss,NULL			,RubCri_ChangeCriScoreInPrjs	,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x220}},Act_NORM,Act_1ST},
 
    [ActReqRemFilDocPrj	] = {1698, 1,TabAss,NULL			,Brw_ReqRemFile			,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x238}},Act_NORM,Act_1ST},
@@ -1025,8 +1026,8 @@ const struct Act_Actions ActLst_Actions[ActLst_NUM_ACTIONS] =
    [ActReqLstUsrRub	] = {2216, 7,TabAss,NULL			,Rub_ReqListUsrs		,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x230}},Act_NORM,Act_1ST},
    [ActSeeLstMyRub	] = {2217, 7,TabAss,NULL			,Rub_SeeAllRubrics /* TODO */	,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,0x008}},Act_NORM,Act_1ST},
    [ActPrnLstMyRub	] = {2218, 7,TabAss,NULL			,Rub_SeeAllRubrics /* TODO */	,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,0x008}},Act_NORM,Act_NEW},
-   [ActSeeLstUsrRub	] = {2219, 7,TabAss,NULL			,Rub_ListUsrsRubrics		,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x230}},Act_NORM,Act_1ST},
-   [ActPrnLstUsrRub	] = {2220, 7,TabAss,NULL			,Rub_PrintUsrsRubrics		,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x230}},Act_NORM,Act_NEW},
+   [ActSeeLstUsrRub	] = {2219, 7,TabAss,NULL			,Rub_ListUsrsRubricsInRubs	,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x230}},Act_NORM,Act_1ST},
+   [ActPrnLstUsrRub	] = {2220, 7,TabAss,NULL			,Rub_PrintUsrsRubricsInRubs	,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x230}},Act_NORM,Act_NEW},
    [ActSeeAllRub	] = {1951, 7,TabAss,NULL			,Rub_SeeAllRubrics		,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x200}},Act_NORM,Act_1ST},
    [ActSeeOneRub	] = {1952, 7,TabAss,NULL			,Rub_SeeOneRubric		,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x238}},Act_NORM,Act_1ST},
    [ActFrmNewRub	] = {1953, 7,TabAss,NULL			,Rub_ReqCreatOrEditRubric	,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x220}},Act_NORM,Act_1ST},
@@ -4343,4 +4344,5 @@ Act_Action_t ActLst_FromActCodToAction[1 + ActLst_MAX_ACTION_COD] =	// Do not re
 	ActUp_Rub,		// #2265
 	ActDwnRub,		// #2266
 	ActChgScoCriPrj,	// #2267
+	ActSeeLstUsrRubPrj,	// #2268
   };

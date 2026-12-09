@@ -746,6 +746,7 @@ typedef enum
 	ActRemEvlPrj,
 	ActChgScoPrj,
 	ActReqLnkPrj,
+	ActSeeLstUsrRubPrj,
 	ActChgScoCriPrj,
 
 	ActReqRemFilDocPrj,
@@ -2053,7 +2054,7 @@ typedef enum
 
 #define ActLst_NUM_ACTIONS		((unsigned) ActChgNtfPrf + 1)
 
-#define ActLst_MAX_ACTION_COD		2267
+#define ActLst_MAX_ACTION_COD		2268
 
 #define ActLst_DEFAULT_ACTION_AFTER_LOGIN ActSeeGblTL
 

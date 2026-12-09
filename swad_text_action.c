@@ -13494,6 +13494,29 @@ const char *Txt_Actions[ActLst_NUM_ACTIONS] =
 	"Copy link to project(s)"		// Çeviri lazim!
 #endif
 	,
+	[ActSeeLstUsrRubPrj] =
+#if   L==1	// ca
+	"Veure r&uacute;briques d'estudiants en un projecte"
+#elif L==2	// de
+	"Rubriken von Sch&uuml;lern in einem Projekt anzeigen"
+#elif L==3	// en
+	"View student rubrics in a project"
+#elif L==4	// es
+	"Ver r&uacute;bricas de estudiantes en un proyecto"
+#elif L==5	// fr
+	"Voir les grilles d'&eacute;valuation des &eacute;tudiants dans un projet"
+#elif L==6	// gn
+	"Ohecha temimbo'eku&eacute;ra rubrica pete&itilde; proyecto-pe"
+#elif L==7	// it
+	"Visualizza le griglie di valutazione degli studenti in un progetto"
+#elif L==8	// pl
+	"Wy&sacute;wietlanie rubryk ocen uczni&oacute;w w projekcie"
+#elif L==9	// pt
+	"Visualizar rubricas dos alunos num projeto"
+#elif L==10	// tr
+	"Bir projedeki &ouml;&gbreve;renci de&gbreve;erlendirme kriterlerini g&ouml;r&uuml;nt&uuml;le"
+#endif
+	,
 	[ActChgScoCriPrj] =
 #if   L==1	// ca
 	"Canviar la puntuaci&oacute; d'un criteri als projectes"
@@ -15875,7 +15898,7 @@ const char *Txt_Actions[ActLst_NUM_ACTIONS] =
 #elif L==5	// fr
 	"List questions for exam"		// Besoin de traduction
 #elif L==6	// gn
-	"Listar preguntas para examen"	// Okoteve traducción
+	"Listar preguntas para examen"		// Okoteve traducción
 #elif L==7	// it
 	"List questions for exam"		// Bisogno di traduzione
 #elif L==8	// pl
@@ -17820,48 +17843,48 @@ const char *Txt_Actions[ActLst_NUM_ACTIONS] =
 	,
 	[ActSeeLstUsrRub] =
 #if   L==1	// ca
-	"Veure assist&egrave;ncia"
+	"Veure r&uacute;briques d'estudiants"
 #elif L==2	// de
-	"Anzeigen Anwesenheit"
+	"Sch&uuml;ler-Rubriken anzeigen"
 #elif L==3	// en
-	"View attendance"
+	"View student rubrics"
 #elif L==4	// es
 	"Ver r&uacute;bricas de estudiantes"
 #elif L==5	// fr
-	"Voir pr&eacute;sence"
+	"Voir les grilles d'&eacute;valuation des &eacute;tudiants"
 #elif L==6	// gn
-	"Ohecha asistencia"
+	"Ohecha temimbo'eku&eacute;ra rubrica"
 #elif L==7	// it
-	"Vedi presenza"
+	"Visualizza le griglie di valutazione degli studenti"
 #elif L==8	// pl
-	"Zobacz obecno&sacute;&cacute;"
+	"Wy&sacute;wietlanie rubryk ocen uczni&oacute;w"
 #elif L==9	// pt
-	"Ver presen&ccedil;a"
+	"Visualizar rubricas dos alunos"
 #elif L==10	// tr
-	"Kat&inodot;l&inodot;m&inodot; g&ouml;r&uuml;nt&uuml;le"
+	"&Ouml;&gbreve;renci de&gbreve;erlendirme kriterlerini g&ouml;r&uuml;nt&uuml;le"
 #endif
 	,
 	[ActPrnLstUsrRub] =
 #if   L==1	// ca
-	"Print attendance"	// Necessita traducció
+	"Imprimir r&uacute;briques d'estudiants"
 #elif L==2	// de
-	"Print attendance"	// Need Übersetzung
+	"Sch&uuml;ler-Rubriken drucken"
 #elif L==3	// en
-	"Print attendance"
+	"Print student rubrics"
 #elif L==4	// es
 	"Imprimir r&uacute;bricas de estudiantes"
 #elif L==5	// fr
-	"Print attendance"	// Besoin de traduction
+	"Imprimer les grilles d'&eacute;valuation des &eacute;tudiants"
 #elif L==6	// gn
-	"Imprimir r&uacute;bricas de estudiantes"	// Okoteve traducción
+	"O&ntilde;eimprimi temimbo'eku&eacute;ra rubrica"
 #elif L==7	// it
-	"Print attendance"	// Bisogno di traduzione
+	"Stampa le griglie di valutazione degli studenti"
 #elif L==8	// pl
-	"Print attendance"	// Potrzebujesz tlumaczenie
+	"Drukowanie rubryk ocen uczni&oacute;w"
 #elif L==9	// pt
-	"Print attendance"	// Precisa de tradução
+	"Imprimir rubricas dos alunos"
 #elif L==10	// tr
-	"Print attendance"	// Çeviri lazim!
+	"&Ouml;&gbreve;renci de&gbreve;erlendirme kriterlerini yazd&inodot;r"
 #endif
 	,
 	[ActSeeAllRub] =

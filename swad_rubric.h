@@ -97,19 +97,23 @@ void Rub_ShowRubricsToFill (Rsc_Type_t RscType,long RscCod,Usr_Can_t ICanFill,
 
 //-------------------------- Listing users rubrics -----------------------------
 void Rub_ReqListUsrs (void);
-void Rub_ListUsrsRubrics (void);
-void Rub_PrintUsrsRubrics (void);
+
+void Rub_ListUsrsRubricsInPrjs (void);
+void Rub_ListUsrsRubricsInRubs (void);
+void Rub_PrintUsrsRubricsInRubs (void);
 
 void Rub_GetListMyRubCods (const struct Rub_Rubrics *Rubrics,
 			   struct Rub_ListRubCods *LstRubsSel);
 void Rub_PutSelectorMyRubrics (const struct Rub_Rubrics *Rubrics,
-			       const struct Rub_ListRubCods *LstRubsSel);
+			       const struct Rub_ListRubCods *LstRubsSel,
+			       Act_Action_t NextAction,
+			       void (*FuncPars) (const void *Args),const void *Args);
 void Rub_FreeListMyRubCods (struct Rub_ListRubCods *LstRubsSel);
 
 void Rub_ListUsrsRubricsTable (struct Rub_Rubrics *Rubrics,
 			       struct Rub_ListRubCods *LstRubsSel,
 	                       const struct Usr_ListUsrCods *ListCods,
-	                       Act_Action_t ActionChgSco,
+	                       Act_Action_t NextAction,
 	                       void (*FuncPars) (const void *Args),const void *Args);
 
 //-------------------------------- Figures ------------------------------------
