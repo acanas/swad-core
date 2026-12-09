@@ -1138,7 +1138,7 @@ Err_SuccessOrError_t RubCri_ComputeAndShowUsrRubricScore (const struct Usr_Data 
 							  long RubCod,
 							  Lay_Show_t ShowRubric,
 							  struct Rub_Node **TOS,
-							  Act_Action_t ActionChgSco,
+							  Act_Action_t ActionChgSco,const char *Anchor,
 							  void (*FuncPars) (const void *Args),const void *Args,
 							  double *RubricScore)
   {
@@ -1152,7 +1152,6 @@ Err_SuccessOrError_t RubCri_ComputeAndShowUsrRubricScore (const struct Usr_Data 
    unsigned NumCriteria;
    unsigned NumCriterion;
    struct RubCri_Criterion Criterion;
-   char *Anchor;
    double CriterionScore;
    double WeightedScore;
    Usr_Can_t ICanFill = Usr_CAN;	// TODO: Pass as an argument
@@ -1197,7 +1196,7 @@ Err_SuccessOrError_t RubCri_ComputeAndShowUsrRubricScore (const struct Usr_Data 
 	       if (RubCri_ComputeAndShowUsrRubricScore (UsrDat,
 							Criterion.Link.Cod, 		// Rubric code
 							Lay_DONT_SHOW,TOS,
-							ActionChgSco,
+							ActionChgSco,Anchor,
 							FuncPars,Args,
 							&CriterionScore) == Err_ERROR)
 		  RecursiveTree = Err_ERROR;
@@ -1220,90 +1219,82 @@ Err_SuccessOrError_t RubCri_ComputeAndShowUsrRubricScore (const struct Usr_Data 
 	    /****** Column with the score ******/
 	    HTM_DIV_Begin ("class=\"RM DAT_SMALL_NOBR_%s\"",The_GetSuffix ());
 
-	       /***** Build anchor string *****/
-	       if (asprintf (&Anchor,"cod_%s_%ld",UsrDat->EnUsrCod,Criterion.CriCod) < 0)
-		  Err_NotEnoughMemoryExit ();
-	       HTM_ARTICLE_Begin (Anchor);
+	       HTM_SPAN_Begin ("class=\"RubCri_TIT\" title=\"%s\"",Criterion.Title);
+		  HTM_Txt (Criterion.Title);
+	       HTM_SPAN_End ();
+	       HTM_Colon (); HTM_SP ();
 
-		  HTM_SPAN_Begin ("class=\"RubCri_TIT\" title=\"%s\"",Criterion.Title);
-		     HTM_Txt (Criterion.Title);
-		  HTM_SPAN_End ();
-		  HTM_Colon (); HTM_SP ();
+	       /* Minimum value */
+	       /*
+	       HTM_SPAN_Begin ("class=\"DAT_SMALL_LIGHT_%s\"",The_GetSuffix ());
+		  HTM_OpenParenthesis ();
+		  HTM_Double2Decimals (Criterion.Values[RubCri_MIN]);
+		  HTM_Txt ("&le;");
+	       HTM_SPAN_End ();
+	       */
 
-		  /* Minimum value */
-		  /*
-		  HTM_SPAN_Begin ("class=\"DAT_SMALL_LIGHT_%s\"",The_GetSuffix ());
-		     HTM_OpenParenthesis ();
-		     HTM_Double2Decimals (Criterion.Values[RubCri_MIN]);
-		     HTM_Txt ("&le;");
-		  HTM_SPAN_End ();
-		  */
+	       switch (Criterion.Link.Type)
+		 {
+		  case Rsc_NONE:
+		     switch (ICanFill)
+		       {
+			case Usr_CAN:
+			      Frm_BeginFormAnchor (ActionChgSco,Anchor);
+				 if (FuncPars)
+				    FuncPars (Args);
+				 Usr_PutParUsrCodEncrypted (UsrDat->EnUsrCod);
+				 ParCod_PutPar (ParCod_Cri,Criterion.CriCod);
+				 HTM_INPUT_FLOAT ("Score",
+						  Criterion.Values[Rub_MIN],
+						  Criterion.Values[Rub_MAX],
+						  Rub_SCORE_STEP,
+						  CriterionScore,
+						  HTM_REQUIRED | HTM_SUBMIT_ON_CHANGE,
+						  " class=\"INPUT_FLOAT_SMALL INPUT_SMALL_%s\"",
+						  The_GetSuffix ());
+			      Frm_EndForm ();
+			   break;
+			case Usr_CAN_NOT:
+			default:
+			   HTM_Double2Decimals (CriterionScore);
+			   break;
+		       }
+		     break;
+		  case Rsc_EXAM:
+		  case Rsc_GAME:
+		  case Rsc_RUBRIC:
+		     switch (RecursiveTree)
+		       {
+			case Err_SUCCESS:
+			   HTM_Double2Decimals (CriterionScore);
+			   break;
+			case Err_ERROR:
+			default:
+			   Err_RecursiveRubric ();
+			   break;
+		       }
+		     break;
+		  default:
+		     Err_WrongType ();
+		     break;
+		 }
 
-		  switch (Criterion.Link.Type)
-		    {
-		     case Rsc_NONE:
-			switch (ICanFill)
-			  {
-			   case Usr_CAN:
-				 Frm_BeginFormAnchor (ActionChgSco,Anchor);
-				    if (FuncPars)
-				       FuncPars (Args);
-				    Usr_PutParUsrCodEncrypted (UsrDat->EnUsrCod);
-				    ParCod_PutPar (ParCod_Cri,Criterion.CriCod);
-				    HTM_INPUT_FLOAT ("Score",
-						     Criterion.Values[Rub_MIN],
-						     Criterion.Values[Rub_MAX],
-						     Rub_SCORE_STEP,
-						     CriterionScore,
-						     HTM_REQUIRED | HTM_SUBMIT_ON_CHANGE,
-						     " class=\"INPUT_FLOAT_SMALL INPUT_SMALL_%s\"",
-						     The_GetSuffix ());
-				 Frm_EndForm ();
-			      break;
-			   case Usr_CAN_NOT:
-			   default:
-			      HTM_Double2Decimals (CriterionScore);
-			      break;
-			  }
-			break;
-		     case Rsc_EXAM:
-		     case Rsc_GAME:
-		     case Rsc_RUBRIC:
-			switch (RecursiveTree)
-			  {
-			   case Err_SUCCESS:
-			      HTM_Double2Decimals (CriterionScore);
-			      break;
-			   case Err_ERROR:
-			   default:
-			      Err_RecursiveRubric ();
-			      break;
-			  }
-			break;
-		     default:
-			Err_WrongType ();
-			break;
-		    }
+	       /* Maximum value */
+	       /*
+	       HTM_SPAN_Begin ("class=\"DAT_SMALL_LIGHT_%s\"",The_GetSuffix ());
+		  HTM_Txt ("&le;");
+		  HTM_Double2Decimals (Criterion.Values[RubCri_MAX]);
+		  HTM_CloseParenthesis ();
+	       HTM_SPAN_End ();
+	       */
 
-		  /* Maximum value */
-		  /*
-		  HTM_SPAN_Begin ("class=\"DAT_SMALL_LIGHT_%s\"",The_GetSuffix ());
-		     HTM_Txt ("&le;");
-		     HTM_Double2Decimals (Criterion.Values[RubCri_MAX]);
-		     HTM_CloseParenthesis ();
-		  HTM_SPAN_End ();
-		  */
-
-		  /* Wheighted score */
-		  HTM_SPAN_Begin ("class=\"DAT_SMALL_LIGHT_%s\"",The_GetSuffix ());
-		     HTM_Txt ("&times;");
-		     HTM_Double2Decimals (Criterion.Weight);
-		     HTM_Char ('=');
-		  HTM_SPAN_End ();
-		  HTM_Double2Decimals (WeightedScore);
-
-	       HTM_ARTICLE_End ();
-	       free (Anchor);
+	       /* Wheighted score */
+	       HTM_SPAN_Begin ("class=\"DAT_SMALL_LIGHT_%s\"",The_GetSuffix ());
+		  HTM_Txt ("&times;");
+		  HTM_Double2Decimals (Criterion.Weight);
+		  HTM_Char ('=');
+	       HTM_SPAN_End ();
+	       HTM_Double2Decimals (WeightedScore);
 
 	    HTM_DIV_End ();
 	   }

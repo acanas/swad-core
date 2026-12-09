@@ -2879,8 +2879,8 @@ table.CELLS_PAD_10	> tbody > tr > td {padding: 10px;}
 .DAT_STRONG_PURPLE,
 .DAT_STRONG_BLUE,
 .DAT_STRONG_YELLOW,
-.DAT_STRONG_PINK	{color: black; font-size: 12pt;}
-.DAT_STRONG_DARK	{color: white; font-size: 12pt;}
+.DAT_STRONG_PINK	{color: black; font-size: 12pt; font-weight:bold;}
+.DAT_STRONG_DARK	{color: white; font-size: 12pt; font-weight:bold;}
 
 .DAT_LIGHT_WHITE,
 .DAT_LIGHT_GREY,
@@ -2911,8 +2911,8 @@ table.CELLS_PAD_10	> tbody > tr > td {padding: 10px;}
 .DAT_SMALL_STRONG_PURPLE,
 .DAT_SMALL_STRONG_BLUE,
 .DAT_SMALL_STRONG_YELLOW,
-.DAT_SMALL_STRONG_PINK		{font-family: "Arial Narrow","Nimbus Sans L","DejaVu LGC Sans Condensed",sans-serif; color: black;   font-size: 10pt;}
-.DAT_SMALL_STRONG_DARK		{font-family: "Arial Narrow","Nimbus Sans L","DejaVu LGC Sans Condensed",sans-serif; color: white;   font-size: 10pt;}
+.DAT_SMALL_STRONG_PINK		{font-family: "Arial Narrow","Nimbus Sans L","DejaVu LGC Sans Condensed",sans-serif; color: black;   font-size: 10pt; font-weight:bold;}
+.DAT_SMALL_STRONG_DARK		{font-family: "Arial Narrow","Nimbus Sans L","DejaVu LGC Sans Condensed",sans-serif; color: white;   font-size: 10pt; font-weight:bold;}
 
 .DAT_SMALL_NOBR_WHITE,
 .DAT_SMALL_NOBR_GREY,
@@ -2927,8 +2927,8 @@ table.CELLS_PAD_10	> tbody > tr > td {padding: 10px;}
 .DAT_SMALL_NOBR_STRONG_PURPLE,
 .DAT_SMALL_NOBR_STRONG_BLUE,
 .DAT_SMALL_NOBR_STRONG_YELLOW,
-.DAT_SMALL_NOBR_STRONG_PINK	{font-family: "Arial Narrow","Nimbus Sans L","DejaVu LGC Sans Condensed",sans-serif; color: black;   font-size: 10pt; white-space: nowrap;}
-.DAT_SMALL_NOBR_STRONG_DARK	{font-family: "Arial Narrow","Nimbus Sans L","DejaVu LGC Sans Condensed",sans-serif; color: white;   font-size: 10pt; white-space: nowrap;}
+.DAT_SMALL_NOBR_STRONG_PINK	{font-family: "Arial Narrow","Nimbus Sans L","DejaVu LGC Sans Condensed",sans-serif; color: black;   font-size: 10pt; font-weight:bold; white-space: nowrap;}
+.DAT_SMALL_NOBR_STRONG_DARK	{font-family: "Arial Narrow","Nimbus Sans L","DejaVu LGC Sans Condensed",sans-serif; color: white;   font-size: 10pt; font-weight:bold; white-space: nowrap;}
 
 .DAT_GREEN_WHITE,
 .DAT_GREEN_GREY,

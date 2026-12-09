@@ -2059,6 +2059,7 @@ static void Rub_WriteRowUsrTableRubrics (struct Rub_Rubrics *Rubrics,
       [PhoSha_SHAPE_OVAL     ] = "PHOTOO21x28",
       [PhoSha_SHAPE_RECTANGLE] = "PHOTOR21x28",
      };
+   char *Anchor;
    unsigned NumRubric;
    struct Rub_Rubric Rubric;
    Lay_Show_t ShowRubric;
@@ -2066,8 +2067,12 @@ static void Rub_WriteRowUsrTableRubrics (struct Rub_Rubrics *Rubrics,
    double RubricScore;
    Err_SuccessOrError_t RecursiveTree;
 
+   /***** Build anchor string *****/
+   if (asprintf (&Anchor,"cod_%s",UsrDat->EnUsrCod) < 0)
+      Err_NotEnoughMemoryExit ();
+
    /***** Write number of user in the list *****/
-   HTM_TR_Begin ("class=\"CT %s\"",The_GetColorRows ());
+   HTM_TR_Begin ("id=\"%s\" class=\"CT %s\"",Anchor,The_GetColorRows ());
 
       HTM_TD_Begin ("class=\"RM %s_%s LINE_BOTTOM\"",
 		    Usr_ClassNum[UsrDat->Accepted],The_GetSuffix ());
@@ -2125,23 +2130,45 @@ static void Rub_WriteRowUsrTableRubrics (struct Rub_Rubrics *Rubrics,
 	    /* Compute and write the criteria of this rubric */
 	    RecursiveTree = RubCri_ComputeAndShowUsrRubricScore (UsrDat,
 								 Rubric.RubCod,
-								 ShowRubric,
-								 &TOS,
-								 ActionChgSco,
+								 ShowRubric,&TOS,
+								 ActionChgSco,Anchor,
 								 FuncPars,Args,
 								 &RubricScore);
 	    /* Total rubric score */
 	    if (ShowRubric == Lay_SHOW)
 	      {
-		  HTM_DIV_Begin ("class=\"DAT_STRONG_%s LINE_TOP\"",The_GetSuffix ());
+		  HTM_DIV_Begin ("class=\"LINE_TOP\"");
 		     switch (RecursiveTree)
 		       {
 			case Err_SUCCESS:
-			   if (RubricScore < Rubric.Values[Rub_MIN])
-			      RubricScore = Rubric.Values[Rub_MIN];
-			   else if (RubricScore > Rubric.Values[Rub_MAX])
-			      RubricScore = Rubric.Values[Rub_MAX];
-			   HTM_Double2Decimals (RubricScore);
+			   /* Minimum value */
+			   HTM_SPAN_Begin ("class=\"DAT_SMALL_LIGHT_%s\"",The_GetSuffix ());
+			      HTM_OpenParenthesis ();
+			      HTM_Double2Decimals (Rubric.Values[Rub_MIN]);
+			      HTM_Txt ("&le;");
+			   HTM_SPAN_End ();
+
+			   /* Rubric score, not limited */
+			   HTM_SPAN_Begin ("class=\"DAT_SMALL_%s\"",The_GetSuffix ());
+			      HTM_Double2Decimals (RubricScore);
+			   HTM_SPAN_End ();
+
+			   /* Maximum value */
+			   HTM_SPAN_Begin ("class=\"DAT_SMALL_LIGHT_%s\"",The_GetSuffix ());
+			      HTM_Txt ("&le;");
+			      HTM_Double2Decimals (Rubric.Values[Rub_MAX]);
+			      HTM_CloseParenthesis ();
+			      HTM_Char ('=');
+			   HTM_SPAN_End ();
+
+			   /* Rubric score, limited */
+			   HTM_SPAN_Begin ("class=\"DAT_STRONG_%s\"",The_GetSuffix ());
+			      if (RubricScore < Rubric.Values[Rub_MIN])
+				 RubricScore = Rubric.Values[Rub_MIN];
+			      else if (RubricScore > Rubric.Values[Rub_MAX])
+				 RubricScore = Rubric.Values[Rub_MAX];
+			      HTM_Double2Decimals (RubricScore);
+			   HTM_SPAN_End ();
 			   break;
 			case Err_ERROR:
 			default:
@@ -2159,6 +2186,9 @@ static void Rub_WriteRowUsrTableRubrics (struct Rub_Rubrics *Rubrics,
    HTM_TR_End ();
 
    The_ChangeRowColor ();
+
+   /***** Free anchor string *****/
+   free (Anchor);
   }
 
 /*****************************************************************************/

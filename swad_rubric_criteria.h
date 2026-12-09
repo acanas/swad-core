@@ -54,7 +54,7 @@ Err_SuccessOrError_t RubCri_ComputeAndShowUsrRubricScore (const struct Usr_Data 
 							  long RubCod,
 							  Lay_Show_t ShowRubric,
 							  struct Rub_Node **TOS,
-							  Act_Action_t ActionChgSco,
+							  Act_Action_t ActionChgSco,const char *Anchor,
 							  void (*FuncPars) (const void *Args),const void *Args,
 							  double *RubricScore);
 void RubCri_ChangeCriScoreInPrjs (void);
