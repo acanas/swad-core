@@ -97,7 +97,7 @@ static void ExaSet_ListOneOrMoreQuestionsForEdition (struct Exa_Exams *Exams,
                                                      MYSQL_RES *mysql_res,
 						     Usr_Can_t ICanEditQuestions);
 static void ExaSet_ListQuestionForEdition (struct Qst_Question *Qst,
-                                           unsigned QstInd,const char *Anchor);
+                                           unsigned QstInd);
 
 static void ExaSet_AllocateListSelectedQuestions (struct Exa_Exams *Exams);
 static void ExaSet_FreeListsSelectedQuestions (struct Exa_Exams *Exams);
@@ -572,7 +572,8 @@ static void ExaSet_ListOneOrMoreSetsForEdition (struct Exa_Exams *Exams,
 	 Frm_SetAnchorStr (Set.SetCod,&Anchor);
 
 	 /***** Begin first row *****/
-	 HTM_TR_Begin ("class=\"%s\"",The_GetColorRowsHighlight (HighlightRow));
+	 HTM_TR_Begin ("id=\"%s\" class=\"%s\"",
+		       Anchor,The_GetColorRowsHighlight (HighlightRow));
 
 	    /***** Icons *****/
 	    HTM_TD_Begin ("rowspan=\"2\" class=\"BT\"");
@@ -615,32 +616,28 @@ static void ExaSet_ListOneOrMoreSetsForEdition (struct Exa_Exams *Exams,
 
 	    /***** Title *****/
 	    HTM_TD_Begin ("class=\"LT\"");
-	       HTM_ARTICLE_Begin (Anchor);
-		  if (ICanEditSets)
-		    {
-		     Frm_BeginFormAnchor (ActChgTitExaSet,Anchor);
-			ExaSet_PutParsOneSet (Exams);
-			HTM_INPUT_TEXT ("Title",ExaSet_MAX_CHARS_TITLE,Set.Title,
-					HTM_REQUIRED | HTM_SUBMIT_ON_CHANGE,
-					"id=\"Title\""
-					" class=\"INPUT_FULL_NAME INPUT_%s\"",
-					The_GetSuffix ());
-		     Frm_EndForm ();
-		    }
-		  else
-		    {
-		     HTM_SPAN_Begin ("class=\"Exa_SET_TITLE_%s\"",
+	       if (ICanEditSets)
+		 {
+		  Frm_BeginFormAnchor (ActChgTitExaSet,Anchor);
+		     ExaSet_PutParsOneSet (Exams);
+		     HTM_INPUT_TEXT ("Title",ExaSet_MAX_CHARS_TITLE,Set.Title,
+				     HTM_REQUIRED | HTM_SUBMIT_ON_CHANGE,
+				     "id=\"Title\""
+				     " class=\"INPUT_FULL_NAME INPUT_%s\"",
 				     The_GetSuffix ());
-			HTM_Txt (Set.Title);
-		     HTM_SPAN_End ();
-		    }
-	       HTM_ARTICLE_End ();
+		  Frm_EndForm ();
+		 }
+	       else
+		 {
+		  HTM_SPAN_Begin ("class=\"Exa_SET_TITLE_%s\"",The_GetSuffix ());
+		     HTM_Txt (Set.Title);
+		  HTM_SPAN_End ();
+		 }
 	    HTM_TD_End ();
 
 	    /***** Current number of questions in set *****/
 	    HTM_TD_Begin ("class=\"RT\"");
-	       HTM_SPAN_Begin ("class=\"Exa_SET_NUM_QSTS_%s\"",
-			       The_GetSuffix ());
+	       HTM_SPAN_Begin ("class=\"Exa_SET_NUM_QSTS_%s\"",The_GetSuffix ());
 		  HTM_Unsigned (Exa_DB_GetNumQstsInSet (Set.SetCod));
 	       HTM_SPAN_End ();
 	    HTM_TD_End ();
@@ -660,8 +657,7 @@ static void ExaSet_ListOneOrMoreSetsForEdition (struct Exa_Exams *Exams,
 		 }
 	       else
 		 {
-		  HTM_SPAN_Begin ("class=\"Exa_SET_NUM_QSTS_%s\"",
-				  The_GetSuffix ());
+		  HTM_SPAN_Begin ("class=\"Exa_SET_NUM_QSTS_%s\"",The_GetSuffix ());
 		     HTM_Unsigned (Set.NumQstsToPrint);
 		  HTM_SPAN_End ();
 		 }
@@ -826,7 +822,7 @@ static void ExaSet_ListOneOrMoreQuestionsForEdition (struct Exa_Exams *Exams,
 	    Frm_SetAnchorStr (Exams->QstCod,&Anchor);
 
 	    /***** Begin row *****/
-	    HTM_TR_Begin ("class=\"%s\"",The_GetColorRows ());
+	    HTM_TR_Begin ("id=\"%s\" class=\"%s\"",Anchor,The_GetColorRows ());
 
 	       /***** Icons *****/
 	       HTM_TD_Begin ("class=\"BT\"");
@@ -853,7 +849,7 @@ static void ExaSet_ListOneOrMoreQuestionsForEdition (struct Exa_Exams *Exams,
 	       HTM_TD_End ();
 
 	       /***** List question *****/
-	       ExaSet_ListQuestionForEdition (&Qst,QstInd + 1,Anchor);
+	       ExaSet_ListQuestionForEdition (&Qst,QstInd + 1);
 
 	    /***** End row *****/
 	    HTM_TR_End ();
@@ -965,7 +961,7 @@ ExaSet_Validity_t ExaSet_GetInvalidFromYN (char Ch)
 /*****************************************************************************/
 
 static void ExaSet_ListQuestionForEdition (struct Qst_Question *Qst,
-                                           unsigned QstInd,const char *Anchor)
+                                           unsigned QstInd)
   {
    static const char *ClassNumQst[ExaSet_NUM_VALIDITIES] =
      {
@@ -991,26 +987,24 @@ static void ExaSet_ListQuestionForEdition (struct Qst_Question *Qst,
 
    /***** Write stem (row[3]) and media *****/
    HTM_TD_Begin ("class=\"LT\"");
-      HTM_ARTICLE_Begin (Anchor);
 
-	 /* Write stem */
-	 Qst_WriteQstStem (Qst->Stem,ClassTxt[Qst->Validity],
-			   HidVis_VISIBL);
+      /* Write stem */
+      Qst_WriteQstStem (Qst->Stem,ClassTxt[Qst->Validity],
+			HidVis_VISIBL);
 
-	 /* Show media */
-	 Med_ShowMedia (&Qst->Media,
-			"Tst_MED_EDIT_LIST_CONT","Tst_MED_EDIT_LIST");
+      /* Show media */
+      Med_ShowMedia (&Qst->Media,
+		     "Tst_MED_EDIT_LIST_CONT","Tst_MED_EDIT_LIST");
 
-	 /* Show feedback */
-	 Qst_WriteQstFeedback (Qst->Feedback,
-	                       ClassFeedback[Qst->Validity]);
+      /* Show feedback */
+      Qst_WriteQstFeedback (Qst->Feedback,
+			    ClassFeedback[Qst->Validity]);
 
-	 /* Show answers */
-	 Qst_WriteAnswers (Qst,
-			   ClassTxt[Qst->Validity],
-			   ClassFeedback[Qst->Validity]);
+      /* Show answers */
+      Qst_WriteAnswers (Qst,
+			ClassTxt[Qst->Validity],
+			ClassFeedback[Qst->Validity]);
 
-      HTM_ARTICLE_End ();
    HTM_TD_End ();
   }
 

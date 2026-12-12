@@ -462,7 +462,9 @@ static void Exa_ShowExamMainData (struct Exa_Exams *Exams,long SelectedExaCod,
 	 HTM_TR_Begin (NULL);
 	 break;
       case Lay_SHOWING_SEVERAL:
-	 HTM_TR_Begin ("class=\"%s\"",The_GetColorRowsHighlight (HighlightRow));
+      default:
+	 HTM_TR_Begin ("id=\"%s\" class=\"%s\"",
+		       Anchor,The_GetColorRowsHighlight (HighlightRow));
 	 break;
      }
 
@@ -501,17 +503,15 @@ static void Exa_ShowExamMainData (struct Exa_Exams *Exams,long SelectedExaCod,
       HTM_TD_Begin ("class=\"LT\"");
 
 	 /* Exam title */
-	 HTM_ARTICLE_Begin (Anchor);
-	    Frm_BeginForm (ActSeeOneExa);
-	       Exa_PutParsOneExam (Exams);
-	       HTM_BUTTON_Submit_Begin (Act_GetActTxt (ActSeeOneExa),NULL,
-					"class=\"LT BT_LINK %s_%s\"",
-					HidVis_TitleClass[Exams->Exam.Hidden],
-					The_GetSuffix ());
-		  HTM_Txt (Exams->Exam.Title);
-	       HTM_BUTTON_End ();
-	    Frm_EndForm ();
-	 HTM_ARTICLE_End ();
+	 Frm_BeginForm (ActSeeOneExa);
+	    Exa_PutParsOneExam (Exams);
+	    HTM_BUTTON_Submit_Begin (Act_GetActTxt (ActSeeOneExa),NULL,
+				     "class=\"LT BT_LINK %s_%s\"",
+				     HidVis_TitleClass[Exams->Exam.Hidden],
+				     The_GetSuffix ());
+	       HTM_Txt (Exams->Exam.Title);
+	    HTM_BUTTON_End ();
+	 Frm_EndForm ();
 
 	 /* Number of questions, maximum grade, visibility of results */
 	 HTM_DIV_Begin ("class=\"%s_%s\"",
@@ -557,6 +557,7 @@ static void Exa_ShowExamMainData (struct Exa_Exams *Exams,long SelectedExaCod,
 	 HTM_TR_Begin (NULL);
 	 break;
       case Lay_SHOWING_SEVERAL:
+      default:
 	 HTM_TR_Begin ("class=\"%s\"",The_GetColorRowsHighlight (HighlightRow));
 	 break;
      }
@@ -589,6 +590,7 @@ static void Exa_ShowExamMainData (struct Exa_Exams *Exams,long SelectedExaCod,
 	 HTM_TABLE_End ();
 	 break;
       case Lay_SHOWING_SEVERAL:
+      default:
 	 The_ChangeRowColor ();
 	 break;
      }

@@ -412,7 +412,7 @@ static void Ban_ListBannersForEdition (struct Ban_Banners *Banners)
 	 Frm_SetAnchorStr (Ban->BanCod,&Anchor);
 
 	 /* Begin table row */
-	 HTM_TR_Begin (NULL);
+	 HTM_TR_Begin ("id=\"%s\"",Anchor);
 
 	    /* Icon to remove banner */
 	    HTM_TD_Begin ("class=\"BM\"");
@@ -431,11 +431,8 @@ static void Ban_ListBannersForEdition (struct Ban_Banners *Banners)
 
 	    /* Banner code */
 	    HTM_TD_Begin ("class=\"CODE %s_%s\"",
-			  HidVis_DataClass[Ban->Hidden],
-			  The_GetSuffix ());
-	       HTM_ARTICLE_Begin (Anchor);
-		  HTM_Long (Ban->BanCod);
-	       HTM_ARTICLE_End ();
+			  HidVis_DataClass[Ban->Hidden],The_GetSuffix ());
+	       HTM_Long (Ban->BanCod);
 	    HTM_TD_End ();
 
 	    /* Banner short name and full name */

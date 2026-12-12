@@ -525,6 +525,7 @@ void Rub_ShowRubricMainData (struct Rub_Rubrics *Rubrics,
 	 HTM_TR_Begin (NULL);
 	 break;
       case Lay_SHOWING_SEVERAL:
+      default:
 	 HTM_TR_Begin ("class=\"%s\"",The_GetColorRowsHighlight (HighlightRow));
 	 break;
      }
@@ -581,6 +582,7 @@ void Rub_ShowRubricMainData (struct Rub_Rubrics *Rubrics,
 	 HTM_TR_Begin (NULL);
 	 break;
       case Lay_SHOWING_SEVERAL:
+      default:
 	 HTM_TR_Begin ("class=\"%s\"",The_GetColorRowsHighlight (HighlightRow));
 	 break;
      }
@@ -611,6 +613,7 @@ void Rub_ShowRubricMainData (struct Rub_Rubrics *Rubrics,
 	 HTM_TABLE_End ();
 	 break;
       case Lay_SHOWING_SEVERAL:
+      default:
 	 The_ChangeRowColor ();
 	 break;
      }

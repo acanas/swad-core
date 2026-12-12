@@ -457,6 +457,7 @@ static void Svy_ShowSvyMainData (struct Svy_Surveys *Svys,long SelectedSvyCod,
 	 HTM_TR_Begin (NULL);
 	 break;
       case Lay_SHOWING_SEVERAL:
+      default:
 	 HTM_TR_Begin ("class=\"%s\"",The_GetColorRowsHighlight (HighlightRow));
 	 break;
      }
@@ -600,6 +601,7 @@ static void Svy_ShowSvyMainData (struct Svy_Surveys *Svys,long SelectedSvyCod,
 	 HTM_TR_Begin (NULL);
 	 break;
       case Lay_SHOWING_SEVERAL:
+      default:
 	 HTM_TR_Begin ("class=\"%s\"",The_GetColorRowsHighlight (HighlightRow));
 	 break;
      }
@@ -661,6 +663,7 @@ static void Svy_ShowSvyMainData (struct Svy_Surveys *Svys,long SelectedSvyCod,
 	 HTM_TABLE_End ();
 	 break;
       case Lay_SHOWING_SEVERAL:
+      default:
 	 The_ChangeRowColor ();
 	 break;
      }

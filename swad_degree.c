@@ -689,11 +689,11 @@ static void Deg_ListDegs (void)
 	    Deg_PutHeadDegsForSeeing ();
 
 	    /***** List the degrees *****/
-	    for (NumDeg = 0;
+	    for (NumDeg = 0, The_ResetRowColor ();
 		 NumDeg < Gbl.Hie.List[Hie_CTR].Num;
-		 NumDeg++)
+		 NumDeg++, The_ChangeRowColor ())
 	       Deg_ListOneDegForSeeing (&(Gbl.Hie.List[Hie_CTR].Lst[NumDeg]),
-					   NumDeg + 1);
+					NumDeg + 1);
 
 	 /***** End table *****/
 	 HTM_TABLE_End ();

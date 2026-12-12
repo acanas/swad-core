@@ -57,7 +57,6 @@
 #include "swad_message_database.h"
 #include "swad_network.h"
 #include "swad_nickname_database.h"
-#include "swad_one_several.h"
 #include "swad_parameter.h"
 #include "swad_photo.h"
 #include "swad_privacy.h"
@@ -125,7 +124,7 @@ static void Rec_ListRecordsTchs (Rec_SharedRecordViewType_t TypeOfView);
 static void Rec_ShowLinkToPrintPreviewOfRecords (void);
 static void Rec_ShowSelectorRecsPerPag (unsigned RecsPerPag);
 static unsigned Rec_GetParRecordsPerPage (void);
-static void Rec_WriteFormShowOfficeHours (OneSev_OneOrSeveral_t OneOrMultiple,
+static void Rec_WriteFormShowOfficeHours (Lay_ShowingOneOrSeveral_t ShowingOneOrSeveral,
 					  Lay_Show_t ShowOfficeHours);
 static void Rec_PutParsShowOfficeHoursOneTch (__attribute__((unused)) const void *Args);
 static void Rec_PutParsShowOfficeHoursSeveralTchs (__attribute__((unused)) const void *Args);
@@ -1181,7 +1180,7 @@ void Rec_ShowRecordOneTchCrs (void)
    Mnu_ContextMenuBegin ();
 
       /* Show office hours? */
-      Rec_WriteFormShowOfficeHours (OneSev_ONE,ShowOfficeHours);
+      Rec_WriteFormShowOfficeHours (Lay_SHOWING_ONLY_ONE,ShowOfficeHours);
 
       /* Print view */
       Frm_BeginForm (ActPrnRecSevTch);
@@ -1268,7 +1267,7 @@ static void Rec_ListRecordsTchs (Rec_SharedRecordViewType_t TypeOfView)
       Mnu_ContextMenuBegin ();
 
 	 /* Show office hours? */
-	 Rec_WriteFormShowOfficeHours (OneSev_SEVERAL,ShowOfficeHours);
+	 Rec_WriteFormShowOfficeHours (Lay_SHOWING_SEVERAL,ShowOfficeHours);
 
 	 /* Print view */
 	 Frm_BeginForm (ActPrnRecSevTch);
@@ -1410,7 +1409,7 @@ static unsigned Rec_GetParRecordsPerPage (void)
 /*********** Write a form to select whether show all office hours ************/
 /*****************************************************************************/
 
-static void Rec_WriteFormShowOfficeHours (OneSev_OneOrSeveral_t OneOrMultiple,
+static void Rec_WriteFormShowOfficeHours (Lay_ShowingOneOrSeveral_t ShowingOneOrSeveral,
 					  Lay_Show_t ShowOfficeHours)
   {
    extern const char *Txt_Show_tutoring_hours;
@@ -1418,12 +1417,12 @@ static void Rec_WriteFormShowOfficeHours (OneSev_OneOrSeveral_t OneOrMultiple,
      {
       Act_Action_t Action;
       void (*FuncPutPars) (__attribute__((unused)) const void *Args);
-     } Actions[OneSev_NUM_ONE_SEVERAL] =
+     } Actions[Lay_NUM_SHOWING_ONE_OR_SEVERAL] =
      {
-      [OneSev_ONE    ] = {.Action	= ActSeeRecOneTch,
-			  .FuncPutPars	= Rec_PutParsShowOfficeHoursOneTch},
-      [OneSev_SEVERAL] = {.Action	= ActSeeRecSevTch,
-			  .FuncPutPars	= Rec_PutParsShowOfficeHoursSeveralTchs}
+      [Lay_SHOWING_ONLY_ONE	] = {.Action		= ActSeeRecOneTch,
+				     .FuncPutPars	= Rec_PutParsShowOfficeHoursOneTch},
+      [Lay_SHOWING_SEVERAL	] = {.Action		= ActSeeRecSevTch,
+			 	     .FuncPutPars	= Rec_PutParsShowOfficeHoursSeveralTchs}
      };
    static HTM_Attributes_t Attributes[Lay_NUM_SHOW] =
      {
@@ -1431,8 +1430,8 @@ static void Rec_WriteFormShowOfficeHours (OneSev_OneOrSeveral_t OneOrMultiple,
       [Lay_SHOW     ] = HTM_CHECKED
      };
 
-   Lay_PutContextualCheckbox (Actions[OneOrMultiple].Action,
-                              Actions[OneOrMultiple].FuncPutPars,NULL,
+   Lay_PutContextualCheckbox (Actions[ShowingOneOrSeveral].Action,
+                              Actions[ShowingOneOrSeveral].FuncPutPars,NULL,
                               "ShowOfficeHours",
                               Attributes[ShowOfficeHours] | HTM_SUBMIT_ON_CHANGE,
                               Txt_Show_tutoring_hours,

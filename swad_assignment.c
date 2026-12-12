@@ -50,7 +50,6 @@
 #include "swad_notification.h"
 #include "swad_notification_database.h"
 #include "swad_old_new.h"
-#include "swad_one_several.h"
 #include "swad_pagination.h"
 #include "swad_parameter_code.h"
 #include "swad_photo.h"
@@ -78,7 +77,7 @@ static struct Asg_Assignment Asg_Assignment;
 /*****************************************************************************/
 
 static void Asg_PutHead (struct Asg_Assignments *Asgs,
-                         OneSev_OneOrSeveral_t OneOrMultiple,
+                         Lay_ShowingOneOrSeveral_t ShowingOneOrSeveral,
                          Vie_ViewType_t ViewType);
 static Usr_Can_t Asg_CheckIfICanCreateAssignments (void);
 static void Asg_PutIconsListAssignments (const void *Asgs);
@@ -87,7 +86,7 @@ static void Asg_ParsMyAllGrps (const void *Asgs);
 static void Asg_PutIconsOneAsg (const void *Asgs);
 static void Asg_ShowAssignmentRow (struct Asg_Assignments *Asgs,
 				   long SelectedAsgCod,
-                                   OneSev_OneOrSeveral_t OneOrMultiple,
+                                   Lay_ShowingOneOrSeveral_t ShowingOneOrSeveral,
                                    Vie_ViewType_t ViewType);
 static void Asg_WriteAsgAuthor (struct Asg_Assignment *Asg);
 static void Asg_WriteAssignmentFolder (struct Asg_Assignment *Asg,
@@ -219,7 +218,7 @@ void Asg_ShowAllAssignments (struct Asg_Assignments *Asgs)
 	 HTM_TABLE_Begin ("TBL_SCROLL");
 
 	    /***** Table head *****/
-	    Asg_PutHead (Asgs,OneSev_SEVERAL,Vie_VIEW);
+	    Asg_PutHead (Asgs,Lay_SHOWING_SEVERAL,Vie_VIEW);
 
 	    /***** Write all assignments *****/
 	    for (NumAsg  = Pagination.FirstItemVisible, The_ResetRowColor ();
@@ -229,7 +228,7 @@ void Asg_ShowAllAssignments (struct Asg_Assignments *Asgs)
 	       Asgs->Asg.AsgCod = Asgs->LstAsgCods[NumAsg - 1];
 	       Asg_GetAssignmentDataByCod (&Asgs->Asg);
 	       Asg_ShowAssignmentRow (Asgs,SelectedAsgCod,
-				      OneSev_SEVERAL,Vie_VIEW);
+				      Lay_SHOWING_SEVERAL,Vie_VIEW);
 	      }
 
 	 /***** End table *****/
@@ -253,7 +252,7 @@ void Asg_ShowAllAssignments (struct Asg_Assignments *Asgs)
 /*****************************************************************************/
 
 static void Asg_PutHead (struct Asg_Assignments *Asgs,
-                         OneSev_OneOrSeveral_t OneOrMultiple,
+                         Lay_ShowingOneOrSeveral_t ShowingOneOrSeveral,
                          Vie_ViewType_t ViewType)
   {
    extern const char *Txt_START_END_TIME_HELP[Dat_NUM_START_END_TIME];
@@ -265,7 +264,7 @@ static void Asg_PutHead (struct Asg_Assignments *Asgs,
 
    HTM_TR_Begin (NULL);
 
-      if (OneOrMultiple == OneSev_SEVERAL)
+      if (ShowingOneOrSeveral == Lay_SHOWING_SEVERAL)
          HTM_TH_Span (NULL,HTM_HEAD_CENTER,1,1,"CONTEXT_COL");	// Column for contextual icons
 
       for (Order  = (Dat_StartEndTime_t) 0;
@@ -275,7 +274,7 @@ static void Asg_PutHead (struct Asg_Assignments *Asgs,
 	 /* Begin head cell */
          HTM_TH_Begin (HTM_HEAD_LEFT);
 
-	    if (ViewType == Vie_VIEW && OneOrMultiple == OneSev_SEVERAL)
+	    if (ViewType == Vie_VIEW && ShowingOneOrSeveral == Lay_SHOWING_SEVERAL)
 	      {
 	       /* Begin form */
 	       Frm_BeginForm (ActSeeAllAsg);
@@ -294,7 +293,7 @@ static void Asg_PutHead (struct Asg_Assignments *Asgs,
 	    /* Start / end text */
 	    HTM_Txt (Txt_START_END_TIME[Order]);
 
-	    if (ViewType == Vie_VIEW && OneOrMultiple == OneSev_SEVERAL)
+	    if (ViewType == Vie_VIEW && ShowingOneOrSeveral == Lay_SHOWING_SEVERAL)
 	      {
 	          /* End link to select order */
 		  if (Order == Asgs->SelectedOrder)
@@ -443,10 +442,10 @@ void Asg_PrintOneAssignment (void)
    HTM_TABLE_BeginWideMarginPadding (2);
 
       /***** Table head *****/
-      Asg_PutHead (&Asgs,OneSev_ONE,Vie_PRINT);
+      Asg_PutHead (&Asgs,Lay_SHOWING_ONLY_ONE,Vie_PRINT);
 
       /***** Write assignment *****/
-      Asg_ShowAssignmentRow (&Asgs,-1L,OneSev_ONE,Vie_PRINT);
+      Asg_ShowAssignmentRow (&Asgs,-1L,Lay_SHOWING_ONLY_ONE,Vie_PRINT);
 
    /***** End table *****/
    HTM_TABLE_End ();
@@ -471,10 +470,10 @@ void Asg_ShowOneAssignmentInBox (struct Asg_Assignments *Asgs)
       HTM_TABLE_Begin ("TBL_SCROLL");
 
 	 /***** Table head *****/
-	 Asg_PutHead (Asgs,OneSev_ONE,Vie_VIEW);
+	 Asg_PutHead (Asgs,Lay_SHOWING_ONLY_ONE,Vie_VIEW);
 
 	 /***** Write assignment *****/
-	 Asg_ShowAssignmentRow (Asgs,-1L,OneSev_ONE,Vie_VIEW);
+	 Asg_ShowAssignmentRow (Asgs,-1L,Lay_SHOWING_ONLY_ONE,Vie_VIEW);
 
       /***** End table *****/
       HTM_TABLE_End ();
@@ -510,7 +509,7 @@ static void Asg_PutIconsOneAsg (const void *Asgs)
 
 static void Asg_ShowAssignmentRow (struct Asg_Assignments *Asgs,
 				   long SelectedAsgCod,
-                                   OneSev_OneOrSeveral_t OneOrMultiple,
+                                   Lay_ShowingOneOrSeveral_t ShowingOneOrSeveral,
                                    Vie_ViewType_t ViewType)
   {
    extern const char *CloOpe_Class[CloOpe_NUM_CLOSED_OPEN][HidVis_NUM_HIDDEN_VISIBLE];
@@ -528,13 +527,20 @@ static void Asg_ShowAssignmentRow (struct Asg_Assignments *Asgs,
    Frm_SetAnchorStr (Asgs->Asg.AsgCod,&Anchor);
 
    /***** Write first row of data of this assignment *****/
-   if (ViewType == Vie_VIEW && OneOrMultiple == OneSev_SEVERAL)
-      HTM_TR_Begin ("class=\"%s\"",The_GetColorRowsHighlight (HighlightRow));
-   else
-      HTM_TR_Begin (NULL);
+   switch (ShowingOneOrSeveral)
+     {
+      case Lay_SHOWING_ONLY_ONE:
+         HTM_TR_Begin (NULL);
+         break;
+      case Lay_SHOWING_SEVERAL:
+      default:
+	 HTM_TR_Begin ("id=\"%s\" class=\"%s\"",
+		       Anchor,The_GetColorRowsHighlight (HighlightRow));
+	 break;
+     }
 
    /* Forms to remove/edit this assignment */
-   if (OneOrMultiple == OneSev_SEVERAL)
+   if (ShowingOneOrSeveral == Lay_SHOWING_SEVERAL)
      {
       HTM_TD_Begin ("rowspan=\"2\" class=\"CONTEXT_COL\"");
 	 Asg_PutIconsToRemEditOneAsg (Asgs,Anchor);
@@ -567,18 +573,24 @@ static void Asg_ShowAssignmentRow (struct Asg_Assignments *Asgs,
      }
 
    /* Assignment title */
-   HTM_TD_Begin ("class=\"LT\"");
-      HTM_ARTICLE_Begin (Anchor);
-	 Frm_BeginForm (ActSeeOneAsg);
-	    Asg_PutPars (Asgs);
-	    HTM_BUTTON_Submit_Begin (Act_GetActTxt (ActSeeOneAsg),NULL,
-				     "class=\"LT BT_LINK %s_%s\"",
-				     HidVis_TitleClass[Asgs->Asg.Hidden],
-				     The_GetSuffix ());
-	       HTM_Txt (Asgs->Asg.Title);
-	    HTM_BUTTON_End ();
-	 Frm_EndForm ();
-      HTM_ARTICLE_End ();
+   HTM_TD_Begin ("class=\"LT %s_%s\"",
+		 HidVis_TitleClass[Asgs->Asg.Hidden],The_GetSuffix ());
+      switch (ViewType)
+        {
+         case Vie_VIEW:
+	    Frm_BeginForm (ActSeeOneAsg);
+	       Asg_PutPars (Asgs);
+	       HTM_BUTTON_Submit_Begin (Act_GetActTxt (ActSeeOneAsg),NULL,
+					"class=\"LT BT_LINK\"");
+		  HTM_Txt (Asgs->Asg.Title);
+	       HTM_BUTTON_End ();
+	    Frm_EndForm ();
+	    break;
+         case Vie_PRINT:
+         default:
+	    HTM_Txt (Asgs->Asg.Title);
+	    break;
+	}
    HTM_TD_End ();
 
    /* Assignment folder */
@@ -590,10 +602,16 @@ static void Asg_ShowAssignmentRow (struct Asg_Assignments *Asgs,
    HTM_TR_End ();
 
    /***** Write second row of data of this assignment *****/
-   if (ViewType == Vie_VIEW && OneOrMultiple == OneSev_SEVERAL)
-      HTM_TR_Begin ("class=\"%s\"",The_GetColorRowsHighlight (HighlightRow));
-   else
-      HTM_TR_Begin (NULL);
+   switch (ShowingOneOrSeveral)
+     {
+      case Lay_SHOWING_ONLY_ONE:
+	 HTM_TR_Begin (NULL);
+         break;
+      case Lay_SHOWING_SEVERAL:
+      default:
+	 HTM_TR_Begin ("class=\"%s\"",The_GetColorRowsHighlight (HighlightRow));
+	 break;
+     }
 
    /* Author of the assignment */
    HTM_TD_Begin ("colspan=\"2\" class=\"LT\"");
@@ -610,8 +628,7 @@ static void Asg_ShowAssignmentRow (struct Asg_Assignments *Asgs,
 	 Asg_GetAndWriteNamesOfGrpsAssociatedToAsg (&Asgs->Asg);
 
       HTM_DIV_Begin ("class=\"PAR %s_%s\"",
-		     HidVis_DataClass[Asgs->Asg.Hidden],
-		     The_GetSuffix ());
+		     HidVis_DataClass[Asgs->Asg.Hidden],The_GetSuffix ());
 	 HTM_Txt (Txt);
       HTM_DIV_End ();
    HTM_TD_End ();

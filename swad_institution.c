@@ -335,7 +335,7 @@ static void Ins_ListInss (void)
 		 NumIns < Gbl.Hie.List[Hie_CTY].Num;
 		 NumIns++, The_ChangeRowColor ())
 	       Ins_ListOneInsForSeeing (&(Gbl.Hie.List[Hie_CTY].Lst[NumIns]),
-	                                        NumIns + 1);
+	                                NumIns + 1);
 
 	 /***** End table *****/
 	 HTM_TABLE_End ();

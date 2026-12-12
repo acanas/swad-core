@@ -432,7 +432,9 @@ static void Att_ShowOneEventRow (struct Att_Events *Events,
 	 HTM_TR_Begin (NULL);
 	 break;
       case Lay_SHOWING_SEVERAL:
-	 HTM_TR_Begin ("class=\"%s\"",The_GetColorRowsHighlight (HighlightRow));
+      default:
+	 HTM_TR_Begin ("id=\"%s\" class=\"%s\"",
+		       Anchor,The_GetColorRowsHighlight (HighlightRow));
 	 break;
      }
 
@@ -460,6 +462,7 @@ static void Att_ShowOneEventRow (struct Att_Events *Events,
 			     The_GetSuffix ());
 	       break;
 	    case Lay_SHOWING_SEVERAL:
+	    default:
 	       HTM_TD_Begin ("id=\"%s\" class=\"LT %s_%s\"",
 			     Id,
 			     CloOpe_Class[Events->Event.ClosedOrOpen][Events->Event.Hidden],
@@ -480,10 +483,8 @@ static void Att_ShowOneEventRow (struct Att_Events *Events,
 
       /* Attendance event title */
       HTM_TD_Begin ("class=\"LT\"");
-	 HTM_ARTICLE_Begin (Anchor);
-	    Att_PutLinkEvent (&Events->Event,Act_GetActTxt (ActSeeOneAtt),
-			      Events->Event.Title);
-	 HTM_ARTICLE_End ();
+	 Att_PutLinkEvent (&Events->Event,Act_GetActTxt (ActSeeOneAtt),
+			   Events->Event.Title);
       HTM_TD_End ();
 
       /* Number of students in this event */
@@ -503,6 +504,7 @@ static void Att_ShowOneEventRow (struct Att_Events *Events,
 	 HTM_TR_Begin (NULL);
 	 break;
       case Lay_SHOWING_SEVERAL:
+      default:
 	 HTM_TR_Begin ("class=\"%s\"",The_GetColorRowsHighlight (HighlightRow));
 	 break;
      }

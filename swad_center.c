@@ -264,11 +264,11 @@ static void Ctr_ListCtrs (void)
 	    Ctr_PutHeadCtrsForSeeing (Hie_ORDER_SELECTABLE);
 
 	    /***** Write all centers and their nuber of teachers *****/
-	    for (NumCtr = 0;
+	    for (NumCtr = 0, The_ResetRowColor ();
 		 NumCtr < Gbl.Hie.List[Hie_INS].Num;
-		 NumCtr++)
+		 NumCtr++, The_ChangeRowColor ())
 	       Ctr_ListOneCtrForSeeing (&(Gbl.Hie.List[Hie_INS].Lst[NumCtr]),
-					   NumCtr + 1);
+					NumCtr + 1);
 
 	 /***** End table *****/
 	 HTM_TABLE_End ();

@@ -73,6 +73,7 @@ typedef enum
    Lay_SHOW,
   } Lay_Show_t;
 
+#define Lay_NUM_SHOWING_ONE_OR_SEVERAL 2
 typedef enum
   {
    Lay_SHOWING_ONLY_ONE,

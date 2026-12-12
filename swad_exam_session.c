@@ -127,8 +127,7 @@ static void ExaSes_ListOneOrMoreSessionsAuthor (const struct ExaSes_Session *Ses
 static void ExaSes_ListOneOrMoreSessionsTimes (const struct ExaSes_Session *Session,
                                                unsigned UniqueId);
 static void ExaSes_ListOneOrMoreSessionsMainData (struct Exa_Exams *Exams,
-                                                  const struct ExaSes_Session *Session,
-                                                  const char *Anchor);
+                                                  const struct ExaSes_Session *Session);
 static void ExaSes_ListOneOrMoreSessionsPrints (const struct ExaSes_Session *Session,
 						unsigned NumPrints);
 static void ExaSes_PutLinkSession (struct Exa_Exams *Exams,
@@ -281,7 +280,8 @@ static void ExaSes_ShowTableWithSessions (struct Exa_Exams *Exams,
 		  Err_NotEnoughMemoryExit ();
 
 	       /***** First row for this session ****/
-	       HTM_TR_Begin ("class=\"%s\"",The_GetColorRowsHighlight (HighlightRow));
+	       HTM_TR_Begin ("id=\"%s\" class=\"%s\"",
+			     Anchor,The_GetColorRowsHighlight (HighlightRow));
 
 		  /* Icons */
 		  if (ICanEditSessions == Usr_CAN)
@@ -291,7 +291,7 @@ static void ExaSes_ShowTableWithSessions (struct Exa_Exams *Exams,
 		  ExaSes_ListOneOrMoreSessionsTimes (&Session,UniqueId);
 
 		  /* Title, modality and groups */
-		  ExaSes_ListOneOrMoreSessionsMainData (Exams,&Session,Anchor);
+		  ExaSes_ListOneOrMoreSessionsMainData (Exams,&Session);
 
 		  /* Prints in the session */
 		  if (ICanEditSessions == Usr_CAN)
@@ -1098,8 +1098,7 @@ static void ExaSes_ListOneOrMoreSessionsTimes (const struct ExaSes_Session *Sess
 /*****************************************************************************/
 
 static void ExaSes_ListOneOrMoreSessionsMainData (struct Exa_Exams *Exams,
-                                                  const struct ExaSes_Session *Session,
-                                                  const char *Anchor)
+                                                  const struct ExaSes_Session *Session)
   {
    extern const char *HidVis_TitleClass[HidVis_NUM_HIDDEN_VISIBLE];
 
@@ -1107,44 +1106,40 @@ static void ExaSes_ListOneOrMoreSessionsMainData (struct Exa_Exams *Exams,
    HTM_TD_Begin ("rowspan=\"2\" class=\"LT\"");
 
       /***** Session title *****/
-      HTM_ARTICLE_Begin (Anchor);
-
-	 switch (Gbl.Usrs.Me.Role.Logged)
-	   {
-	    case Rol_STD:
-	       switch (ExaSes_CheckIfICanAnswerThisSession (&Exams->Exam,Session))
-		 {
-		  case Usr_CAN:
-		     Frm_BeginForm (ActSeeExaPrn);
-			Exa_PutParsOneExam (Exams);
-			HTM_BUTTON_Submit_Begin (Act_GetActTxt (ActSeeExaPrn),NULL,
-						 "class=\"LT BT_LINK %s_%s\"",
-						 HidVis_TitleClass[Session->Hidden],
-						 The_GetSuffix ());
-			   HTM_Txt (Session->Title);
-			HTM_BUTTON_End ();
-		     Frm_EndForm ();
-		     break;
-		  case Usr_CAN_NOT:
-		  default:
-		     HTM_SPAN_Begin ("class=\"%s_%s\"",
-				     HidVis_TitleClass[Session->Hidden],
-				     The_GetSuffix ());
+      switch (Gbl.Usrs.Me.Role.Logged)
+	{
+	 case Rol_STD:
+	    switch (ExaSes_CheckIfICanAnswerThisSession (&Exams->Exam,Session))
+	      {
+	       case Usr_CAN:
+		  Frm_BeginForm (ActSeeExaPrn);
+		     Exa_PutParsOneExam (Exams);
+		     HTM_BUTTON_Submit_Begin (Act_GetActTxt (ActSeeExaPrn),NULL,
+					      "class=\"LT BT_LINK %s_%s\"",
+					      HidVis_TitleClass[Session->Hidden],
+					      The_GetSuffix ());
 			HTM_Txt (Session->Title);
-		     HTM_SPAN_End ();
-		     break;
-		 }
-	       break;
-	    case Rol_NET:
-	    case Rol_TCH:
-	    case Rol_SYS_ADM:
-	       ExaSes_PutLinkSession (Exams,Session,Session->Title);
-	       break;
-	    default:
-	       Err_NoPermissionExit ();
-	   }
-
-      HTM_ARTICLE_End ();
+		     HTM_BUTTON_End ();
+		  Frm_EndForm ();
+		  break;
+	       case Usr_CAN_NOT:
+	       default:
+		  HTM_SPAN_Begin ("class=\"%s_%s\"",
+				  HidVis_TitleClass[Session->Hidden],
+				  The_GetSuffix ());
+		     HTM_Txt (Session->Title);
+		  HTM_SPAN_End ();
+		  break;
+	      }
+	    break;
+	 case Rol_NET:
+	 case Rol_TCH:
+	 case Rol_SYS_ADM:
+	    ExaSes_PutLinkSession (Exams,Session,Session->Title);
+	    break;
+	 default:
+	    Err_NoPermissionExit ();
+	}
 
       /***** Modality *****/
       ExaSes_WriteModality (Session);

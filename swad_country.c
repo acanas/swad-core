@@ -232,10 +232,11 @@ void Cty_ListCtys2 (void)
 	 Cty_PutHeadCtysForSeeing (Hie_ORDER_SELECTABLE);
 
 	 /***** Write all countries and their number of users and institutions *****/
-	 for (NumCty = 0;
+	 for (NumCty = 0, The_ResetRowColor ();
 	      NumCty < Gbl.Hie.List[Hie_SYS].Num;
-	      NumCty++)
-	    Cty_ListOneCtyForSeeing (&Gbl.Hie.List[Hie_SYS].Lst[NumCty],NumCty + 1);
+	      NumCty++, The_ChangeRowColor ())
+	    Cty_ListOneCtyForSeeing (&Gbl.Hie.List[Hie_SYS].Lst[NumCty],
+				     NumCty + 1);
 
 	 /***** Separation row *****/
 	 HTM_TR_Begin (NULL);

@@ -518,6 +518,7 @@ static void Gam_ShowGameMainData (struct Gam_Games *Games,
 	 HTM_TR_Begin (NULL);
 	 break;
       case Lay_SHOWING_SEVERAL:
+      default:
 	 HTM_TR_Begin ("class=\"%s\"",The_GetColorRowsHighlight (HighlightRow));
 	 break;
      }
@@ -547,6 +548,7 @@ static void Gam_ShowGameMainData (struct Gam_Games *Games,
 			     The_GetSuffix ());
 	       break;
 	    case Lay_SHOWING_SEVERAL:
+	    default:
 	       HTM_TD_Begin ("id=\"%s\" class=\"LT %s_%s\"",
 			     Id,CloOpe_Class[ClosedOrOpen][Games->Game.Hidden],
 			     The_GetSuffix ());
@@ -625,6 +627,7 @@ static void Gam_ShowGameMainData (struct Gam_Games *Games,
 	 HTM_TR_Begin (NULL);
 	 break;
       case Lay_SHOWING_SEVERAL:
+      default:
 	 HTM_TR_Begin ("class=\"%s\"",The_GetColorRowsHighlight (HighlightRow));
 	 break;
      }
@@ -656,6 +659,7 @@ static void Gam_ShowGameMainData (struct Gam_Games *Games,
 	 HTM_TABLE_End ();
 	 break;
       case Lay_SHOWING_SEVERAL:
+      default:
 	 The_ChangeRowColor ();
 	 break;
      }

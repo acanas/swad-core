@@ -409,7 +409,7 @@ static void Bld_ListBuildingsForEdition (const struct Bld_Buildings *Buildings)
 	 /* Build anchor string */
 	 Frm_SetAnchorStr (Building->BldCod,&Anchor);
 
-	 HTM_TR_Begin (NULL);
+	 HTM_TR_Begin ("id=\"%s\"",Anchor);
 
 	    /* Put icon to remove building */
 	    HTM_TD_Begin ("class=\"BM\"");
@@ -419,9 +419,7 @@ static void Bld_ListBuildingsForEdition (const struct Bld_Buildings *Buildings)
 
 	    /* Building code */
 	    HTM_TD_Begin ("class=\"CODE DAT_%s\"",The_GetSuffix ());
-	       HTM_ARTICLE_Begin (Anchor);
-		  HTM_Long (Building->BldCod);
-	       HTM_ARTICLE_End ();
+	       HTM_Long (Building->BldCod);
 	    HTM_TD_End ();
 
 	    /* Building short name and full name */

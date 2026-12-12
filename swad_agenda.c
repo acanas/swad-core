@@ -805,7 +805,8 @@ static void Agd_ShowOneEvent (struct Agd_Agenda *Agenda,
    Frm_SetAnchorStr (AgdEvent.AgdCod,&Anchor);
 
    /***** Write first row of data of this event *****/
-   HTM_TR_Begin ("class=\"%s\"",The_GetColorRowsHighlight (HighlightRow));
+   HTM_TR_Begin ("id=\"%s\" class=\"%s\"",
+		 Anchor,The_GetColorRowsHighlight (HighlightRow));
 
       /* Start/end date/time */
       UniqueId++;
@@ -832,20 +833,16 @@ static void Agd_ShowOneEvent (struct Agd_Agenda *Agenda,
 
       /* Event */
       HTM_TD_Begin ("class=\"LT\"");
-	 HTM_ARTICLE_Begin (Anchor);
-	    HTM_SPAN_Begin ("class=\"%s_%s\"",
-			    HidVis_TitleClass[AgdEvent.Hidden],
-			    The_GetSuffix ());
-	       HTM_Txt (AgdEvent.Title);
-	    HTM_SPAN_End ();
-	 HTM_ARTICLE_End ();
+	 HTM_SPAN_Begin ("class=\"%s_%s\"",
+			 HidVis_TitleClass[AgdEvent.Hidden],The_GetSuffix ());
+	    HTM_Txt (AgdEvent.Title);
+	 HTM_SPAN_End ();
       HTM_TD_End ();
 
       /* Location */
       HTM_TD_Begin ("class=\"LT\"");
 	 HTM_SPAN_Begin ("class=\"%s_%s\"",
-			 HidVis_TitleClass[AgdEvent.Hidden],
-		         The_GetSuffix ());
+			 HidVis_TitleClass[AgdEvent.Hidden],The_GetSuffix ());
 	    HTM_Txt (AgdEvent.Location);
 	 HTM_SPAN_End ();
       HTM_TD_End ();
@@ -871,8 +868,7 @@ static void Agd_ShowOneEvent (struct Agd_Agenda *Agenda,
       /* Text of the event */
       HTM_TD_Begin ("colspan=\"2\" class=\"LT\"");
 	 HTM_DIV_Begin ("class=\"PAR %s_%s\"",
-	                HidVis_DataClass[AgdEvent.Hidden],
-	                The_GetSuffix ());
+	                HidVis_DataClass[AgdEvent.Hidden],The_GetSuffix ());
 	    Agd_DB_GetEventTxt (&AgdEvent,Txt);
 	    Str_ChangeFormat (Str_FROM_HTML,Str_TO_RIGOROUS_HTML,
 			      Txt,Cns_MAX_BYTES_TEXT,Str_DONT_REMOVE_SPACES);

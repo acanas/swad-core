@@ -104,7 +104,7 @@ static void Crs_GetListCrssInThisDeg (void);
 static void Crs_ListCrss (void);
 static void Crs_PutIconsListCrss (__attribute__((unused)) const void *Args);
 static void Crs_PutIconToEditCrss (void);
-static Exi_Exist_t Crs_ListCrssOfAYearForSeeing (unsigned Year);
+static void Crs_ListCrssOfAYearForSeeing (unsigned Year);
 
 static void Crs_EditCrssInternal (void);
 static void Crs_PutIconsEditingCrss (__attribute__((unused)) const void *Args);
@@ -383,7 +383,6 @@ static void Crs_ListCrss (void)
    extern const char *Txt_No_courses;
    char *Title;
    unsigned Year;
-   Exi_Exist_t YearWithCourses;
 
    /***** Begin box *****/
    if (asprintf (&Title,Txt_Courses_of_DEGREE_X,Gbl.Hie.Node[Hie_DEG].ShrtName) < 0)
@@ -401,15 +400,11 @@ static void Crs_ListCrss (void)
 	    Crs_PutHeadCrssForSeeing ();
 
 	    /***** List the courses *****/
-	    for (Year  = 1;
+	    for (Year  = 1, The_ResetRowColor ();
 		 Year <= Deg_MAX_YEARS_PER_DEGREE;
 		 Year++)
-	      {
-	       YearWithCourses = Crs_ListCrssOfAYearForSeeing (Year);
-	       if (YearWithCourses == Exi_EXISTS)	// If this year has courses ==>
-		  The_ChangeRowColor ();		// ==> change color for the next year
-	      }
-	    YearWithCourses = Crs_ListCrssOfAYearForSeeing (0);	// Courses without a year selected
+	       Crs_ListCrssOfAYearForSeeing (Year);
+	    Crs_ListCrssOfAYearForSeeing (0);	// Courses without a year selected
 
 	 /***** End table *****/
 	 HTM_TABLE_End ();
@@ -447,9 +442,8 @@ static void Crs_PutIconToEditCrss (void)
 /*****************************************************************************/
 /********************* List courses of a year for seeing *********************/
 /*****************************************************************************/
-// Return Exi_EXISTS if this year has courses
 
-static Exi_Exist_t Crs_ListCrssOfAYearForSeeing (unsigned Year)
+static void Crs_ListCrssOfAYearForSeeing (unsigned Year)
   {
    extern const char *Txt_COURSE_With_users;
    extern const char *Txt_COURSE_Without_users;
@@ -459,7 +453,6 @@ static Exi_Exist_t Crs_ListCrssOfAYearForSeeing (unsigned Year)
    struct Hie_Node *Crs;
    const char *TxtClassNormal;
    const char *TxtClassStrong;
-   Exi_Exist_t ThisYearHasCourses = Exi_DOES_NOT_EXIST;
    unsigned NumUsrs[Rol_NUM_ROLES];
 
    /***** Write all courses of this year *****/
@@ -470,7 +463,6 @@ static Exi_Exist_t Crs_ListCrssOfAYearForSeeing (unsigned Year)
       Crs = &(Gbl.Hie.List[Hie_DEG].Lst[NumCrs]);
       if (Crs->Specific.Year == Year)	// The year of the course is this?
 	{
-	 ThisYearHasCourses = Exi_EXISTS;
 	 if (Crs->Status & Hie_STATUS_BIT_PENDING)
 	   {
 	    TxtClassNormal =
@@ -543,10 +535,9 @@ static Exi_Exist_t Crs_ListCrssOfAYearForSeeing (unsigned Year)
             Hie_WriteStatusCell (Crs->Status,TxtClassNormal,Txt_COURSE_STATUS);
 
 	 HTM_TR_End ();
+	 The_ChangeRowColor ();
 	}
      }
-
-   return ThisYearHasCourses;
   }
 
 /*****************************************************************************/
