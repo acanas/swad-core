@@ -458,7 +458,8 @@ static void Svy_ShowSvyMainData (struct Svy_Surveys *Svys,long SelectedSvyCod,
 	 break;
       case Lay_SHOWING_SEVERAL:
       default:
-	 HTM_TR_Begin ("class=\"%s\"",The_GetColorRowsHighlight (HighlightRow));
+	 HTM_TR_Begin ("id=\"%s\" class=\"%s\"",
+		       Anchor,The_GetColorRowsHighlight (HighlightRow));
 	 break;
      }
 
@@ -512,21 +513,19 @@ static void Svy_ShowSvyMainData (struct Svy_Surveys *Svys,long SelectedSvyCod,
       /* Survey title */
       HTM_TD_Begin ("class=\"LT\"");
 
-	 HTM_ARTICLE_Begin (Anchor);
-	    Frm_BeginForm (ActSeeOneSvy);
-	       ParCod_PutPar (ParCod_Svy,Svys->Svy.SvyCod);
-	       Svy_PutParSvyOrder (Svys->SelectedOrder);
-	       MyAllGrps = Grp_GetParMyAllGrps ();
-	       Grp_PutParMyAllGrps (&MyAllGrps);
-	       Pag_PutParPagNum (Pag_SURVEYS,Svys->ThisPage);
-	       HTM_BUTTON_Submit_Begin (Act_GetActTxt (ActSeeOneSvy),NULL,
-					"class=\"LT BT_LINK %s_%s\"",
-					HidVis_TitleClass[Svys->Svy.Status.HiddenOrVisible],
-					The_GetSuffix ());
-		  HTM_Txt (Svys->Svy.Title);
-	       HTM_BUTTON_End ();
-	    Frm_EndForm ();
-	 HTM_ARTICLE_End ();
+	 Frm_BeginForm (ActSeeOneSvy);
+	    ParCod_PutPar (ParCod_Svy,Svys->Svy.SvyCod);
+	    Svy_PutParSvyOrder (Svys->SelectedOrder);
+	    MyAllGrps = Grp_GetParMyAllGrps ();
+	    Grp_PutParMyAllGrps (&MyAllGrps);
+	    Pag_PutParPagNum (Pag_SURVEYS,Svys->ThisPage);
+	    HTM_BUTTON_Submit_Begin (Act_GetActTxt (ActSeeOneSvy),NULL,
+				     "class=\"LT BT_LINK %s_%s\"",
+				     HidVis_TitleClass[Svys->Svy.Status.HiddenOrVisible],
+				     The_GetSuffix ());
+	       HTM_Txt (Svys->Svy.Title);
+	    HTM_BUTTON_End ();
+	 Frm_EndForm ();
 
 	 /* Number of questions and number of distinct users who have already answered this survey */
 	 HTM_DIV_Begin ("class=\"%s_%s\"",

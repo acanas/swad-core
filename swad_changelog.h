@@ -643,10 +643,11 @@ TODO: José Luis Bernier Villamor: Que al hacer exámenes sólo pueda haber una ses
 TODO: Cuando se elimina una asignatura, ¡no mostrar mensaje para ir a esa asignatura!
 */
 
-#define Chl_PLATFORM_VERSION	"SWAD 26.58 (2026-12-12)"
+#define Chl_PLATFORM_VERSION	"SWAD 26.58.1 (2026-12-13)"
 #define Chl_CSS_FILE		"swad26.56.2.css"
 #define Chl_JS_FILE		"swad24.75.js"
 /*
+	Version 24.58.1:  Dec 13, 2024  Some anchors moved from articles to table rows. (350297 lines)
 	Version 24.58:    Dec 12, 2024  Some anchors moved from articles to table rows. Not finished. (350306 lines)
 	Version 24.57:    Dec 10, 2024  Changes in rubrics. (350335 lines)
 	Version 24.56.2:  Dec 09, 2024  Changes in rubrics layout. (350292 lines)

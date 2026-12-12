@@ -93,8 +93,7 @@ static void RubCri_ListOneOrMoreCriteriaToFill (Rsc_Type_t RscType,long RscCod,U
                                                 void (*FuncPars) (const void *Args),const void *Args,
                                                 struct Rub_Node **TOS,
 					        unsigned NumCriteria,MYSQL_RES *mysql_res);
-static void RubCri_WriteIndex (const struct RubCri_Criterion *Criterion,
-                               const char *Anchor);
+static void RubCri_WriteIndex (const struct RubCri_Criterion *Criterion);
 static void RubCri_WriteTitle (const struct RubCri_Criterion *Criterion);
 static void RubCri_WriteLink (const struct RubCri_Criterion *Criterion);
 static void RubCri_WriteMinimumMaximum (const struct RubCri_Criterion *Criterion);
@@ -644,7 +643,7 @@ static void RubCri_ListOneOrMoreCriteriaForSeeing (unsigned NumCriteria,
 
 	    /***** Index, title, link, minimum/maximum values
 	           and weight of criterion *****/
-	    RubCri_WriteIndex (&Criterion,NULL);
+	    RubCri_WriteIndex (&Criterion);
 	    RubCri_WriteTitle (&Criterion);
 	    RubCri_WriteLink (&Criterion);
 	    RubCri_WriteMinimumMaximum (&Criterion);
@@ -709,7 +708,7 @@ static void RubCri_ListOneOrMoreCriteriaForEdition (struct Rub_Rubrics *Rubrics,
 	 Frm_SetAnchorStr (Rubrics->Criterion.CriCod,&Anchor);
 
 	 /***** Begin row *****/
-	 HTM_TR_Begin ("class=\"%s\"",The_GetColorRows ());
+	 HTM_TR_Begin ("id=\"%s\" class=\"%s\"",Anchor,The_GetColorRows ());
 
 	    /***** Icons *****/
 	    HTM_TD_Begin ("class=\"BT\"");
@@ -737,7 +736,7 @@ static void RubCri_ListOneOrMoreCriteriaForEdition (struct Rub_Rubrics *Rubrics,
 	    HTM_TD_End ();
 
 	    /***** Index *****/
-	    RubCri_WriteIndex (&Rubrics->Criterion,Anchor);
+	    RubCri_WriteIndex (&Rubrics->Criterion);
 
 	    /***** Title *****/
 	    HTM_TD_Begin ("class=\"LT\"");
@@ -845,10 +844,10 @@ static void RubCri_ListOneOrMoreCriteriaToFill (Rsc_Type_t RscType,long RscCod,U
       Frm_SetAnchorStr (Criterion.CriCod,&Anchor);
 
       /***** Begin row *****/
-      HTM_TR_Begin ("class=\"%s\"",The_GetColorRows ());
+      HTM_TR_Begin ("id=\"%s\" class=\"%s\"",Anchor,The_GetColorRows ());
 
 	 /***** Index, title, link *****/
-	 RubCri_WriteIndex (&Criterion,Anchor);
+	 RubCri_WriteIndex (&Criterion);
 	 RubCri_WriteTitle (&Criterion);
          RubCri_WriteLink (&Criterion);
 
@@ -956,15 +955,10 @@ static void RubCri_ListOneOrMoreCriteriaToFill (Rsc_Type_t RscType,long RscCod,U
 /********************* Write table cell with criterion title *****************/
 /*****************************************************************************/
 
-static void RubCri_WriteIndex (const struct RubCri_Criterion *Criterion,
-                               const char *Anchor)
+static void RubCri_WriteIndex (const struct RubCri_Criterion *Criterion)
   {
    HTM_TD_Begin ("class=\"RT\"");
-      if (Anchor)
-         HTM_ARTICLE_Begin (Anchor);
       Lay_WriteIndex (Criterion->CriInd,"DAT");
-      if (Anchor)
-         HTM_ARTICLE_End ();
    HTM_TD_End ();
   }
 

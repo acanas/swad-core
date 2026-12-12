@@ -481,7 +481,19 @@ static void Tre_WriteRowNode (Tre_ListingType_t ListingType,
 	    HTM_TR_Begin (NULL);
 	    break;
 	 default:
-	    HTM_TR_Begin ("class=\"%s\"",The_GetColorRowsHighlight (HighlightRow));
+	    switch (HighlightRow)
+	      {
+	       case Lay_HIGHLIGHT:
+		  HTM_TR_Begin ("id=\"%s\" class=\"%s\"",
+				Tre_NODE_SECTION_ID,
+				The_GetColorRowsHighlight (Lay_HIGHLIGHT));
+		  break;
+	       case Lay_DONT_HIGHLIGHT:
+	       default:
+		  HTM_TR_Begin ("class=\"%s\"",
+				The_GetColorRowsHighlight (Lay_DONT_HIGHLIGHT));
+	          break;
+	      }
 	    break;
 	}
 
@@ -541,14 +553,10 @@ static void Tre_WriteRowNode (Tre_ListingType_t ListingType,
 	 ColSpan = Tre_GetMaxNodeLevel () + 2 - Node->Hierarchy.Level;
 	 HTM_TD_Begin ("colspan=\"%u\" class=\"TRE_MAIN\"",ColSpan);
 
-	    if (HighlightRow == Lay_HIGHLIGHT)
-	       HTM_ARTICLE_Begin (Tre_NODE_SECTION_ID);
 	    HTM_DIV_Begin ("class=\"LT %s%s\"",
 			   TitleClass,HidVis_TreeClass[HiddenOrVisible]);
 	       HTM_Txt (Node->Title);
 	    HTM_DIV_End ();
-	    if (HighlightRow == Lay_HIGHLIGHT)
-	       HTM_ARTICLE_End ();
 
 	 HTM_TD_End ();
 
@@ -733,7 +741,8 @@ static void Tre_WriteRowToCreateNode (Inf_Type_t InfoType,
    Tre_SetTitleClass (&TitleClass,FormLevel);
 
    /***** Begin row *****/
-   HTM_TR_Begin ("class=\"%s\"",The_GetColorRowsHighlight (Lay_HIGHLIGHT));
+   HTM_TR_Begin ("id=\"%s\" class=\"%s\"",
+		 Tre_NODE_SECTION_ID,The_GetColorRowsHighlight (Lay_HIGHLIGHT));
 
       /***** Column under expand/contract icon *****/
       HTM_TD_Begin ("class=\"TRE_COL1 LT\"");
@@ -763,9 +772,7 @@ static void Tre_WriteRowToCreateNode (Inf_Type_t InfoType,
 	 ColSpan++;
       HTM_TD_Begin ("colspan=\"%u\" class=\"TRE_MAIN\"",ColSpan);
          /* Form for node data */
-	 HTM_ARTICLE_Begin (Tre_NODE_SECTION_ID);
-	    Tre_ShowFormToCreateNode (InfoType,ParentNodCod);
-	 HTM_ARTICLE_End ();
+	 Tre_ShowFormToCreateNode (InfoType,ParentNodCod);
       HTM_TD_End ();
 
    /***** End row *****/

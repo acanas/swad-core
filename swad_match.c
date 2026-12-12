@@ -116,8 +116,7 @@ static void Mch_ListOneOrMoreMatchesTimes (const struct Gam_Games *Games,
 					   const struct Mch_Match *Match,
 					   unsigned UniqueId);
 static void Mch_ListOneOrMoreMatchesTitleGrps (const struct Gam_Games *Games,
-					       const struct Mch_Match *Match,
-                                               const char *Anchor);
+					       const struct Mch_Match *Match);
 static void Mch_GetAndWriteNamesOfGrpsAssociatedToMatch (const struct Gam_Games *Games,
 							 const struct Mch_Match *Match);
 static void Mch_ListOneOrMoreMatchesNumPlayers (const struct Gam_Games *Games,
@@ -403,7 +402,8 @@ static void Mch_ListOneOrMoreMatches (struct Gam_Games *Games,
 		  Err_NotEnoughMemoryExit ();
 
 	       /***** First row for this match with match data ****/
-	       HTM_TR_Begin ("class=\"%s\"",The_GetColorRowsHighlight (HighlightRow));
+	       HTM_TR_Begin ("id=\"%s\" class=\"%s\"",
+			     Anchor,The_GetColorRowsHighlight (HighlightRow));
 
 		  /* Icons */
 		  if (ICanEditMatches == Usr_CAN)
@@ -413,7 +413,7 @@ static void Mch_ListOneOrMoreMatches (struct Gam_Games *Games,
 		  Mch_ListOneOrMoreMatchesTimes (Games,&Match,UniqueId);
 
 		  /* Title and groups */
-		  Mch_ListOneOrMoreMatchesTitleGrps (Games,&Match,Anchor);
+		  Mch_ListOneOrMoreMatchesTitleGrps (Games,&Match);
 
 		  /* Number of players who have played the match */
 		  Mch_ListOneOrMoreMatchesNumPlayers (Games,&Match);
@@ -643,37 +643,34 @@ static void Mch_ListOneOrMoreMatchesTimes (const struct Gam_Games *Games,
 /*****************************************************************************/
 
 static void Mch_ListOneOrMoreMatchesTitleGrps (const struct Gam_Games *Games,
-					       const struct Mch_Match *Match,
-                                               const char *Anchor)
+					       const struct Mch_Match *Match)
   {
    extern const char *HidVis_TitleClass[HidVis_NUM_HIDDEN_VISIBLE];
    extern const char *Txt_Play;
    extern const char *Txt_Resume;
 
    HTM_TD_Begin ("rowspan=\"2\" class=\"LT\"");
-      HTM_ARTICLE_Begin (Anchor);
 
-	 /***** Match title *****/
-	 Frm_BeginForm (Gbl.Usrs.Me.Role.Logged == Rol_STD ? ActJoiMch :
-							     ActResMch);
-	    ParCod_PutPar (ParCod_Mch,Match->MchCod);
+      /***** Match title *****/
+      Frm_BeginForm (Gbl.Usrs.Me.Role.Logged == Rol_STD ? ActJoiMch :
+							  ActResMch);
+	 ParCod_PutPar (ParCod_Mch,Match->MchCod);
 
-	    HTM_BUTTON_Submit_Begin (Gbl.Usrs.Me.Role.Logged == Rol_STD ? Txt_Play :
-									  Txt_Resume,
-				     NULL,
-				     "class=\"LT BT_LINK %s_%s\"",
-				     HidVis_TitleClass[Games->Game.Hidden],
-				     The_GetSuffix ());
-	       HTM_Txt (Match->Title);
-	    HTM_BUTTON_End ();
+	 HTM_BUTTON_Submit_Begin (Gbl.Usrs.Me.Role.Logged == Rol_STD ? Txt_Play :
+								       Txt_Resume,
+				  NULL,
+				  "class=\"LT BT_LINK %s_%s\"",
+				  HidVis_TitleClass[Games->Game.Hidden],
+				  The_GetSuffix ());
+	    HTM_Txt (Match->Title);
+	 HTM_BUTTON_End ();
 
-	 Frm_EndForm ();
+      Frm_EndForm ();
 
-	 /***** Groups whose students can answer this match *****/
-	 if (Gbl.Crs.Grps.NumGrps)
-	    Mch_GetAndWriteNamesOfGrpsAssociatedToMatch (Games,Match);
+      /***** Groups whose students can answer this match *****/
+      if (Gbl.Crs.Grps.NumGrps)
+	 Mch_GetAndWriteNamesOfGrpsAssociatedToMatch (Games,Match);
 
-      HTM_ARTICLE_End ();
    HTM_TD_End ();
   }
 

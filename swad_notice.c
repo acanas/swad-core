@@ -622,7 +622,7 @@ static void Not_DrawANotice (Not_Listing_t TypeNoticesListing,
    static const char *ContainerHighLightClass[Lay_NUM_HIGHLIGHT] =
      {
       [Lay_DONT_HIGHLIGHT] = "",
-      [Lay_HIGHLIGHT   ] = " NOTICE_HIGHLIGHT",
+      [Lay_HIGHLIGHT     ] = " NOTICE_HIGHLIGHT",
      };
    static unsigned UniqueId = 0;
    char *Id;

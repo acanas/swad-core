@@ -152,8 +152,7 @@ static void Gam_ListOneOrMoreQuestionsForEdition (struct Gam_Games *Games,
                                                   MYSQL_RES *mysql_res,
 						  Usr_Can_t ICanEditQuestions);
 static void Gam_ListQuestionForEdition (struct Qst_Question *Qst,
-				        unsigned QstInd,Exi_Exist_t QstExists,
-				        const char *Anchor);
+				        unsigned QstInd,Exi_Exist_t QstExists);
 
 static void Gam_PutIconToAddNewQuestions (const void *Games);
 
@@ -519,7 +518,8 @@ static void Gam_ShowGameMainData (struct Gam_Games *Games,
 	 break;
       case Lay_SHOWING_SEVERAL:
       default:
-	 HTM_TR_Begin ("class=\"%s\"",The_GetColorRowsHighlight (HighlightRow));
+	 HTM_TR_Begin ("id=\"%s\" class=\"%s\"",
+		       Anchor,The_GetColorRowsHighlight (HighlightRow));
 	 break;
      }
 
@@ -571,17 +571,15 @@ static void Gam_ShowGameMainData (struct Gam_Games *Games,
       HTM_TD_Begin ("class=\"LT\"");
 
 	 /* Game title */
-	 HTM_ARTICLE_Begin (Anchor);
-	    Frm_BeginForm (ActSeeOneGam);
-	       Gam_PutParsOneGame (Games);
-	       HTM_BUTTON_Submit_Begin (Act_GetActTxt (ActSeeOneGam),NULL,
-					"class=\"LT BT_LINK %s_%s\"",
-					HidVis_TitleClass[Games->Game.Hidden],
-					The_GetSuffix ());
-		  HTM_Txt (Games->Game.Title);
-	       HTM_BUTTON_End ();
-	    Frm_EndForm ();
-	 HTM_ARTICLE_End ();
+	 Frm_BeginForm (ActSeeOneGam);
+	    Gam_PutParsOneGame (Games);
+	    HTM_BUTTON_Submit_Begin (Act_GetActTxt (ActSeeOneGam),NULL,
+				     "class=\"LT BT_LINK %s_%s\"",
+				     HidVis_TitleClass[Games->Game.Hidden],
+				     The_GetSuffix ());
+	       HTM_Txt (Games->Game.Title);
+	    HTM_BUTTON_End ();
+	 Frm_EndForm ();
 
 	 /* Number of questions, maximum grade, visibility of results */
 	 HTM_DIV_Begin ("class=\"%s_%s\"",
@@ -1735,7 +1733,8 @@ static void Gam_ListOneOrMoreQuestionsForEdition (struct Gam_Games *Games,
 							     Lay_DONT_HIGHLIGHT;
 
 	    /***** Begin row *****/
-	    HTM_TR_Begin ("class=\"%s\"",The_GetColorRowsHighlight (HighlightRow));
+	    HTM_TR_Begin ("id=\"%s\" class=\"%s\"",
+			  Anchor,The_GetColorRowsHighlight (HighlightRow));
 
 	       /***** Icons *****/
 	       HTM_TD_Begin ("class=\"BT\"");
@@ -1778,7 +1777,7 @@ static void Gam_ListOneOrMoreQuestionsForEdition (struct Gam_Games *Games,
 
 	       /***** Question *****/
 	       QstExists = Qst_GetQstDataByCod (&Qst);
-	       Gam_ListQuestionForEdition (&Qst,Games->QstInd,QstExists,Anchor);
+	       Gam_ListQuestionForEdition (&Qst,Games->QstInd,QstExists);
 
 	    /***** End row *****/
 	    HTM_TR_End ();
@@ -1799,8 +1798,7 @@ static void Gam_ListOneOrMoreQuestionsForEdition (struct Gam_Games *Games,
 /*****************************************************************************/
 
 static void Gam_ListQuestionForEdition (struct Qst_Question *Qst,
-				        unsigned QstInd,Exi_Exist_t QstExists,
-				        const char *Anchor)
+				        unsigned QstInd,Exi_Exist_t QstExists)
   {
    extern const char *Txt_Question_removed;
 
@@ -1825,30 +1823,28 @@ static void Gam_ListQuestionForEdition (struct Qst_Question *Qst,
 
    /***** Write stem (row[3]) and media *****/
    HTM_TD_Begin ("class=\"LT\"");
-      HTM_ARTICLE_Begin (Anchor);
-	 switch (QstExists)
-	   {
-	    case Exi_EXISTS:
-	       /* Write stem */
-	       Qst_WriteQstStem (Qst->Stem,"Qst_TXT",HidVis_VISIBL);
+      switch (QstExists)
+	{
+	 case Exi_EXISTS:
+	    /* Write stem */
+	    Qst_WriteQstStem (Qst->Stem,"Qst_TXT",HidVis_VISIBL);
 
-	       /* Show media */
-	       Med_ShowMedia (&Qst->Media,
-			      "Tst_MED_EDIT_LIST_CONT","Tst_MED_EDIT_LIST");
+	    /* Show media */
+	    Med_ShowMedia (&Qst->Media,
+			   "Tst_MED_EDIT_LIST_CONT","Tst_MED_EDIT_LIST");
 
-	       /* Show feedback */
-	       Qst_WriteQstFeedback (Qst->Feedback,"Qst_TXT_LIGHT");
+	    /* Show feedback */
+	    Qst_WriteQstFeedback (Qst->Feedback,"Qst_TXT_LIGHT");
 
-	       /* Show answers */
-	       Qst_WriteAnswers (Qst,"Qst_TXT","Qst_TXT_LIGHT");
-	       break;
-	    case Exi_DOES_NOT_EXIST:
-	    default:
-	       HTM_SPAN_Begin ("class=\"DAT_LIGHT_%s\"",The_GetSuffix ());
-		  HTM_Txt (Txt_Question_removed);
-	       HTM_SPAN_End ();
-	   }
-      HTM_ARTICLE_End ();
+	    /* Show answers */
+	    Qst_WriteAnswers (Qst,"Qst_TXT","Qst_TXT_LIGHT");
+	    break;
+	 case Exi_DOES_NOT_EXIST:
+	 default:
+	    HTM_SPAN_Begin ("class=\"DAT_LIGHT_%s\"",The_GetSuffix ());
+	       HTM_Txt (Txt_Question_removed);
+	    HTM_SPAN_End ();
+	}
    HTM_TD_End ();
   }
 

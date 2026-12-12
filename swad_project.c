@@ -1656,7 +1656,8 @@ static void Prj_ShowFirstRow (struct Prj_Projects *Prjs,
    switch (Prjs->View)
      {
       case Prj_LIST_PROJECTS:
-	 HTM_TR_Begin ("class=\"%s\"",The_GetColorRowsHighlight (HighlightRow));
+	 HTM_TR_Begin ("id=\"%s\" class=\"%s\"",
+		       Anchor,The_GetColorRowsHighlight (HighlightRow));
 	 break;
       default:
 	 HTM_TR_Begin ("NULL");
@@ -1728,22 +1729,20 @@ static void Prj_ShowFirstRow (struct Prj_Projects *Prjs,
 
       /* Project title */
       HTM_TD_Begin ("class=\"LT\"");
-	 HTM_ARTICLE_Begin (Anchor);
-	    if (Prjs->Prj.Title[0])
-	      {
-	       Frm_BeginForm (ActSeeOnePrj);
-		  Prj_PutCurrentPars (Prjs);
-		  HTM_BUTTON_Submit_Begin (Act_GetActTxt (ActSeeOnePrj),NULL,
-					   "class=\"LT BT_LINK %s_%s\"",
-					   HidVis_TitleClass[Prjs->Prj.Hidden],
-					   The_GetSuffix ());
-		     HTM_Txt (Prjs->Prj.Title);
-		  HTM_BUTTON_End ();
-	       Frm_EndForm ();
-	      }
-	    if (Faults->Title == Err_ERROR)
-	       Prj_PutWarningIcon ();
-	 HTM_ARTICLE_End ();
+	 if (Prjs->Prj.Title[0])
+	   {
+	    Frm_BeginForm (ActSeeOnePrj);
+	       Prj_PutCurrentPars (Prjs);
+	       HTM_BUTTON_Submit_Begin (Act_GetActTxt (ActSeeOnePrj),NULL,
+					"class=\"LT BT_LINK %s_%s\"",
+					HidVis_TitleClass[Prjs->Prj.Hidden],
+					The_GetSuffix ());
+		  HTM_Txt (Prjs->Prj.Title);
+	       HTM_BUTTON_End ();
+	    Frm_EndForm ();
+	   }
+	 if (Faults->Title == Err_ERROR)
+	    Prj_PutWarningIcon ();
       HTM_TD_End ();
 
       /* Department */

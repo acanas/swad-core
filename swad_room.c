@@ -635,7 +635,7 @@ static void Roo_ListRoomsForEdition (const struct Bld_Buildings *Buildings,
 	 /* Build anchor string */
 	 Frm_SetAnchorStr (Room->RooCod,&Anchor);
 
-	 HTM_TR_Begin (NULL);
+	 HTM_TR_Begin ("id=\"%s\"",Anchor);
 
 	    /* Put icon to remove room */
 	    HTM_TD_Begin ("class=\"BT\"");
@@ -645,9 +645,7 @@ static void Roo_ListRoomsForEdition (const struct Bld_Buildings *Buildings,
 
 	    /* Room code */
 	    HTM_TD_Begin ("class=\"CODE DAT_%s\"",The_GetSuffix ());
-	       HTM_ARTICLE_Begin (Anchor);
-		  HTM_Long (Room->RooCod);
-	       HTM_ARTICLE_End ();
+	       HTM_Long (Room->RooCod);
 	    HTM_TD_End ();
 
 	    /* Building */
