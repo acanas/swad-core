@@ -4651,12 +4651,12 @@ static void Prj_ListOrPrintStdsRubricsCrs (struct Prj_Projects *Prjs)
       Rub_GetListMyRubCods (&Rubrics,&LstRubsSel);
 
       /***** Put selector of rubrics *****/
-      Rub_PutSelectorMyRubrics (&Rubrics,&LstRubsSel,
+      Rub_PutSelectorMyRubrics (&Rubrics,&LstRubsSel,Vie_VIEW_SEL_USR,
 				ActSeeLstUsrRubPrj,Prj_PutCurrentPars,Prjs);
 
       /***** Show table with rubrics for every student in list *****/
-      Rub_ListUsrsRubricsTable (&Rubrics,&LstRubsSel,&ListCods,
-				ActChgScoCriPrj,Prj_PutCurrentPars,Prjs);
+      Rub_ListUsrsRubricsTable (&Rubrics,&LstRubsSel,Vie_VIEW_SEL_USR,
+				ActChgScoCriPrj,Prj_PutCurrentPars,Prjs,&ListCods);
 
       /***** Free list of my selected rubric codes in this course *****/
       Rub_FreeListMyRubCods (&LstRubsSel);

@@ -92,20 +92,14 @@ static void RubCri_WriteIndex (const struct RubCri_Criterion *Criterion);
 static void RubCri_WriteTitle (const struct RubCri_Criterion *Criterion);
 static void RubCri_WriteLink (const struct RubCri_Criterion *Criterion);
 static void RubCri_WriteMinimumMaximum (const struct RubCri_Criterion *Criterion);
-static void RubCri_WriteTxt (const char *Txt);
 static void RubCri_WriteWeight (const struct RubCri_Criterion *Criterion);
 static void RubCri_WriteTotalLabel (unsigned ColSpan);
-static void RubCri_WriteTotalEmpty (void);
 static void RubCri_WriteTotalValue (double Total);
 
-static Err_SuccessOrError_t RubCri_ComputeRubricScore (Rsc_Type_t RscType,long RscCod,long UsrCod,
-						       struct Rub_Node **TOS,long RubCod,
-						       double *RubricScore);
 static void RubCri_ChangeCriterionScore (void);
 
 static void RubCri_PutTableHeadingForSeeing (void);
 static void RubCri_PutTableHeadingForEdition (void);
-static void RubCri_PutTableHeadingForScoring (void);
 
 static void RubCri_GetAndCheckRubricAndCriterion (struct Rub_Rubrics *Rubrics,
 						  struct Rub_Rubric *Rubric);
@@ -820,17 +814,6 @@ static void RubCri_WriteMinimumMaximum (const struct RubCri_Criterion *Criterion
   }
 
 /*****************************************************************************/
-/********************** Write table cell with a text *************************/
-/*****************************************************************************/
-
-static void RubCri_WriteTxt (const char *Txt)
-  {
-   HTM_TD_Begin ("class=\"CT DAT_%s\"",The_GetSuffix ());
-      HTM_Txt (Txt);
-   HTM_TD_End ();
-  }
-
-/*****************************************************************************/
 /************** Write table cell with weight value of criterion **************/
 /*****************************************************************************/
 
@@ -855,12 +838,6 @@ static void RubCri_WriteTotalLabel (unsigned ColSpan)
    HTM_TD_End ();
   }
 
-static void RubCri_WriteTotalEmpty (void)
-  {
-   HTM_TD_Begin ("class=\"RB LINE_TOP\"");
-   HTM_TD_End ();
-  }
-
 static void RubCri_WriteTotalValue (double Total)
   {
    HTM_TD_Begin ("class=\"RB LINE_TOP DAT_STRONG_%s\"",The_GetSuffix ());
@@ -873,79 +850,8 @@ static void RubCri_WriteTotalValue (double Total)
 /*****************************************************************************/
 // Return Err_ERROR if rubric tree is recursive
 
-static Err_SuccessOrError_t RubCri_ComputeRubricScore (Rsc_Type_t RscType,long RscCod,long UsrCod,
-						       struct Rub_Node **TOS,long RubCod,
-						       double *RubricScore)
-  {
-   static Err_SuccessOrError_t SuccessOrError[Exi_NUM_EXIST] =
-     {
-      [Exi_DOES_NOT_EXIST] = Err_SUCCESS,
-      [Exi_EXISTS        ] = Err_ERROR,
-     };
-   Err_SuccessOrError_t RecursiveTree;
-   MYSQL_RES *mysql_res;
-   unsigned NumCriteria;
-   unsigned NumCriterion;
-   struct RubCri_Criterion Criterion;
-   double CriterionScore;
-
-   /***** Initialize rubric score *****/
-   *RubricScore = 0.0;
-
-   /***** Check that rubric is not yet in the stack *****/
-   RecursiveTree = SuccessOrError[Rub_FindRubCodInStack (*TOS,RubCod)];
-
-   if (RecursiveTree == Err_SUCCESS)
-     {
-      /***** Push rubric code in stack *****/
-      Rub_PushRubCod (TOS,RubCod);
-
-      /***** Get data of rubric criteria from database *****/
-      NumCriteria = Rub_DB_GetCriteria (&mysql_res,RubCod);
-      for (NumCriterion = 0;
-	   NumCriterion < NumCriteria;
-	   NumCriterion++)
-	{
-	 /***** Get criterion data *****/
-	 RubCri_GetCriterionDataFromRow (mysql_res,&Criterion);
-
-	 /***** Get/compute criterion score *****/
-	 CriterionScore = 0.0;
-	 switch (Criterion.Link.Type)
-	   {
-	    case Rsc_NONE:
-	       CriterionScore = Rub_DB_GetScoreOfType (RscType,RscCod,UsrCod,Criterion.CriCod);
-	       break;
-	    case Rsc_RUBRIC:
-	       if (RubCri_ComputeRubricScore (RscType,RscCod,UsrCod,
-					      TOS,Criterion.Link.Cod,
-					      &CriterionScore) == Err_ERROR)
-		  RecursiveTree = Err_ERROR;
-	       break;
-	    default:
-	       break;
-	   }
-
-	 /***** Compute score of this criterion in the child rubric *****/
-	 *RubricScore += Criterion.Weight * CriterionScore;	// Update weighted sum
-	}
-
-      /***** Free structure that stores the query result *****/
-      DB_FreeMySQLResult (&mysql_res);
-
-      /***** Pop rubric code from stack *****/
-      Rub_PopRubCod (TOS);
-     }
-
-   return RecursiveTree;
-  }
-
-/*****************************************************************************/
-/********** Recursive function to compute the score of a criterion ***********/
-/*****************************************************************************/
-// Return Err_ERROR if rubric tree is recursive
-
-Err_SuccessOrError_t RubCri_ComputeAndShowUsrRubricScore (const struct Usr_Data *UsrDat,
+Err_SuccessOrError_t RubCri_ComputeAndShowUsrRubricScore (Vie_UsrsViewType_t UsrsViewType,
+							  const struct Usr_Data *UsrDat,
 							  long RubCod,
 							  Lay_Show_t ShowRubric,
 							  struct Rub_Node **TOS,
@@ -965,7 +871,7 @@ Err_SuccessOrError_t RubCri_ComputeAndShowUsrRubricScore (const struct Usr_Data 
    struct RubCri_Criterion Criterion;
    double CriterionScore;
    double WeightedScore;
-   Usr_Can_t ICanFill = Usr_CAN;	// TODO: Pass as an argument
+   Usr_Can_t ICanFill = (UsrsViewType == Vie_VIEW_SEL_USR);	// TODO: Not finished. It depends on role...
 
    /***** Initialize rubric score *****/
    *RubricScore = 0.0;
@@ -1007,7 +913,7 @@ Err_SuccessOrError_t RubCri_ComputeAndShowUsrRubricScore (const struct Usr_Data 
 							       Criterion.Link.Cod);	// Game code
 	       break;
 	    case Rsc_RUBRIC:
-	       if (RubCri_ComputeAndShowUsrRubricScore (UsrDat,
+	       if (RubCri_ComputeAndShowUsrRubricScore (UsrsViewType,UsrDat,
 							Criterion.Link.Cod, 		// Rubric code
 							Lay_DONT_SHOW,TOS,
 							NextAction,Anchor,
@@ -1318,36 +1224,6 @@ static void RubCri_PutTableHeadingForEdition (void)
       HTM_TH (Txt_Minimum  ,HTM_HEAD_RIGHT);
       HTM_TH (Txt_Maximum  ,HTM_HEAD_RIGHT);
       HTM_TH (Txt_Weight   ,HTM_HEAD_RIGHT);
-
-   /***** End row *****/
-   HTM_TR_End ();
-  }
-
-/*****************************************************************************/
-/****************** Put table heading for rubric criteria ********************/
-/*****************************************************************************/
-
-static void RubCri_PutTableHeadingForScoring (void)
-  {
-   extern const char *Txt_No_INDEX;
-   extern const char *Txt_Criterion;
-   extern const char *Txt_Source;
-   extern const char *Txt_Weight;
-   extern const char *Txt_Score;
-   extern const char *Txt_Grade;
-
-   /***** Begin row *****/
-   HTM_TR_Begin (NULL);
-
-      /***** Header cells *****/
-      HTM_TH (Txt_No_INDEX ,HTM_HEAD_RIGHT);
-      HTM_TH (Txt_Criterion,HTM_HEAD_LEFT );
-      HTM_TH (Txt_Source   ,HTM_HEAD_LEFT );
-      HTM_TH (Txt_Score    ,HTM_HEAD_RIGHT);
-      HTM_TH_Empty (1);
-      HTM_TH (Txt_Weight   ,HTM_HEAD_RIGHT);
-      HTM_TH_Empty (1);
-      HTM_TH (Txt_Grade    ,HTM_HEAD_RIGHT);
 
    /***** End row *****/
    HTM_TR_End ();

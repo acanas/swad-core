@@ -46,7 +46,8 @@ void RubCri_ListCriteriaForSeeing (long RubCod);
 void RubCri_ListCriteriaForEdition (struct Rub_Rubrics *Rubrics,
 				    const struct Rub_Rubric *Rubric);
 
-Err_SuccessOrError_t RubCri_ComputeAndShowUsrRubricScore (const struct Usr_Data *UsrDat,
+Err_SuccessOrError_t RubCri_ComputeAndShowUsrRubricScore (Vie_UsrsViewType_t UsrsViewType,
+							  const struct Usr_Data *UsrDat,
 							  long RubCod,
 							  Lay_Show_t ShowRubric,
 							  struct Rub_Node **TOS,

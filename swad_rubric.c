@@ -142,6 +142,7 @@ static void Rub_WriteRubricsTableHead (struct Rub_Rubrics *Rubrics,
 static void Rub_PutLinkRubric (const struct Rub_Rubric *Rubric);
 static void Rub_WriteRowUsrTableRubrics (struct Rub_Rubrics *Rubrics,
 					 struct Rub_ListRubCods *LstRubsSel,
+					 Vie_UsrsViewType_t UsrsViewType,
 					 unsigned NumUsr,struct Usr_Data *UsrDat,
 					 Pho_ShowPhotos_t ShowPhotos,
 					 Act_Action_t NextAction,
@@ -1636,11 +1637,14 @@ static void Rub_ListOrPrintUsrsRubricsCrs (void *UsrsViewType)
 
 	       /***** Put selector of rubrics *****/
 	       Rub_PutSelectorMyRubrics (&Rubrics,&LstRubsSel,
+					 *((Vie_UsrsViewType_t *) UsrsViewType),
 					 ActSeeLstUsrRub,NULL,NULL);
 
 	       /***** Show table with rubrics for every student in list *****/
-	       Rub_ListUsrsRubricsTable (&Rubrics,&LstRubsSel,&ListCods,
-					 ActChgScoCriRub,NULL,NULL);
+	       Rub_ListUsrsRubricsTable (&Rubrics,&LstRubsSel,
+					 *((Vie_UsrsViewType_t *) UsrsViewType),
+					 ActChgScoCriRub,NULL,NULL,
+					 &ListCods);
 
 	       /***** Free list of my selected rubric codes in this course *****/
 	       Rub_FreeListMyRubCods (&LstRubsSel);
@@ -1785,13 +1789,21 @@ static void Rub_GetMyRubCodsInThisCrsFromDB (struct Rub_ListRubCods *LstRubsSel)
 
 void Rub_PutSelectorMyRubrics (const struct Rub_Rubrics *Rubrics,
 			       const struct Rub_ListRubCods *LstRubsSel,
+			       Vie_UsrsViewType_t UsrsViewType,
 			       Act_Action_t NextAction,
 			       void (*FuncPars) (const void *Args),const void *Args)
   {
    extern const char *Txt_Visible_rubrics;
    struct Rub_Rubric Rubric;
    unsigned NumRubric;
-   HTM_Attributes_t Attributes;
+   HTM_Attributes_t AttributesChecked;
+   HTM_Attributes_t AttributesSubmit[Vie_NUM_USRS_VIEW_TYPES] =
+     {
+      [Vie_VIEW_ONLY_ME] = HTM_NO_ATTR,		// View only me
+      [Vie_VIEW_SEL_USR] = HTM_SUBMIT_ON_CLICK,	// View selected users
+      [Vie_PRNT_ONLY_ME] = HTM_DISABLED,	// Print only me
+      [Vie_PRNT_SEL_USR] = HTM_DISABLED,	// Print selected users
+     };
 
    /***** Begin fieldset *****/
    HTM_FIELDSET_Begin ("id=\"%s\"",Rub_RUBRICS_SELECTOR_ID);
@@ -1818,14 +1830,16 @@ void Rub_PutSelectorMyRubrics (const struct Rub_Rubrics *Rubrics,
 		  Rub_GetRubricDataByCod (&Rubric);
 
 		  /***** Show checkbox and title of this rubric *****/
-		  Attributes = Rub_Checked (LstRubsSel,Rubric.RubCod);
-		  if (Attributes == HTM_CHECKED)
-		     HTM_LI_Begin ("class=\"DAT_STRONG_%s BG_HIGHLIGHT\"",The_GetSuffix ());
+		  AttributesChecked = Rub_Checked (LstRubsSel,Rubric.RubCod);
+		  if (AttributesChecked == HTM_CHECKED)
+		     HTM_LI_Begin ("class=\"DAT_STRONG_%s BG_HIGHLIGHT\"",
+				   The_GetSuffix ());
 		  else
 		     HTM_LI_Begin ("class=\"DAT_%s\"",The_GetSuffix ());
 		  HTM_LABEL_Begin (NULL);
 		     HTM_INPUT_CHECKBOX ("RubCods",
-					 Attributes | HTM_SUBMIT_ON_CLICK,
+					 AttributesChecked |
+					 AttributesSubmit[UsrsViewType],
 					 "value=\"%ld\"",Rubric.RubCod);
 		     HTM_Txt (Rubric.Title);
 		  HTM_LABEL_End ();
@@ -1886,9 +1900,10 @@ void Rub_FreeListMyRubCods (struct Rub_ListRubCods *LstRubsSel)
 
 void Rub_ListUsrsRubricsTable (struct Rub_Rubrics *Rubrics,
 			       struct Rub_ListRubCods *LstRubsSel,
-	                       const struct Usr_ListUsrCods *ListCods,
+			       Vie_UsrsViewType_t UsrsViewType,
 	                       Act_Action_t NextAction,
-	                       void (*FuncPars) (const void *Args),const void *Args)
+	                       void (*FuncPars) (const void *Args),const void *Args,
+	                       const struct Usr_ListUsrCods *ListCods)
   {
    extern const char *Txt_Rubric_based_grading;
    struct Usr_Data UsrDat;
@@ -1927,7 +1942,7 @@ void Rub_ListUsrsRubricsTable (struct Rub_Rubrics *Rubrics,
 	 	  UsrDat.Accepted = Enr_CheckIfUsrHasAcceptedInThisCrs (&UsrDat);
 
 	 	  /* Write table row of a table with the student attendance */
-		  Rub_WriteRowUsrTableRubrics (Rubrics,LstRubsSel,
+		  Rub_WriteRowUsrTableRubrics (Rubrics,LstRubsSel,UsrsViewType,
 					       NumUsr,&UsrDat,ShowPhotos,
 					       NextAction,FuncPars,Args);
 	 	 }
@@ -2010,6 +2025,7 @@ static void Rub_PutLinkRubric (const struct Rub_Rubric *Rubric)
 
 static void Rub_WriteRowUsrTableRubrics (struct Rub_Rubrics *Rubrics,
 					 struct Rub_ListRubCods *LstRubsSel,
+					 Vie_UsrsViewType_t UsrsViewType,
 					 unsigned NumUsr,struct Usr_Data *UsrDat,
 					 Pho_ShowPhotos_t ShowPhotos,
 					 Act_Action_t NextAction,
@@ -2093,7 +2109,8 @@ static void Rub_WriteRowUsrTableRubrics (struct Rub_Rubrics *Rubrics,
 			     The_GetSuffix ());
 
 	    /* Compute and write the criteria of this rubric */
-	    RecursiveTree = RubCri_ComputeAndShowUsrRubricScore (UsrDat,
+	    RecursiveTree = RubCri_ComputeAndShowUsrRubricScore (UsrsViewType,
+								 UsrDat,
 								 Rubric.RubCod,
 								 ShowRubric,&TOS,
 								 NextAction,Anchor,
