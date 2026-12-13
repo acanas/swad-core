@@ -1861,7 +1861,6 @@ static Brw_Zone_t Brw_GetZoneDependingOnAction (long GrpCod)
       /***** Documents and assessment in a project *****/
       case ActSeeOnePrj:
       case ActSeeLstUsrRubPrj:	case ActChgScoCriPrj:
-      case ActChgScoPrj:	// TODO: Remove?
 
       /***** Documents in a project *****/
       case ActReqRemFilDocPrj:	case ActRemFilDocPrj:
@@ -2731,9 +2730,6 @@ void Brw_ShowFileBrowserProject (long PrjCod,struct Brw_FileBrowser *FileBrowser
 	 /***** End box *****/
 	 Box_BoxEnd ();
 
-	 /***** Put legal notice *****/
-	 Brw_PutLegalNotice ();
-
       /***** End section *****/
       HTM_SECTION_End ();
 
@@ -2805,9 +2801,6 @@ static void Brw_ShowFileBrowsersAsgWrkCrs (struct Brw_FileBrowser *FileBrowser)
 
    /***** End box *****/
    Box_BoxEnd ();
-
-   /***** Put legal notice *****/
-   Brw_PutLegalNotice ();
   }
 
 /*****************************************************************************/
@@ -2842,9 +2835,6 @@ static void Brw_ShowFileBrowsersAsgWrkUsr (struct Brw_FileBrowser *FileBrowser)
 
    /***** End box *****/
    Box_BoxEnd ();
-
-   /***** Put legal notice *****/
-   Brw_PutLegalNotice ();
   }
 
 /*****************************************************************************/

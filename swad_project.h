@@ -276,8 +276,6 @@ void Prj_UnloPrjEdition (void);
 
 void Prj_ChangeReviewStatus (void);
 
-void Prj_ChangeCriterionScore (void);
-
 void Prj_RemoveCrsPrjs (long HieCod);
 void Prj_RemoveUsrFromPrjs (long UsrCod);
 

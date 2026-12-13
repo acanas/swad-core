@@ -744,7 +744,6 @@ typedef enum
 	ActRemStdPrj,
 	ActRemTutPrj,
 	ActRemEvlPrj,
-	ActChgScoPrj,
 	ActReqLnkPrj,
 	ActSeeLstUsrRubPrj,
 	ActChgScoCriPrj,

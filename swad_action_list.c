@@ -821,7 +821,6 @@ const struct Act_Actions ActLst_Actions[ActLst_NUM_ACTIONS] =
    [ActRemStdPrj	] = {1693, 1,TabAss,NULL			,Prj_RemStd			,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x230}},Act_NORM,Act_1ST},
    [ActRemTutPrj	] = {1694, 1,TabAss,NULL			,Prj_RemTut			,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x230}},Act_NORM,Act_1ST},
    [ActRemEvlPrj	] = {1695, 1,TabAss,NULL			,Prj_RemEvl			,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x230}},Act_NORM,Act_1ST},
-   [ActChgScoPrj	] = {1974, 1,TabAss,NULL			,Prj_ChangeCriterionScore	,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x220}},Act_NORM,Act_1ST},
    [ActReqLnkPrj	] = {1948, 1,TabAss,NULL			,PrjRsc_GetLinkToProject	,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x220}},Act_NORM,Act_1ST},
    [ActSeeLstUsrRubPrj	] = {2268, 1,TabAss,NULL			,Rub_ListUsrsRubricsInPrjs	,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x230}},Act_NORM,Act_1ST},
    [ActChgScoCriPrj	] = {2267, 1,TabAss,NULL			,RubCri_ChangeCriScoreInPrjs	,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x220}},Act_NORM,Act_1ST},
@@ -4047,7 +4046,7 @@ Act_Action_t ActLst_FromActCodToAction[1 + ActLst_MAX_ACTION_COD] =	// Do not re
 	ActRemRscCliPrg,	// #1971
 	ActSeeRscCliRub,	// #1972
 	ActRemRscCliRub,	// #1973
-	ActChgScoPrj,		// #1974
+	ActUnk,			// #1974 (obsolete action)
 	ActChgTstQst,		// #1975
 	ActChgSvyQst,		// #1976
 	ActChgRubPrj,		// #1977

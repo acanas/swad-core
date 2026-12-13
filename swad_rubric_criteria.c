@@ -88,11 +88,6 @@ static void RubCri_ListOneOrMoreCriteriaForEdition (struct Rub_Rubrics *Rubrics,
 					            unsigned MaxCriInd,
 					            unsigned NumCriteria,
                                                     MYSQL_RES *mysql_res);
-static void RubCri_ListOneOrMoreCriteriaToFill (Rsc_Type_t RscType,long RscCod,Usr_Can_t ICanFill,
-                                                Act_Action_t NextAction,
-                                                void (*FuncPars) (const void *Args),const void *Args,
-                                                struct Rub_Node **TOS,
-					        unsigned NumCriteria,MYSQL_RES *mysql_res);
 static void RubCri_WriteIndex (const struct RubCri_Criterion *Criterion);
 static void RubCri_WriteTitle (const struct RubCri_Criterion *Criterion);
 static void RubCri_WriteLink (const struct RubCri_Criterion *Criterion);
@@ -573,42 +568,6 @@ void RubCri_ListCriteriaForEdition (struct Rub_Rubrics *Rubrics,
   }
 
 /*****************************************************************************/
-/**************** List the criteria of a rubric in a project *****************/
-/*****************************************************************************/
-
-void RubCri_ListCriteriaToFill (Rsc_Type_t RscType,long RscCod,Usr_Can_t ICanFill,
-				Act_Action_t NextAction,
-                                void (*FuncPars) (const void *Args),const void *Args,
-                                long RubCod)
-  {
-   MYSQL_RES *mysql_res;
-   unsigned NumCriteria;
-   struct Rub_Node *TOS = NULL;
-
-   /***** Get data of rubric criteria from database *****/
-   NumCriteria = Rub_DB_GetCriteria (&mysql_res,RubCod);
-
-   /***** Show table with rubric criteria *****/
-   if (NumCriteria)
-     {
-      /* Push rubric code in stack */
-      Rub_PushRubCod (&TOS,RubCod);
-
-      /* List rubric criteria */
-      RubCri_ListOneOrMoreCriteriaToFill (RscType,RscCod,ICanFill,
-                                          NextAction,FuncPars,Args,
-					  &TOS,
-                                          NumCriteria,mysql_res);
-
-      /* Pop rubric code from stack */
-      Rub_PopRubCod (&TOS);
-     }
-
-   /***** Free structure that stores the query result *****/
-   DB_FreeMySQLResult (&mysql_res);
-  }
-
-/*****************************************************************************/
 /********************** List rubric criteria for edition *********************/
 /*****************************************************************************/
 
@@ -807,148 +766,6 @@ static void RubCri_ListOneOrMoreCriteriaForEdition (struct Rub_Rubrics *Rubrics,
 
    /***** End table *****/
    HTM_TABLE_End ();
-  }
-
-/*****************************************************************************/
-/********************* List rubric criteria to fill them *********************/
-/*****************************************************************************/
-
-static void RubCri_ListOneOrMoreCriteriaToFill (Rsc_Type_t RscType,long RscCod,Usr_Can_t ICanFill,
-                                                Act_Action_t NextAction,
-                                                void (*FuncPars) (const void *Args),const void *Args,
-                                                struct Rub_Node **TOS,
-					        unsigned NumCriteria,MYSQL_RES *mysql_res)
-  {
-   extern const char *Txt_Criteria;
-   struct RubCri_Criterion Criterion;
-   unsigned NumCriterion;
-   char *Anchor;
-   double CriterionScore;
-   double WeightedScore;
-   double SumOfWeights = 0.0;
-   double SumOfScores  = 0.0;
-   double WeightedSum  = 0.0;
-
-   /***** Write the heading *****/
-   RubCri_PutTableHeadingForScoring ();
-
-   /***** Write rows *****/
-   for (NumCriterion = 0, The_ResetRowColor ();
-	NumCriterion < NumCriteria;
-	NumCriterion++, The_ChangeRowColor ())
-     {
-      /***** Get criterion data *****/
-      RubCri_GetCriterionDataFromRow (mysql_res,&Criterion);
-
-      /***** Build anchor string *****/
-      Frm_SetAnchorStr (Criterion.CriCod,&Anchor);
-
-      /***** Begin row *****/
-      HTM_TR_Begin ("id=\"%s\" class=\"%s\"",Anchor,The_GetColorRows ());
-
-	 /***** Index, title, link *****/
-	 RubCri_WriteIndex (&Criterion);
-	 RubCri_WriteTitle (&Criterion);
-         RubCri_WriteLink (&Criterion);
-
-	 /***** Criterion score *****/
-	 HTM_TD_Begin ("class=\"RT NO_BR\"");
-
-	    /* Minimum value */
-	    HTM_SPAN_Begin ("class=\"DAT_LIGHT_%s\"",The_GetSuffix ());
-	       HTM_Double (Criterion.Values[Rub_MIN]);
-	       HTM_Txt ("&le;");
-	       HTM_NBSP ();
-	    HTM_SPAN_End ();
-
-	    switch (Criterion.Link.Type)
-	      {
-	       case Rsc_NONE:
-		  CriterionScore = Rub_DB_GetScoreOfType (RscType,RscCod,-1L,Criterion.CriCod);
-		  switch (ICanFill)
-		    {
-		     case Usr_CAN:
-			Frm_BeginFormAnchor (NextAction,Anchor);
-			   if (FuncPars)
-			      FuncPars (Args);
-			   ParCod_PutPar (ParCod_Cri,Criterion.CriCod);
-			   HTM_INPUT_FLOAT ("Score",
-					    Criterion.Values[Rub_MIN],
-					    Criterion.Values[Rub_MAX],
-					    Rub_SCORE_STEP,
-					    CriterionScore,
-					    HTM_REQUIRED | HTM_SUBMIT_ON_CHANGE,
-					    " class=\"INPUT_FLOAT INPUT_%s\"",
-					    The_GetSuffix ());
-			Frm_EndForm ();
-			break;
-		     case Usr_CAN_NOT:
-		     default:
-			HTM_SPAN_Begin ("class=\"DAT_%s\"",The_GetSuffix ());
-			   HTM_Double2Decimals (CriterionScore);
-			HTM_SPAN_End ();
-			break;
-		    }
-		  break;
-	       case Rsc_RUBRIC:
-		  switch (RubCri_ComputeRubricScore (RscType,RscCod,-1L,
-						     TOS,Criterion.Link.Cod,
-						     &CriterionScore))
-		    {
-		     case Err_SUCCESS:
-			HTM_SPAN_Begin ("class=\"DAT_%s\"",The_GetSuffix ());
-			   HTM_Double2Decimals (CriterionScore);
-			HTM_SPAN_End ();
-			break;
-		     case Err_ERROR:
-		     default:
-			Err_RecursiveRubric ();
-			break;
-		    }
-		  break;
-	       default:
-		  Err_NoPermission ();
-		  break;
-	      }
-
-	    /* Maximum value */
-	    HTM_SPAN_Begin ("class=\"DAT_LIGHT_%s\"",The_GetSuffix ());
-	       HTM_NBSP ();
-	       HTM_Txt ("&le;");
-	       HTM_Double (Criterion.Values[Rub_MAX]);
-	    HTM_SPAN_End ();
-
-	 HTM_TD_End ();
-
-	 /***** Weight *****/
-         RubCri_WriteTxt ("&times;");
-	 RubCri_WriteWeight (&Criterion);
-
-	 /***** Weighted score *****/
-         RubCri_WriteTxt ("=");
-	 HTM_TD_Begin ("class=\"RT DAT_%s\"",The_GetSuffix ());
-	    WeightedScore = CriterionScore * Criterion.Weight;
-	    HTM_Double2Decimals (WeightedScore);
-	 HTM_TD_End ();
-
-      /***** End row *****/
-      HTM_TR_End ();
-
-      /***** Update totals *****/
-      SumOfWeights += Criterion.Weight;
-      SumOfScores  += CriterionScore;
-      WeightedSum  += WeightedScore;
-     }
-
-   /***** Write total row *****/
-   HTM_TR_Begin (NULL);
-      RubCri_WriteTotalLabel (3);
-      RubCri_WriteTotalValue (SumOfScores);
-      RubCri_WriteTotalEmpty ();
-      RubCri_WriteTotalValue (SumOfWeights);
-      RubCri_WriteTotalEmpty ();
-      RubCri_WriteTotalValue (WeightedSum);
-   HTM_TR_End ();
   }
 
 /*****************************************************************************/

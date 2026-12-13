@@ -346,14 +346,12 @@ static void Prj_PutIconOffLockedUnlocked (const struct Prj_Project *Prj);
 static Prj_ReviewStatus_t Prj_GetParReviewStatus (void);
 
 //------------------------------- Rubrics -------------------------------------
-static void Prj_ShowRubrics (struct Prj_Projects *Prjs);
 static void Prj_GetListStdUsrCodsInPrj (struct Prj_Projects *Prjs,
 				        struct Usr_ListUsrCods *ListCods);
 static void Prj_ListOrPrintStdsRubricsCrs (struct Prj_Projects *Prjs);
-static void Prj_ShowRubricsOfType (struct Prj_Projects *Prjs,
-                                   PrjCfg_RubricType_t RubricType);
-static Usr_Can_t Prj_CheckIfICanViewRubric (long PrjCod,PrjCfg_RubricType_t WhichRubric);
-static Usr_Can_t Prj_CheckIfICanFillRubric (long PrjCod,PrjCfg_RubricType_t WhichRubric);
+
+// static Usr_Can_t Prj_CheckIfICanViewRubric (long PrjCod,PrjCfg_RubricType_t WhichRubric);
+// static Usr_Can_t Prj_CheckIfICanFillRubric (long PrjCod,PrjCfg_RubricType_t WhichRubric);
 
 /*****************************************************************************/
 /******* Set/get project code (used to pass parameter to file browser) *******/
@@ -1494,7 +1492,7 @@ void Prj_ShowBoxWithOnePrj (struct Prj_Projects *Prjs,
 
       /***** Show project rubrics *****/
       if (Gbl.Usrs.Me.Role.Logged == Rol_SYS_ADM)	// TODO: Remove this rectriction when rubrics are finished
-         Prj_ShowRubrics (Prjs);
+         Prj_ListOrPrintStdsRubricsCrs (Prjs);
 
    /***** End box *****/
    Box_BoxEnd ();
@@ -4631,39 +4629,6 @@ static Prj_ReviewStatus_t Prj_GetParReviewStatus (void)
   }
 
 /*****************************************************************************/
-/************************ Show rubrics in a project **************************/
-/*****************************************************************************/
-
-static void Prj_ShowRubrics (struct Prj_Projects *Prjs)
-  {
-   extern const char *Txt_Assessment;
-   PrjCfg_RubricType_t RubricType;
-
-   /***** Begin fieldset *****/
-   HTM_FIELDSET_Begin (NULL);
-      HTM_LEGEND (Txt_Assessment);
-
-      /***** Show rubrics ready to fill them *****/
-      Prj_ListOrPrintStdsRubricsCrs (Prjs);
-
-      /***** Begin table *****/
-      HTM_TABLE_BeginWideMarginPadding (1);
-
-	 /***** Show rubrics of each type ready to fill them *****/
-	 for (RubricType  = (PrjCfg_RubricType_t) 1;
-	      RubricType <= (PrjCfg_RubricType_t) (PrjCfg_NUM_RUBRIC_TYPES - 1);
-	      RubricType++)
-	    if (Prj_CheckIfICanViewRubric (Prjs->Prj.PrjCod,RubricType) == Usr_CAN)
-	       Prj_ShowRubricsOfType (Prjs,RubricType);
-
-      /***** End table *****/
-      HTM_TABLE_End ();
-
-   /***** End fieldset *****/
-   HTM_FIELDSET_End ();
-  }
-
-/*****************************************************************************/
 /************************** List rubrics in project **************************/
 /*****************************************************************************/
 
@@ -4727,32 +4692,9 @@ static void Prj_GetListStdUsrCodsInPrj (struct Prj_Projects *Prjs,
   }
 
 /*****************************************************************************/
-/************************ Show one rubric in a project ***********************/
-/*****************************************************************************/
-
-static void Prj_ShowRubricsOfType (struct Prj_Projects *Prjs,
-                                   PrjCfg_RubricType_t RubricType)
-  {
-   MYSQL_RES *mysql_res;
-   unsigned NumRubrics;
-   Usr_Can_t ICanFill = Prj_CheckIfICanFillRubric (Prjs->Prj.PrjCod,RubricType);
-
-   /***** Get project rubrics for current course from database *****/
-   NumRubrics = Prj_DB_GetRubricsOfType (&mysql_res,RubricType);
-
-   /***** Show each rubric *****/
-   Rub_ShowRubricsToFill (Rsc_PROJECT,Prjs->Prj.PrjCod,ICanFill,
-                          ActChgScoPrj,Prj_PutCurrentPars,Prjs,
-			  NumRubrics,mysql_res);
-
-   /***** Free structure that stores the query result *****/
-   DB_FreeMySQLResult (&mysql_res);
-  }
-
-/*****************************************************************************/
 /************************* Who can view/fill rubrics *************************/
 /*****************************************************************************/
-
+/*
 static Usr_Can_t Prj_CheckIfICanViewRubric (long PrjCod,PrjCfg_RubricType_t WhichRubric)
   {
    switch (Gbl.Usrs.Me.Role.Logged)
@@ -4763,12 +4705,12 @@ static Usr_Can_t Prj_CheckIfICanViewRubric (long PrjCod,PrjCfg_RubricType_t Whic
 	   {
 	    case PrjCfg_RUBRIC_TUT:
 	    case PrjCfg_RUBRIC_EVL:
-	       return (Prj_GetMyRolesInPrj (PrjCod) & (1 << Prj_ROLE_TUT |			// I am a tutor...
-		                                           1 << Prj_ROLE_EVL)) ? Usr_CAN :	// ...or an evaluator
-		                                        			 Usr_CAN_NOT;
+	       return (Prj_GetMyRolesInPrj (PrjCod) & (1 << Prj_ROLE_TUT |		// I am a tutor...
+		                                       1 << Prj_ROLE_EVL)) ? Usr_CAN :	// ...or an evaluator
+		                                        		     Usr_CAN_NOT;
 	    case PrjCfg_RUBRIC_GBL:
 	       return Prj_GetMyRolesInPrj (PrjCod) ? Usr_CAN :	// I am a member
-							 Usr_CAN_NOT;
+						     Usr_CAN_NOT;
 	    case PrjCfg_RUBRIC_ERR:
 	    default:
 	       return Usr_CAN_NOT;
@@ -4792,10 +4734,10 @@ static Usr_Can_t Prj_CheckIfICanFillRubric (long PrjCod,PrjCfg_RubricType_t Whic
 	   {
 	    case PrjCfg_RUBRIC_TUT:
 	       return (Prj_GetMyRolesInPrj (PrjCod) & (1 << Prj_ROLE_TUT)) ? Usr_CAN :	// I am a tutor
-										 Usr_CAN_NOT;
+									     Usr_CAN_NOT;
 	    case PrjCfg_RUBRIC_EVL:
 	       return (Prj_GetMyRolesInPrj (PrjCod) & (1 << Prj_ROLE_EVL)) ? Usr_CAN :	// Am I an evaluator
-										 Usr_CAN_NOT;
+									     Usr_CAN_NOT;
 	    case PrjCfg_RUBRIC_ERR:
 	    case PrjCfg_RUBRIC_GBL:
 	    default:
@@ -4809,56 +4751,7 @@ static Usr_Can_t Prj_CheckIfICanFillRubric (long PrjCod,PrjCfg_RubricType_t Whic
 	 return Usr_CAN_NOT;
      }
   }
-
-/*****************************************************************************/
-/************* Change the score of a criterion in a project ******************/
-/*****************************************************************************/
-
-void Prj_ChangeCriterionScore (void)
-  {
-   struct Prj_Project Prj;
-   struct Brw_FileBrowser FileBrowser;
-   long CriCod;
-   double Score;
-   long RubCod;
-   PrjCfg_RubricType_t WhichRubric;
-
-   /***** Allocate memory for the project *****/
-   Prj_AllocMemPrj (&Prj);
-
-   /***** Get parameters *****/
-   Prj.PrjCod = ParCod_GetAndCheckPar (ParCod_Prj);
-   CriCod = ParCod_GetAndCheckPar (ParCod_Cri);
-   Score = RubCri_GetParScore ();
-
-   /***** Get data of the project from database *****/
-   Prj_GetPrjDataByCod (&Prj);
-
-   /***** Get which rubric match this criterion *****/
-   if ((RubCod = Rub_DB_GetRubCodFromCriCod (CriCod)) <= 0)
-      Err_WrongRubricExit ();
-   if ((WhichRubric = Prj_DB_GetWichRubricFromRubCod (RubCod)) == PrjCfg_RUBRIC_ERR)
-      Err_WrongRubricExit ();
-
-   /***** Update review *****/
-   switch (Prj_CheckIfICanFillRubric (Prj.PrjCod,WhichRubric))
-     {
-      case Usr_CAN:
-	 Rub_DB_UpdateScore (Rsc_PROJECT,Prj.PrjCod,-1L,CriCod,Score);
-	 break;
-      case Usr_CAN_NOT:
-      default:
-	 Err_NoPermission ();
-	 break;
-     }
-
-   /***** Free memory of the project *****/
-   Prj_FreeMemPrj (&Prj);
-
-   /***** Show again project including file browser *****/
-   Prj_ShowOnePrj (&FileBrowser);
-  }
-
+*/
 /*****************************************************************************/
 /********************** Remove all projects in a course **********************/
 /*****************************************************************************/

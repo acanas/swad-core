@@ -45,10 +45,6 @@ void RubCri_ChangeWeight (void);
 void RubCri_ListCriteriaForSeeing (long RubCod);
 void RubCri_ListCriteriaForEdition (struct Rub_Rubrics *Rubrics,
 				    const struct Rub_Rubric *Rubric);
-void RubCri_ListCriteriaToFill (Rsc_Type_t RscType,long RscCod,Usr_Can_t ICanFill,
-				Act_Action_t NextAction,
-                                void (*FuncPars) (const void *Args),const void *Args,
-                                long RubCod);
 
 Err_SuccessOrError_t RubCri_ComputeAndShowUsrRubricScore (const struct Usr_Data *UsrDat,
 							  long RubCod,

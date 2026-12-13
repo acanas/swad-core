@@ -2569,29 +2569,6 @@ const char *Txt_Application_key =
 	"Application key";		// Çeviri lazim!
 #endif
 
-const char *Txt_Assessment =
-#if   L==1	// ca
-	"Avaluaci&oacute;";
-#elif L==2	// de
-	"Bewertung";
-#elif L==3	// en
-	"Assessment";
-#elif L==4	// es
-	"Evaluaci&oacute;n";
-#elif L==5	// fr
-	"&Eacute;valuation";
-#elif L==6	// gn
-	"Mbohepy";
-#elif L==7	// it
-	"Valutazione";
-#elif L==8	// pl
-	"Ocena";
-#elif L==9	// pt
-	"Avalia&ccedil;&atilde;o";
-#elif L==10	// tr
-	"De&gbreve; erlendirme";
-#endif
-
 const char *Txt_Assessment_criteria =
 #if   L==1	// ca
 	"Criteris d'avaluaci&oacute;";
@@ -53528,6 +53505,29 @@ const char *Txt_Visible_results =
 	"Resultados vis&iacute;veis";
 #elif L==10	// tr
 	"Visible results";	// Çeviri lazim!
+#endif
+
+const char *Txt_Visible_rubrics =
+#if   L==1	// ca
+	"R&uacute;briques visibles";
+#elif L==2	// de
+	"Sichtbare Rubriken";
+#elif L==3	// en
+	"Visible rubrics";
+#elif L==4	// es
+	"R&uacute;bricas visibles";
+#elif L==5	// fr
+	"Rubriques visibles";
+#elif L==6	// gn
+	"R&uacute;bricas visibles";	// Okoteve traducción
+#elif L==7	// it
+	"Rubriche visibili";
+#elif L==8	// pl
+	"Widoczne rubryki";
+#elif L==9	// pt
+	"Rubricas visíveis";
+#elif L==10	// tr
+	"G&ouml;r&uuml;n&uuml;r de&gbreve;erlendirme listeleri";
 #endif
 
 const char *Txt_Visible_MALE_PLURAL =

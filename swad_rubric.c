@@ -1531,59 +1531,6 @@ Exi_Exist_t Rub_FindRubCodInStack (const struct Rub_Node *TOS,long RubCod)
   }
 
 /*****************************************************************************/
-/************************* Show one rubric to fill it ************************/
-/*****************************************************************************/
-
-void Rub_ShowRubricsToFill (Rsc_Type_t RscType,long RscCod,Usr_Can_t ICanFill,
-			    Act_Action_t NextAction,
-                            void (*FuncPars) (const void *Args),const void *Args,
-			    unsigned NumRubrics,MYSQL_RES *mysql_res)
-  {
-   unsigned NumRub;
-   struct Rub_Rubric Rubric;
-
-   /***** Show each rubric *****/
-   for (NumRub = 0;
-	NumRub < NumRubrics;
-	NumRub++)
-     {
-      /***** Allocate memory for rubric *****/
-      Rub_RubricConstructor (&Rubric);
-
-	 /***** Get rubric data *****/
-	 Rubric.RubCod = DB_GetNextCode (mysql_res);
-	 Rub_GetRubricDataByCod (&Rubric);
-
-	 /***** Show rubric ready to fill it *****/
-	 /* First row for rubric title */
-	 HTM_TR_Begin (NULL);
-	    HTM_TD_Begin ("colspan=\"8\" class=\"LT ASG_TITLE_%s\"",The_GetSuffix ());
-	       HTM_Txt (Rubric.Title);
-	    HTM_TD_End ();
-	 HTM_TR_End ();
-
-	 /* 2nd row for rubric text */
-	 HTM_TR_Begin (NULL);
-	    HTM_TD_Begin ("colspan=\"8\" class=\"LT PAR DAT_%s\"",The_GetSuffix ());
-	       Str_ChangeFormat (Str_FROM_HTML,Str_TO_RIGOROUS_HTML,
-				 Rubric.Txt,Cns_MAX_BYTES_TEXT,
-				 Str_DONT_REMOVE_SPACES);
-	       ALn_InsertLinks (Rubric.Txt,Cns_MAX_BYTES_TEXT,60);	// Insert links
-	       HTM_Txt (Rubric.Txt);
-	    HTM_TD_End ();
-	 HTM_TR_End ();
-
-	 /* Write criteria of this rubric */
-	 RubCri_ListCriteriaToFill (RscType,RscCod,ICanFill,
-				    NextAction,FuncPars,Args,
-				    Rubric.RubCod);
-
-      /***** Free memory used for rubric *****/
-      Rub_RubricDestructor (&Rubric);
-     }
-  }
-
-/*****************************************************************************/
 /********************* Request listing rubrics of users **********************/
 /*****************************************************************************/
 
@@ -1841,14 +1788,14 @@ void Rub_PutSelectorMyRubrics (const struct Rub_Rubrics *Rubrics,
 			       Act_Action_t NextAction,
 			       void (*FuncPars) (const void *Args),const void *Args)
   {
-   extern const char *Txt_Rubrics;
+   extern const char *Txt_Visible_rubrics;
    struct Rub_Rubric Rubric;
    unsigned NumRubric;
    HTM_Attributes_t Attributes;
 
    /***** Begin fieldset *****/
    HTM_FIELDSET_Begin ("id=\"%s\"",Rub_RUBRICS_SELECTOR_ID);
-      HTM_LEGEND (Txt_Rubrics);
+      HTM_LEGEND (Txt_Visible_rubrics);
 
       /***** Begin form *****/
       Frm_BeginFormAnchor (NextAction,Rub_RUBRICS_SELECTOR_ID);
@@ -1943,6 +1890,7 @@ void Rub_ListUsrsRubricsTable (struct Rub_Rubrics *Rubrics,
 	                       Act_Action_t NextAction,
 	                       void (*FuncPars) (const void *Args),const void *Args)
   {
+   extern const char *Txt_Rubric_based_grading;
    struct Usr_Data UsrDat;
    unsigned NumUsr;
    Pho_ShowPhotos_t ShowPhotos;
@@ -1953,8 +1901,9 @@ void Rub_ListUsrsRubricsTable (struct Rub_Rubrics *Rubrics,
    /***** Initialize structure with user's data *****/
    Usr_UsrDataConstructor (&UsrDat);
 
-   /***** Begin section with attendance table *****/
-   HTM_SECTION_Begin (Rub_RUBRICS_TABLE_ID);
+   /***** Begin fieldset *****/
+   HTM_FIELDSET_Begin ("id=\"%s\"",Rub_RUBRICS_TABLE_ID);
+      HTM_LEGEND (Txt_Rubric_based_grading);
 
       /***** Begin table *****/
       HTM_TABLE_Begin ("TBL_SCROLL");
@@ -1987,8 +1936,8 @@ void Rub_ListUsrsRubricsTable (struct Rub_Rubrics *Rubrics,
       /***** End table *****/
       HTM_TABLE_End ();
 
-   /***** End section with attendance table *****/
-   HTM_SECTION_End ();
+   /***** End fieldset *****/
+   HTM_FIELDSET_End ();
 
    /***** Free memory used for user's data *****/
    Usr_UsrDataDestructor (&UsrDat);
