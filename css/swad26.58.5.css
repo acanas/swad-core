@@ -195,8 +195,8 @@ a:hover						/* Default ==> underlined */
 	}
 .HEAD_ROW_1_DARK
 	{
-	background-image: -webkit-linear-gradient(#303030 0,#383838 100%);	/* Safari */
-	background-image: linear-gradient(#303030 0,#383838 100%);
+	background-image: -webkit-linear-gradient(#202020 0,#202020 100%);	/* Safari */
+	background-image: linear-gradient(#202020 0,#202020 100%);
 	background-repeat: no-repeat;
 	}
 
@@ -356,7 +356,7 @@ a:hover						/* Default ==> underlined */
 	}
 .HEAD_ROW_2_DARK
 	{
-	background-color: #383838;
+	background-color: #202020;
 	}
 
 /******************************* Current time ********************************/
@@ -724,8 +724,8 @@ a:hover						/* Default ==> underlined */
 	}
 .HEAD_ROW_3_DARK
 	{
-	background-image: -webkit-linear-gradient(#383838 0,#383838 56px,#383838 56px,#383838 100%);	/* Safari */
-	background-image: linear-gradient(#383838 0,#383838 56px,#383838 56px,#383838 100%);
+	background-image: -webkit-linear-gradient(#202020 0,#202020 56px,#202020 56px,#202020 100%);	/* Safari */
+	background-image: linear-gradient(#202020 0,#202020 56px,#202020 56px,#202020 100%);
 	}
 
 .TAB_LIST
@@ -907,7 +907,7 @@ a:hover						/* Default ==> underlined */
 .TAB_ON_BLUE	{background-color: #e8f3f6;}
 .TAB_ON_YELLOW	{background-color: #faf0da;}
 .TAB_ON_PINK	{background-color: #faf0e8;}
-.TAB_ON_DARK	{background-color: #505050;}
+.TAB_ON_DARK	{background-color: #303030;}
 
 .TAB_OFF_WHITE	{background-color: #d4d4d4;}
 .TAB_OFF_GREY	{background-color: #aea79f;}
@@ -915,7 +915,7 @@ a:hover						/* Default ==> underlined */
 .TAB_OFF_BLUE	{background-color: #cae1e8;}
 .TAB_OFF_YELLOW	{background-color: #f4dfb2;}
 .TAB_OFF_PINK	{background-color: #f3dcca;}
-.TAB_OFF_DARK	{background-color: #404040;}
+.TAB_OFF_DARK	{background-color: #282828;}
 
 .TAB_OFF_TXT_WHITE	{color: #707070;}
 .TAB_OFF_TXT_GREY	{color: #505050;}
@@ -2230,7 +2230,7 @@ a:hover img.CENTER_PHOTO_SHOW
 .FRAME_BLUE,
 .FRAME_YELLOW,
 .FRAME_PINK	{background-color: white;}
-.FRAME_DARK	{background-color: #383838;}
+.FRAME_DARK	{background-color: #202020;}
 
 .FRAME_SHADOW
 	{
@@ -2580,7 +2580,7 @@ table.CELLS_PAD_10	> tbody > tr > td {padding: 10px;}
 .HIGHLIGHT_PINK	{background-color: #ddecf1; animation: fadetowhite 2s linear forwards;}
 .HIGHLIGHT_DARK	{background-color: #707070; animation: fadetodark 2s linear forwards;}
 @keyframes fadetowhite	{to {background-color: white;}}
-@keyframes fadetodark	{to {background-color: #383838;}}
+@keyframes fadetodark	{to {background-color: #202020;}}
 
 /********************************* Form fonts ********************************/
 /* Inside white box */
@@ -2619,7 +2619,7 @@ table.CELLS_PAD_10	> tbody > tr > td {padding: 10px;}
 .COLOR0_BLUE,
 .COLOR0_YELLOW,
 .COLOR0_PINK	{background-color: #f8f7f2;}
-.COLOR0_DARK	{background-color: #404040;}
+.COLOR0_DARK	{background-color: #282828;}
 
 .COLOR1_WHITE,
 .COLOR1_GREY,
@@ -2627,7 +2627,7 @@ table.CELLS_PAD_10	> tbody > tr > td {padding: 10px;}
 .COLOR1_BLUE,
 .COLOR1_YELLOW,
 .COLOR1_PINK	{background-color: #fdfcfa;}
-.COLOR1_DARK	{background-color: #484848;}
+.COLOR1_DARK	{background-color: #303030;}
 
 .HIGHLIGHT0_WHITE,
 .HIGHLIGHT0_GREY,
@@ -2637,7 +2637,7 @@ table.CELLS_PAD_10	> tbody > tr > td {padding: 10px;}
 .HIGHLIGHT0_PINK	{background-color: #ddecf1; animation: fadetolight0 2s linear forwards;}
 .HIGHLIGHT0_DARK	{background-color: #707070; animation: fadetodark0 2s linear forwards;}
 @keyframes fadetolight0	{to {background-color: #f8f7f2;}}
-@keyframes fadetodark0	{to {background-color: #404040;}}
+@keyframes fadetodark0	{to {background-color: #282828;}}
 
 .HIGHLIGHT1_WHITE,
 .HIGHLIGHT1_GREY,
@@ -2647,7 +2647,7 @@ table.CELLS_PAD_10	> tbody > tr > td {padding: 10px;}
 .HIGHLIGHT1_PINK	{background-color: #ddecf1; animation: fadetolight1 2s linear forwards;}
 .HIGHLIGHT1_DARK	{background-color: #707070; animation: fadetodark1 2s linear forwards;}
 @keyframes fadetolight1	{to {background-color: #fdfcfa;}}
-@keyframes fadetodark1	{to {background-color: #484848;}}
+@keyframes fadetodark1	{to {background-color: #303030;}}
 
 .LIGHT_GREEN	{background-color: #C0FF40;}
 
@@ -5686,7 +5686,7 @@ table.TBL_WIDE > tbody > tr > th {padding: 2px;}
 .INPUT_BLUE,
 .INPUT_YELLOW,
 .INPUT_PINK	{}
-.INPUT_DARK	{border-color: #505050; background-color: #1f1f1f; color: white;}
+.INPUT_DARK	{border-color: #505050; background-color: #101010; color: white;}
 
 .INPUT_SMALL_WHITE,
 .INPUT_SMALL_GREY,

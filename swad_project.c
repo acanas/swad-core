@@ -1466,6 +1466,7 @@ void Prj_ShowBoxWithOnePrj (struct Prj_Projects *Prjs,
   {
    extern const char *Hlp_ASSESSMENT_Projects;
    extern const char *Txt_Project;
+   extern const char *Txt_Rubric_based_grading;
 
    /***** Begin box *****/
    Box_BoxShadowBegin (Prjs->Prj.Title[0] ? Prjs->Prj.Title :
@@ -1492,7 +1493,12 @@ void Prj_ShowBoxWithOnePrj (struct Prj_Projects *Prjs,
 
       /***** Show project rubrics *****/
       if (Gbl.Usrs.Me.Role.Logged == Rol_SYS_ADM)	// TODO: Remove this rectriction when rubrics are finished
-         Prj_ListOrPrintStdsRubricsCrs (Prjs);
+        {
+	 HTM_FIELDSET_Begin (NULL);
+	    HTM_LEGEND (Txt_Rubric_based_grading);
+	    Prj_ListOrPrintStdsRubricsCrs (Prjs);
+         HTM_FIELDSET_End ();
+        }
 
    /***** End box *****/
    Box_BoxEnd ();
@@ -4655,8 +4661,9 @@ static void Prj_ListOrPrintStdsRubricsCrs (struct Prj_Projects *Prjs)
 				ActSeeLstUsrRubPrj,Prj_PutCurrentPars,Prjs);
 
       /***** Show table with rubrics for every student in list *****/
-      Rub_ListUsrsRubricsTable (&Rubrics,&LstRubsSel,Vie_VIEW_SEL_USR,
-				ActChgScoCriPrj,Prj_PutCurrentPars,Prjs,&ListCods);
+      Rub_RubricBasedGradesTable (&Rubrics,&LstRubsSel,Vie_VIEW_SEL_USR,
+				  ActChgScoCriPrj,Prj_PutCurrentPars,Prjs,
+				  &ListCods);
 
       /***** Free list of my selected rubric codes in this course *****/
       Rub_FreeListMyRubCods (&LstRubsSel);

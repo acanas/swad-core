@@ -143,10 +143,10 @@ static void Rub_PutLinkRubric (const struct Rub_Rubric *Rubric);
 static void Rub_WriteRowUsrTableRubrics (struct Rub_Rubrics *Rubrics,
 					 struct Rub_ListRubCods *LstRubsSel,
 					 Vie_UsrsViewType_t UsrsViewType,
-					 unsigned NumUsr,struct Usr_Data *UsrDat,
-					 Pho_ShowPhotos_t ShowPhotos,
 					 Act_Action_t NextAction,
-					 void (*FuncPars) (const void *Args),const void *Args);
+					 void (*FuncPars) (const void *Args),const void *Args,
+					 unsigned NumUsr,struct Usr_Data *UsrDat,
+					 Pho_ShowPhotos_t ShowPhotos);
 static void Rub_PutIconsUsrsRubrics (__attribute__((unused)) const void *Args);
 static void Rub_PutParsToPrintUsrsRubrics (__attribute__((unused)) const void *Args);
 
@@ -1641,10 +1641,10 @@ static void Rub_ListOrPrintUsrsRubricsCrs (void *UsrsViewType)
 					 ActSeeLstUsrRub,NULL,NULL);
 
 	       /***** Show table with rubrics for every student in list *****/
-	       Rub_ListUsrsRubricsTable (&Rubrics,&LstRubsSel,
-					 *((Vie_UsrsViewType_t *) UsrsViewType),
-					 ActChgScoCriRub,NULL,NULL,
-					 &ListCods);
+	       Rub_RubricBasedGradesTable (&Rubrics,&LstRubsSel,
+					   *((Vie_UsrsViewType_t *) UsrsViewType),
+					   ActChgScoCriRub,NULL,NULL,
+					   &ListCods);
 
 	       /***** Free list of my selected rubric codes in this course *****/
 	       Rub_FreeListMyRubCods (&LstRubsSel);
@@ -1805,58 +1805,70 @@ void Rub_PutSelectorMyRubrics (const struct Rub_Rubrics *Rubrics,
       [Vie_PRNT_SEL_USR] = HTM_DISABLED,	// Print selected users
      };
 
-   /***** Begin fieldset *****/
-   HTM_FIELDSET_Begin ("id=\"%s\"",Rub_RUBRICS_SELECTOR_ID);
-      HTM_LEGEND (Txt_Visible_rubrics);
+   /***** Begin table *****/
+   HTM_TABLE_BeginCenterPadding (2);
 
-      /***** Begin form *****/
-      Frm_BeginFormAnchor (NextAction,Rub_RUBRICS_SELECTOR_ID);
-	 if (FuncPars)
-	    FuncPars (Args);
+      /***** Visible rubrics *****/
+      HTM_TR_Begin ("id=\"%s\"",Rub_RUBRICS_SELECTOR_ID);
 
-	 /***** Begin list *****/
-	 HTM_UL_Begin ("class=\"LIST_LEFT\"");
+	 /* Label */
+	 Frm_LabelColumn ("Frm_C1 RT","RubCods",Txt_Visible_rubrics);
 
-	    /***** Display the list of rubrics to select several of them *****/
-	    for (NumRubric = 0;
-		 NumRubric < Rubrics->Num;
-		 NumRubric++)
-	      {
-	       /***** Allocate memory for rubric *****/
-	       Rub_RubricConstructor (&Rubric);
+	 /* Data */
+	 HTM_TD_Begin ("class=\"Frm_C2 LT\"");
 
-		  /***** Get rubric data *****/
-		  Rubric.RubCod = Rubrics->Lst[NumRubric];
-		  Rub_GetRubricDataByCod (&Rubric);
+	    /***** Begin form *****/
+	    Frm_BeginFormAnchor (NextAction,Rub_RUBRICS_SELECTOR_ID);
+	       if (FuncPars)
+		  FuncPars (Args);
 
-		  /***** Show checkbox and title of this rubric *****/
-		  AttributesChecked = Rub_Checked (LstRubsSel,Rubric.RubCod);
-		  if (AttributesChecked == HTM_CHECKED)
-		     HTM_LI_Begin ("class=\"DAT_STRONG_%s BG_HIGHLIGHT\"",
-				   The_GetSuffix ());
-		  else
-		     HTM_LI_Begin ("class=\"DAT_%s\"",The_GetSuffix ());
-		  HTM_LABEL_Begin (NULL);
-		     HTM_INPUT_CHECKBOX ("RubCods",
-					 AttributesChecked |
-					 AttributesSubmit[UsrsViewType],
-					 "value=\"%ld\"",Rubric.RubCod);
-		     HTM_Txt (Rubric.Title);
-		  HTM_LABEL_End ();
-		  HTM_LI_End ();
+	       /***** Begin list *****/
+	       HTM_UL_Begin ("class=\"LIST_LEFT\"");
 
-	       /***** Free memory used for rubric *****/
-	       Rub_RubricDestructor (&Rubric);
-	      }
+		  /***** Display the list of rubrics to select several of them *****/
+		  for (NumRubric = 0;
+		       NumRubric < Rubrics->Num;
+		       NumRubric++)
+		    {
+		     /***** Allocate memory for rubric *****/
+		     Rub_RubricConstructor (&Rubric);
 
-	 /***** End list *****/
-	 HTM_UL_End ();
+			/***** Get rubric data *****/
+			Rubric.RubCod = Rubrics->Lst[NumRubric];
+			Rub_GetRubricDataByCod (&Rubric);
 
-      /***** End form *****/
-      Frm_EndForm ();
+			/***** Show checkbox and title of this rubric *****/
+			AttributesChecked = Rub_Checked (LstRubsSel,Rubric.RubCod);
+			if (AttributesChecked == HTM_CHECKED)
+			   HTM_LI_Begin ("class=\"DAT_%s BG_HIGHLIGHT\"",
+					 The_GetSuffix ());
+			else
+			   HTM_LI_Begin ("class=\"DAT_%s\"",The_GetSuffix ());
+			HTM_LABEL_Begin (NULL);
+			   HTM_INPUT_CHECKBOX ("RubCods",
+					       AttributesChecked |
+					       AttributesSubmit[UsrsViewType],
+					       "value=\"%ld\"",Rubric.RubCod);
+			   HTM_Txt (Rubric.Title);
+			HTM_LABEL_End ();
+			HTM_LI_End ();
 
-   /***** End fieldset *****/
-   HTM_FIELDSET_End ();
+		     /***** Free memory used for rubric *****/
+		     Rub_RubricDestructor (&Rubric);
+		    }
+
+	       /***** End list *****/
+	       HTM_UL_End ();
+
+	    /***** End form *****/
+	    Frm_EndForm ();
+
+	 HTM_TD_End ();
+
+      HTM_TR_End ();
+
+   /***** End table *****/
+   HTM_TABLE_End ();
   }
 
 /*****************************************************************************/
@@ -1898,14 +1910,13 @@ void Rub_FreeListMyRubCods (struct Rub_ListRubCods *LstRubsSel)
 /************ Show table with attendances for every user in list *************/
 /*****************************************************************************/
 
-void Rub_ListUsrsRubricsTable (struct Rub_Rubrics *Rubrics,
-			       struct Rub_ListRubCods *LstRubsSel,
-			       Vie_UsrsViewType_t UsrsViewType,
-	                       Act_Action_t NextAction,
-	                       void (*FuncPars) (const void *Args),const void *Args,
-	                       const struct Usr_ListUsrCods *ListCods)
+void Rub_RubricBasedGradesTable (struct Rub_Rubrics *Rubrics,
+			         struct Rub_ListRubCods *LstRubsSel,
+			         Vie_UsrsViewType_t UsrsViewType,
+	                         Act_Action_t NextAction,
+	                         void (*FuncPars) (const void *Args),const void *Args,
+	                         const struct Usr_ListUsrCods *ListCods)
   {
-   extern const char *Txt_Rubric_based_grading;
    struct Usr_Data UsrDat;
    unsigned NumUsr;
    Pho_ShowPhotos_t ShowPhotos;
@@ -1915,10 +1926,6 @@ void Rub_ListUsrsRubricsTable (struct Rub_Rubrics *Rubrics,
 
    /***** Initialize structure with user's data *****/
    Usr_UsrDataConstructor (&UsrDat);
-
-   /***** Begin fieldset *****/
-   HTM_FIELDSET_Begin ("id=\"%s\"",Rub_RUBRICS_TABLE_ID);
-      HTM_LEGEND (Txt_Rubric_based_grading);
 
       /***** Begin table *****/
       HTM_TABLE_Begin ("TBL_SCROLL");
@@ -1943,16 +1950,13 @@ void Rub_ListUsrsRubricsTable (struct Rub_Rubrics *Rubrics,
 
 	 	  /* Write table row of a table with the student attendance */
 		  Rub_WriteRowUsrTableRubrics (Rubrics,LstRubsSel,UsrsViewType,
-					       NumUsr,&UsrDat,ShowPhotos,
-					       NextAction,FuncPars,Args);
+					       NextAction,FuncPars,Args,
+					       NumUsr,&UsrDat,ShowPhotos);
 	 	 }
 	    }
 
       /***** End table *****/
       HTM_TABLE_End ();
-
-   /***** End fieldset *****/
-   HTM_FIELDSET_End ();
 
    /***** Free memory used for user's data *****/
    Usr_UsrDataDestructor (&UsrDat);
@@ -1973,7 +1977,7 @@ static void Rub_WriteRubricsTableHead (struct Rub_Rubrics *Rubrics,
    HTM_TR_Begin (NULL);
 
       HTM_TH_Span (Txt_ROLES_SINGUL_Abc[Rol_USR][Usr_SEX_UNKNOWN],HTM_HEAD_LEFT,
-	           1,Rub_ColSpan[ShowPhotos],"LINE_BOTTOM LINE_RIGHT");
+	           1,Rub_ColSpan[ShowPhotos],"LINE_LEFT LINE_TOP LINE_RIGHT LINE_BOTTOM");
 
       /***** Write all rubrics *****/
       for (NumRubric = 0;
@@ -1989,7 +1993,7 @@ static void Rub_WriteRubricsTableHead (struct Rub_Rubrics *Rubrics,
 	       Rub_GetRubricDataByCod (&Rubric);
 
 	       /***** Put link to this rubric *****/
-	       HTM_TH_Span_Begin (HTM_HEAD_RIGHT,1,1,"LINE_BOTTOM LINE_RIGHT");
+	       HTM_TH_Span_Begin (HTM_HEAD_RIGHT,1,1,"LINE_TOP LINE_RIGHT LINE_BOTTOM");
 		  Rub_PutLinkRubric (&Rubric);
 	       HTM_TH_End ();
 
@@ -2026,10 +2030,10 @@ static void Rub_PutLinkRubric (const struct Rub_Rubric *Rubric)
 static void Rub_WriteRowUsrTableRubrics (struct Rub_Rubrics *Rubrics,
 					 struct Rub_ListRubCods *LstRubsSel,
 					 Vie_UsrsViewType_t UsrsViewType,
-					 unsigned NumUsr,struct Usr_Data *UsrDat,
-					 Pho_ShowPhotos_t ShowPhotos,
 					 Act_Action_t NextAction,
-					 void (*FuncPars) (const void *Args),const void *Args)
+					 void (*FuncPars) (const void *Args),const void *Args,
+					 unsigned NumUsr,struct Usr_Data *UsrDat,
+					 Pho_ShowPhotos_t ShowPhotos)
   {
    extern const char *Usr_ClassNum[Usr_NUM_ACCEPTED];
    extern const char *Usr_ClassData[Usr_NUM_ACCEPTED];
@@ -2055,7 +2059,7 @@ static void Rub_WriteRowUsrTableRubrics (struct Rub_Rubrics *Rubrics,
    /***** Write number of user in the list *****/
    HTM_TR_Begin ("id=\"%s\" class=\"CT %s\"",Anchor,The_GetColorRows ());
 
-      HTM_TD_Begin ("class=\"RM %s_%s LINE_BOTTOM\"",
+      HTM_TD_Begin ("class=\"RM %s_%s LINE_LEFT LINE_BOTTOM\"",
 		    Usr_ClassNum[UsrDat->Accepted],The_GetSuffix ());
 	 HTM_Unsigned (NumUsr + 1);
       HTM_TD_End ();

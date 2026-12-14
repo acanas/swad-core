@@ -643,10 +643,11 @@ TODO: José Luis Bernier Villamor: Que al hacer exámenes sólo pueda haber una ses
 TODO: Cuando se elimina una asignatura, ¡no mostrar mensaje para ir a esa asignatura!
 */
 
-#define Chl_PLATFORM_VERSION	"SWAD 26.58.4 (2026-12-13)"
-#define Chl_CSS_FILE		"swad26.56.2.css"
+#define Chl_PLATFORM_VERSION	"SWAD 26.58.5 (2026-12-14)"
+#define Chl_CSS_FILE		"swad26.58.5.css"
 #define Chl_JS_FILE		"swad24.75.js"
 /*
+	Version 24.58.5:  Dec 14, 2026  Changes in rubrics. (349897 lines)
 	Version 24.58.4:  Dec 13, 2026  Changes in rubrics. (349888 lines)
 	Version 24.58.3:  Dec 13, 2026  Changes in rubrics. (349972 lines)
 	Version 24.58.2:  Dec 13, 2026  Remove unused code in project asessment. (349990 lines)
