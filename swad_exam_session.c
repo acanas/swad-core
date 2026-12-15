@@ -77,7 +77,7 @@ const char *ExaSes_ModalityIcon[ExaSes_NUM_MODALITIES] =
 #define ExaSes_MIN_COLS			1
 #define ExaSes_MAX_COLS			4
 #define ExaSes_NUM_COLS_DEFAULT		2
-#define ExaSes_SHOW_PHOTOS_DEFAULT	Pho_PHOTOS_SHOW
+#define ExaSes_DISPLAY_PHOTOS_DEFAULT	Pho_PHOTOS_DISPLAY
 
 #define ExaSes_SESSION_BOX_ID		"exases_box"
 
@@ -107,7 +107,7 @@ static void ExaSes_ShowTableWithSessions (struct Exa_Exams *Exams,
 static void ExaSes_ShowTableWithSessionsHeading (Usr_Can_t ICanEditSessions);
 
 static void ExaSes_ShowFormColumns (unsigned CurrentNumCols);
-static void ExaSes_ShowFormShowPhotos (Pho_ShowPhotos_t ShowPhotos);
+static void ExaSes_ShowFormShowPhotos (Pho_DisplayPhotos_t DisplayPhotos);
 
 static void ExaSes_ShowHeaderResults (void);
 static void ExaSes_WriteRowUsrInSession (struct Exa_Exams *Exams,
@@ -184,7 +184,7 @@ void ExaSes_ResetSession (struct ExaSes_Session *Session)
    Session->Open		= CloOpe_CLOSED;
    Session->Show_UsrResults	= Lay_DONT_SHOW;
    Session->NumCols		= ExaSes_NUM_COLS_DEFAULT;
-   Session->ShowPhotos		= ExaSes_SHOW_PHOTOS_DEFAULT;
+   Session->DisplayPhotos		= ExaSes_DISPLAY_PHOTOS_DEFAULT;
   };
 
 /*****************************************************************************/
@@ -554,7 +554,7 @@ void ExaSes_ShowFormSettings (const struct ExaSes_Session *Session)
       ExaSes_ShowFormColumns (Session->NumCols);
 
       /***** Show form to select columns *****/
-      ExaSes_ShowFormShowPhotos (Session->ShowPhotos);
+      ExaSes_ShowFormShowPhotos (Session->DisplayPhotos);
 
    Set_EndSettingsHead ();
   }
@@ -601,11 +601,11 @@ static void ExaSes_ShowFormColumns (unsigned CurrentNumCols)
 /*********** Show form to choice whether to display users' photos ************/
 /*****************************************************************************/
 
-static void ExaSes_ShowFormShowPhotos (Pho_ShowPhotos_t ShowPhotos)
+static void ExaSes_ShowFormShowPhotos (Pho_DisplayPhotos_t DisplayPhotos)
   {
    Set_BeginOneSettingSelector ();
-      Set_BeginPref (ShowPhotos == Pho_PHOTOS_SHOW);
-	 Pho_PutButtonShowPhotos (ShowPhotos,Usr_FORM_TO_SELECT_USRS_ID,NULL);
+      Set_BeginPref (DisplayPhotos == Pho_PHOTOS_DISPLAY);
+	 Pho_PutButtonDisplayPhotos (DisplayPhotos,Usr_FORM_TO_SELECT_USRS_ID,NULL);
       Set_EndPref ();
    Set_EndOneSettingSelector ();
   }
@@ -640,12 +640,12 @@ void ExaSes_UpdateNumCols (struct ExaSes_Session *Session,unsigned NumColsFromFo
 /*****************************************************************************/
 
 void ExaSes_UpdateShowPhotos (struct ExaSes_Session *Session,
-			      Pho_ShowPhotos_t ShowPhotosFromForm)
+			      Pho_DisplayPhotos_t ShowPhotosFromForm)
   {
    if (ShowPhotosFromForm != Pho_PHOTOS_UNKNOWN &&
-       ShowPhotosFromForm != Session->ShowPhotos)	// Different from stored in database
+       ShowPhotosFromForm != Session->DisplayPhotos)	// Different from stored in database
      {
-      Session->ShowPhotos = ShowPhotosFromForm;
+      Session->DisplayPhotos = ShowPhotosFromForm;
       Exa_DB_UpdateShowPhotos (Session);
      }
   }
@@ -1428,7 +1428,7 @@ static void ExaSes_GetSessionDataFromRow (MYSQL_RES *mysql_res,
    row[ 8]	Title
    row[ 9]	ShowUsrResults
    row[10]	NumCols
-   row[11]	ShowPhotos
+   row[11]	DisplayPhotos
    */
 
    /***** Get session data *****/
@@ -1471,8 +1471,8 @@ static void ExaSes_GetSessionDataFromRow (MYSQL_RES *mysql_res,
       Session->NumCols = ExaSes_NUM_COLS_DEFAULT;
 
    /* Get whether to display users' photos */
-   Session->ShowPhotos = row[11][0] == 'Y' ? Pho_PHOTOS_SHOW :
-					     Pho_PHOTOS_DONT_SHOW;
+   Session->DisplayPhotos = row[11][0] == 'Y' ? Pho_PHOTOS_DISPLAY :
+					     Pho_PHOTOS_DONT_DISPLAY;
   }
 
 /*****************************************************************************/

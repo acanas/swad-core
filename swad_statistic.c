@@ -414,7 +414,7 @@ static void Sta_PutFormCrsHits (struct Sta_Stats *Stats)
       Sta_MIN_ROWS_PER_PAGE * 5000,
       Sta_MAX_ROWS_PER_PAGE,
      };
-   Pho_ShowPhotos_t ShowPhotos;
+   Pho_DisplayPhotos_t DisplayPhotos;
    unsigned NumUsrs;
    Dat_SetHMS SetHMS[Dat_NUM_START_END_TIME];
    Sta_ClicksGroupedBy_t ClicksGroupedBy;
@@ -424,7 +424,7 @@ static void Sta_PutFormCrsHits (struct Sta_Stats *Stats)
    /***** Get and update type of list,
           number of columns in class photo
           and preference about view photos *****/
-   Set_GetAndUpdatePrefsAboutUsrList (&ShowPhotos);
+   Set_GetAndUpdatePrefsAboutUsrList (&DisplayPhotos);
 
    /***** Get groups to show ******/
    Grp_GetParCodsSeveralGrpsToShowUsrs ();
@@ -446,7 +446,7 @@ static void Sta_PutFormCrsHits (struct Sta_Stats *Stats)
       if (NumUsrs)
 	{
 	 /***** Form to select type of list used for select several users *****/
-	 Usr_ShowFormsToSelectUsrListType (NULL,NULL,NULL,ShowPhotos);
+	 Usr_ShowFormsToSelectUsrListType (NULL,NULL,NULL,DisplayPhotos);
 
 	 if (Usr_GetIfShowBigList (NumUsrs,NULL,NULL,NULL) == Lay_SHOW)
 	   {
@@ -471,7 +471,7 @@ static void Sta_PutFormCrsHits (struct Sta_Stats *Stats)
 
 		     /* Data */
 		     HTM_TD_Begin ("class=\"Frm_C2 LT\"");
-			Usr_ListUsersToSelect (&Gbl.Usrs.Selected,ShowPhotos);
+			Usr_ListUsersToSelect (&Gbl.Usrs.Selected,DisplayPhotos);
 		     HTM_TD_End ();
 		  HTM_TR_End ();
 

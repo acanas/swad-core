@@ -41,7 +41,7 @@
 void Ins_SeeInsWithPendingCtrs (void);
 
 void Ins_DrawInsLogoWithLink (struct Hie_Node *Ins,
-			      Pho_ShowPhotos_t ShowPhotos,
+			      Pho_DisplayPhotos_t DisplayPhotos,
 			      const char *IconClass);
 void Ins_DrawInsLogoAndNameWithLink (struct Hie_Node *Ins,Act_Action_t Action,
                                      const char *IconClass);

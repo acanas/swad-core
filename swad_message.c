@@ -247,7 +247,7 @@ static void Msg_PutFormMsgUsrs (struct Msg_Messages *Messages)
    bool GetUsrsInCrs;
    bool OtherRecipientsBefore = false;
    char *ClassInput;
-   Pho_ShowPhotos_t ShowPhotos;
+   Pho_DisplayPhotos_t DisplayPhotos;
    __attribute__((unused)) Err_SuccessOrError_t SuccessOrError;
 
    Gbl.Usrs.LstUsrs[Rol_STD].NumUsrs =
@@ -285,7 +285,7 @@ static void Msg_PutFormMsgUsrs (struct Msg_Messages *Messages)
       /***** Get and update type of list,
 	     number of columns in class photo
 	     and preference about view photos *****/
-      Set_GetAndUpdatePrefsAboutUsrList (&ShowPhotos);
+      Set_GetAndUpdatePrefsAboutUsrList (&DisplayPhotos);
 
       /***** Get groups to show ******/
       Grp_GetParCodsSeveralGrpsToShowUsrs ();
@@ -324,7 +324,7 @@ static void Msg_PutFormMsgUsrs (struct Msg_Messages *Messages)
 		  /***** Form to select type of list used for select several users *****/
 		  Usr_ShowFormsToSelectUsrListType (Msg_PutParsWriteMsg,Messages,
 						    "CopyMessageToHiddenFields();",
-						    ShowPhotos);
+						    DisplayPhotos);
 
 		  /***** Put link to register students *****/
 		  Enr_CheckStdsAndPutButtonToEnrolStdsInThisCrs ();
@@ -381,7 +381,7 @@ static void Msg_PutFormMsgUsrs (struct Msg_Messages *Messages)
 		     if (ShowUsrsInCrs == Lay_SHOW)
 		       {
 			/***** Show potential recipients *****/
-			Usr_ListUsersToSelect (&Gbl.Usrs.Selected,ShowPhotos);
+			Usr_ListUsersToSelect (&Gbl.Usrs.Selected,DisplayPhotos);
 			OtherRecipientsBefore = true;
 		       }
 		     UsrClp_ListUsrsInMyClipboard (Frm_PUT_FORM,
@@ -2519,7 +2519,7 @@ static void Msg_WriteMsgTo (struct Msg_Messages *Messages,long MsgCod)
    Exi_Exist_t DeletedOrExistsByDst;
    CloOpe_ClosedOrOpen_t ClosedOrOpenByDst;
    Exi_Exist_t UsrExists;
-   Pho_ShowPhotos_t ShowPhotos;
+   Pho_DisplayPhotos_t DisplayPhotos;
    char PhotoURL[WWW_MAX_BYTES_WWW + 1];
 
    /***** Get number of recipients of a message from database *****/
@@ -2584,9 +2584,9 @@ static void Msg_WriteMsgTo (struct Msg_Messages *Messages,long MsgCod)
 
 	       /* Put user's photo */
 	       HTM_TD_Begin ("class=\"CT\" style=\"width:30px;\"");
-		  ShowPhotos = UsrExists == Exi_EXISTS ? Pho_ShowingUsrPhotoIsAllowed (&UsrDat,PhotoURL) :
-							 Pho_PHOTOS_DONT_SHOW;
-		  Pho_ShowUsrPhoto (&UsrDat,ShowPhotos == Pho_PHOTOS_SHOW ? PhotoURL :
+		  DisplayPhotos = UsrExists == Exi_EXISTS ? Pho_ShowingUsrPhotoIsAllowed (&UsrDat,PhotoURL) :
+							 Pho_PHOTOS_DONT_DISPLAY;
+		  Pho_ShowUsrPhoto (&UsrDat,DisplayPhotos == Pho_PHOTOS_DISPLAY ? PhotoURL :
 									    NULL,
 				    ClassPhoto[Gbl.Prefs.PhotoShape],Pho_ZOOM);
 	       HTM_TD_End ();

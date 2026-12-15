@@ -1399,7 +1399,7 @@ static void ExaRes_ShowExamResult (const struct Exa_Exam *Exam,
       UsrDat->Accepted = Enr_CheckIfUsrHasAcceptedInThisCrs (UsrDat);
 
       /***** Heading *****/
-      Exa_Header (Exam->ExaCod,UsrDat,Session->ShowPhotos);
+      Exa_Header (Exam->ExaCod,UsrDat,Session->DisplayPhotos);
 
       /* Start/end time (for user in this exam print) */
       ExaRes_ShowTime (Print);

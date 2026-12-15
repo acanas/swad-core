@@ -13689,7 +13689,7 @@ ALTER TABLE exa_sessions ADD COLUMN NumCols TINYINT NOT NULL DEFAULT 0 AFTER Sho
 
 ALTER TABLE exa_prints DROP COLUMN Sent;
 
-ALTER TABLE exa_sessions ADD COLUMN ShowPhotos ENUM('N','Y') NOT NULL DEFAULT 'Y' AFTER NumCols;
+ALTER TABLE exa_sessions ADD COLUMN DisplayPhotos ENUM('N','Y') NOT NULL DEFAULT 'Y' AFTER NumCols;
 
 ALTER TABLE crs_user_settings DROP COLUMN ColsClassPhoto;
 

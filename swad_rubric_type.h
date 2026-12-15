@@ -99,4 +99,20 @@ struct Rub_ListRubCods
    unsigned NumRubs;
   };
 
+/***** Display weights in rubric-based grading? *****/
+#define Rub_NUM_WEIGHTS 3
+typedef enum
+  {
+   Rub_WEIGHTS_UNKNOWN,
+   Rub_WEIGHTS_DONT_DISPLAY,
+   Rub_WEIGHTS_DISPLAY,
+  } Rub_DisplayWeights_t;
+#define Rub_WEIGHTS_DEFAULT Rub_WEIGHTS_DISPLAY
+
+struct Rub_Settings
+  {
+   Pho_DisplayPhotos_t DisplayPhotos;
+   Rub_DisplayWeights_t DisplayWeights;
+  };
+
 #endif

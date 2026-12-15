@@ -479,7 +479,7 @@ static ALn_LinkType_t ALn_CheckNickname (char **PtrSrc,char PrevCh,
    size_t Length;
    char ParsStr[Frm_MAX_BYTES_PARAMS_STR + 1];
    struct Usr_Data UsrDat;
-   Pho_ShowPhotos_t ShowPhotos = Pho_PHOTOS_DONT_SHOW;
+   Pho_DisplayPhotos_t DisplayPhotos = Pho_PHOTOS_DONT_DISPLAY;
    char PhotoURL[WWW_MAX_BYTES_WWW + 1];
    char *CaptionStr;
    char *ImgStr;
@@ -559,9 +559,9 @@ static ALn_LinkType_t ALn_CheckNickname (char **PtrSrc,char PrevCh,
 		     (*Link)->NickAnchor[1].Len = strlen ((*Link)->NickAnchor[1].Str);
 
 		     /***** Store third part of anchor *****/
-		     ShowPhotos = Pho_ShowingUsrPhotoIsAllowed (&UsrDat,PhotoURL);
+		     DisplayPhotos = Pho_ShowingUsrPhotoIsAllowed (&UsrDat,PhotoURL);
 		     Pho_BuildHTMLUsrPhoto (&UsrDat,
-					    ShowPhotos == Pho_PHOTOS_SHOW ? PhotoURL :
+					    DisplayPhotos == Pho_PHOTOS_DISPLAY ? PhotoURL :
 									    NULL,
 					    ClassPhoto[Gbl.Prefs.PhotoShape],Pho_ZOOM,
 					    &CaptionStr,

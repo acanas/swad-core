@@ -146,7 +146,7 @@ static void ExaShe_ListOrPrintSheets (Act_Action_t NextAction,
    struct Exa_Exams Exams;
    struct ExaSes_Session Session;
    unsigned NumColsFromForm;
-   Pho_ShowPhotos_t ShowPhotosFromForm;
+   Pho_DisplayPhotos_t ShowPhotosFromForm;
    struct Usr_ListUsrCods ListCods;
 
    /***** Reset exams context *****/
@@ -169,7 +169,7 @@ static void ExaShe_ListOrPrintSheets (Act_Action_t NextAction,
    ExaSes_UpdateNumCols (&Session,NumColsFromForm);
 
    /* Get and update whether to display users' photos */
-   ShowPhotosFromForm = Pho_GetParShowPhotos ();
+   ShowPhotosFromForm = Pho_GetParDisplayPhotos ();
    ExaSes_UpdateShowPhotos (&Session,ShowPhotosFromForm);
 
    if (ViewType == Vie_VIEW)
@@ -311,7 +311,7 @@ static void ExaShe_ShowMultipleSheets (struct Exa_Exams *Exams,
 	    /* Heading */
 	    HTM_DIV_Begin (NumUsr && ViewType == Vie_PRINT ? "class=\"PAGE_EVEN\"" :
 							     NULL);
-	       Exa_Header (Exams->Exam.ExaCod,&UsrDat,Session->ShowPhotos);
+	       Exa_Header (Exams->Exam.ExaCod,&UsrDat,Session->DisplayPhotos);
 	    HTM_DIV_End ();
 
 	    /* Show exam answer sheet */

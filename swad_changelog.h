@@ -643,10 +643,17 @@ TODO: José Luis Bernier Villamor: Que al hacer exámenes sólo pueda haber una ses
 TODO: Cuando se elimina una asignatura, ¡no mostrar mensaje para ir a esa asignatura!
 */
 
-#define Chl_PLATFORM_VERSION	"SWAD 26.58.5 (2026-12-14)"
+#define Chl_PLATFORM_VERSION	"SWAD 26.59 (2026-12-15)"
 #define Chl_CSS_FILE		"swad26.58.5.css"
 #define Chl_JS_FILE		"swad24.75.js"
 /*
+	Version 24.59:    Dec 15, 2026  Setting about displaying weights in rubric-based grading. (350150 lines)
+					1 change necessary in database:
+ALTER TABLE crs_user_settings ADD COLUMN DisplayWeights ENUM('N','Y') NOT NULL DEFAULT 'Y' AFTER ListWithPhotos;
+					Copy the following icons to icon public directory:
+sudo cp icon/scale-balanced.svg /var/www/html/swad/icon/
+
+	Version 24.58.6:  Dec 14, 2026  Changes in rubrics and settings about displaying photos. (349921 lines)
 	Version 24.58.5:  Dec 14, 2026  Changes in rubrics. (349897 lines)
 	Version 24.58.4:  Dec 13, 2026  Changes in rubrics. (349888 lines)
 	Version 24.58.3:  Dec 13, 2026  Changes in rubrics. (349972 lines)
@@ -659,7 +666,7 @@ TODO: Cuando se elimina una asignatura, ¡no mostrar mensaje para ir a esa asigna
 	Version 24.56:    Dec 08, 2026  Changes in rubrics. (350266 lines)
 	Version 24.55.1:  Dec 05, 2026  Show only selected rubrics. (350086 lines)
 	Version 24.55:    Dec 05, 2026  Selection of rubrics to be shown in user rubric table. (350066 lines)
-					1 change necessary in database:
+					2 changes necessary in database:
 CREATE TABLE IF NOT EXISTS rub_selected (UsrCod INT NOT NULL,RubCod INT NOT NULL,UNIQUE INDEX(UsrCod,RubCod)) ENGINE=MyISAM;
 ALTER TABLE rub_rubrics ADD INDEX (CrsCod,RubCod);
 
@@ -1085,7 +1092,7 @@ ALTER TABLE crs_user_settings DROP COLUMN ColsClassPhoto;
 	Version 24.91.1:  Jun 25, 2025  Changes in users' listing. Not finished. (348232 lines)
 	Version 24.91:    Jun 25, 2025  Select whether to show users' photos in exam sessions. (348202 lines)
 					1 change necessary in database:
-ALTER TABLE exa_sessions ADD COLUMN ShowPhotos ENUM('N','Y') NOT NULL DEFAULT 'Y' AFTER NumCols;
+ALTER TABLE exa_sessions ADD COLUMN DisplayPhotos ENUM('N','Y') NOT NULL DEFAULT 'Y' AFTER NumCols;
 					Copy the following icon to icon public directory:
 sudo cp icon/image-portrait.svg /var/www/html/swad/icon/
 

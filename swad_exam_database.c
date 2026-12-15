@@ -1269,7 +1269,7 @@ void Exa_DB_RemoveAllSetAnswersFromCrs (long HieCod)
 long Exa_DB_CreateSession (const struct ExaSes_Session *Session)
   {
    extern const char HidVis_Hidden_YN[HidVis_NUM_HIDDEN_VISIBLE];
-   extern const char Pho_DB_ShowPhotos[Pho_NUM_PHOTOS];
+   extern const char Set_DB_DisplayPhotos[Pho_NUM_PHOTOS];
 
    return
    DB_QueryINSERTandReturnCode ("can not create exam session",
@@ -1283,7 +1283,7 @@ long Exa_DB_CreateSession (const struct ExaSes_Session *Session)
 				  "Title,"
 				  "ShowUsrResults,"
 				  "NumCols,"
-				  "ShowPhotos)"
+				  "DisplayPhotos)"
 				" VALUES"
 				" (%ld,"		// ExaCod
                                  "'%c',"		// Hidden
@@ -1303,7 +1303,7 @@ long Exa_DB_CreateSession (const struct ExaSes_Session *Session)
 				Session->TimeUTC[Dat_END_TIME],		// End time
 				Session->Title,				// Title
 				Session->NumCols,			// Number of columns
-				Pho_DB_ShowPhotos[Session->ShowPhotos]);// Show users' photos
+				Set_DB_DisplayPhotos[Session->DisplayPhotos]);// Show users' photos
   }
 
 /*****************************************************************************/
@@ -1313,7 +1313,7 @@ long Exa_DB_CreateSession (const struct ExaSes_Session *Session)
 void Exa_DB_UpdateSession (const struct ExaSes_Session *Session)
   {
    extern const char HidVis_Hidden_YN[HidVis_NUM_HIDDEN_VISIBLE];
-   extern const char Pho_DB_ShowPhotos[Pho_NUM_PHOTOS];
+   extern const char Set_DB_DisplayPhotos[Pho_NUM_PHOTOS];
    extern const char Lay_Show_YN[Lay_NUM_SHOW];
 
    /***** Insert this new exam session into database *****/
@@ -1327,7 +1327,7 @@ void Exa_DB_UpdateSession (const struct ExaSes_Session *Session)
                           "exa_sessions.Title='%s',"
                           "exa_sessions.ShowUsrResults='%c',"
                           "exa_sessions.NumCols=%u,"
-                          "exa_sessions.ShowPhotos='%c'"
+                          "exa_sessions.DisplayPhotos='%c'"
 		   " WHERE exa_sessions.SesCod=%ld"
 		     " AND exa_sessions.ExaCod=%ld"		// Extra check
 		     " AND exa_sessions.ExaCod=exa_exams.ExaCod"
@@ -1339,7 +1339,7 @@ void Exa_DB_UpdateSession (const struct ExaSes_Session *Session)
 		   Session->Title,				// Title
 		   Lay_Show_YN[Session->Show_UsrResults],	// Show user's results?
 		   Session->NumCols,				// Number of columns
-		   Pho_DB_ShowPhotos[Session->ShowPhotos],	// Show users' photos?
+		   Set_DB_DisplayPhotos[Session->DisplayPhotos],	// Show users' photos?
 		   Session->SesCod,
 		   Session->ExaCod,
 		   Gbl.Hie.Node[Hie_CRS].HieCod);
@@ -1454,7 +1454,7 @@ unsigned Exa_DB_GetSessions (MYSQL_RES **mysql_res,
 			  "Title,"					// row[ 8]
 			  "ShowUsrResults,"				// row[ 9]
 			  "NumCols,"					// row[10]
-			  "ShowPhotos"					// row[11]
+			  "DisplayPhotos"					// row[11]
 		    " FROM exa_sessions"
 		   " WHERE ExaCod=%ld%s%s"
 		" ORDER BY SesCod",
@@ -1488,7 +1488,7 @@ Exi_Exist_t Exa_DB_GetSessionDataByCod (MYSQL_RES **mysql_res,long SesCod)
 				"Title,"				// row[ 8]
 				"ShowUsrResults,"			// row[ 9]
 				"NumCols,"				// row[10]
-				"ShowPhotos"				// row[11]
+				"DisplayPhotos"				// row[11]
 			  " FROM exa_sessions"
 			 " WHERE SesCod=%ld"
 			   " AND ExaCod IN"		// Extra check
@@ -1589,17 +1589,17 @@ void Exa_DB_UpdateNumCols (const struct ExaSes_Session *Session)
 
 void Exa_DB_UpdateShowPhotos (const struct ExaSes_Session *Session)
   {
-   extern const char Pho_DB_ShowPhotos[Pho_NUM_PHOTOS];
+   extern const char Set_DB_DisplayPhotos[Pho_NUM_PHOTOS];
 
    DB_QueryUPDATE ("can not hide exam sessions",
 		   "UPDATE exa_sessions,"
 		          "exa_exams"
-		     " SET exa_sessions.ShowPhotos='%c'"
+		     " SET exa_sessions.DisplayPhotos='%c'"
 		   " WHERE exa_sessions.SesCod=%ld"
 		     " AND exa_sessions.ExaCod=%ld"		// Extra check
 		     " AND exa_sessions.ExaCod=exa_exams.ExaCod"
 		     " AND exa_exams.CrsCod=%ld",		// Extra check
-		   Pho_DB_ShowPhotos[Session->ShowPhotos],	// Show users' photos
+		   Set_DB_DisplayPhotos[Session->DisplayPhotos],	// Show users' photos
 		   Session->SesCod,
 		   Session->ExaCod,
 		   Gbl.Hie.Node[Hie_CRS].HieCod);

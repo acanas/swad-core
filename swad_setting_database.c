@@ -28,6 +28,7 @@
 #include "swad_database.h"
 #include "swad_global.h"
 #include "swad_parameter.h"
+#include "swad_setting_database.h"
 
 /*****************************************************************************/
 /*************** External global variables from others modules ***************/
@@ -44,6 +45,23 @@ const char *Set_DB_StringsUsrListTypes[Set_NUM_USR_LIST_TYPES] =
    [Set_USR_LIST_UNKNOWN       ] = "",
    [Set_USR_LIST_AS_CLASS_PHOTO] = "classphoto",
    [Set_USR_LIST_AS_LISTING    ] = "list",
+  };
+
+/*****************************************************************************/
+/***************************** Private constants *****************************/
+/*****************************************************************************/
+
+const char Set_DB_DisplayPhotos[Pho_NUM_PHOTOS] =
+  {
+   [Pho_PHOTOS_UNKNOWN	   ] = 'Y',
+   [Pho_PHOTOS_DONT_DISPLAY] = 'N',
+   [Pho_PHOTOS_DISPLAY     ] = 'Y',
+  };
+const char Rub_DB_DisplayWeights[Rub_NUM_WEIGHTS] =
+  {
+   [Rub_WEIGHTS_UNKNOWN	    ] = 'Y',
+   [Rub_WEIGHTS_DONT_DISPLAY] = 'N',
+   [Rub_WEIGHTS_DISPLAY     ] = 'Y',
   };
 
 /*****************************************************************************/
@@ -257,7 +275,7 @@ void Set_DB_InsertUsrInCrsSettings (long UsrCod,long HieCod)
 	           HieCod,
 	           (long) (time_t) 0,	// The user never accessed to tests in this course
 	           Set_DB_StringsUsrListTypes[Set_SHOW_USRS_TYPE_DEFAULT],
-	           Pho_PHOTOS_DEFAULT == Pho_PHOTOS_SHOW ? 'Y' :
+	           Pho_PHOTOS_DEFAULT == Pho_PHOTOS_DISPLAY ? 'Y' :
 							   'N');
   }
 
@@ -297,19 +315,34 @@ void Set_DB_UpdateMyUsrListType (void)
 /**** Save my preference about photos in users' list for current course ******/
 /*****************************************************************************/
 
-void Set_DB_UpdateMyPrefAboutListWithPhotosPhoto (Pho_ShowPhotos_t ShowPhotos)
+void Set_DB_UpdateMyPrefAboutDisplayPhotos (Pho_DisplayPhotos_t DisplayPhotos)
   {
-   extern const char Pho_DB_ShowPhotos[Pho_NUM_PHOTOS];
-
    if (Gbl.Usrs.Me.Logged &&
        Gbl.Hie.Lvl == Hie_CRS)	// Course selected
-      /***** Update number of colums in class photo for current course *****/
       DB_QueryUPDATE ("can not update your preference about photos in listing",
 		      "UPDATE crs_user_settings"
 		        " SET ListWithPhotos='%c'"
                       " WHERE UsrCod=%ld"
                         " AND CrsCod=%ld",
-		      Pho_DB_ShowPhotos[ShowPhotos],
+		      Set_DB_DisplayPhotos[DisplayPhotos],
+		      Gbl.Usrs.Me.UsrDat.UsrCod,
+		      Gbl.Hie.Node[Hie_CRS].HieCod);
+  }
+
+/*****************************************************************************/
+/**** Save my preference about displaying weights in rubric-based grading ****/
+/*****************************************************************************/
+
+void Set_DB_UpdateMyPrefAboutDisplayingWeightsInRubrics (Rub_DisplayWeights_t DisplayWeights)
+  {
+   if (Gbl.Usrs.Me.Logged &&
+       Gbl.Hie.Lvl == Hie_CRS)	// Course selected
+      DB_QueryUPDATE ("can not update your preference about weights in rubrics",
+		      "UPDATE crs_user_settings"
+		        " SET DisplayWeights='%c'"
+                      " WHERE UsrCod=%ld"
+                        " AND CrsCod=%ld",
+		      Rub_DB_DisplayWeights[DisplayWeights],
 		      Gbl.Usrs.Me.UsrDat.UsrCod,
 		      Gbl.Hie.Node[Hie_CRS].HieCod);
   }
@@ -321,7 +354,7 @@ void Set_DB_UpdateMyPrefAboutListWithPhotosPhoto (Pho_ShowPhotos_t ShowPhotos)
 Exi_Exist_t Set_DB_GetMyUsrListType (MYSQL_RES **mysql_res)
   {
    return
-   DB_QuerySELECTunique (mysql_res,"can not get type of listing of users",
+   DB_QuerySELECTunique (mysql_res,"can not get setting about user list type",
 			 "SELECT UsrListType"	// row[0]
 			  " FROM crs_user_settings"
 			 " WHERE UsrCod=%ld"
@@ -334,12 +367,27 @@ Exi_Exist_t Set_DB_GetMyUsrListType (MYSQL_RES **mysql_res)
 /********* Get my preference about listing with photos from database *********/
 /*****************************************************************************/
 
-Exi_Exist_t Set_DB_GetMyPrefAboutListWithPhotosPhoto (MYSQL_RES **mysql_res)
+Exi_Exist_t Set_DB_GetMyPrefAboutDisplayingPhotos (MYSQL_RES **mysql_res)
   {
    return
-   DB_QuerySELECTunique (mysql_res,"can not check if listing of users"
-				   " should show photos",
+   DB_QuerySELECTunique (mysql_res,"can not get setting about displaying photos",
 			 "SELECT ListWithPhotos"	// row[0]
+			  " FROM crs_user_settings"
+			 " WHERE UsrCod=%ld"
+			   " AND CrsCod=%ld",
+			 Gbl.Usrs.Me.UsrDat.UsrCod,
+			 Gbl.Hie.Node[Hie_CRS].HieCod);
+  }
+
+/*****************************************************************************/
+/***** Get my preference about displaying weight in rubrics from database ****/
+/*****************************************************************************/
+
+Exi_Exist_t Set_DB_GetMyPrefAboutDisplayingWeightsInRubrics (MYSQL_RES **mysql_res)
+  {
+   return
+   DB_QuerySELECTunique (mysql_res,"can not get setting about displaying weight in rubrics",
+			 "SELECT DisplayWeights"	// row[0]
 			  " FROM crs_user_settings"
 			 " WHERE UsrCod=%ld"
 			   " AND CrsCod=%ld",

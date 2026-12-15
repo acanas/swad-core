@@ -119,7 +119,7 @@ void Usr_WriteRowUsrMainData (unsigned NumUsr,struct Usr_Data *UsrDat,
                               Usr_PutCheckBox_t PutCheckBoxToSelectUsr,
                               Rol_Role_t Role,
                               const struct Usr_SelectedUsrs *SelectedUsrs,
-			      Pho_ShowPhotos_t ShowPhotos);
+			      Pho_DisplayPhotos_t DisplayPhotos);
 
 void Usr_GetListUsrs (Hie_Level_t HieLvl,Rol_Role_t Role);
 
@@ -164,13 +164,17 @@ void Usr_FreeListOtherRecipients (void);
 
 void Usr_ShowFormsToSelectUsrListType (void (*FuncPars) (const void *Args),const void *Args,
 				       const char *OnSubmit,
-				       Pho_ShowPhotos_t ShowPhotos);
-unsigned Usr_GetColumnsForSelectUsrs (Pho_ShowPhotos_t ShowPhotos);
+				       Pho_DisplayPhotos_t DisplayPhotos);
+unsigned Usr_GetColumnsForSelectUsrs (Pho_DisplayPhotos_t DisplayPhotos);
 void Usr_PutCheckboxToSelectUser (Rol_Role_t Role,
 				  const struct Usr_Data *UsrDat,
 				  const struct Usr_SelectedUsrs *SelectedUsrs);
 void Usr_WriteHeaderFieldsUsrDat (Usr_PutCheckBox_t PutCheckBoxToSelectUsr,
-				  Pho_ShowPhotos_t ShowPhotos);
+				  Pho_DisplayPhotos_t DisplayPhotos);
+
+void Pho_FormDisplayPhotos (void (*FuncPars) (const void *Args),const void *Args,
+			    const char *OnSubmit,
+			    Pho_DisplayPhotos_t DisplayPhotos);
 
 void Usr_PutFormToSelectUsrsToGoToAct (struct Usr_SelectedUsrs *SelectedUsrs,
 				       Act_Action_t NextAction,
@@ -184,7 +188,7 @@ void Usr_GetSelectedUsrsAndGoToAct (struct Usr_SelectedUsrs *SelectedUsrs,
 				    void (*FuncWhenUsrsSelected) (void *ArgsSelected),void *ArgsSelected,
                                     void (*FuncWhenNoUsrsSelected) (void *ArgsNoSelected),void *ArgsNoSelected);
 void Usr_ListUsersToSelect (struct Usr_SelectedUsrs *SelectedUsrs,
-			    Pho_ShowPhotos_t ShowPhotos);
+			    Pho_DisplayPhotos_t DisplayPhotos);
 void Usr_PutCheckboxToSelectAllUsers (const struct Usr_SelectedUsrs *SelectedUsrs,
 				      Rol_Role_t Role);
 void Usr_WriteNumUsrsInList (Rol_Role_t Role);

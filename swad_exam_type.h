@@ -164,7 +164,7 @@ struct ExaSes_Session
    CloOpe_ClosedOrOpen_t Open;	// If now is between start and end dates
    Lay_Show_t Show_UsrResults;		// Show exam with results of all questions for the student
    unsigned NumCols;		// Number of columns in exam sheets
-   Pho_ShowPhotos_t ShowPhotos;	// Whether to display users' photos
+   Pho_DisplayPhotos_t DisplayPhotos;	// Whether to display users' photos
   };
 
 #endif

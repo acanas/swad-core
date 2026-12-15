@@ -929,18 +929,19 @@ mysql> DESCRIBE crs_user_settings;
 +----------------+---------------------------+------+-----+------------+-------+
 | Field          | Type                      | Null | Key | Default    | Extra |
 +----------------+---------------------------+------+-----+------------+-------+
-| UsrCod         | int(11)                   | NO   | PRI | NULL       |       |
-| CrsCod         | int(11)                   | NO   | PRI | NULL       |       |
-| LastDowGrpCod  | int(11)                   | NO   |     | -1         |       |
-| LastComGrpCod  | int(11)                   | NO   |     | -1         |       |
-| LastAssGrpCod  | int(11)                   | NO   |     | -1         |       |
-| NumAccTst      | int(11)                   | NO   |     | 0          |       |
+| UsrCod         | int                       | NO   | PRI | NULL       |       |
+| CrsCod         | int                       | NO   | PRI | NULL       |       |
+| LastDowGrpCod  | int                       | NO   |     | -1         |       |
+| LastComGrpCod  | int                       | NO   |     | -1         |       |
+| LastAssGrpCod  | int                       | NO   |     | -1         |       |
+| NumAccTst      | int                       | NO   |     | 0          |       |
 | LastAccTst     | datetime                  | NO   |     | NULL       |       |
-| NumQstsLastTst | int(11)                   | NO   |     | 0          |       |
+| NumQstsLastTst | int                       | NO   |     | 0          |       |
 | UsrListType    | enum('classphoto','list') | NO   |     | classphoto |       |
 | ListWithPhotos | enum('N','Y')             | NO   |     | Y          |       |
+| DisplayWeights | enum('N','Y')             | NO   |     | Y          |       |
 +----------------+---------------------------+------+-----+------------+-------+
-10 rows in set (0.00 sec)
+11 rows in set (0,00 sec)
 */
    DB_CreateTable ("CREATE TABLE IF NOT EXISTS crs_user_settings ("
 			"UsrCod INT NOT NULL,"
@@ -953,6 +954,7 @@ mysql> DESCRIBE crs_user_settings;
 			"NumQstsLastTst INT NOT NULL DEFAULT 0,"
 			"UsrListType ENUM('classphoto','list') NOT NULL DEFAULT 'classphoto',"
 			"ListWithPhotos ENUM('N','Y') NOT NULL DEFAULT 'Y',"
+			"DisplayWeights ENUM('N','Y') NOT NULL DEFAULT 'Y',"
 		   "UNIQUE INDEX(UsrCod,CrsCod)"
 		   ") ENGINE=MyISAM");
 
@@ -1375,7 +1377,7 @@ mysql> DESCRIBE exa_sessions;
 | Title          | varchar(2047)                 | NO   |     | NULL    |                |
 | ShowUsrResults | enum('N','Y')                 | NO   |     | N       |                |
 | NumCols        | tinyint(4)                    | NO   |     | 0       |                |
-| ShowPhotos     | enum('N','Y')                 | NO   |     | Y       |                |
+| DisplayPhotos     | enum('N','Y')                 | NO   |     | Y       |                |
 +----------------+-------------------------------+------+-----+---------+----------------+
 11 rows in set (0.00 sec)
 */
@@ -1390,7 +1392,7 @@ mysql> DESCRIBE exa_sessions;
 			"Title VARCHAR(2047) NOT NULL,"	// ExaSes_MAX_BYTES_TITLE
 			"ShowUsrResults ENUM('N','Y') NOT NULL DEFAULT 'N',"
 			"NumCols TINYINT NOT NULL DEFAULT 0,"	// 0 means not set ==> use default
-			"ShowPhotos ENUM('N','Y') NOT NULL DEFAULT 'Y',"
+			"DisplayPhotos ENUM('N','Y') NOT NULL DEFAULT 'Y',"
 		   "UNIQUE INDEX(SesCod),"
 		   "INDEX(ExaCod)"
 		   ") ENGINE=MyISAM");

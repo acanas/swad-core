@@ -29,6 +29,7 @@
 
 #include "swad_date.h"
 #include "swad_photo_type.h"
+#include "swad_rubric_type.h"
 
 /*****************************************************************************/
 /***************************** Public constants ******************************/
@@ -58,9 +59,11 @@ unsigned Set_GetParSideCols (void);
 unsigned Set_GetSideColsFromStr (const char *Str);
 
 //------------------------ My settings on users' list -------------------------
-void Set_GetAndUpdatePrefsAboutUsrList (Pho_ShowPhotos_t *ShowPhotos);
+void Set_GetAndUpdatePrefsAboutUsrList (Pho_DisplayPhotos_t *DisplayPhotos);
 void Set_PutParUsrListType (Set_ShowUsrsType_t ListType);
-void Set_PutParListWithPhotos (Pho_ShowPhotos_t ShowPhotos);
+void Set_PutParDisplayPhotos (Pho_DisplayPhotos_t DisplayPhotos);
+Pho_DisplayPhotos_t Set_GetAndUpdatePrefAboutDisplayPhotos (void);
+Rub_DisplayWeights_t Set_GetAndUpdatePrefAboutDisplayWeights (void);
 void Set_PutParsPrefsAboutUsrList (void);
 
 void Set_BeginSettingsHead (void);

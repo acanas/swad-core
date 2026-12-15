@@ -1494,7 +1494,7 @@ void Prj_ShowBoxWithOnePrj (struct Prj_Projects *Prjs,
       /***** Show project rubrics *****/
       if (Gbl.Usrs.Me.Role.Logged == Rol_SYS_ADM)	// TODO: Remove this rectriction when rubrics are finished
         {
-	 HTM_FIELDSET_Begin (NULL);
+	 HTM_FIELDSET_Begin ("id=\"%s\"",Usr_USER_LIST_SECTION_ID);
 	    HTM_LEGEND (Txt_Rubric_based_grading);
 	    Prj_ListOrPrintStdsRubricsCrs (Prjs);
          HTM_FIELDSET_End ();
@@ -4643,6 +4643,7 @@ static void Prj_ListOrPrintStdsRubricsCrs (struct Prj_Projects *Prjs)
    struct Rub_Rubrics Rubrics;
    struct Rub_ListRubCods LstRubsSel;
    struct Usr_ListUsrCods ListCods;
+   struct Rub_Settings Settings;
 
    /***** Reset rubrics *****/
    Rub_ResetRubrics (&Rubrics);
@@ -4656,14 +4657,17 @@ static void Prj_ListOrPrintStdsRubricsCrs (struct Prj_Projects *Prjs)
       /***** Get list of my selected rubrics in this course *****/
       Rub_GetListMyRubCods (&Rubrics,&LstRubsSel);
 
-      /***** Put selector of rubrics *****/
-      Rub_PutSelectorMyRubrics (&Rubrics,&LstRubsSel,Vie_VIEW_SEL_USR,
-				ActSeeLstUsrRubPrj,Prj_PutCurrentPars,Prjs);
+	 /***** Put selector of rubrics *****/
+	 Rub_PutSelectorMyRubrics (&Rubrics,&LstRubsSel,Vie_VIEW_SEL_USR,
+				   ActSeeLstUsrRubPrj,Prj_PutCurrentPars,Prjs);
 
-      /***** Show table with rubrics for every student in list *****/
-      Rub_RubricBasedGradesTable (&Rubrics,&LstRubsSel,Vie_VIEW_SEL_USR,
-				  ActChgScoCriPrj,Prj_PutCurrentPars,Prjs,
-				  &ListCods);
+	 /***** Settings *****/
+	 Rub_Settings (ActSeeLstUsrRubPrj,Prj_PutCurrentPars,Prjs,&Settings);
+
+	 /***** Show table with rubrics for every student in list *****/
+	 Rub_RubricBasedGradesTable (&Rubrics,&LstRubsSel,Vie_VIEW_SEL_USR,
+				     ActChgScoCriPrj,Prj_PutCurrentPars,Prjs,
+				     &Settings,&ListCods);
 
       /***** Free list of my selected rubric codes in this course *****/
       Rub_FreeListMyRubCods (&LstRubsSel);

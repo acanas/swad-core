@@ -69,8 +69,8 @@ extern struct Globals Gbl;
 static unsigned Att_ColSpan[Pho_NUM_PHOTOS] =
   {
    [Pho_PHOTOS_UNKNOWN  ] = 3,
-   [Pho_PHOTOS_DONT_SHOW] = 3,
-   [Pho_PHOTOS_SHOW     ] = 4,
+   [Pho_PHOTOS_DONT_DISPLAY] = 3,
+   [Pho_PHOTOS_DISPLAY     ] = 4,
   };
 
 /*****************************************************************************/
@@ -112,7 +112,7 @@ static void Att_ListEventStudents (struct Att_Events *Events);
 static void Att_WriteRowUsrToCallTheRoll (unsigned NumUsr,
                                           struct Usr_Data *UsrDat,
                                           struct Att_Event *Event,
-                                          Pho_ShowPhotos_t ShowPhotos);
+                                          Pho_DisplayPhotos_t DisplayPhotos);
 static void Att_PutLinkEvent (struct Att_Event *Event,
 			      const char *Title,const char *Txt);
 static unsigned Att_GetNumUsrsFromAListWhoAreInEvent (long AttCod,
@@ -143,10 +143,10 @@ static void Att_ListUsrsAttendanceTable (struct Att_Events *Events,
                                          Vie_UsrsViewType_t UsrsViewType,
 	                                 const struct Usr_ListUsrCods *ListCods);
 static void Att_WriteTableHeadSeveralAttEvents (struct Att_Events *Events,
-						Pho_ShowPhotos_t ShowPhotos);
+						Pho_DisplayPhotos_t DisplayPhotos);
 static void Att_WriteRowUsrSeveralAttEvents (const struct Att_Events *Events,
                                              unsigned NumUsr,struct Usr_Data *UsrDat,
-                                             Pho_ShowPhotos_t ShowPhotos);
+                                             Pho_DisplayPhotos_t DisplayPhotos);
 static void Att_PutCheckOrCross (Att_AbsentOrPresent_t Present);
 static void Att_ListStdsWithAttEventsDetails (struct Att_Events *Events,
                                               const struct Usr_ListUsrCods *ListCods);
@@ -1447,7 +1447,7 @@ static void Att_ListEventOnlyMeAsStudent (struct Att_Event *Event)
    extern const char *Txt_Teachers_comment;
    extern const char *Txt_ROLES_SINGUL_Abc[Rol_NUM_ROLES][Usr_NUM_SEXS];
    static Usr_Can_t ICanMakeAnyChange;
-   Pho_ShowPhotos_t ShowPhotos;
+   Pho_DisplayPhotos_t DisplayPhotos;
 
    /***** Set who can edit *****/
    ICanMakeAnyChange = Usr_CAN_NOT;
@@ -1463,7 +1463,7 @@ static void Att_ListEventOnlyMeAsStudent (struct Att_Event *Event)
      }
 
    /***** Get my setting about photos in users' list for current course *****/
-   ShowPhotos = Pho_GetMyPrefAboutListWithPhotosFromDB ();
+   DisplayPhotos = Pho_GetMyPrefAboutDisplayPhotosFromDB ();
 
    /***** List students (only me) *****/
    /* Begin box */
@@ -1485,7 +1485,7 @@ static void Att_ListEventOnlyMeAsStudent (struct Att_Event *Event)
 	 HTM_TR_Begin (NULL);
 
 	    HTM_TH_Empty (3);
-	    if (ShowPhotos == Pho_PHOTOS_SHOW)
+	    if (DisplayPhotos == Pho_PHOTOS_DISPLAY)
 	       HTM_TH_Empty (1);
 	    HTM_TH_Span (Txt_ROLES_SINGUL_Abc[Rol_STD][Usr_SEX_UNKNOWN],HTM_HEAD_LEFT,1,2,NULL);
 	    HTM_TH      (Txt_Student_comment                           ,HTM_HEAD_LEFT);
@@ -1494,7 +1494,7 @@ static void Att_ListEventOnlyMeAsStudent (struct Att_Event *Event)
 	 HTM_TR_End ();
 
 	 /* List of students (only me) */
-	 Att_WriteRowUsrToCallTheRoll (1,&Gbl.Usrs.Me.UsrDat,Event,ShowPhotos);
+	 Att_WriteRowUsrToCallTheRoll (1,&Gbl.Usrs.Me.UsrDat,Event,DisplayPhotos);
 
       /* End table */
       HTM_TABLE_End ();
@@ -1525,7 +1525,7 @@ static void Att_ListEventStudents (struct Att_Events *Events)
    unsigned NumUsr;
    struct Usr_Data UsrDat;
    static Usr_Can_t ICanMakeAnyChange;
-   Pho_ShowPhotos_t ShowPhotos;
+   Pho_DisplayPhotos_t DisplayPhotos;
 
    /***** Set who can edit *****/
    switch (Gbl.Usrs.Me.Role.Logged)
@@ -1560,7 +1560,7 @@ static void Att_ListEventStudents (struct Att_Events *Events)
 	   {
 	    /***** Get my preference about photos
 	           in users' list for current course *****/
-	    ShowPhotos = Pho_GetMyPrefAboutListWithPhotosFromDB ();
+	    DisplayPhotos = Pho_GetMyPrefAboutDisplayPhotosFromDB ();
 
 	    /***** Initialize structure with user's data *****/
 	    Usr_UsrDataConstructor (&UsrDat);
@@ -1580,7 +1580,7 @@ static void Att_ListEventStudents (struct Att_Events *Events)
 	       HTM_TR_Begin (NULL);
 
 		  HTM_TH_Empty (3);
-		  if (ShowPhotos == Pho_PHOTOS_SHOW)
+		  if (DisplayPhotos == Pho_PHOTOS_DISPLAY)
 		     HTM_TH_Empty (1);
 		  HTM_TH_Span (Txt_ROLES_SINGUL_Abc[Rol_STD][Usr_SEX_UNKNOWN],HTM_HEAD_LEFT,1,2,NULL);
 		  HTM_TH      (Txt_Student_comment                           ,HTM_HEAD_LEFT);
@@ -1601,7 +1601,7 @@ static void Att_ListEventStudents (struct Att_Events *Events)
 		  ID__GetListIDsFromUsrCod (&UsrDat);
 
 		  Att_WriteRowUsrToCallTheRoll (NumUsr + 1,&UsrDat,&Events->Event,
-						ShowPhotos);
+						DisplayPhotos);
 		 }
 
 	    /* End table */
@@ -1651,7 +1651,7 @@ static void Att_PutParAttCod (const void *Events)
 static void Att_WriteRowUsrToCallTheRoll (unsigned NumUsr,
                                           struct Usr_Data *UsrDat,
                                           struct Att_Event *Event,
-                                          Pho_ShowPhotos_t ShowPhotos)
+                                          Pho_DisplayPhotos_t DisplayPhotos)
   {
    extern const char *Usr_ClassNum[Usr_NUM_ACCEPTED];
    extern const char *Usr_ClassData[Usr_NUM_ACCEPTED];
@@ -1742,7 +1742,7 @@ static void Att_WriteRowUsrToCallTheRoll (unsigned NumUsr,
       HTM_TD_End ();
 
       /***** Show student's photo *****/
-      if (ShowPhotos == Pho_PHOTOS_SHOW)
+      if (DisplayPhotos == Pho_PHOTOS_DISPLAY)
 	{
 	 HTM_TD_Begin ("class=\"LT\"");
 	    Pho_ShowUsrPhotoIfAllowed (UsrDat,
@@ -2708,14 +2708,14 @@ static void Att_ListUsrsAttendanceTable (struct Att_Events *Events,
    unsigned NumUsr;
    unsigned NumAttEvent;
    unsigned Total;
-   Pho_ShowPhotos_t ShowPhotos;
+   Pho_DisplayPhotos_t DisplayPhotos;
    Lay_Show_t PutButtonShowDetails = (UsrsViewType == Vie_VIEW_ONLY_ME ||
 				      UsrsViewType == Vie_VIEW_SEL_USR) &&
 				     Events->ShowDetails == Lay_DONT_SHOW ? Lay_SHOW :
 									    Lay_DONT_SHOW;
 
    /***** Get my preference about photos in users' list for current course *****/
-   ShowPhotos = Pho_GetMyPrefAboutListWithPhotosFromDB ();
+   DisplayPhotos = Pho_GetMyPrefAboutDisplayPhotosFromDB ();
 
    /***** Initialize structure with user's data *****/
    Usr_UsrDataConstructor (&UsrDat);
@@ -2727,7 +2727,7 @@ static void Att_ListUsrsAttendanceTable (struct Att_Events *Events,
       HTM_TABLE_Begin ("TBL_SCROLL");
 
 	 /***** Heading row *****/
-	 Att_WriteTableHeadSeveralAttEvents (Events,ShowPhotos);
+	 Att_WriteTableHeadSeveralAttEvents (Events,DisplayPhotos);
 
 	 /***** List the users *****/
 	 for (NumUsr = 0;
@@ -2745,7 +2745,7 @@ static void Att_ListUsrsAttendanceTable (struct Att_Events *Events,
 		  UsrDat.Accepted = Enr_CheckIfUsrHasAcceptedInThisCrs (&UsrDat);
 
 		  /* Write table row of a table with the student attendance */
-		  Att_WriteRowUsrSeveralAttEvents (Events,NumUsr,&UsrDat,ShowPhotos);
+		  Att_WriteRowUsrSeveralAttEvents (Events,NumUsr,&UsrDat,DisplayPhotos);
 		 }
 	   }
 
@@ -2755,7 +2755,7 @@ static void Att_ListUsrsAttendanceTable (struct Att_Events *Events,
 	    HTM_TR_Begin (NULL);
 
 	       HTM_TD_Begin ("colspan=\"%u\" class=\"RM DAT_STRONG_%s LINE_TOP\"",
-			     Att_ColSpan[ShowPhotos],The_GetSuffix ());
+			     Att_ColSpan[DisplayPhotos],The_GetSuffix ());
 		  HTM_Txt (Txt_Number_of_users); HTM_Colon ();
 	       HTM_TD_End ();
 
@@ -2792,7 +2792,7 @@ static void Att_ListUsrsAttendanceTable (struct Att_Events *Events,
 /*****************************************************************************/
 
 static void Att_WriteTableHeadSeveralAttEvents (struct Att_Events *Events,
-						Pho_ShowPhotos_t ShowPhotos)
+						Pho_DisplayPhotos_t DisplayPhotos)
   {
    extern const char *Txt_ROLES_SINGUL_Abc[Rol_NUM_ROLES][Usr_NUM_SEXS];
    extern const char *Txt_Attendance;
@@ -2802,7 +2802,7 @@ static void Att_WriteTableHeadSeveralAttEvents (struct Att_Events *Events,
    HTM_TR_Begin (NULL);
 
       HTM_TH_Span (Txt_ROLES_SINGUL_Abc[Rol_USR][Usr_SEX_UNKNOWN],HTM_HEAD_LEFT,
-	           1,Att_ColSpan[ShowPhotos],NULL);
+	           1,Att_ColSpan[DisplayPhotos],NULL);
 
       for (NumAttEvent = 0;
 	   NumAttEvent < Events->Num;
@@ -2831,7 +2831,7 @@ static void Att_WriteTableHeadSeveralAttEvents (struct Att_Events *Events,
 
 static void Att_WriteRowUsrSeveralAttEvents (const struct Att_Events *Events,
                                              unsigned NumUsr,struct Usr_Data *UsrDat,
-                                             Pho_ShowPhotos_t ShowPhotos)
+                                             Pho_DisplayPhotos_t DisplayPhotos)
   {
    extern const char *Usr_ClassNum[Usr_NUM_ACCEPTED];
    extern const char *Usr_ClassData[Usr_NUM_ACCEPTED];
@@ -2855,7 +2855,7 @@ static void Att_WriteRowUsrSeveralAttEvents (const struct Att_Events *Events,
       HTM_TD_End ();
 
       /***** Show user's photo *****/
-      if (ShowPhotos == Pho_PHOTOS_SHOW)
+      if (DisplayPhotos == Pho_PHOTOS_DISPLAY)
 	{
 	 HTM_TD_Begin ("class=\"LM\"");
 	    Pho_ShowUsrPhotoIfAllowed (UsrDat,

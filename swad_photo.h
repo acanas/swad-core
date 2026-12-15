@@ -55,7 +55,7 @@ unsigned Pho_UpdateMyClicksWithoutPhoto (void);
 
 void Pho_ShowUsrPhotoIfAllowed (struct Usr_Data *UsrDat,
                                 const char *ClassPhoto,Pho_Zoom_t Zoom);
-Pho_ShowPhotos_t Pho_ShowingUsrPhotoIsAllowed (struct Usr_Data *UsrDat,
+Pho_DisplayPhotos_t Pho_ShowingUsrPhotoIsAllowed (struct Usr_Data *UsrDat,
 					       char PhotoURL[WWW_MAX_BYTES_WWW + 1]);
 Exi_Exist_t Pho_BuildLinkToPhoto (const struct Usr_Data *UsrDat,
 				  char PhotoURL[WWW_MAX_BYTES_WWW + 1]);
@@ -71,10 +71,13 @@ void Pho_UpdatePhotoName (struct Usr_Data *UsrDat);
 
 void Pho_ChangePhotoVisibility (void);
 
-void Pho_PutButtonShowPhotos (Pho_ShowPhotos_t ShowPhotos,
-			      const char *FormId,const char *OnSubmit);
-Pho_ShowPhotos_t Pho_GetParShowPhotos (void);
-Pho_ShowPhotos_t Pho_GetMyPrefAboutListWithPhotosFromDB (void);
+void Pho_FormDisplayPhotos (void (*FuncPars) (const void *Args),const void *Args,
+			    const char *OnSubmit,
+			    Pho_DisplayPhotos_t DisplayPhotos);
+void Pho_PutButtonDisplayPhotos (Pho_DisplayPhotos_t DisplayPhotos,
+			         const char *FormId,const char *OnSubmit);
+Pho_DisplayPhotos_t Pho_GetParDisplayPhotos (void);
+Pho_DisplayPhotos_t Pho_GetMyPrefAboutDisplayPhotosFromDB (void);
 
 void Pho_CalcPhotoDegree (void);
 void Pho_ShowPhotoDegree (void);

@@ -38,15 +38,15 @@ typedef enum
    Pho_NO_ZOOM,
   } Pho_Zoom_t;
 
-/***** Show photos when listing students? *****/
+/***** Display photos when listing students? *****/
 #define Pho_NUM_PHOTOS 3
 typedef enum
   {
    Pho_PHOTOS_UNKNOWN,
-   Pho_PHOTOS_DONT_SHOW,
-   Pho_PHOTOS_SHOW,
-  } Pho_ShowPhotos_t;
-#define Pho_PHOTOS_DEFAULT Pho_PHOTOS_SHOW
+   Pho_PHOTOS_DONT_DISPLAY,
+   Pho_PHOTOS_DISPLAY,
+  } Pho_DisplayPhotos_t;
+#define Pho_PHOTOS_DEFAULT Pho_PHOTOS_DISPLAY
 
 /***** Average photos of students in degrees ******/
 

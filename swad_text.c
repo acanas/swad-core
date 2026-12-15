@@ -8269,25 +8269,48 @@ const char *Txt_Disclaimer_the_files_hosted_here_ =	// Warning: it is very impor
 
 const char *Txt_Display_photos =
 #if   L==1	// ca
-	"Incloure fotos";
+	"Mostrar fotos";
 #elif L==2	// de
-	"Bilder anzeigen";
+	"Fotos anzeigen";
 #elif L==3	// en
 	"Display photos";
 #elif L==4	// es
-	"Incluir fotos";
+	"Mostrar fotos";
 #elif L==5	// fr
-	"Inclure des photos";
+	"Afficher les photos";
 #elif L==6	// gn
-	"Incluir fotos";	// Okoteve traducción
+	"Ohechauka ta'angaku&eacute;ra";
 #elif L==7	// it
-	"Mostra foto";
+	"Visualizza foto";
 #elif L==8	// pl
-	"Wyswietlanie zdjec";
+	"Wy&sacute;wietl zdj&eogon;cia";
 #elif L==9	// pt
-	"Incluir fotos";
+	"Mostrar fotografias";
 #elif L==10	// tr
-	"Display photos";	// Çeviri lazim!
+	"Foto&gbreve;raflar&inodot; g&ouml;r&uuml;nt&uuml;le";
+#endif
+
+const char *Txt_Display_weights =
+#if   L==1	// ca
+	"Mostrar pesos";
+#elif L==2	// de
+	"Gewichte anzeigen";
+#elif L==3	// en
+	"Display weights";
+#elif L==4	// es
+	"Mostrar pesos";
+#elif L==5	// fr
+	"Afficher les poids";
+#elif L==6	// gn
+	"Ohechauka umi peso";
+#elif L==7	// it
+	"Visualizza pesi";
+#elif L==8	// pl
+	"Wy&sacute;wietl wagi";
+#elif L==9	// pt
+	"Mostrar pesos";
+#elif L==10	// tr
+	"A&gbreve;&inodot;rl&inodot;klar&inodot; g&ouml;r&uuml;nt&uuml;le";
 #endif
 
 const char *Txt_distributed_by =

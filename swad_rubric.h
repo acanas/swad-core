@@ -106,12 +106,19 @@ void Rub_PutSelectorMyRubrics (const struct Rub_Rubrics *Rubrics,
 			       void (*FuncPars) (const void *Args),const void *Args);
 void Rub_FreeListMyRubCods (struct Rub_ListRubCods *LstRubsSel);
 
+void Rub_Settings (Act_Action_t NextAction,
+	           void (*FuncPars) (const void *Args),const void *Args,
+	           struct Rub_Settings *Settings);
 void Rub_RubricBasedGradesTable (struct Rub_Rubrics *Rubrics,
 			         struct Rub_ListRubCods *LstRubsSel,
 			         Vie_UsrsViewType_t UsrsViewType,
 	                         Act_Action_t NextAction,
 	                         void (*FuncPars) (const void *Args),const void *Args,
+	                         const struct Rub_Settings *Settings,
 	                         const struct Usr_ListUsrCods *ListCods);
+
+Rub_DisplayWeights_t Rub_GetParDisplayWeights (void);
+Rub_DisplayWeights_t Rub_GetMyPrefAboutDisplayWeightsFromDB (void);
 
 //-------------------------------- Figures ------------------------------------
 void Rub_GetAndShowRubricsStats (Hie_Level_t HieLvl);

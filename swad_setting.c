@@ -47,6 +47,8 @@
 #include "swad_parameter.h"
 #include "swad_photo.h"
 #include "swad_privacy.h"
+#include "swad_rubric.h"
+#include "swad_rubric_database.h"
 #include "swad_setting.h"
 #include "swad_setting_database.h"
 
@@ -60,7 +62,8 @@ extern struct Globals Gbl;
 /************************* Private global variables **************************/
 /*****************************************************************************/
 
-static Pho_ShowPhotos_t Set_ShowPhotos = Pho_PHOTOS_DEFAULT;
+static Pho_DisplayPhotos_t Set_DisplayPhotos = Pho_PHOTOS_DEFAULT;
+static Rub_DisplayWeights_t Set_DisplayWeights = Rub_WEIGHTS_DEFAULT;
 
 /*****************************************************************************/
 /***************************** Private prototypes ****************************/
@@ -72,8 +75,6 @@ static void Set_PutIconsSideColumns (__attribute__((unused)) const void *Args);
 static void Set_GetAndUpdateUsrListType (void);
 static void Set_GetUsrListTypeFromForm (void);
 static void Set_GetMyUsrListTypeFromDB (void);
-
-static Pho_ShowPhotos_t Set_GetAndUpdatePrefAboutListWithPhotos (void);
 
 /*****************************************************************************/
 /***************************** Edit settings ******************************/
@@ -261,13 +262,13 @@ unsigned Set_GetSideColsFromStr (const char *Str)
 /****************** and preference about viewing photos **********************/
 /*****************************************************************************/
 
-void Set_GetAndUpdatePrefsAboutUsrList (Pho_ShowPhotos_t *ShowPhotos)
+void Set_GetAndUpdatePrefsAboutUsrList (Pho_DisplayPhotos_t *DisplayPhotos)
   {
    /***** Get and update type of list *****/
    Set_GetAndUpdateUsrListType ();
 
    /***** Get and update preference about viewing photos *****/
-   *ShowPhotos = Set_GetAndUpdatePrefAboutListWithPhotos ();
+   *DisplayPhotos = Set_GetAndUpdatePrefAboutDisplayPhotos ();
   }
 
 /*****************************************************************************/
@@ -354,27 +355,54 @@ static void Set_GetMyUsrListTypeFromDB (void)
 /********** Get and update preference about photos in users' list ************/
 /*****************************************************************************/
 
-static Pho_ShowPhotos_t Set_GetAndUpdatePrefAboutListWithPhotos (void)
+Pho_DisplayPhotos_t Set_GetAndUpdatePrefAboutDisplayPhotos (void)
   {
-   Pho_ShowPhotos_t ShowPhotos;
+   Pho_DisplayPhotos_t DisplayPhotos;
 
    /***** Get and update whether to display users' photos *****/
-   ShowPhotos = Pho_GetParShowPhotos ();
-   switch (ShowPhotos)
+   DisplayPhotos = Pho_GetParDisplayPhotos ();
+   switch (DisplayPhotos)
      {
-      case Pho_PHOTOS_DONT_SHOW:
-      case Pho_PHOTOS_SHOW:
-	 Set_DB_UpdateMyPrefAboutListWithPhotosPhoto (ShowPhotos);
+      case Pho_PHOTOS_DONT_DISPLAY:
+      case Pho_PHOTOS_DISPLAY:
+	 Set_DB_UpdateMyPrefAboutDisplayPhotos (DisplayPhotos);
 	 break;
       case Pho_PHOTOS_UNKNOWN:
       default:
 	 /* If parameter can't be retrieved from form,
 	    get my preference from database */
-	 ShowPhotos = Pho_GetMyPrefAboutListWithPhotosFromDB ();
+	 DisplayPhotos = Pho_GetMyPrefAboutDisplayPhotosFromDB ();
 	 break;
      }
 
-   return Set_ShowPhotos = ShowPhotos;
+   return Set_DisplayPhotos = DisplayPhotos;
+  }
+
+/*****************************************************************************/
+/** Get and update my pref. about displaying weights in rubric-based grading */
+/*****************************************************************************/
+
+Rub_DisplayWeights_t Set_GetAndUpdatePrefAboutDisplayWeights (void)
+  {
+   Rub_DisplayWeights_t DisplayWeights;
+
+   /***** Get and update whether to display weights in rubric-based grading *****/
+   DisplayWeights = Rub_GetParDisplayWeights ();
+   switch (DisplayWeights)
+     {
+      case Rub_WEIGHTS_DONT_DISPLAY:
+      case Rub_WEIGHTS_DISPLAY:
+	 Set_DB_UpdateMyPrefAboutDisplayingWeightsInRubrics (DisplayWeights);
+	 break;
+      case Rub_WEIGHTS_UNKNOWN:
+      default:
+	 /* If parameter can't be retrieved from form,
+	    get my preference from database */
+	 DisplayWeights = Rub_GetMyPrefAboutDisplayWeightsFromDB ();
+	 break;
+     }
+
+   return Set_DisplayWeights = DisplayWeights;
   }
 
 /*****************************************************************************/
@@ -386,18 +414,17 @@ static Pho_ShowPhotos_t Set_GetAndUpdatePrefAboutListWithPhotos (void)
 void Set_PutParsPrefsAboutUsrList (void)
   {
    Set_PutParUsrListType (Gbl.Usrs.Me.ListType);
-   // Set_PutParColsClassPhoto ();
-   Set_PutParListWithPhotos (Set_ShowPhotos);
+   Set_PutParDisplayPhotos (Set_DisplayPhotos);
   }
 
 /*****************************************************************************/
 /** Put a hidden parameter with the preference about photos in users' list ***/
 /*****************************************************************************/
 
-void Set_PutParListWithPhotos (Pho_ShowPhotos_t ShowPhotos)
+void Set_PutParDisplayPhotos (Pho_DisplayPhotos_t DisplayPhotos)
   {
-   if (ShowPhotos != Pho_PHOTOS_UNKNOWN)
-      Par_PutParUnsigned (NULL,"ShowPhotos",(unsigned) ShowPhotos);
+   if (DisplayPhotos != Pho_PHOTOS_UNKNOWN)
+      Par_PutParUnsigned (NULL,"DisplayPhotos",(unsigned) DisplayPhotos);
   }
 
 /*****************************************************************************/

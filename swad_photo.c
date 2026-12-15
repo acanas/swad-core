@@ -138,12 +138,12 @@ static void Pho_PutLinkToCalculateDegreeStats (const struct Pho_DegPhotos *DegPh
 static void Pho_GetMaxStdsPerDegree (struct Pho_DegPhotos *DegPhotos);
 static void Pho_ShowOrPrintClassPhotoDegrees (struct Pho_DegPhotos *DegPhotos,
                                               Pho_AvgPhotoSeeOrPrint_t SeeOrPrint,
-                                              Pho_ShowPhotos_t ShowPhotos);
+                                              Pho_DisplayPhotos_t DisplayPhotos);
 static void Pho_GetNumStdsInDegree (long HieCod,Usr_Sex_t Sex,
                                     int *NumStds,int *NumStdsWithPhoto);
 static void Pho_ShowOrPrintListDegrees (struct Pho_DegPhotos *DegPhotos,
                                         Pho_AvgPhotoSeeOrPrint_t SeeOrPrint,
-                                        Pho_ShowPhotos_t ShowPhotos);
+                                        Pho_DisplayPhotos_t DisplayPhotos);
 
 static void Pho_ShowDegreeStat (int NumStds,int NumStdsWithPhoto);
 static void Pho_ShowDegreeAvgPhotoAndStat (const struct Hie_Node *Deg,
@@ -151,7 +151,7 @@ static void Pho_ShowDegreeAvgPhotoAndStat (const struct Hie_Node *Deg,
                                            Pho_AvgPhotoSeeOrPrint_t SeeOrPrint,
                                            Usr_Sex_t Sex,
                                            int NumStds,int NumStdsWithPhoto,
-                                           Pho_ShowPhotos_t ShowPhotos);
+                                           Pho_DisplayPhotos_t DisplayPhotos);
 static void Pho_ComputePhotoSize (const struct Pho_DegPhotos *DegPhotos,
                                   int NumStds,int NumStdsWithPhoto,
                                   unsigned *PhotoWidth,unsigned *PhotoHeight);
@@ -1068,9 +1068,9 @@ void Pho_ShowUsrPhotoIfAllowed (struct Usr_Data *UsrDat,
                                 const char *ClassPhoto,Pho_Zoom_t Zoom)
   {
    char PhotoURL[WWW_MAX_BYTES_WWW + 1];
-   Pho_ShowPhotos_t ShowPhotos = Pho_ShowingUsrPhotoIsAllowed (UsrDat,PhotoURL);
+   Pho_DisplayPhotos_t DisplayPhotos = Pho_ShowingUsrPhotoIsAllowed (UsrDat,PhotoURL);
 
-   Pho_ShowUsrPhoto (UsrDat,ShowPhotos == Pho_PHOTOS_SHOW ? PhotoURL :
+   Pho_ShowUsrPhoto (UsrDat,DisplayPhotos == Pho_PHOTOS_DISPLAY ? PhotoURL :
 							    NULL,
 		     ClassPhoto,Zoom);
   }
@@ -1080,15 +1080,15 @@ void Pho_ShowUsrPhotoIfAllowed (struct Usr_Data *UsrDat,
 /*****************************************************************************/
 // Returns whether the photo can be shown
 
-Pho_ShowPhotos_t Pho_ShowingUsrPhotoIsAllowed (struct Usr_Data *UsrDat,
+Pho_DisplayPhotos_t Pho_ShowingUsrPhotoIsAllowed (struct Usr_Data *UsrDat,
 					       char PhotoURL[WWW_MAX_BYTES_WWW + 1])
   {
    /***** Photo is shown if I can see it, and it exists *****/
    if (Pri_CheckIfICanView (UsrDat->PhotoVisibility,UsrDat) == Usr_CAN)
       if (Pho_BuildLinkToPhoto (UsrDat,PhotoURL) == Exi_EXISTS)
-	 return Pho_PHOTOS_SHOW;
+	 return Pho_PHOTOS_DISPLAY;
 
-   return Pho_PHOTOS_DONT_SHOW;
+   return Pho_PHOTOS_DONT_DISPLAY;
   }
 
 /*****************************************************************************/
@@ -1494,11 +1494,32 @@ void Pho_ChangePhotoVisibility (void)
   }
 
 /*****************************************************************************/
+/************ Form for selecting whether or not to display photos ************/
+/*****************************************************************************/
+
+void Pho_FormDisplayPhotos (void (*FuncPars) (const void *Args),const void *Args,
+			    const char *OnSubmit,
+			    Pho_DisplayPhotos_t DisplayPhotos)
+  {
+   Set_BeginOneSettingSelector ();
+      Set_BeginPref (DisplayPhotos == Pho_PHOTOS_DISPLAY);
+	 Frm_BeginFormAnchor (Gbl.Action.Act,Usr_USER_LIST_SECTION_ID);
+	    Grp_PutParsCodGrps ();
+	    Set_PutParUsrListType (Gbl.Usrs.Me.ListType);
+	    if (FuncPars)
+	       FuncPars (Args);
+	    Pho_PutButtonDisplayPhotos (DisplayPhotos,NULL,OnSubmit);
+	 Frm_EndForm ();
+      Set_EndPref ();
+   Set_EndOneSettingSelector ();
+  }
+
+/*****************************************************************************/
 /*********** Show form to choice whether to display users' photos ************/
 /*****************************************************************************/
 
-void Pho_PutButtonShowPhotos (Pho_ShowPhotos_t ShowPhotos,
-			      const char *FormId,const char *OnSubmit)
+void Pho_PutButtonDisplayPhotos (Pho_DisplayPhotos_t DisplayPhotos,
+			         const char *FormId,const char *OnSubmit)
   {
    extern const char *Txt_Display_photos;
 
@@ -1506,19 +1527,19 @@ void Pho_PutButtonShowPhotos (Pho_ShowPhotos_t ShowPhotos,
    // so use a button with an image inside
    if (OnSubmit)
       HTM_BUTTON_Submit_Begin (Txt_Display_photos,FormId,
-			       "name=\"ShowPhotos\" value=\"%u\""
+			       "name=\"DisplayPhotos\" value=\"%u\""
 			       " class=\"BT_LINK\" onsubmit=\"%s\"",
-			       (unsigned) (ShowPhotos ==
-					   Pho_PHOTOS_SHOW ? Pho_PHOTOS_DONT_SHOW :
-							     Pho_PHOTOS_SHOW),
+			       (unsigned) (DisplayPhotos ==
+					   Pho_PHOTOS_DISPLAY ? Pho_PHOTOS_DONT_DISPLAY :
+							        Pho_PHOTOS_DISPLAY),
 			       OnSubmit);
    else
       HTM_BUTTON_Submit_Begin (Txt_Display_photos,FormId,
-			       "name=\"ShowPhotos\" value=\"%u\""
+			       "name=\"DisplayPhotos\" value=\"%u\""
 			       " class=\"BT_LINK\"",
-			       (unsigned) (ShowPhotos ==
-					   Pho_PHOTOS_SHOW ? Pho_PHOTOS_DONT_SHOW :
-							     Pho_PHOTOS_SHOW));
+			       (unsigned) (DisplayPhotos ==
+					   Pho_PHOTOS_DISPLAY ? Pho_PHOTOS_DONT_DISPLAY :
+							        Pho_PHOTOS_DISPLAY));
 
    HTM_IMG (Cfg_URL_ICON_PUBLIC,"image-portrait.svg",Txt_Display_photos,
 	    "class=\"ICO_HIGHLIGHT ICOx20 ICO_%s_%s\"",
@@ -1531,9 +1552,9 @@ void Pho_PutButtonShowPhotos (Pho_ShowPhotos_t ShowPhotos,
 /************** Get from form the preference about users' photos *************/
 /*****************************************************************************/
 
-Pho_ShowPhotos_t Pho_GetParShowPhotos (void)
+Pho_DisplayPhotos_t Pho_GetParDisplayPhotos (void)
   {
-   return (unsigned) Par_GetParUnsignedLong ("ShowPhotos",0,Pho_NUM_PHOTOS - 1,
+   return (unsigned) Par_GetParUnsignedLong ("DisplayPhotos",0,Pho_NUM_PHOTOS - 1,
                                              (unsigned long) Pho_PHOTOS_UNKNOWN);	// If parameter does not exists
   }
 
@@ -1541,29 +1562,28 @@ Pho_ShowPhotos_t Pho_GetParShowPhotos (void)
 /***** Get my preference about photos in users' list for current course ******/
 /*****************************************************************************/
 
-Pho_ShowPhotos_t Pho_GetMyPrefAboutListWithPhotosFromDB (void)
+Pho_DisplayPhotos_t Pho_GetMyPrefAboutDisplayPhotosFromDB (void)
   {
    MYSQL_RES *mysql_res;
    MYSQL_ROW row;
-   Pho_ShowPhotos_t ShowPhotos = Pho_PHOTOS_DEFAULT;
+   Pho_DisplayPhotos_t DisplayPhotos = Pho_PHOTOS_DEFAULT;
 
    /***** If no user logged or not course selected... *****/
    if (Gbl.Usrs.Me.Logged && Gbl.Hie.Node[Hie_CRS].HieCod)
      {
-      /***** Get if listing of users must show photos from database *****/
-      if (Set_DB_GetMyPrefAboutListWithPhotosPhoto (&mysql_res) == Exi_EXISTS)
+      /***** Get whether displaying photos from database *****/
+      if (Set_DB_GetMyPrefAboutDisplayingPhotos (&mysql_res) == Exi_EXISTS)
         {
-         /* Get number of columns in class photo */
          row = mysql_fetch_row (mysql_res);
-         ShowPhotos = row[0][0] == 'Y' ? Pho_PHOTOS_SHOW :
-					 Pho_PHOTOS_DONT_SHOW;
+         DisplayPhotos = row[0][0] == 'Y' ? Pho_PHOTOS_DISPLAY :
+					    Pho_PHOTOS_DONT_DISPLAY;
         }
 
       /***** Free structure that stores the query result *****/
       DB_FreeMySQLResult (&mysql_res);
      }
 
-   return ShowPhotos;
+   return DisplayPhotos;
   }
 
 /*****************************************************************************/
@@ -1855,13 +1875,13 @@ static void Pho_ShowOrPrintPhotoDegree (Pho_AvgPhotoSeeOrPrint_t SeeOrPrint)
    extern const char *Txt_HIERARCHY_PLURAL_Abc[Hie_NUM_LEVELS];
    static void (*ShowOrPrintDegrees[Set_NUM_USR_LIST_TYPES]) (struct Pho_DegPhotos *DegPhotos,
                                                               Pho_AvgPhotoSeeOrPrint_t SeeOrPrint,
-                                                              Pho_ShowPhotos_t ShowPhotos) =
+                                                              Pho_DisplayPhotos_t DisplayPhotos) =
      {
       [Set_USR_LIST_AS_CLASS_PHOTO] = Pho_ShowOrPrintClassPhotoDegrees,
       [Set_USR_LIST_AS_LISTING	  ] = Pho_ShowOrPrintListDegrees,
      };
    struct Pho_DegPhotos DegPhotos;
-   Pho_ShowPhotos_t ShowPhotos;
+   Pho_DisplayPhotos_t DisplayPhotos;
 
    /***** Get parameters from form *****/
    DegPhotos.TypeOfAverage       = Pho_GetPhotoAvgTypeFromForm ();
@@ -1871,7 +1891,7 @@ static void Pho_ShowOrPrintPhotoDegree (Pho_AvgPhotoSeeOrPrint_t SeeOrPrint)
    /***** Get and update type of list,
           number of columns in class photo
           and preference about view photos *****/
-   Set_GetAndUpdatePrefsAboutUsrList (&ShowPhotos);
+   Set_GetAndUpdatePrefsAboutUsrList (&DisplayPhotos);
 
    switch (SeeOrPrint)
      {
@@ -1911,7 +1931,7 @@ static void Pho_ShowOrPrintPhotoDegree (Pho_AvgPhotoSeeOrPrint_t SeeOrPrint)
 
    /***** Draw the classphoto/list *****/
    if (ShowOrPrintDegrees[Gbl.Usrs.Me.ListType])
-      ShowOrPrintDegrees[Gbl.Usrs.Me.ListType] (&DegPhotos,SeeOrPrint,ShowPhotos);
+      ShowOrPrintDegrees[Gbl.Usrs.Me.ListType] (&DegPhotos,SeeOrPrint,DisplayPhotos);
 
    /***** End box *****/
    Box_BoxEnd ();
@@ -2275,7 +2295,7 @@ static void Pho_GetMaxStdsPerDegree (struct Pho_DegPhotos *DegPhotos)
 
 static void Pho_ShowOrPrintClassPhotoDegrees (struct Pho_DegPhotos *DegPhotos,
                                               Pho_AvgPhotoSeeOrPrint_t SeeOrPrint,
-                                              Pho_ShowPhotos_t ShowPhotos)
+                                              Pho_DisplayPhotos_t DisplayPhotos)
   {
    extern Err_SuccessOrError_t (*Hie_GetDataByCod[Hie_NUM_LEVELS]) (struct Hie_Node *Node);
    MYSQL_RES *mysql_res;
@@ -2292,7 +2312,7 @@ static void Pho_ShowOrPrintClassPhotoDegrees (struct Pho_DegPhotos *DegPhotos,
       /***** Form to select type of list used to display degree photos *****/
       if (SeeOrPrint == Pho_DEGREES_SEE)
 	 Usr_ShowFormsToSelectUsrListType (Pho_PutParsDegPhoto,DegPhotos,
-					   NULL,ShowPhotos);
+					   NULL,DisplayPhotos);
 
       HTM_DIV_Begin ("class=\"CLASSPHOTO_CONT\"");
 
@@ -2320,7 +2340,7 @@ static void Pho_ShowOrPrintClassPhotoDegrees (struct Pho_DegPhotos *DegPhotos,
 						 SeeOrPrint,
 						 Usr_SEX_ALL,
 						 NumStds,NumStdsWithPhoto,
-						 ShowPhotos);
+						 DisplayPhotos);
 	       HTM_DIV_End ();
 	      }
 	   }
@@ -2341,7 +2361,7 @@ static void Pho_ShowOrPrintClassPhotoDegrees (struct Pho_DegPhotos *DegPhotos,
 
 static void Pho_ShowOrPrintListDegrees (struct Pho_DegPhotos *DegPhotos,
                                         Pho_AvgPhotoSeeOrPrint_t SeeOrPrint,
-                                        Pho_ShowPhotos_t ShowPhotos)
+                                        Pho_DisplayPhotos_t DisplayPhotos)
   {
    extern Err_SuccessOrError_t (*Hie_GetDataByCod[Hie_NUM_LEVELS]) (struct Hie_Node *Node);
    extern const char *Txt_No_INDEX;
@@ -2365,7 +2385,7 @@ static void Pho_ShowOrPrintListDegrees (struct Pho_DegPhotos *DegPhotos,
       if (SeeOrPrint == Pho_DEGREES_SEE)
 	 /***** Form to select type of list used to display degree photos *****/
 	 Usr_ShowFormsToSelectUsrListType (Pho_PutParsDegPhoto,DegPhotos,
-					   NULL,ShowPhotos);
+					   NULL,DisplayPhotos);
 
       /***** Write heading *****/
       HTM_TABLE_BeginCenterPadding (2);
@@ -2419,11 +2439,11 @@ static void Pho_ShowOrPrintListDegrees (struct Pho_DegPhotos *DegPhotos,
 		  /***** Show average photo of students belonging to this degree *****/
 		  Pho_GetNumStdsInDegree (Deg.HieCod,Sex,&NumStds,&NumStdsWithPhoto);
 		  HTM_TD_Begin ("class=\"RM DAT_SMALL_%s\"",The_GetSuffix ());
-		     if (ShowPhotos == Pho_PHOTOS_SHOW)
+		     if (DisplayPhotos == Pho_PHOTOS_DISPLAY)
 			Pho_ShowDegreeAvgPhotoAndStat (&Deg,DegPhotos,
 						       SeeOrPrint,Sex,
 						       NumStds,NumStdsWithPhoto,
-						       ShowPhotos);
+						       DisplayPhotos);
 		     else
 			Pho_ShowDegreeStat (NumStds,NumStdsWithPhoto);
 		  HTM_TD_End ();
@@ -2514,7 +2534,7 @@ static void Pho_ShowDegreeAvgPhotoAndStat (const struct Hie_Node *Deg,
                                            Pho_AvgPhotoSeeOrPrint_t SeeOrPrint,
                                            Usr_Sex_t Sex,
                                            int NumStds,int NumStdsWithPhoto,
-                                           Pho_ShowPhotos_t ShowPhotos)
+                                           Pho_DisplayPhotos_t DisplayPhotos)
   {
    extern const char *Usr_StringsSexDB[Usr_NUM_SEXS];
    extern const char *Txt_students_ABBREVIATION;
@@ -2595,7 +2615,7 @@ static void Pho_ShowDegreeAvgPhotoAndStat (const struct Hie_Node *Deg,
      }
 
    /***** Show photo *****/
-   if (ShowPhotos == Pho_PHOTOS_SHOW)
+   if (DisplayPhotos == Pho_PHOTOS_DISPLAY)
      {
       if (PhotoURL[0])
 	{
