@@ -643,10 +643,11 @@ TODO: José Luis Bernier Villamor: Que al hacer exámenes sólo pueda haber una ses
 TODO: Cuando se elimina una asignatura, ¡no mostrar mensaje para ir a esa asignatura!
 */
 
-#define Chl_PLATFORM_VERSION	"SWAD 26.59 (2026-12-15)"
+#define Chl_PLATFORM_VERSION	"SWAD 26.60 (2026-12-15)"
 #define Chl_CSS_FILE		"swad26.58.5.css"
 #define Chl_JS_FILE		"swad24.75.js"
 /*
+	Version 24.60:    Dec 15, 2026  Setting about displaying weights in rubric-based grading. (350165 lines)
 	Version 24.59:    Dec 15, 2026  Setting about displaying weights in rubric-based grading. (350150 lines)
 					1 change necessary in database:
 ALTER TABLE crs_user_settings ADD COLUMN DisplayWeights ENUM('N','Y') NOT NULL DEFAULT 'Y' AFTER ListWithPhotos;

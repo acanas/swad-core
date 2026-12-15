@@ -143,11 +143,11 @@ char Usr_CanYN[Usr_NUM_CAN] =
 /***************************** Private constants *****************************/
 /*****************************************************************************/
 
-static const char *Usr_IconsClassPhotoOrList[Set_NUM_USR_LIST_TYPES] =
+static const char *Usr_IconsClassPhotoOrList[Set_NUM_SHOW_USRS_TYPES] =
   {
-   [Set_USR_LIST_UNKNOWN       ] = "",
-   [Set_USR_LIST_AS_CLASS_PHOTO] = "th.svg",
-   [Set_USR_LIST_AS_LISTING    ] = "list-ol.svg",
+   [Set_SHOW_USRS_UNKNOWN       ] = "",
+   [Set_SHOW_USRS_AS_CLASS_PHOTO] = "th.svg",
+   [Set_SHOW_USRS_AS_LISTING    ] = "list-ol.svg",
   };
 
 static const char *Usr_ClassPhoto21x28[PhoSha_NUM_SHAPES] =
@@ -302,11 +302,9 @@ static void Usr_AllocateListSelectedEncryptedUsrCods (struct Usr_SelectedUsrs *S
 static void Usr_AllocateListOtherRecipients (void);
 
 static void Usr_FormsToSelectUsrListType (void (*FuncPars) (const void *Args),const void *Args,
-					  const char *OnSubmit,
-					  Pho_DisplayPhotos_t DisplayPhotos);
+					  const char *OnSubmit);
 static void Usr_FormToSelectUsrListType (void (*FuncPars) (const void *Args),const void *Args,
 					 const char *OnSubmit,
-					 Pho_DisplayPhotos_t DisplayPhotos,
 					 Set_ShowUsrsType_t ShowUsrsType);
 
 static void Usr_ListUsersByRoleToSelect (const struct Usr_SelectedUsrs *SelectedUsrs,
@@ -329,6 +327,8 @@ static void Usr_ListRowsAllDataTchs (Rol_Role_t Role,
 
 static void Usr_PutLinkToSeeAdmins (void);
 static void Usr_PutLinkToSeeGuests (void);
+
+static void Usr_PutParsSelectUsrListType (const void *HieLvl);
 
 static Frm_PutForm_t Usr_SetAllowedListUsrsActions (Hie_Level_t HieLvl,Rol_Role_t UsrsRole,
                                                     Usr_Can_t ICanChooseOption[Usr_LIST_USRS_NUM_OPTIONS]);
@@ -3620,10 +3620,10 @@ void Usr_ShowFormsToSelectUsrListType (void (*FuncPars) (const void *Args),const
    Set_BeginSettingsHead ();
 
       /***** Show users as a class photo or as a list *****/
-      Usr_FormsToSelectUsrListType (FuncPars,Args,OnSubmit,DisplayPhotos);
+      Usr_FormsToSelectUsrListType (FuncPars,Args,OnSubmit);
 
       /***** Display photos? *****/
-      Pho_FormDisplayPhotos (FuncPars,Args,OnSubmit,DisplayPhotos);
+      Set_FormDisplayPhotos (Gbl.Action.Act,FuncPars,Args,DisplayPhotos,OnSubmit);
 
    Set_EndSettingsHead ();
   }
@@ -3633,19 +3633,17 @@ void Usr_ShowFormsToSelectUsrListType (void (*FuncPars) (const void *Args),const
 /*****************************************************************************/
 
 static void Usr_FormsToSelectUsrListType (void (*FuncPars) (const void *Args),const void *Args,
-					  const char *OnSubmit,
-					  Pho_DisplayPhotos_t DisplayPhotos)
+					  const char *OnSubmit)
   {
    Set_ShowUsrsType_t ShowUsrsType;
 
    Set_BeginOneSettingSelector ();
-      for (ShowUsrsType  = Set_USR_LIST_AS_CLASS_PHOTO;
-	   ShowUsrsType <= Set_USR_LIST_AS_LISTING;
+      for (ShowUsrsType  = Set_SHOW_USRS_AS_CLASS_PHOTO;
+	   ShowUsrsType <= Set_SHOW_USRS_AS_LISTING;
 	   ShowUsrsType++)
 	{
-	 Set_BeginPref (ShowUsrsType == Gbl.Usrs.Me.ListType);
-	    Usr_FormToSelectUsrListType (FuncPars,Args,OnSubmit,DisplayPhotos,
-					 ShowUsrsType);
+	 Set_BeginPref (ShowUsrsType == Gbl.Usrs.Me.ShowUsrsType);
+	    Usr_FormToSelectUsrListType (FuncPars,Args,OnSubmit,ShowUsrsType);
 	 Set_EndPref ();
 	}
    Set_EndOneSettingSelector ();
@@ -3653,17 +3651,13 @@ static void Usr_FormsToSelectUsrListType (void (*FuncPars) (const void *Args),co
 
 static void Usr_FormToSelectUsrListType (void (*FuncPars) (const void *Args),const void *Args,
 					 const char *OnSubmit,
-					 Pho_DisplayPhotos_t DisplayPhotos,
 					 Set_ShowUsrsType_t ShowUsrsType)
   {
-   extern const char *Txt_USR_LIST_TYPES[Set_NUM_USR_LIST_TYPES];
+   extern const char *Txt_USR_LIST_TYPES[Set_NUM_SHOW_USRS_TYPES];
 
    /***** Begin form *****/
-   // Frm_BeginFormAnchorOnSubmit (NextAction,Usr_USER_LIST_SECTION_ID,OnSubmit);
    Frm_BeginFormAnchorOnSubmit (Gbl.Action.Act,Usr_USER_LIST_SECTION_ID,OnSubmit);
-      Grp_PutParsCodGrps ();
-      Set_PutParUsrListType (ShowUsrsType);
-      Set_PutParDisplayPhotos (DisplayPhotos);
+      Set_PutParShowUsrsType (ShowUsrsType);
       if (FuncPars)
 	 FuncPars (Args);
 
@@ -3846,12 +3840,12 @@ void Usr_ListUsersToSelect (struct Usr_SelectedUsrs *SelectedUsrs,
   {
    Rol_Role_t Role;
 
-   switch (Gbl.Usrs.Me.ListType)
+   switch (Gbl.Usrs.Me.ShowUsrsType)
      {
-      case Set_USR_LIST_AS_CLASS_PHOTO:
+      case Set_SHOW_USRS_AS_CLASS_PHOTO:
          HTM_DIV_Begin ("class=\"CLASSPHOTO_CONT_C2\"");
          break;
-      case Set_USR_LIST_AS_LISTING:
+      case Set_SHOW_USRS_AS_LISTING:
 	 HTM_TABLE_Begin ("TBL_SCROLL_C2");
          break;
       default:
@@ -3861,12 +3855,12 @@ void Usr_ListUsersToSelect (struct Usr_SelectedUsrs *SelectedUsrs,
    for (Role = Rol_TCH; Role >= Rol_STD; Role--)
       Usr_ListUsersByRoleToSelect (SelectedUsrs,Role,DisplayPhotos);
 
-   switch (Gbl.Usrs.Me.ListType)
+   switch (Gbl.Usrs.Me.ShowUsrsType)
      {
-      case Set_USR_LIST_AS_CLASS_PHOTO:
+      case Set_SHOW_USRS_AS_CLASS_PHOTO:
 	 HTM_DIV_End ();
          break;
-      case Set_USR_LIST_AS_LISTING:
+      case Set_SHOW_USRS_AS_LISTING:
 	 HTM_TABLE_End ();
          break;
       default:
@@ -3886,13 +3880,13 @@ static void Usr_ListUsersByRoleToSelect (const struct Usr_SelectedUsrs *Selected
       return;
 
    /***** Draw the classphoto/list *****/
-   switch (Gbl.Usrs.Me.ListType)
+   switch (Gbl.Usrs.Me.ShowUsrsType)
      {
-      case Set_USR_LIST_AS_CLASS_PHOTO:
+      case Set_SHOW_USRS_AS_CLASS_PHOTO:
 	 Usr_DrawClassPhoto (SelectedUsrs,Role,Usr_CLASS_PHOTO_SEL_SMALL,
 			     Usr_PUT_CHECKBOX,DisplayPhotos);
          break;
-      case Set_USR_LIST_AS_LISTING:
+      case Set_SHOW_USRS_AS_LISTING:
          Usr_ListUsrsForSelection (SelectedUsrs,Role,DisplayPhotos);
          break;
       default:
@@ -4938,7 +4932,7 @@ void Usr_ListDataAdms (void)
 	       Set_BeginPref (DisplayPhotos == Pho_PHOTOS_DISPLAY);
 		  Frm_BeginForm (ActLstOth);
 		     Sco_PutParThisScope (&HieLvl);
-		     Pho_PutButtonDisplayPhotos (DisplayPhotos,NULL,NULL);
+		     Set_PutButtonDisplayPhotos (DisplayPhotos,NULL,NULL);
 		  Frm_EndForm ();
 	       Set_EndPref ();
 	    Set_EndOneSettingSelector ();
@@ -5086,7 +5080,7 @@ void Usr_ListGuests (void)
 	 if (Gbl.Usrs.LstUsrs[Rol_GST].NumUsrs)
 	   {
 	    /***** Form to select type of list of users *****/
-	    Usr_ShowFormsToSelectUsrListType (Sco_PutParThisScope,&ListingPars.HieLvl,
+	    Usr_ShowFormsToSelectUsrListType (Usr_PutParsSelectUsrListType,&ListingPars.HieLvl,
 					      NULL,ListingPars.DisplayPhotos);
 
 	    if (Usr_GetIfShowBigList (Gbl.Usrs.LstUsrs[Rol_GST].NumUsrs,
@@ -5104,10 +5098,10 @@ void Usr_ListGuests (void)
 		  Frm_BeginFormIdAnchor (Act_DoAct_OnSevGst,Usr_FORM_TO_SELECT_USRS_ID,
 					 Usr_USER_LIST_SECTION_ID);
 
-	       switch (Gbl.Usrs.Me.ListType)
+	       switch (Gbl.Usrs.Me.ShowUsrsType)
 		 {
 		  /* Draw the classphoto of guests */
-		  case Set_USR_LIST_AS_CLASS_PHOTO:
+		  case Set_SHOW_USRS_AS_CLASS_PHOTO:
 		     HTM_DIV_Begin ("class=\"CLASSPHOTO_CONT\"");
 			Usr_DrawClassPhoto (&Gbl.Usrs.Selected,Rol_GST,
 					    Usr_CLASS_PHOTO_SEL_BIG,
@@ -5115,7 +5109,7 @@ void Usr_ListGuests (void)
 					    ListingPars.DisplayPhotos);
 		     HTM_DIV_End ();
 		     break;
-		  case Set_USR_LIST_AS_LISTING:
+		  case Set_SHOW_USRS_AS_LISTING:
 		     /* List the guests */
 		     HTM_TABLE_Begin ("TBL_SCROLL");
 			Usr_ListMainDataGsts (PutCheckBoxToSelectUsr,
@@ -5249,7 +5243,7 @@ void Usr_ListStudents (void)
 	 if (Gbl.Usrs.LstUsrs[Rol_STD].NumUsrs)
 	   {
 	    /***** Form to select type of list of users *****/
-	    Usr_ShowFormsToSelectUsrListType (Sco_PutParThisScope,&ListingPars.HieLvl,
+	    Usr_ShowFormsToSelectUsrListType (Usr_PutParsSelectUsrListType,&ListingPars.HieLvl,
 					      NULL,ListingPars.DisplayPhotos);
 
 	    if (Usr_GetIfShowBigList (Gbl.Usrs.LstUsrs[Rol_STD].NumUsrs,
@@ -5273,9 +5267,9 @@ void Usr_ListStudents (void)
 		     Grp_PutParsCodGrps ();
 		 }
 
-	       switch (Gbl.Usrs.Me.ListType)
+	       switch (Gbl.Usrs.Me.ShowUsrsType)
 		 {
-		  case Set_USR_LIST_AS_CLASS_PHOTO:
+		  case Set_SHOW_USRS_AS_CLASS_PHOTO:
 		     /* Draw classphoto of students */
 		     HTM_DIV_Begin ("class=\"CLASSPHOTO_CONT\"");
 			Usr_DrawClassPhoto (&Gbl.Usrs.Selected,Rol_STD,
@@ -5284,7 +5278,7 @@ void Usr_ListStudents (void)
 					    ListingPars.DisplayPhotos);
 		     HTM_DIV_End ();
 		     break;
-		  case Set_USR_LIST_AS_LISTING:
+		  case Set_SHOW_USRS_AS_LISTING:
 		     /* List students */
 		     HTM_TABLE_Begin ("TBL_SCROLL");
 			Usr_ListMainDataStds (PutCheckBoxToSelectUsr,
@@ -5423,7 +5417,7 @@ void Usr_ListTeachers (void)
 	 if (NumUsrs)
 	   {
 	    /***** Form to select type of list of users *****/
-	    Usr_ShowFormsToSelectUsrListType (Sco_PutParThisScope,&ListingPars.HieLvl,
+	    Usr_ShowFormsToSelectUsrListType (Usr_PutParsSelectUsrListType,&ListingPars.HieLvl,
 					      NULL,ListingPars.DisplayPhotos);
 
 	    if (Usr_GetIfShowBigList (NumUsrs,
@@ -5447,9 +5441,9 @@ void Usr_ListTeachers (void)
 		 }
 
 	       /***** Draw the classphoto/list  *****/
-	       switch (Gbl.Usrs.Me.ListType)
+	       switch (Gbl.Usrs.Me.ShowUsrsType)
 		 {
-		  case Set_USR_LIST_AS_CLASS_PHOTO:
+		  case Set_SHOW_USRS_AS_CLASS_PHOTO:
 		     /* Class photo of teachers and non-editing teachers */
 		     HTM_DIV_Begin ("class=\"CLASSPHOTO_CONT\"");
 			Usr_DrawClassPhoto (&Gbl.Usrs.Selected,Rol_TCH,
@@ -5462,7 +5456,7 @@ void Usr_ListTeachers (void)
 					    ListingPars.DisplayPhotos);
 		     HTM_DIV_End ();
 		     break;
-		  case Set_USR_LIST_AS_LISTING:
+		  case Set_SHOW_USRS_AS_LISTING:
 		     /* List teachers and non-editing teachers */
 		     HTM_TABLE_Begin ("TBL_SCROLL");
 			Usr_ListMainDataTchs (Rol_TCH,
@@ -5501,6 +5495,17 @@ void Usr_ListTeachers (void)
 
    /***** Free memory for list of selected groups *****/
    Grp_FreeListCodSelectedGrps ();
+  }
+
+/*****************************************************************************/
+/************** Put hidden parameters to select user list type ***************/
+/*****************************************************************************/
+
+static void Usr_PutParsSelectUsrListType (const void *HieLvl)
+  {
+   Grp_PutParsCodGrps ();
+   Set_PutParShowUsrsType (Gbl.Usrs.Me.ShowUsrsType);
+   Sco_PutParThisScope (HieLvl);
   }
 
 /*****************************************************************************/
@@ -5886,14 +5891,14 @@ void Usr_DoActionOnUsrs2 (void)
 
 static void Usr_PutIconsListGsts (const void *DisplayPhotos)
   {
-   switch (Gbl.Usrs.Me.ListType)
+   switch (Gbl.Usrs.Me.ShowUsrsType)
      {
-      case Set_USR_LIST_AS_CLASS_PHOTO:
+      case Set_SHOW_USRS_AS_CLASS_PHOTO:
 	 if (Gbl.Usrs.LstUsrs[Rol_GST].NumUsrs)
 	    /***** Put icon to print guests *****/
 	    Usr_PutIconToPrintGsts (*(Pho_DisplayPhotos_t *) DisplayPhotos);
 	 break;
-      case Set_USR_LIST_AS_LISTING:
+      case Set_SHOW_USRS_AS_LISTING:
 	 /***** Put icon to show all data of guests *****/
 	 Usr_PutIconToShowGstsAllData (*(Pho_DisplayPhotos_t *) DisplayPhotos);
 	 break;
@@ -5914,14 +5919,14 @@ static void Usr_PutIconsListGsts (const void *DisplayPhotos)
 
 static void Usr_PutIconsListStds (const void *DisplayPhotos)
   {
-   switch (Gbl.Usrs.Me.ListType)
+   switch (Gbl.Usrs.Me.ShowUsrsType)
      {
-      case Set_USR_LIST_AS_CLASS_PHOTO:
+      case Set_SHOW_USRS_AS_CLASS_PHOTO:
 	 if (Gbl.Usrs.LstUsrs[Rol_STD].NumUsrs)
 	    /***** Put icon to print students *****/
 	    Usr_PutIconToPrintStds (*(Pho_DisplayPhotos_t *) DisplayPhotos);
 	 break;
-      case Set_USR_LIST_AS_LISTING:
+      case Set_SHOW_USRS_AS_LISTING:
 	 /***** Put icon to show all data of students *****/
 	 Usr_PutIconToShowStdsAllData (*(Pho_DisplayPhotos_t *) DisplayPhotos);
 	 break;
@@ -5942,14 +5947,14 @@ static void Usr_PutIconsListStds (const void *DisplayPhotos)
 
 static void Usr_PutIconsListTchs (const void *ListingPars)
   {
-   switch (Gbl.Usrs.Me.ListType)
+   switch (Gbl.Usrs.Me.ShowUsrsType)
      {
-      case Set_USR_LIST_AS_CLASS_PHOTO:
+      case Set_SHOW_USRS_AS_CLASS_PHOTO:
 	 if (Gbl.Usrs.LstUsrs[Rol_TCH].NumUsrs)
 	    /***** Put icon to print teachers *****/
 	    Usr_PutIconToPrintTchs ((struct Usr_ListingPars *) ListingPars);
 	 break;
-      case Set_USR_LIST_AS_LISTING:
+      case Set_SHOW_USRS_AS_LISTING:
 	 /***** Put icon to show all data of teachers *****/
 	 Usr_PutIconToShowTchsAllData (((struct Usr_ListingPars *) ListingPars)->DisplayPhotos);
 	 break;

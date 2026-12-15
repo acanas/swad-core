@@ -280,22 +280,41 @@ static void Set_GetAndUpdateUsrListType (void)
    /***** Get type of list used to select users from form *****/
    Set_GetUsrListTypeFromForm ();
 
-   if (Gbl.Usrs.Me.ListType != Set_USR_LIST_UNKNOWN)
-      /* Save in the database the type of list preferred by me */
-      Set_DB_UpdateMyUsrListType ();
-   else
-      /* If parameter can't be retrieved from,
-         get my preference from database */
-      Set_GetMyUsrListTypeFromDB ();
+   switch (Gbl.Usrs.Me.ShowUsrsType)
+     {
+      case Set_SHOW_USRS_AS_CLASS_PHOTO:
+      case Set_SHOW_USRS_AS_LISTING:
+	 /* Save in the database the type of list preferred by me */
+	 Set_DB_UpdateMyUsrListType ();
+	 break;
+      case Set_SHOW_USRS_UNKNOWN:
+      default:
+	 /* If parameter can't be retrieved from form,
+	    get my preference from database */
+	 Set_GetMyUsrListTypeFromDB ();
+	 break;
+     }
+  }
+
+/*****************************************************************************/
+/***************** Put hidden parameters with type of list, ******************/
+/***************** number of columns in class photo         ******************/
+/***************** and preference about viewing photos      ******************/
+/*****************************************************************************/
+
+void Set_PutParsPrefsAboutUsrList (void)
+  {
+   Set_PutParShowUsrsType (Gbl.Usrs.Me.ShowUsrsType);
+   Set_PutParDisplayPhotos (Set_DisplayPhotos);
   }
 
 /*****************************************************************************/
 /************* Put a hidden parameter with the users' list type **************/
 /*****************************************************************************/
 
-void Set_PutParUsrListType (Set_ShowUsrsType_t ListType)
+void Set_PutParShowUsrsType (Set_ShowUsrsType_t ShowUsrsType)
   {
-   Par_PutParUnsigned (NULL,"UsrListType",(unsigned) ListType);
+   Par_PutParUnsigned (NULL,"UsrListType",(unsigned) ShowUsrsType);
   }
 
 /*****************************************************************************/
@@ -304,10 +323,10 @@ void Set_PutParUsrListType (Set_ShowUsrsType_t ListType)
 
 static void Set_GetUsrListTypeFromForm (void)
   {
-   Gbl.Usrs.Me.ListType = (Set_ShowUsrsType_t)
+   Gbl.Usrs.Me.ShowUsrsType = (Set_ShowUsrsType_t)
 	                  Par_GetParUnsignedLong ("UsrListType",
-                                                  0,Set_NUM_USR_LIST_TYPES - 1,
-                                                  (unsigned long) Set_USR_LIST_UNKNOWN);
+                                                  0,Set_NUM_SHOW_USRS_TYPES - 1,
+                                                  (unsigned long) Set_SHOW_USRS_UNKNOWN);
   }
 
 /*****************************************************************************/
@@ -316,7 +335,7 @@ static void Set_GetUsrListTypeFromForm (void)
 
 static void Set_GetMyUsrListTypeFromDB (void)
   {
-   extern const char *Set_DB_StringsUsrListTypes[Set_NUM_USR_LIST_TYPES];
+   extern const char *Set_DB_StringsUsrListTypes[Set_NUM_SHOW_USRS_TYPES];
    MYSQL_RES *mysql_res;
    MYSQL_ROW row;
    Set_ShowUsrsType_t ListType;
@@ -326,15 +345,15 @@ static void Set_GetMyUsrListTypeFromDB (void)
      {
       case Exi_EXISTS:
 	 /* Get type of users' listing used to select some of them */
-	 Gbl.Usrs.Me.ListType = Set_SHOW_USRS_TYPE_DEFAULT;
+	 Gbl.Usrs.Me.ShowUsrsType = Set_SHOW_USRS_TYPE_DEFAULT;
 	 row = mysql_fetch_row (mysql_res);
 	 if (row[0])
 	    for (ListType  = (Set_ShowUsrsType_t) 0;
-		 ListType <= (Set_ShowUsrsType_t) (Set_NUM_USR_LIST_TYPES - 1);
+		 ListType <= (Set_ShowUsrsType_t) (Set_NUM_SHOW_USRS_TYPES - 1);
 		 ListType++)
 	       if (!strcasecmp (row[0],Set_DB_StringsUsrListTypes[ListType]))
 		 {
-		  Gbl.Usrs.Me.ListType = ListType;
+		  Gbl.Usrs.Me.ShowUsrsType = ListType;
 		  break;
 		 }
 	 break;
@@ -343,12 +362,109 @@ static void Set_GetMyUsrListTypeFromDB (void)
 	 /* If I am an administrator or superuser
 	    and I don't belong to current course,
 	    then the result will be the default */
-	 Gbl.Usrs.Me.ListType = Set_SHOW_USRS_TYPE_DEFAULT;
+	 Gbl.Usrs.Me.ShowUsrsType = Set_SHOW_USRS_TYPE_DEFAULT;
 	 break;
      }
 
    /***** Free structure that stores the query result *****/
    DB_FreeMySQLResult (&mysql_res);
+  }
+
+/*****************************************************************************/
+/************ Form for selecting whether or not to display photos ************/
+/*****************************************************************************/
+
+void Set_FormDisplayPhotos (Act_Action_t NextAction,
+			    void (*FuncPars) (const void *Args),const void *Args,
+			    Pho_DisplayPhotos_t DisplayPhotos,
+			    const char *OnSubmit)
+  {
+   Set_BeginOneSettingSelector ();
+      Set_BeginPref (DisplayPhotos == Pho_PHOTOS_DISPLAY);
+	 Frm_BeginFormAnchor (NextAction,Usr_USER_LIST_SECTION_ID);
+	    if (FuncPars)
+	       FuncPars (Args);
+	    Set_PutButtonDisplayPhotos (DisplayPhotos,NULL,OnSubmit);
+	 Frm_EndForm ();
+      Set_EndPref ();
+   Set_EndOneSettingSelector ();
+  }
+
+/*****************************************************************************/
+/*** Show form to choice whether to display weights in rubric-based grading **/
+/*****************************************************************************/
+
+void Set_FormDisplayWeights (Act_Action_t NextAction,
+			     void (*FuncPars) (const void *Args),const void *Args,
+			     Rub_DisplayWeights_t DisplayWeights)
+  {
+   Set_BeginOneSettingSelector ();
+      Set_BeginPref (DisplayWeights == Rub_WEIGHTS_DISPLAY);
+	 Frm_BeginFormAnchor (NextAction,Usr_USER_LIST_SECTION_ID);
+	    if (FuncPars)
+	       FuncPars (Args);
+	    Set_PutButtonDisplayWeights (DisplayWeights);
+	 Frm_EndForm ();
+      Set_EndPref ();
+   Set_EndOneSettingSelector ();
+  }
+
+/*****************************************************************************/
+/*********** Show form to choice whether to display users' photos ************/
+/*****************************************************************************/
+
+void Set_PutButtonDisplayPhotos (Pho_DisplayPhotos_t DisplayPhotos,
+			         const char *FormId,const char *OnSubmit)
+  {
+   extern const char *Txt_Display_photos;
+
+   // Input image can not be used to pass a value to the form,
+   // so use a button with an image inside
+   if (OnSubmit)
+      HTM_BUTTON_Submit_Begin (Txt_Display_photos,FormId,
+			       "name=\"DisplayPhotos\" value=\"%u\""
+			       " class=\"BT_LINK\" onsubmit=\"%s\"",
+			       (unsigned) (DisplayPhotos ==
+					   Pho_PHOTOS_DISPLAY ? Pho_PHOTOS_DONT_DISPLAY :
+							        Pho_PHOTOS_DISPLAY),
+			       OnSubmit);
+   else
+      HTM_BUTTON_Submit_Begin (Txt_Display_photos,FormId,
+			       "name=\"DisplayPhotos\" value=\"%u\""
+			       " class=\"BT_LINK\"",
+			       (unsigned) (DisplayPhotos ==
+					   Pho_PHOTOS_DISPLAY ? Pho_PHOTOS_DONT_DISPLAY :
+							        Pho_PHOTOS_DISPLAY));
+
+   HTM_IMG (Cfg_URL_ICON_PUBLIC,"image-portrait.svg",Txt_Display_photos,
+	    "class=\"ICO_HIGHLIGHT ICOx20 ICO_%s_%s\"",
+	    Ico_GetPreffix (Ico_BLACK),The_GetSuffix ());
+
+   HTM_BUTTON_End ();
+  }
+
+/*****************************************************************************/
+/*** Show form to choice whether to display weights in rubric-based grading **/
+/*****************************************************************************/
+
+void Set_PutButtonDisplayWeights (Rub_DisplayWeights_t DisplayWeights)
+  {
+   extern const char *Txt_Display_weights;
+
+   // Input image can not be used to pass a value to the form,
+   // so use a button with an image inside
+   HTM_BUTTON_Submit_Begin (Txt_Display_weights,NULL,
+			    "name=\"DisplayWeights\" value=\"%u\""
+			    " class=\"BT_LINK\"",
+			    (unsigned) (DisplayWeights ==
+					Rub_WEIGHTS_DISPLAY ? Rub_WEIGHTS_DONT_DISPLAY :
+							      Rub_WEIGHTS_DISPLAY));
+
+      HTM_IMG (Cfg_URL_ICON_PUBLIC,"scale-balanced.svg",Txt_Display_weights,
+	       "class=\"ICO_HIGHLIGHT ICOx20 ICO_%s_%s\"",
+	       Ico_GetPreffix (Ico_BLACK),The_GetSuffix ());
+
+   HTM_BUTTON_End ();
   }
 
 /*****************************************************************************/
@@ -360,7 +476,7 @@ Pho_DisplayPhotos_t Set_GetAndUpdatePrefAboutDisplayPhotos (void)
    Pho_DisplayPhotos_t DisplayPhotos;
 
    /***** Get and update whether to display users' photos *****/
-   DisplayPhotos = Pho_GetParDisplayPhotos ();
+   DisplayPhotos = Set_GetParDisplayPhotos ();
    switch (DisplayPhotos)
      {
       case Pho_PHOTOS_DONT_DISPLAY:
@@ -371,7 +487,7 @@ Pho_DisplayPhotos_t Set_GetAndUpdatePrefAboutDisplayPhotos (void)
       default:
 	 /* If parameter can't be retrieved from form,
 	    get my preference from database */
-	 DisplayPhotos = Pho_GetMyPrefAboutDisplayPhotosFromDB ();
+	 DisplayPhotos = Set_GetMyPrefAboutDisplayPhotosFromDB ();
 	 break;
      }
 
@@ -387,7 +503,7 @@ Rub_DisplayWeights_t Set_GetAndUpdatePrefAboutDisplayWeights (void)
    Rub_DisplayWeights_t DisplayWeights;
 
    /***** Get and update whether to display weights in rubric-based grading *****/
-   DisplayWeights = Rub_GetParDisplayWeights ();
+   DisplayWeights = Set_GetParDisplayWeights ();
    switch (DisplayWeights)
      {
       case Rub_WEIGHTS_DONT_DISPLAY:
@@ -398,23 +514,11 @@ Rub_DisplayWeights_t Set_GetAndUpdatePrefAboutDisplayWeights (void)
       default:
 	 /* If parameter can't be retrieved from form,
 	    get my preference from database */
-	 DisplayWeights = Rub_GetMyPrefAboutDisplayWeightsFromDB ();
+	 DisplayWeights = Set_GetMyPrefAboutDisplayWeightsFromDB ();
 	 break;
      }
 
    return Set_DisplayWeights = DisplayWeights;
-  }
-
-/*****************************************************************************/
-/***************** Put hidden parameters with type of list, ******************/
-/***************** number of columns in class photo         ******************/
-/***************** and preference about viewing photos      ******************/
-/*****************************************************************************/
-
-void Set_PutParsPrefsAboutUsrList (void)
-  {
-   Set_PutParUsrListType (Gbl.Usrs.Me.ListType);
-   Set_PutParDisplayPhotos (Set_DisplayPhotos);
   }
 
 /*****************************************************************************/
@@ -425,6 +529,82 @@ void Set_PutParDisplayPhotos (Pho_DisplayPhotos_t DisplayPhotos)
   {
    if (DisplayPhotos != Pho_PHOTOS_UNKNOWN)
       Par_PutParUnsigned (NULL,"DisplayPhotos",(unsigned) DisplayPhotos);
+  }
+
+/*****************************************************************************/
+/************** Get from form the preference about users' photos *************/
+/*****************************************************************************/
+
+Pho_DisplayPhotos_t Set_GetParDisplayPhotos (void)
+  {
+   return (unsigned) Par_GetParUnsignedLong ("DisplayPhotos",0,Pho_NUM_PHOTOS - 1,
+                                             (unsigned long) Pho_PHOTOS_UNKNOWN);	// If parameter does not exists
+  }
+
+/*****************************************************************************/
+/** Get from form the pref. about displaying weights in rubric-based grading */
+/*****************************************************************************/
+
+Rub_DisplayWeights_t Set_GetParDisplayWeights (void)
+  {
+   return (unsigned) Par_GetParUnsignedLong ("DisplayWeights",0,Rub_NUM_WEIGHTS - 1,
+                                             (unsigned long) Rub_WEIGHTS_UNKNOWN);	// If parameter does not exists
+  }
+
+/*****************************************************************************/
+/***** Get my preference about photos in users' list for current course ******/
+/*****************************************************************************/
+
+Pho_DisplayPhotos_t Set_GetMyPrefAboutDisplayPhotosFromDB (void)
+  {
+   MYSQL_RES *mysql_res;
+   MYSQL_ROW row;
+   Pho_DisplayPhotos_t DisplayPhotos = Pho_PHOTOS_DEFAULT;
+
+   /***** If no user logged or not course selected... *****/
+   if (Gbl.Usrs.Me.Logged && Gbl.Hie.Node[Hie_CRS].HieCod)
+     {
+      /***** Get whether displaying photos from database *****/
+      if (Set_DB_GetMyPrefAboutDisplayingPhotos (&mysql_res) == Exi_EXISTS)
+        {
+         row = mysql_fetch_row (mysql_res);
+         DisplayPhotos = row[0][0] == 'Y' ? Pho_PHOTOS_DISPLAY :
+					    Pho_PHOTOS_DONT_DISPLAY;
+        }
+
+      /***** Free structure that stores the query result *****/
+      DB_FreeMySQLResult (&mysql_res);
+     }
+
+   return DisplayPhotos;
+  }
+
+/*****************************************************************************/
+/**** Get my preference about displaying weights in rubric-based grading *****/
+/*****************************************************************************/
+
+Rub_DisplayWeights_t Set_GetMyPrefAboutDisplayWeightsFromDB (void)
+  {
+   MYSQL_RES *mysql_res;
+   MYSQL_ROW row;
+   Rub_DisplayWeights_t DisplayWeights = Rub_WEIGHTS_DEFAULT;
+
+   /***** If no user logged or not course selected... *****/
+   if (Gbl.Usrs.Me.Logged && Gbl.Hie.Node[Hie_CRS].HieCod)
+     {
+      /***** Get whether displaying weights from database *****/
+      if (Set_DB_GetMyPrefAboutDisplayingWeightsInRubrics (&mysql_res) == Exi_EXISTS)
+        {
+         row = mysql_fetch_row (mysql_res);
+         DisplayWeights = row[0][0] == 'Y' ? Rub_WEIGHTS_DISPLAY :
+					     Rub_WEIGHTS_DONT_DISPLAY;
+        }
+
+      /***** Free structure that stores the query result *****/
+      DB_FreeMySQLResult (&mysql_res);
+     }
+
+   return DisplayWeights;
   }
 
 /*****************************************************************************/

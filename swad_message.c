@@ -482,6 +482,8 @@ static void Msg_PutParsWriteMsg (const void *Messages)
   {
    if (Messages)
      {
+      Grp_PutParsCodGrps ();
+      Set_PutParShowUsrsType (Gbl.Usrs.Me.ShowUsrsType);
       Usr_PutParSelectedUsrsCods (&Gbl.Usrs.Selected);
       Msg_PutParOtherRecipients ();
       Msg_PutParsSubjectAndContent ();

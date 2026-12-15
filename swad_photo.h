@@ -71,14 +71,6 @@ void Pho_UpdatePhotoName (struct Usr_Data *UsrDat);
 
 void Pho_ChangePhotoVisibility (void);
 
-void Pho_FormDisplayPhotos (void (*FuncPars) (const void *Args),const void *Args,
-			    const char *OnSubmit,
-			    Pho_DisplayPhotos_t DisplayPhotos);
-void Pho_PutButtonDisplayPhotos (Pho_DisplayPhotos_t DisplayPhotos,
-			         const char *FormId,const char *OnSubmit);
-Pho_DisplayPhotos_t Pho_GetParDisplayPhotos (void);
-Pho_DisplayPhotos_t Pho_GetMyPrefAboutDisplayPhotosFromDB (void);
-
 void Pho_CalcPhotoDegree (void);
 void Pho_ShowPhotoDegree (void);
 void Pho_PrintPhotoDegree (void);

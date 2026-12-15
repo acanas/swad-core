@@ -56,6 +56,12 @@
 #include "swad_timeline.h"
 
 /*****************************************************************************/
+/************** External global variables from others modules ****************/
+/*****************************************************************************/
+
+extern struct Globals Gbl;
+
+/*****************************************************************************/
 /****************************** Private prototypes ***************************/
 /*****************************************************************************/
 
@@ -236,6 +242,7 @@ void Fig_PutParsFigures (const void *Figures)
      {
       Fig_PutParFigScope (((struct Fig_Figures *) Figures)->HieLvl);
       Fig_PutParFigureType (((struct Fig_Figures *) Figures)->FigureType);
+      Set_PutParShowUsrsType (Gbl.Usrs.Me.ShowUsrsType);
      }
   }
 

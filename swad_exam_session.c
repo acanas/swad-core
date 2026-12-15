@@ -605,7 +605,7 @@ static void ExaSes_ShowFormShowPhotos (Pho_DisplayPhotos_t DisplayPhotos)
   {
    Set_BeginOneSettingSelector ();
       Set_BeginPref (DisplayPhotos == Pho_PHOTOS_DISPLAY);
-	 Pho_PutButtonDisplayPhotos (DisplayPhotos,Usr_FORM_TO_SELECT_USRS_ID,NULL);
+	 Set_PutButtonDisplayPhotos (DisplayPhotos,Usr_FORM_TO_SELECT_USRS_ID,NULL);
       Set_EndPref ();
    Set_EndOneSettingSelector ();
   }

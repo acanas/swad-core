@@ -857,6 +857,7 @@ Err_SuccessOrError_t RubCri_ComputeAndShowUsrRubricScore (Vie_UsrsViewType_t Usr
 							  struct Rub_Node **TOS,
 							  Act_Action_t NextAction,const char *Anchor,
 							  void (*FuncPars) (const void *Args),const void *Args,
+							  const struct Rub_Settings *Settings,
 							  double *RubricScore)
   {
    static Err_SuccessOrError_t SuccessOrError[Exi_NUM_EXIST] =
@@ -918,6 +919,7 @@ Err_SuccessOrError_t RubCri_ComputeAndShowUsrRubricScore (Vie_UsrsViewType_t Usr
 							Lay_DONT_SHOW,TOS,
 							NextAction,Anchor,
 							FuncPars,Args,
+							Settings,
 							&CriterionScore) == Err_ERROR)
 		  RecursiveTree = Err_ERROR;
 	       break;
@@ -1011,13 +1013,23 @@ Err_SuccessOrError_t RubCri_ComputeAndShowUsrRubricScore (Vie_UsrsViewType_t Usr
 	       HTM_TD_End ();
 	       */
 
-	       /* Wheighted score */
+	       /* Wheight */
 	       HTM_TD_Begin ("class=\"DAT_SMALL_LIGHT_%s\"",The_GetSuffix ());
-		  HTM_Txt ("&times;");
-		  HTM_Double2Decimals (Criterion.Weight);
-		  HTM_Char ('=');
+		  switch (Settings->DisplayWeights)
+		    {
+		     case Rub_WEIGHTS_DISPLAY:
+			HTM_Txt ("&times;");
+			HTM_Double2Decimals (Criterion.Weight);
+			HTM_Char ('=');
+			break;
+		     case Rub_WEIGHTS_DONT_DISPLAY:
+		     default:
+			HTM_Txt ("&rarr;");
+			break;
+		    }
 	       HTM_TD_End ();
 
+	       /* Wheighted score */
 	       HTM_TD_Begin (NULL);
 	          HTM_Double2Decimals (WeightedScore);
 	       HTM_TD_End ();

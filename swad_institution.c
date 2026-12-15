@@ -1825,9 +1825,9 @@ static void Ins_ShowInss (MYSQL_RES **mysql_res,unsigned NumInss,
    if (NumInss)
      {
       /* Draw the classphoto/list */
-      switch (Gbl.Usrs.Me.ListType)
+      switch (Gbl.Usrs.Me.ShowUsrsType)
 	{
-	 case Set_USR_LIST_AS_CLASS_PHOTO:
+	 case Set_SHOW_USRS_AS_CLASS_PHOTO:
 	    /***** Draw institutions as a class photo *****/
 	    HTM_DIV_Begin ("class=\"CLASSPHOTO_CONT\"");
 
@@ -1850,7 +1850,7 @@ static void Ins_ShowInss (MYSQL_RES **mysql_res,unsigned NumInss,
 
 	    HTM_DIV_End ();
 	    break;
-	 case Set_USR_LIST_AS_LISTING:
+	 case Set_SHOW_USRS_AS_LISTING:
 	    /***** Draw institutions as a list *****/
 	    HTM_TABLE_Begin ("TBL_SCROLL");
 

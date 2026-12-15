@@ -40,11 +40,11 @@ extern struct Globals Gbl;
 /****************************** Public constants *****************************/
 /*****************************************************************************/
 
-const char *Set_DB_StringsUsrListTypes[Set_NUM_USR_LIST_TYPES] =
+const char *Set_DB_StringsUsrListTypes[Set_NUM_SHOW_USRS_TYPES] =
   {
-   [Set_USR_LIST_UNKNOWN       ] = "",
-   [Set_USR_LIST_AS_CLASS_PHOTO] = "classphoto",
-   [Set_USR_LIST_AS_LISTING    ] = "list",
+   [Set_SHOW_USRS_UNKNOWN       ] = "",
+   [Set_SHOW_USRS_AS_CLASS_PHOTO] = "classphoto",
+   [Set_SHOW_USRS_AS_LISTING    ] = "list",
   };
 
 /*****************************************************************************/
@@ -306,7 +306,7 @@ void Set_DB_UpdateMyUsrListType (void)
 		     " SET UsrListType='%s'"
                    " WHERE UsrCod=%ld"
                      " AND CrsCod=%ld",
-		   Set_DB_StringsUsrListTypes[Gbl.Usrs.Me.ListType],
+		   Set_DB_StringsUsrListTypes[Gbl.Usrs.Me.ShowUsrsType],
 		   Gbl.Usrs.Me.UsrDat.UsrCod,
 		   Gbl.Hie.Node[Hie_CRS].HieCod);
   }

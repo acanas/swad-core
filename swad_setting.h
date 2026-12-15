@@ -36,14 +36,14 @@
 /*****************************************************************************/
 
 // Related with type of list of users
-#define Set_NUM_USR_LIST_TYPES 3
+#define Set_NUM_SHOW_USRS_TYPES 3
 typedef enum
   {
-   Set_USR_LIST_UNKNOWN        = 0,
-   Set_USR_LIST_AS_CLASS_PHOTO = 1,
-   Set_USR_LIST_AS_LISTING     = 2,
+   Set_SHOW_USRS_UNKNOWN        = 0,
+   Set_SHOW_USRS_AS_CLASS_PHOTO = 1,
+   Set_SHOW_USRS_AS_LISTING     = 2,
   } Set_ShowUsrsType_t;
-#define Set_SHOW_USRS_TYPE_DEFAULT Set_USR_LIST_AS_CLASS_PHOTO
+#define Set_SHOW_USRS_TYPE_DEFAULT Set_SHOW_USRS_AS_CLASS_PHOTO
 
 /*****************************************************************************/
 /***************************** Public prototypes *****************************/
@@ -60,11 +60,32 @@ unsigned Set_GetSideColsFromStr (const char *Str);
 
 //------------------------ My settings on users' list -------------------------
 void Set_GetAndUpdatePrefsAboutUsrList (Pho_DisplayPhotos_t *DisplayPhotos);
-void Set_PutParUsrListType (Set_ShowUsrsType_t ListType);
-void Set_PutParDisplayPhotos (Pho_DisplayPhotos_t DisplayPhotos);
+void Set_PutParsPrefsAboutUsrList (void);
+
+void Set_PutParShowUsrsType (Set_ShowUsrsType_t ShowUsrsType);
+
+void Set_FormDisplayPhotos (Act_Action_t NextAction,
+			    void (*FuncPars) (const void *Args),const void *Args,
+			    Pho_DisplayPhotos_t DisplayPhotos,
+			    const char *OnSubmit);
+void Set_FormDisplayWeights (Act_Action_t NextAction,
+			     void (*FuncPars) (const void *Args),const void *Args,
+			     Rub_DisplayWeights_t DisplayWeights);
+
+void Set_PutButtonDisplayPhotos (Pho_DisplayPhotos_t DisplayPhotos,
+			         const char *FormId,const char *OnSubmit);
+void Set_PutButtonDisplayWeights (Rub_DisplayWeights_t DisplayWeights);
+
 Pho_DisplayPhotos_t Set_GetAndUpdatePrefAboutDisplayPhotos (void);
 Rub_DisplayWeights_t Set_GetAndUpdatePrefAboutDisplayWeights (void);
-void Set_PutParsPrefsAboutUsrList (void);
+
+void Set_PutParDisplayPhotos (Pho_DisplayPhotos_t DisplayPhotos);
+
+Pho_DisplayPhotos_t Set_GetParDisplayPhotos (void);
+Rub_DisplayWeights_t Set_GetParDisplayWeights (void);
+
+Pho_DisplayPhotos_t Set_GetMyPrefAboutDisplayPhotosFromDB (void);
+Rub_DisplayWeights_t Set_GetMyPrefAboutDisplayWeightsFromDB (void);
 
 void Set_BeginSettingsHead (void);
 void Set_EndSettingsHead (void);

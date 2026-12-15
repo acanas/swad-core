@@ -169,7 +169,7 @@ static void ExaShe_ListOrPrintSheets (Act_Action_t NextAction,
    ExaSes_UpdateNumCols (&Session,NumColsFromForm);
 
    /* Get and update whether to display users' photos */
-   ShowPhotosFromForm = Pho_GetParDisplayPhotos ();
+   ShowPhotosFromForm = Set_GetParDisplayPhotos ();
    ExaSes_UpdateShowPhotos (&Session,ShowPhotosFromForm);
 
    if (ViewType == Vie_VIEW)

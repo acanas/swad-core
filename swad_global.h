@@ -133,7 +133,7 @@ struct Globals
             Cac_Status_t Status;	// List is already filled?
            } Hierarchy[Hie_NUM_LEVELS];	// My hierarchy
          Usr_Belong_t IBelongToThis[Hie_NUM_LEVELS];
-	 Set_ShowUsrsType_t ListType;	// My preference about user's list type
+	 Set_ShowUsrsType_t ShowUsrsType;	// My preference about user's list type
 	 unsigned NumFollowers;	// Number of users who follow me
 	 unsigned NumFollowing;	// Number of users I follow
 	} Me;			// The user logged

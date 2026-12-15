@@ -53133,12 +53133,12 @@ const char *Txt_X_users_who_have_email =	// Warning: it is very important to inc
 	"%u users who have email";			// Çeviri lazim!
 #endif
 
-const char *Txt_USR_LIST_TYPES[Set_NUM_USR_LIST_TYPES] =
+const char *Txt_USR_LIST_TYPES[Set_NUM_SHOW_USRS_TYPES] =
 	{
-	[Set_USR_LIST_UNKNOWN] =
+	[Set_SHOW_USRS_UNKNOWN] =
 	""
 	,
-	[Set_USR_LIST_AS_CLASS_PHOTO] =
+	[Set_SHOW_USRS_AS_CLASS_PHOTO] =
 #if   L==1	// ca
 	"Orla"
 #elif L==2	// de
@@ -53161,7 +53161,7 @@ const char *Txt_USR_LIST_TYPES[Set_NUM_USR_LIST_TYPES] =
 	"Class photo"	// Çeviri lazim!
 #endif
 	,
-	[Set_USR_LIST_AS_LISTING] =
+	[Set_SHOW_USRS_AS_LISTING] =
 #if   L==1	// ca
 	"Llista"
 #elif L==2	// de

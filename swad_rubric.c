@@ -147,17 +147,9 @@ static void Rub_WriteRowUsrTableRubrics (struct Rub_Rubrics *Rubrics,
 					 Act_Action_t NextAction,
 					 void (*FuncPars) (const void *Args),const void *Args,
 					 unsigned NumUsr,struct Usr_Data *UsrDat,
-					 Pho_DisplayPhotos_t DisplayPhotos);
+					 const struct Rub_Settings *Settings);
 static void Rub_PutIconsUsrsRubrics (__attribute__((unused)) const void *Args);
 static void Rub_PutParsToPrintUsrsRubrics (__attribute__((unused)) const void *Args);
-
-static void Rub_FormDisplayPhotos (Act_Action_t NextAction,
-				   void (*FuncPars) (const void *Args),const void *Args,
-				   Pho_DisplayPhotos_t DisplayPhotos);
-static void Rub_FormDisplayWeights (Act_Action_t NextAction,
-				    void (*FuncPars) (const void *Args),const void *Args,
-				    Rub_DisplayWeights_t DisplayWeights);
-static void Rub_PutButtonDisplayWeights (Rub_DisplayWeights_t DisplayWeights);
 
 /*****************************************************************************/
 /*************************** Reset rubrics context ***************************/
@@ -1651,7 +1643,9 @@ static void Rub_ListOrPrintUsrsRubricsCrs (void *UsrsViewType)
 					    ActSeeLstUsrRub,NULL,NULL);
 
 		  /***** Settings *****/
-		  Rub_Settings (ActSeeLstUsrRub,NULL,NULL,&Settings);
+		  Rub_GetDisplaySettings (&Settings);
+		  if (*((Vie_UsrsViewType_t *) UsrsViewType) == Vie_VIEW_SEL_USR)
+		     Rub_PutFormsDisplaySettings (ActSeeLstUsrRub,NULL,NULL,&Settings);
 
 		  /***** Show table with rubrics for every student in list *****/
 		  Rub_RubricBasedGradesTable (&Rubrics,&LstRubsSel,
@@ -1920,21 +1914,26 @@ void Rub_FreeListMyRubCods (struct Rub_ListRubCods *LstRubsSel)
   }
 
 /*****************************************************************************/
-/************ Show table with attendances for every user in list *************/
+/*************************** Get display settings ****************************/
 /*****************************************************************************/
 
-void Rub_Settings (Act_Action_t NextAction,
-	           void (*FuncPars) (const void *Args),const void *Args,
-	           struct Rub_Settings *Settings)
+void Rub_GetDisplaySettings (struct Rub_Settings *Settings)
   {
-   /***** Get and update settings *****/
-   Settings->DisplayPhotos = Set_GetAndUpdatePrefAboutDisplayPhotos ();
+   Settings->DisplayPhotos  = Set_GetAndUpdatePrefAboutDisplayPhotos ();
    Settings->DisplayWeights = Set_GetAndUpdatePrefAboutDisplayWeights ();
+  }
 
-   /***** Settings *****/
+/*****************************************************************************/
+/********************** Forms to change display settings *********************/
+/*****************************************************************************/
+
+void Rub_PutFormsDisplaySettings (Act_Action_t NextAction,
+				  void (*FuncPars) (const void *Args),const void *Args,
+				  const struct Rub_Settings *Settings)
+  {
    Set_BeginSettingsHead ();
-      Rub_FormDisplayPhotos (NextAction,FuncPars,Args,Settings->DisplayPhotos);
-      Rub_FormDisplayWeights (NextAction,FuncPars,Args,Settings->DisplayWeights);
+      Set_FormDisplayPhotos (NextAction,FuncPars,Args,Settings->DisplayPhotos,NULL);
+      Set_FormDisplayWeights (NextAction,FuncPars,Args,Settings->DisplayWeights);
    Set_EndSettingsHead ();
   }
 
@@ -1960,8 +1959,7 @@ void Rub_RubricBasedGradesTable (struct Rub_Rubrics *Rubrics,
       HTM_TABLE_Begin ("TBL_SCROLL");
 
 	 /***** Heading row *****/
-	 Rub_WriteRubricsTableHead (Rubrics,LstRubsSel,
-				    Settings->DisplayPhotos);
+	 Rub_WriteRubricsTableHead (Rubrics,LstRubsSel,Settings->DisplayPhotos);
 
 	 /***** List the users *****/
 	 for (NumUsr = 0;
@@ -1981,8 +1979,7 @@ void Rub_RubricBasedGradesTable (struct Rub_Rubrics *Rubrics,
 		  /* Write table row of a table with the student attendance */
 		  Rub_WriteRowUsrTableRubrics (Rubrics,LstRubsSel,UsrsViewType,
 					       NextAction,FuncPars,Args,
-					       NumUsr,&UsrDat,
-					       Settings->DisplayPhotos);
+					       NumUsr,&UsrDat,Settings);
 		 }
 	    }
 
@@ -2064,7 +2061,7 @@ static void Rub_WriteRowUsrTableRubrics (struct Rub_Rubrics *Rubrics,
 					 Act_Action_t NextAction,
 					 void (*FuncPars) (const void *Args),const void *Args,
 					 unsigned NumUsr,struct Usr_Data *UsrDat,
-					 Pho_DisplayPhotos_t DisplayPhotos)
+					 const struct Rub_Settings *Settings)
   {
    extern const char *Usr_ClassNum[Usr_NUM_ACCEPTED];
    extern const char *Usr_ClassData[Usr_NUM_ACCEPTED];
@@ -2096,7 +2093,7 @@ static void Rub_WriteRowUsrTableRubrics (struct Rub_Rubrics *Rubrics,
       HTM_TD_End ();
 
       /***** Show user's photo *****/
-      if (DisplayPhotos == Pho_PHOTOS_DISPLAY)
+      if (Settings->DisplayPhotos == Pho_PHOTOS_DISPLAY)
 	{
 	 HTM_TD_Begin ("class=\"LM LINE_BOTTOM\"");
 	    Pho_ShowUsrPhotoIfAllowed (UsrDat,
@@ -2150,6 +2147,7 @@ static void Rub_WriteRowUsrTableRubrics (struct Rub_Rubrics *Rubrics,
 								 ShowRubric,&TOS,
 								 NextAction,Anchor,
 								 FuncPars,Args,
+								 Settings,
 								 &RubricScore);
 	    /* Total rubric score */
 	    if (ShowRubric == Lay_SHOW)
@@ -2230,106 +2228,6 @@ static void Rub_PutParsToPrintUsrsRubrics (__attribute__((unused)) const void *A
   {
    Grp_PutParsCodGrps ();
    Usr_PutParSelectedUsrsCods (&Gbl.Usrs.Selected);
-  }
-
-/*****************************************************************************/
-/************ Form for selecting whether or not to display photos ************/
-/*****************************************************************************/
-
-static void Rub_FormDisplayPhotos (Act_Action_t NextAction,
-				   void (*FuncPars) (const void *Args),const void *Args,
-				   Pho_DisplayPhotos_t DisplayPhotos)
-  {
-   Set_BeginOneSettingSelector ();
-      Set_BeginPref (DisplayPhotos == Pho_PHOTOS_DISPLAY);
-	 Frm_BeginFormAnchor (NextAction,Usr_USER_LIST_SECTION_ID);
-	    if (FuncPars)
-	       FuncPars (Args);
-	    Pho_PutButtonDisplayPhotos (DisplayPhotos,NULL,NULL);
-	 Frm_EndForm ();
-      Set_EndPref ();
-   Set_EndOneSettingSelector ();
-  }
-
-/*****************************************************************************/
-/*** Show form to choice whether to display weights in rubric-based grading **/
-/*****************************************************************************/
-
-static void Rub_FormDisplayWeights (Act_Action_t NextAction,
-				    void (*FuncPars) (const void *Args),const void *Args,
-				    Rub_DisplayWeights_t DisplayWeights)
-  {
-   Set_BeginOneSettingSelector ();
-      Set_BeginPref (DisplayWeights == Rub_WEIGHTS_DISPLAY);
-	 Frm_BeginFormAnchor (NextAction,Usr_USER_LIST_SECTION_ID);
-	    if (FuncPars)
-	       FuncPars (Args);
-	    Rub_PutButtonDisplayWeights (DisplayWeights);
-	 Frm_EndForm ();
-      Set_EndPref ();
-   Set_EndOneSettingSelector ();
-  }
-
-/*****************************************************************************/
-/*** Show form to choice whether to display weights in rubric-based grading **/
-/*****************************************************************************/
-
-static void Rub_PutButtonDisplayWeights (Rub_DisplayWeights_t DisplayWeights)
-  {
-   extern const char *Txt_Display_weights;
-
-   // Input image can not be used to pass a value to the form,
-   // so use a button with an image inside
-   HTM_BUTTON_Submit_Begin (Txt_Display_weights,NULL,
-			    "name=\"DisplayWeights\" value=\"%u\""
-			    " class=\"BT_LINK\"",
-			    (unsigned) (DisplayWeights ==
-					Rub_WEIGHTS_DISPLAY ? Rub_WEIGHTS_DONT_DISPLAY :
-							      Rub_WEIGHTS_DISPLAY));
-
-      HTM_IMG (Cfg_URL_ICON_PUBLIC,"scale-balanced.svg",Txt_Display_weights,
-	       "class=\"ICO_HIGHLIGHT ICOx20 ICO_%s_%s\"",
-	       Ico_GetPreffix (Ico_BLACK),The_GetSuffix ());
-
-   HTM_BUTTON_End ();
-  }
-
-/*****************************************************************************/
-/** Get from form the pref. about displaying weights in rubric-based grading */
-/*****************************************************************************/
-
-Rub_DisplayWeights_t Rub_GetParDisplayWeights (void)
-  {
-   return (unsigned) Par_GetParUnsignedLong ("DisplayWeights",0,Rub_NUM_WEIGHTS - 1,
-                                             (unsigned long) Rub_WEIGHTS_UNKNOWN);	// If parameter does not exists
-  }
-
-/*****************************************************************************/
-/**** Get my preference about displaying weights in rubric-based grading *****/
-/*****************************************************************************/
-
-Rub_DisplayWeights_t Rub_GetMyPrefAboutDisplayWeightsFromDB (void)
-  {
-   MYSQL_RES *mysql_res;
-   MYSQL_ROW row;
-   Rub_DisplayWeights_t DisplayWeights = Rub_WEIGHTS_DEFAULT;
-
-   /***** If no user logged or not course selected... *****/
-   if (Gbl.Usrs.Me.Logged && Gbl.Hie.Node[Hie_CRS].HieCod)
-     {
-      /***** Get whether displaying weights from database *****/
-      if (Set_DB_GetMyPrefAboutDisplayingWeightsInRubrics (&mysql_res) == Exi_EXISTS)
-        {
-         row = mysql_fetch_row (mysql_res);
-         DisplayWeights = row[0][0] == 'Y' ? Rub_WEIGHTS_DISPLAY :
-					     Rub_WEIGHTS_DONT_DISPLAY;
-        }
-
-      /***** Free structure that stores the query result *****/
-      DB_FreeMySQLResult (&mysql_res);
-     }
-
-   return DisplayWeights;
   }
 
 /*****************************************************************************/

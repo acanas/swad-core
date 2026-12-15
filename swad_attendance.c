@@ -1463,7 +1463,7 @@ static void Att_ListEventOnlyMeAsStudent (struct Att_Event *Event)
      }
 
    /***** Get my setting about photos in users' list for current course *****/
-   DisplayPhotos = Pho_GetMyPrefAboutDisplayPhotosFromDB ();
+   DisplayPhotos = Set_GetMyPrefAboutDisplayPhotosFromDB ();
 
    /***** List students (only me) *****/
    /* Begin box */
@@ -1560,7 +1560,7 @@ static void Att_ListEventStudents (struct Att_Events *Events)
 	   {
 	    /***** Get my preference about photos
 	           in users' list for current course *****/
-	    DisplayPhotos = Pho_GetMyPrefAboutDisplayPhotosFromDB ();
+	    DisplayPhotos = Set_GetMyPrefAboutDisplayPhotosFromDB ();
 
 	    /***** Initialize structure with user's data *****/
 	    Usr_UsrDataConstructor (&UsrDat);
@@ -2715,7 +2715,7 @@ static void Att_ListUsrsAttendanceTable (struct Att_Events *Events,
 									    Lay_DONT_SHOW;
 
    /***** Get my preference about photos in users' list for current course *****/
-   DisplayPhotos = Pho_GetMyPrefAboutDisplayPhotosFromDB ();
+   DisplayPhotos = Set_GetMyPrefAboutDisplayPhotosFromDB ();
 
    /***** Initialize structure with user's data *****/
    Usr_UsrDataConstructor (&UsrDat);

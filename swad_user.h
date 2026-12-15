@@ -172,10 +172,6 @@ void Usr_PutCheckboxToSelectUser (Rol_Role_t Role,
 void Usr_WriteHeaderFieldsUsrDat (Usr_PutCheckBox_t PutCheckBoxToSelectUsr,
 				  Pho_DisplayPhotos_t DisplayPhotos);
 
-void Pho_FormDisplayPhotos (void (*FuncPars) (const void *Args),const void *Args,
-			    const char *OnSubmit,
-			    Pho_DisplayPhotos_t DisplayPhotos);
-
 void Usr_PutFormToSelectUsrsToGoToAct (struct Usr_SelectedUsrs *SelectedUsrs,
 				       Act_Action_t NextAction,
 				       void (*FuncPars) (const void *Args),const void *Args,
