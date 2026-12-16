@@ -1878,11 +1878,11 @@ static void Grp_ListGrpsOfATypeToEditAsgAttSvyEvtMch (Grp_WhichIsAssociatedToGrp
       const char *Field;
      } AssociationsToGrps[Grp_NUM_ASSOCIATIONS_TO_GROUPS] =
      {
-      [Grp_ASSIGNMENT] = {.Table = "asg_groups",.Field = "AsgCod"},
-      [Grp_EXA_SESSION ] = {.Table = "exa_groups",.Field = "SesCod"},
-      [Grp_MATCH     ] = {.Table = "mch_groups",.Field = "MchCod"},
-      [Grp_ATT_EVENT ] = {.Table = "att_groups",.Field = "AttCod"},
-      [Grp_SURVEY    ] = {.Table = "svy_groups",.Field = "SvyCod"},
+      [Grp_ASSIGNMENT ] = {.Table = "asg_groups",.Field = "AsgCod"},
+      [Grp_EXA_SESSION] = {.Table = "exa_groups",.Field = "SesCod"},
+      [Grp_MATCH      ] = {.Table = "mch_groups",.Field = "MchCod"},
+      [Grp_ATT_EVENT  ] = {.Table = "att_groups",.Field = "AttCod"},
+      [Grp_SURVEY     ] = {.Table = "svy_groups",.Field = "SvyCod"},
      };
    static HTM_Attributes_t Attributes[Exi_NUM_EXIST] =
      {

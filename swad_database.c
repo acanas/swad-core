@@ -939,9 +939,11 @@ mysql> DESCRIBE crs_user_settings;
 | NumQstsLastTst | int                       | NO   |     | 0          |       |
 | UsrListType    | enum('classphoto','list') | NO   |     | classphoto |       |
 | ListWithPhotos | enum('N','Y')             | NO   |     | Y          |       |
+| DisplayMinCrit | enum('N','Y')             | NO   |     | N          |       |
+| DisplayMaxCrit | enum('N','Y')             | NO   |     | N          |       |
 | DisplayWeights | enum('N','Y')             | NO   |     | Y          |       |
 +----------------+---------------------------+------+-----+------------+-------+
-11 rows in set (0,00 sec)
+13 rows in set (0,00 sec)
 */
    DB_CreateTable ("CREATE TABLE IF NOT EXISTS crs_user_settings ("
 			"UsrCod INT NOT NULL,"
@@ -954,6 +956,8 @@ mysql> DESCRIBE crs_user_settings;
 			"NumQstsLastTst INT NOT NULL DEFAULT 0,"
 			"UsrListType ENUM('classphoto','list') NOT NULL DEFAULT 'classphoto',"
 			"ListWithPhotos ENUM('N','Y') NOT NULL DEFAULT 'Y',"
+			"DisplayMinCrit ENUM('N','Y') NOT NULL DEFAULT 'N',"
+			"DisplayMaxCrit ENUM('N','Y') NOT NULL DEFAULT 'N',"
 			"DisplayWeights ENUM('N','Y') NOT NULL DEFAULT 'Y',"
 		   "UNIQUE INDEX(UsrCod,CrsCod)"
 		   ") ENGINE=MyISAM");

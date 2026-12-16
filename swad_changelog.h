@@ -643,30 +643,38 @@ TODO: José Luis Bernier Villamor: Que al hacer exámenes sólo pueda haber una ses
 TODO: Cuando se elimina una asignatura, ¡no mostrar mensaje para ir a esa asignatura!
 */
 
-#define Chl_PLATFORM_VERSION	"SWAD 26.60 (2026-12-15)"
+#define Chl_PLATFORM_VERSION	"SWAD 26.61 (2026-12-15)"
 #define Chl_CSS_FILE		"swad26.58.5.css"
 #define Chl_JS_FILE		"swad24.75.js"
 /*
-	Version 24.60:    Dec 15, 2026  Setting about displaying weights in rubric-based grading. (350165 lines)
-	Version 24.59:    Dec 15, 2026  Setting about displaying weights in rubric-based grading. (350150 lines)
+	Version 26.61:    Dec 15, 2026  Settings about displaying limits in rubric-based grading. (350279 lines)
+					2 changes necessary in database:
+ALTER TABLE crs_user_settings ADD COLUMN DisplayMinCrit ENUM('N','Y') NOT NULL DEFAULT 'N' AFTER ListWithPhotos;
+ALTER TABLE crs_user_settings ADD COLUMN DisplayMaxCrit ENUM('N','Y') NOT NULL DEFAULT 'N' AFTER DisplayMinCrit;
+					Copy the following icons to icon public directory:
+sudo cp icon/greater-than-equal.svg /var/www/html/swad/icon/
+sudo cp icon/less-than-equal.svg /var/www/html/swad/icon/
+
+	Version 26.60:    Dec 15, 2026  Setting about displaying weights in rubric-based grading. (350165 lines)
+	Version 26.59:    Dec 15, 2026  Setting about displaying weights in rubric-based grading. (350150 lines)
 					1 change necessary in database:
 ALTER TABLE crs_user_settings ADD COLUMN DisplayWeights ENUM('N','Y') NOT NULL DEFAULT 'Y' AFTER ListWithPhotos;
-					Copy the following icons to icon public directory:
+					Copy the following icon to icon public directory:
 sudo cp icon/scale-balanced.svg /var/www/html/swad/icon/
 
-	Version 24.58.6:  Dec 14, 2026  Changes in rubrics and settings about displaying photos. (349921 lines)
-	Version 24.58.5:  Dec 14, 2026  Changes in rubrics. (349897 lines)
-	Version 24.58.4:  Dec 13, 2026  Changes in rubrics. (349888 lines)
-	Version 24.58.3:  Dec 13, 2026  Changes in rubrics. (349972 lines)
-	Version 24.58.2:  Dec 13, 2026  Remove unused code in project asessment. (349990 lines)
-	Version 24.58.1:  Dec 13, 2026  Some anchors moved from articles to table rows. (350297 lines)
-	Version 24.58:    Dec 12, 2026  Some anchors moved from articles to table rows. Not finished. (350306 lines)
-	Version 24.57:    Dec 10, 2026  Changes in rubrics. (350335 lines)
-	Version 24.56.2:  Dec 09, 2026  Changes in rubrics layout. (350292 lines)
-	Version 24.56.1:  Dec 09, 2026  Changes in rubrics. (350285 lines)
-	Version 24.56:    Dec 08, 2026  Changes in rubrics. (350266 lines)
-	Version 24.55.1:  Dec 05, 2026  Show only selected rubrics. (350086 lines)
-	Version 24.55:    Dec 05, 2026  Selection of rubrics to be shown in user rubric table. (350066 lines)
+	Version 26.58.6:  Dec 14, 2026  Changes in rubrics and settings about displaying photos. (349921 lines)
+	Version 26.58.5:  Dec 14, 2026  Changes in rubrics. (349897 lines)
+	Version 26.58.4:  Dec 13, 2026  Changes in rubrics. (349888 lines)
+	Version 26.58.3:  Dec 13, 2026  Changes in rubrics. (349972 lines)
+	Version 26.58.2:  Dec 13, 2026  Remove unused code in project asessment. (349990 lines)
+	Version 26.58.1:  Dec 13, 2026  Some anchors moved from articles to table rows. (350297 lines)
+	Version 26.58:    Dec 12, 2026  Some anchors moved from articles to table rows. Not finished. (350306 lines)
+	Version 26.57:    Dec 10, 2026  Changes in rubrics. (350335 lines)
+	Version 26.56.2:  Dec 09, 2026  Changes in rubrics layout. (350292 lines)
+	Version 26.56.1:  Dec 09, 2026  Changes in rubrics. (350285 lines)
+	Version 26.56:    Dec 08, 2026  Changes in rubrics. (350266 lines)
+	Version 26.55.1:  Dec 05, 2026  Show only selected rubrics. (350086 lines)
+	Version 26.55:    Dec 05, 2026  Selection of rubrics to be shown in user rubric table. (350066 lines)
 					2 changes necessary in database:
 CREATE TABLE IF NOT EXISTS rub_selected (UsrCod INT NOT NULL,RubCod INT NOT NULL,UNIQUE INDEX(UsrCod,RubCod)) ENGINE=MyISAM;
 ALTER TABLE rub_rubrics ADD INDEX (CrsCod,RubCod);

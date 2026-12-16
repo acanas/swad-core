@@ -8267,6 +8267,52 @@ const char *Txt_Disclaimer_the_files_hosted_here_ =	// Warning: it is very impor
 	" or that violates the law, you can contact %s.";	// Çeviri lazim!
 #endif
 
+const char *Txt_Display_minimum_criterion_values =
+#if   L==1	// ca
+	"Mostrar valors m&iacute;nims de criteris";
+#elif L==2	// de
+	"Mindestkriteriumswerte anzeigen";
+#elif L==3	// en
+	"Display minimum criterion values";
+#elif L==4	// es
+	"Mostrar valores m&iacute;nimos de criterios";
+#elif L==5	// fr
+	"Afficher les valeurs minimales des crit&egrave;res";
+#elif L==6	// gn
+	"Ohechauka umi valor criterio m&iacute;nimo rehegua";
+#elif L==7	// it
+	"Visualizza i valori minimi dei criteri";
+#elif L==8	// pl
+	"Wy&sacute;wietl minimalne warto&sacute;ci kryteri&oacute;w";
+#elif L==9	// pt
+	"Visualizar valores m&iacute;nimos dos crit&eacute;rios";
+#elif L==10	// tr
+	"Minimum kriter de&gbreve;erlerini g&ouml;r&uuml;nt&uuml;le";
+#endif
+
+const char *Txt_Display_maximum_criterion_values =
+#if   L==1	// ca
+	"Mostrar valors m&agrave;xims de criteris";
+#elif L==2	// de
+	"Maximale Kriteriumswerte anzeigen";
+#elif L==3	// en
+	"Display maximum criterion values";
+#elif L==4	// es
+	"Mostrar valores m&aacute;ximos de criterios";
+#elif L==5	// fr
+	"Afficher les valeurs maximales des crit&egrave;res";
+#elif L==6	// gn
+	"Ohechauka umi valor criterio m&aacute;ximo rehegua";
+#elif L==7	// it
+	"Visualizza i valori massimi dei criteri";
+#elif L==8	// pl
+	"Wy&sacute;wietl maksymalne warto&sacute;ci kryteri&oacute;w";
+#elif L==9	// pt
+	"Visualizar valores m&aacute;ximos dos crit&eacute;rios";
+#elif L==10	// tr
+	"Maksimum kriter de&gbreve;erlerini g&ouml;r&uuml;nt&uuml;le";
+#endif
+
 const char *Txt_Display_photos =
 #if   L==1	// ca
 	"Mostrar fotos";
@@ -8285,7 +8331,7 @@ const char *Txt_Display_photos =
 #elif L==8	// pl
 	"Wy&sacute;wietl zdj&eogon;cia";
 #elif L==9	// pt
-	"Mostrar fotografias";
+	"Visualizar fotografias";
 #elif L==10	// tr
 	"Foto&gbreve;raflar&inodot; g&ouml;r&uuml;nt&uuml;le";
 #endif
@@ -8308,7 +8354,7 @@ const char *Txt_Display_weights =
 #elif L==8	// pl
 	"Wy&sacute;wietl wagi";
 #elif L==9	// pt
-	"Mostrar pesos";
+	"Visualizar pesos";
 #elif L==10	// tr
 	"A&gbreve;&inodot;rl&inodot;klar&inodot; g&ouml;r&uuml;nt&uuml;le";
 #endif

@@ -1637,21 +1637,26 @@ static void Rub_ListOrPrintUsrsRubricsCrs (void *UsrsViewType)
 	       /***** Get list of my selected rubrics in this course *****/
 	       Rub_GetListMyRubCods (&Rubrics,&LstRubsSel);
 
-		  /***** Put selector of rubrics *****/
-		  Rub_PutSelectorMyRubrics (&Rubrics,&LstRubsSel,
-					    *((Vie_UsrsViewType_t *) UsrsViewType),
-					    ActSeeLstUsrRub,NULL,NULL);
+		  /***** Begin section *****/
+		  HTM_SECTION_Begin (Usr_USER_LIST_SECTION_ID);
 
-		  /***** Settings *****/
-		  Rub_GetDisplaySettings (&Settings);
-		  if (*((Vie_UsrsViewType_t *) UsrsViewType) == Vie_VIEW_SEL_USR)
-		     Rub_PutFormsDisplaySettings (ActSeeLstUsrRub,NULL,NULL,&Settings);
+		     /***** Put selector of rubrics *****/
+		     Rub_PutSelectorMyRubrics (&Rubrics,&LstRubsSel,
+					       *((Vie_UsrsViewType_t *) UsrsViewType),
+					       ActSeeLstUsrRub,NULL,NULL);
 
-		  /***** Show table with rubrics for every student in list *****/
-		  Rub_RubricBasedGradesTable (&Rubrics,&LstRubsSel,
-					      *((Vie_UsrsViewType_t *) UsrsViewType),
-					      ActChgScoCriRub,NULL,NULL,
-					      &Settings,&ListCods);
+		     /***** Settings *****/
+		     Rub_GetDisplaySettings (&Settings);
+		     if (*((Vie_UsrsViewType_t *) UsrsViewType) == Vie_VIEW_SEL_USR)
+			Rub_PutFormsDisplaySettings (ActSeeLstUsrRub,NULL,NULL,&Settings);
+
+		     /***** Show table with rubrics for every student in list *****/
+		     Rub_RubricBasedGradesTable (&Rubrics,&LstRubsSel,
+						 *((Vie_UsrsViewType_t *) UsrsViewType),
+						 ActChgScoCriRub,NULL,NULL,
+						 &Settings,&ListCods);
+		  /***** End section *****/
+		  HTM_SECTION_End ();
 
 	       /***** Free list of my selected rubric codes in this course *****/
 	       Rub_FreeListMyRubCods (&LstRubsSel);
@@ -1920,7 +1925,9 @@ void Rub_FreeListMyRubCods (struct Rub_ListRubCods *LstRubsSel)
 void Rub_GetDisplaySettings (struct Rub_Settings *Settings)
   {
    Settings->DisplayPhotos  = Set_GetAndUpdatePrefAboutDisplayPhotos ();
-   Settings->DisplayWeights = Set_GetAndUpdatePrefAboutDisplayWeights ();
+   Settings->DisplayMinCrit = Set_GetAndUpdatePrefAboutDisplaySettingInRubrics ("DisplayMinCrit","DisplayMinCrit");
+   Settings->DisplayMaxCrit = Set_GetAndUpdatePrefAboutDisplaySettingInRubrics ("DisplayMaxCrit","DisplayMaxCrit");
+   Settings->DisplayWeights = Set_GetAndUpdatePrefAboutDisplaySettingInRubrics ("DisplayWeights","DisplayWeights");
   }
 
 /*****************************************************************************/
@@ -1932,8 +1939,13 @@ void Rub_PutFormsDisplaySettings (Act_Action_t NextAction,
 				  const struct Rub_Settings *Settings)
   {
    Set_BeginSettingsHead ();
-      Set_FormDisplayPhotos (NextAction,FuncPars,Args,Settings->DisplayPhotos,NULL);
-      Set_FormDisplayWeights (NextAction,FuncPars,Args,Settings->DisplayWeights);
+      Set_FormDisplayPhotos (NextAction,FuncPars,Args,
+			     Settings->DisplayPhotos,NULL);
+      Set_FormDisplayRubLimits (NextAction,FuncPars,Args,
+			        Settings->DisplayMinCrit,
+			        Settings->DisplayMaxCrit);
+      Set_FormDisplayRubWeights (NextAction,FuncPars,Args,
+				 Settings->DisplayWeights);
    Set_EndSettingsHead ();
   }
 

@@ -63,7 +63,6 @@ extern struct Globals Gbl;
 /*****************************************************************************/
 
 static Pho_DisplayPhotos_t Set_DisplayPhotos = Pho_PHOTOS_DEFAULT;
-static Rub_DisplayWeights_t Set_DisplayWeights = Rub_WEIGHTS_DEFAULT;
 
 /*****************************************************************************/
 /***************************** Private prototypes ****************************/
@@ -394,16 +393,54 @@ void Set_FormDisplayPhotos (Act_Action_t NextAction,
 /*** Show form to choice whether to display weights in rubric-based grading **/
 /*****************************************************************************/
 
-void Set_FormDisplayWeights (Act_Action_t NextAction,
-			     void (*FuncPars) (const void *Args),const void *Args,
-			     Rub_DisplayWeights_t DisplayWeights)
+void Set_FormDisplayRubLimits (Act_Action_t NextAction,
+			       void (*FuncPars) (const void *Args),const void *Args,
+			       Rub_Display_t DisplayMinCrit,
+			       Rub_Display_t DisplayMaxCrit)
   {
+   extern const char *Txt_Display_minimum_criterion_values;
+   extern const char *Txt_Display_maximum_criterion_values;
+
    Set_BeginOneSettingSelector ();
-      Set_BeginPref (DisplayWeights == Rub_WEIGHTS_DISPLAY);
+      Set_BeginPref (DisplayMinCrit == Rub_DISPLAY);
 	 Frm_BeginFormAnchor (NextAction,Usr_USER_LIST_SECTION_ID);
 	    if (FuncPars)
 	       FuncPars (Args);
-	    Set_PutButtonDisplayWeights (DisplayWeights);
+	    Set_PutButtonDisplayRubSetting (Txt_Display_minimum_criterion_values,
+					    "DisplayMinCrit",DisplayMinCrit,
+					    "greater-than-equal.svg");
+	 Frm_EndForm ();
+      Set_EndPref ();
+      Set_BeginPref (DisplayMaxCrit == Rub_DISPLAY);
+	 Frm_BeginFormAnchor (NextAction,Usr_USER_LIST_SECTION_ID);
+	    if (FuncPars)
+	       FuncPars (Args);
+	    Set_PutButtonDisplayRubSetting (Txt_Display_maximum_criterion_values,
+					    "DisplayMaxCrit",DisplayMaxCrit,
+					    "less-than-equal.svg");
+	 Frm_EndForm ();
+      Set_EndPref ();
+   Set_EndOneSettingSelector ();
+  }
+
+/*****************************************************************************/
+/*** Show form to choice whether to display weights in rubric-based grading **/
+/*****************************************************************************/
+
+void Set_FormDisplayRubWeights (Act_Action_t NextAction,
+				void (*FuncPars) (const void *Args),const void *Args,
+				Rub_Display_t DisplayWeights)
+  {
+   extern const char *Txt_Display_weights;
+
+   Set_BeginOneSettingSelector ();
+      Set_BeginPref (DisplayWeights == Rub_DISPLAY);
+	 Frm_BeginFormAnchor (NextAction,Usr_USER_LIST_SECTION_ID);
+	    if (FuncPars)
+	       FuncPars (Args);
+	    Set_PutButtonDisplayRubSetting (Txt_Display_weights,
+					    "DisplayWeights",DisplayWeights,
+					    "scale-balanced.svg");
 	 Frm_EndForm ();
       Set_EndPref ();
    Set_EndOneSettingSelector ();
@@ -447,20 +484,19 @@ void Set_PutButtonDisplayPhotos (Pho_DisplayPhotos_t DisplayPhotos,
 /*** Show form to choice whether to display weights in rubric-based grading **/
 /*****************************************************************************/
 
-void Set_PutButtonDisplayWeights (Rub_DisplayWeights_t DisplayWeights)
+void Set_PutButtonDisplayRubSetting (const char *Title,const char *Name,
+				     Rub_Display_t Value,
+				     const char *Icon)
   {
-   extern const char *Txt_Display_weights;
-
    // Input image can not be used to pass a value to the form,
    // so use a button with an image inside
-   HTM_BUTTON_Submit_Begin (Txt_Display_weights,NULL,
-			    "name=\"DisplayWeights\" value=\"%u\""
-			    " class=\"BT_LINK\"",
-			    (unsigned) (DisplayWeights ==
-					Rub_WEIGHTS_DISPLAY ? Rub_WEIGHTS_DONT_DISPLAY :
-							      Rub_WEIGHTS_DISPLAY));
+   HTM_BUTTON_Submit_Begin (Title,NULL,
+			    "name=\"%s\" value=\"%u\" class=\"BT_LINK\"",
+			    Name,
+			    (unsigned) (Value == Rub_DISPLAY ? Rub_DONT_DISPLAY :
+							       Rub_DISPLAY));
 
-      HTM_IMG (Cfg_URL_ICON_PUBLIC,"scale-balanced.svg",Txt_Display_weights,
+      HTM_IMG (Cfg_URL_ICON_PUBLIC,Icon,Title,
 	       "class=\"ICO_HIGHLIGHT ICOx20 ICO_%s_%s\"",
 	       Ico_GetPreffix (Ico_BLACK),The_GetSuffix ());
 
@@ -498,27 +534,28 @@ Pho_DisplayPhotos_t Set_GetAndUpdatePrefAboutDisplayPhotos (void)
 /** Get and update my pref. about displaying weights in rubric-based grading */
 /*****************************************************************************/
 
-Rub_DisplayWeights_t Set_GetAndUpdatePrefAboutDisplayWeights (void)
+Rub_Display_t Set_GetAndUpdatePrefAboutDisplaySettingInRubrics (const char *Field,
+								const char *ParName)
   {
-   Rub_DisplayWeights_t DisplayWeights;
+   Rub_Display_t Value;
 
    /***** Get and update whether to display weights in rubric-based grading *****/
-   DisplayWeights = Set_GetParDisplayWeights ();
-   switch (DisplayWeights)
+   Value = Set_GetParDisplaySettingInRubrics (ParName);
+   switch (Value)
      {
-      case Rub_WEIGHTS_DONT_DISPLAY:
-      case Rub_WEIGHTS_DISPLAY:
-	 Set_DB_UpdateMyPrefAboutDisplayingWeightsInRubrics (DisplayWeights);
+      case Rub_DONT_DISPLAY:
+      case Rub_DISPLAY:
+	 Set_DB_UpdateMyPrefAboutDisplaySettingInRubrics (Field,Value);
 	 break;
-      case Rub_WEIGHTS_UNKNOWN:
+      case Rub_UNKNOWN:
       default:
 	 /* If parameter can't be retrieved from form,
 	    get my preference from database */
-	 DisplayWeights = Set_GetMyPrefAboutDisplayWeightsFromDB ();
+	 Value = Set_GetMyPrefAboutDisplaySettingInRubricsFromDB (Field);
 	 break;
      }
 
-   return Set_DisplayWeights = DisplayWeights;
+   return Value;
   }
 
 /*****************************************************************************/
@@ -542,13 +579,13 @@ Pho_DisplayPhotos_t Set_GetParDisplayPhotos (void)
   }
 
 /*****************************************************************************/
-/** Get from form the pref. about displaying weights in rubric-based grading */
+/* Get from form the pref. about displaying something in rubric-based grading */
 /*****************************************************************************/
 
-Rub_DisplayWeights_t Set_GetParDisplayWeights (void)
+Rub_Display_t Set_GetParDisplaySettingInRubrics (const char *ParName)
   {
-   return (unsigned) Par_GetParUnsignedLong ("DisplayWeights",0,Rub_NUM_WEIGHTS - 1,
-                                             (unsigned long) Rub_WEIGHTS_UNKNOWN);	// If parameter does not exists
+   return (unsigned) Par_GetParUnsignedLong (ParName,0,Rub_NUM_DISPLAY - 1,
+                                             (unsigned long) Rub_UNKNOWN);	// If parameter does not exists
   }
 
 /*****************************************************************************/
@@ -583,28 +620,28 @@ Pho_DisplayPhotos_t Set_GetMyPrefAboutDisplayPhotosFromDB (void)
 /**** Get my preference about displaying weights in rubric-based grading *****/
 /*****************************************************************************/
 
-Rub_DisplayWeights_t Set_GetMyPrefAboutDisplayWeightsFromDB (void)
+Rub_Display_t Set_GetMyPrefAboutDisplaySettingInRubricsFromDB (const char *Field)
   {
    MYSQL_RES *mysql_res;
    MYSQL_ROW row;
-   Rub_DisplayWeights_t DisplayWeights = Rub_WEIGHTS_DEFAULT;
+   Rub_Display_t Value = Rub_DISPLAY_DEFAULT;
 
    /***** If no user logged or not course selected... *****/
    if (Gbl.Usrs.Me.Logged && Gbl.Hie.Node[Hie_CRS].HieCod)
      {
       /***** Get whether displaying weights from database *****/
-      if (Set_DB_GetMyPrefAboutDisplayingWeightsInRubrics (&mysql_res) == Exi_EXISTS)
+      if (Set_DB_GetMyPrefAboutDisplaySettingInRubrics (&mysql_res,Field) == Exi_EXISTS)
         {
          row = mysql_fetch_row (mysql_res);
-         DisplayWeights = row[0][0] == 'Y' ? Rub_WEIGHTS_DISPLAY :
-					     Rub_WEIGHTS_DONT_DISPLAY;
+         Value = row[0][0] == 'Y' ? Rub_DISPLAY :
+				    Rub_DONT_DISPLAY;
         }
 
       /***** Free structure that stores the query result *****/
       DB_FreeMySQLResult (&mysql_res);
      }
 
-   return DisplayWeights;
+   return Value;
   }
 
 /*****************************************************************************/

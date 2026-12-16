@@ -1017,12 +1017,12 @@ Err_SuccessOrError_t RubCri_ComputeAndShowUsrRubricScore (Vie_UsrsViewType_t Usr
 	       HTM_TD_Begin ("class=\"DAT_SMALL_LIGHT_%s\"",The_GetSuffix ());
 		  switch (Settings->DisplayWeights)
 		    {
-		     case Rub_WEIGHTS_DISPLAY:
+		     case Rub_DISPLAY:
 			HTM_Txt ("&times;");
 			HTM_Double2Decimals (Criterion.Weight);
 			HTM_Char ('=');
 			break;
-		     case Rub_WEIGHTS_DONT_DISPLAY:
+		     case Rub_DONT_DISPLAY:
 		     default:
 			HTM_Txt ("&rarr;");
 			break;

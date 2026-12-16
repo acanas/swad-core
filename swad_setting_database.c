@@ -57,11 +57,11 @@ const char Set_DB_DisplayPhotos[Pho_NUM_PHOTOS] =
    [Pho_PHOTOS_DONT_DISPLAY] = 'N',
    [Pho_PHOTOS_DISPLAY     ] = 'Y',
   };
-const char Rub_DB_DisplayWeights[Rub_NUM_WEIGHTS] =
+const char Rub_DB_DisplaySettingYN[Rub_NUM_DISPLAY] =
   {
-   [Rub_WEIGHTS_UNKNOWN	    ] = 'Y',
-   [Rub_WEIGHTS_DONT_DISPLAY] = 'N',
-   [Rub_WEIGHTS_DISPLAY     ] = 'Y',
+   [Rub_UNKNOWN	    ] = 'Y',
+   [Rub_DONT_DISPLAY] = 'N',
+   [Rub_DISPLAY     ] = 'Y',
   };
 
 /*****************************************************************************/
@@ -333,16 +333,17 @@ void Set_DB_UpdateMyPrefAboutDisplayPhotos (Pho_DisplayPhotos_t DisplayPhotos)
 /**** Save my preference about displaying weights in rubric-based grading ****/
 /*****************************************************************************/
 
-void Set_DB_UpdateMyPrefAboutDisplayingWeightsInRubrics (Rub_DisplayWeights_t DisplayWeights)
+void Set_DB_UpdateMyPrefAboutDisplaySettingInRubrics (const char *Field,
+						      Rub_Display_t Value)
   {
    if (Gbl.Usrs.Me.Logged &&
        Gbl.Hie.Lvl == Hie_CRS)	// Course selected
-      DB_QueryUPDATE ("can not update your preference about weights in rubrics",
+      DB_QueryUPDATE ("can not update your preference in rubrics",
 		      "UPDATE crs_user_settings"
-		        " SET DisplayWeights='%c'"
+		        " SET %s='%c'"
                       " WHERE UsrCod=%ld"
                         " AND CrsCod=%ld",
-		      Rub_DB_DisplayWeights[DisplayWeights],
+                      Field,Rub_DB_DisplaySettingYN[Value],
 		      Gbl.Usrs.Me.UsrDat.UsrCod,
 		      Gbl.Hie.Node[Hie_CRS].HieCod);
   }
@@ -380,17 +381,19 @@ Exi_Exist_t Set_DB_GetMyPrefAboutDisplayingPhotos (MYSQL_RES **mysql_res)
   }
 
 /*****************************************************************************/
-/***** Get my preference about displaying weight in rubrics from database ****/
+/**** Get my preference about displaying setting in rubrics from database ****/
 /*****************************************************************************/
 
-Exi_Exist_t Set_DB_GetMyPrefAboutDisplayingWeightsInRubrics (MYSQL_RES **mysql_res)
+Exi_Exist_t Set_DB_GetMyPrefAboutDisplaySettingInRubrics (MYSQL_RES **mysql_res,
+							  const char *Field)
   {
    return
-   DB_QuerySELECTunique (mysql_res,"can not get setting about displaying weight in rubrics",
-			 "SELECT DisplayWeights"	// row[0]
+   DB_QuerySELECTunique (mysql_res,"can not get display setting in rubrics",
+			 "SELECT %s"	// row[0]
 			  " FROM crs_user_settings"
 			 " WHERE UsrCod=%ld"
 			   " AND CrsCod=%ld",
+			 Field,
 			 Gbl.Usrs.Me.UsrDat.UsrCod,
 			 Gbl.Hie.Node[Hie_CRS].HieCod);
   }

@@ -68,24 +68,31 @@ void Set_FormDisplayPhotos (Act_Action_t NextAction,
 			    void (*FuncPars) (const void *Args),const void *Args,
 			    Pho_DisplayPhotos_t DisplayPhotos,
 			    const char *OnSubmit);
-void Set_FormDisplayWeights (Act_Action_t NextAction,
-			     void (*FuncPars) (const void *Args),const void *Args,
-			     Rub_DisplayWeights_t DisplayWeights);
+void Set_FormDisplayRubLimits (Act_Action_t NextAction,
+			       void (*FuncPars) (const void *Args),const void *Args,
+			       Rub_Display_t DisplayMinCrit,
+			       Rub_Display_t DisplayMaxCrit);
+void Set_FormDisplayRubWeights (Act_Action_t NextAction,
+				void (*FuncPars) (const void *Args),const void *Args,
+				Rub_Display_t DisplayWeights);
 
 void Set_PutButtonDisplayPhotos (Pho_DisplayPhotos_t DisplayPhotos,
 			         const char *FormId,const char *OnSubmit);
-void Set_PutButtonDisplayWeights (Rub_DisplayWeights_t DisplayWeights);
+void Set_PutButtonDisplayRubSetting (const char *Title,const char *Name,
+				     Rub_Display_t Value,
+				     const char *Icon);
 
 Pho_DisplayPhotos_t Set_GetAndUpdatePrefAboutDisplayPhotos (void);
-Rub_DisplayWeights_t Set_GetAndUpdatePrefAboutDisplayWeights (void);
+Rub_Display_t Set_GetAndUpdatePrefAboutDisplaySettingInRubrics (const char *Field,
+								const char *ParName);
 
 void Set_PutParDisplayPhotos (Pho_DisplayPhotos_t DisplayPhotos);
 
 Pho_DisplayPhotos_t Set_GetParDisplayPhotos (void);
-Rub_DisplayWeights_t Set_GetParDisplayWeights (void);
+Rub_Display_t Set_GetParDisplaySettingInRubrics (const char *ParName);
 
 Pho_DisplayPhotos_t Set_GetMyPrefAboutDisplayPhotosFromDB (void);
-Rub_DisplayWeights_t Set_GetMyPrefAboutDisplayWeightsFromDB (void);
+Rub_Display_t Set_GetMyPrefAboutDisplaySettingInRubricsFromDB (const char *Field);
 
 void Set_BeginSettingsHead (void);
 void Set_EndSettingsHead (void);
