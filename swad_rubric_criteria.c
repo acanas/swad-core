@@ -638,6 +638,8 @@ static void RubCri_ListOneOrMoreCriteriaForEdition (struct Rub_Rubrics *Rubrics,
    char *Anchor;
    Rub_ValueRange_t ValueRange;
    double SumOfWeights = 0.0;
+   long SelectedCriCod = Rubrics->Criterion.CriCod;
+   Lay_Highlight_t HighlightRow;
 
    /***** Set parameter rubric code *****/
    Rubrics->RubCod = Rubric->RubCod;
@@ -656,12 +658,14 @@ static void RubCri_ListOneOrMoreCriteriaForEdition (struct Rub_Rubrics *Rubrics,
 	 /***** Get criterion data *****/
 	 RubCri_GetCriterionDataFromRow (mysql_res,&Rubrics->Criterion);
 	 SumOfWeights += Rubrics->Criterion.Weight;
+	 HighlightRow = Rubrics->Criterion.CriCod == SelectedCriCod ? Lay_HIGHLIGHT :
+								      Lay_DONT_HIGHLIGHT;
 
 	 /***** Build anchor string *****/
 	 Frm_SetAnchorStr (Rubrics->Criterion.CriCod,&Anchor);
 
 	 /***** Begin row *****/
-	 HTM_TR_Begin ("id=\"%s\" class=\"%s\"",Anchor,The_GetColorRows ());
+	 HTM_TR_Begin ("id=\"%s\" class=\"%s\"",Anchor,The_GetColorRowsHighlight (HighlightRow));
 
 	    /***** Icons *****/
 	    HTM_TD_Begin ("class=\"BT\"");

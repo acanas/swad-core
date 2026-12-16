@@ -2064,7 +2064,7 @@ static void Rub_PutLinkRubric (const struct Rub_Rubric *Rubric)
   }
 
 /*****************************************************************************/
-/************ Write a row of a table with the attendance of a user ***********/
+/******* Write a row of a table with the rubric-based grading of a user ******/
 /*****************************************************************************/
 
 static void Rub_WriteRowUsrTableRubrics (struct Rub_Rubrics *Rubrics,
