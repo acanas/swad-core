@@ -665,7 +665,8 @@ static void RubCri_ListOneOrMoreCriteriaForEdition (struct Rub_Rubrics *Rubrics,
 	 Frm_SetAnchorStr (Rubrics->Criterion.CriCod,&Anchor);
 
 	 /***** Begin row *****/
-	 HTM_TR_Begin ("id=\"%s\" class=\"%s\"",Anchor,The_GetColorRowsHighlight (HighlightRow));
+	 HTM_TR_Begin ("id=\"%s\" class=\"%s\"",
+		       Anchor,The_GetColorRowsHighlight (HighlightRow));
 
 	    /***** Icons *****/
 	    HTM_TD_Begin ("class=\"BT\"");

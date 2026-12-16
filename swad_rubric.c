@@ -2091,14 +2091,18 @@ static void Rub_WriteRowUsrTableRubrics (struct Rub_Rubrics *Rubrics,
    struct Rub_Node *TOS = NULL;
    double RubricScore;
    Err_SuccessOrError_t RecursiveTree;
+   Lay_Highlight_t HighlightRow = UsrDat->UsrCod == Gbl.Usrs.Other.UsrDat.UsrCod ? Lay_HIGHLIGHT :
+										   Lay_DONT_HIGHLIGHT;
 
    /***** Build anchor string *****/
    if (asprintf (&Anchor,"cod_%s",UsrDat->EnUsrCod) < 0)
       Err_NotEnoughMemoryExit ();
 
-   /***** Write number of user in the list *****/
-   HTM_TR_Begin ("id=\"%s\" class=\"CT %s\"",Anchor,The_GetColorRows ());
+   /***** Write row for this user *****/
+   HTM_TR_Begin ("id=\"%s\" class=\"CT %s\"",
+		 Anchor,The_GetColorRowsHighlight (HighlightRow));
 
+      /***** Write number of user in the list *****/
       HTM_TD_Begin ("class=\"RM %s_%s LINE_LEFT LINE_BOTTOM\"",
 		    Usr_ClassNum[UsrDat->Accepted],The_GetSuffix ());
 	 HTM_Unsigned (NumUsr + 1);
