@@ -70,8 +70,7 @@ void Set_FormDisplayPhotos (Act_Action_t NextAction,
 			    const char *OnSubmit);
 void Set_FormDisplayRubLimits (Act_Action_t NextAction,
 			       void (*FuncPars) (const void *Args),const void *Args,
-			       Rub_Display_t DisplayMinCrit,
-			       Rub_Display_t DisplayMaxCrit);
+			       Rub_Display_t DisplayLimCrit);
 void Set_FormDisplayRubWeights (Act_Action_t NextAction,
 				void (*FuncPars) (const void *Args),const void *Args,
 				Rub_Display_t DisplayWeights);

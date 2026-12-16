@@ -48,13 +48,12 @@ void RubCri_ListCriteriaForEdition (struct Rub_Rubrics *Rubrics,
 
 Err_SuccessOrError_t RubCri_ComputeAndShowUsrRubricScore (Vie_UsrsViewType_t UsrsViewType,
 							  const struct Usr_Data *UsrDat,
-							  long RubCod,
+							  struct Rub_Rubric *Rubric,
 							  Lay_Show_t ShowRubric,
 							  struct Rub_Node **TOS,
 							  Act_Action_t NextAction,const char *Anchor,
 							  void (*FuncPars) (const void *Args),const void *Args,
-							  const struct Rub_Settings *Settings,
-							  double *RubricScore);
+							  const struct Rub_Settings *Settings);
 void RubCri_ChangeCriScoreInPrjs (void);
 void RubCri_ChangeCriScoreInRubs (void);
 

@@ -58,6 +58,7 @@ struct Rub_Rubric
    long UsrCod;				// Author code
    unsigned RubInd;			// Rubric index (position)
    double Values[Rub_NUM_VALUES];	// Minimum and maximum
+   double Score;			// Score value (limited between minimum and maximum)
    char Title[Rub_MAX_BYTES_TITLE + 1];	// Title
    char *Txt;				// Text (dynamically allocated)
   };
@@ -112,8 +113,7 @@ typedef enum
 struct Rub_Settings
   {
    Pho_DisplayPhotos_t DisplayPhotos;
-   Rub_Display_t DisplayMinCrit;
-   Rub_Display_t DisplayMaxCrit;
+   Rub_Display_t DisplayLimCrit;
    Rub_Display_t DisplayWeights;
   };
 

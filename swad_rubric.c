@@ -180,6 +180,7 @@ void Rub_RubricConstructor (struct Rub_Rubric *Rubric)
 	ValueRange <= (Rub_ValueRange_t) (Rub_NUM_VALUES - 1);
 	ValueRange++)
       Rubric->Values[ValueRange] = Rub_DefaultValues[ValueRange];
+   Rubric->Score = 0.0;
    Rubric->Title[0] = '\0';
 
    /***** Allocate memory for rubric text *****/
@@ -1925,8 +1926,7 @@ void Rub_FreeListMyRubCods (struct Rub_ListRubCods *LstRubsSel)
 void Rub_GetDisplaySettings (struct Rub_Settings *Settings)
   {
    Settings->DisplayPhotos  = Set_GetAndUpdatePrefAboutDisplayPhotos ();
-   Settings->DisplayMinCrit = Set_GetAndUpdatePrefAboutDisplaySettingInRubrics ("DisplayMinCrit","DisplayMinCrit");
-   Settings->DisplayMaxCrit = Set_GetAndUpdatePrefAboutDisplaySettingInRubrics ("DisplayMaxCrit","DisplayMaxCrit");
+   Settings->DisplayLimCrit = Set_GetAndUpdatePrefAboutDisplaySettingInRubrics ("DisplayLimCrit","DisplayLimCrit");
    Settings->DisplayWeights = Set_GetAndUpdatePrefAboutDisplaySettingInRubrics ("DisplayWeights","DisplayWeights");
   }
 
@@ -1942,8 +1942,7 @@ void Rub_PutFormsDisplaySettings (Act_Action_t NextAction,
       Set_FormDisplayPhotos (NextAction,FuncPars,Args,
 			     Settings->DisplayPhotos,NULL);
       Set_FormDisplayRubLimits (NextAction,FuncPars,Args,
-			        Settings->DisplayMinCrit,
-			        Settings->DisplayMaxCrit);
+			        Settings->DisplayLimCrit);
       Set_FormDisplayRubWeights (NextAction,FuncPars,Args,
 				 Settings->DisplayWeights);
    Set_EndSettingsHead ();
@@ -2089,7 +2088,6 @@ static void Rub_WriteRowUsrTableRubrics (struct Rub_Rubrics *Rubrics,
    struct Rub_Rubric Rubric;
    Lay_Show_t ShowRubric;
    struct Rub_Node *TOS = NULL;
-   double RubricScore;
    Err_SuccessOrError_t RecursiveTree;
    Lay_Highlight_t HighlightRow = UsrDat->UsrCod == Gbl.Usrs.Other.UsrDat.UsrCod ? Lay_HIGHLIGHT :
 										   Lay_DONT_HIGHLIGHT;
@@ -2159,12 +2157,11 @@ static void Rub_WriteRowUsrTableRubrics (struct Rub_Rubrics *Rubrics,
 	    /* Compute and write the criteria of this rubric */
 	    RecursiveTree = RubCri_ComputeAndShowUsrRubricScore (UsrsViewType,
 								 UsrDat,
-								 Rubric.RubCod,
+								 &Rubric,
 								 ShowRubric,&TOS,
 								 NextAction,Anchor,
 								 FuncPars,Args,
-								 Settings,
-								 &RubricScore);
+								 Settings);
 	    /* Total rubric score */
 	    if (ShowRubric == Lay_SHOW)
 	      {
@@ -2173,33 +2170,29 @@ static void Rub_WriteRowUsrTableRubrics (struct Rub_Rubrics *Rubrics,
 		       {
 			case Err_SUCCESS:
 			   /* Minimum value */
-			   HTM_SPAN_Begin ("class=\"DAT_SMALL_LIGHT_%s\"",The_GetSuffix ());
-			      HTM_OpenParenthesis ();
-			      HTM_Double2Decimals (Rubric.Values[Rub_MIN]);
-			      HTM_Txt ("&le;");
-			   HTM_SPAN_End ();
+			   if (Settings->DisplayLimCrit == Rub_DISPLAY)
+			     {
+			      HTM_SPAN_Begin ("class=\"DAT_SMALL_LIGHT_%s\"",The_GetSuffix ());
+				 HTM_OpenParenthesis ();
+				 HTM_Double2Decimals (Rubric.Values[Rub_MIN]);
+				 HTM_Txt ("&le;");
+			      HTM_SPAN_End ();
+			     }
 
-			   /* Rubric score, not limited */
-			   HTM_SPAN_Begin ("class=\"DAT_SMALL_%s\"",The_GetSuffix ());
-			      HTM_Double2Decimals (RubricScore);
+			   /* Rubric score */
+			   HTM_SPAN_Begin ("class=\"DAT_STRONG_%s\"",The_GetSuffix ());
+			      HTM_Double2Decimals (Rubric.Score);
 			   HTM_SPAN_End ();
 
 			   /* Maximum value */
-			   HTM_SPAN_Begin ("class=\"DAT_SMALL_LIGHT_%s\"",The_GetSuffix ());
-			      HTM_Txt ("&le;");
-			      HTM_Double2Decimals (Rubric.Values[Rub_MAX]);
-			      HTM_CloseParenthesis ();
-			      HTM_Char ('=');
-			   HTM_SPAN_End ();
-
-			   /* Rubric score, limited */
-			   HTM_SPAN_Begin ("class=\"DAT_STRONG_%s\"",The_GetSuffix ());
-			      if (RubricScore < Rubric.Values[Rub_MIN])
-				 RubricScore = Rubric.Values[Rub_MIN];
-			      else if (RubricScore > Rubric.Values[Rub_MAX])
-				 RubricScore = Rubric.Values[Rub_MAX];
-			      HTM_Double2Decimals (RubricScore);
-			   HTM_SPAN_End ();
+			   if (Settings->DisplayLimCrit == Rub_DISPLAY)
+			     {
+			      HTM_SPAN_Begin ("class=\"DAT_SMALL_LIGHT_%s\"",The_GetSuffix ());
+				 HTM_Txt ("&le;");
+				 HTM_Double2Decimals (Rubric.Values[Rub_MAX]);
+				 HTM_CloseParenthesis ();
+			      HTM_SPAN_End ();
+			     }
 			   break;
 			case Err_ERROR:
 			default:

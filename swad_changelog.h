@@ -643,19 +643,19 @@ TODO: José Luis Bernier Villamor: Que al hacer exámenes sólo pueda haber una ses
 TODO: Cuando se elimina una asignatura, ¡no mostrar mensaje para ir a esa asignatura!
 */
 
-#define Chl_PLATFORM_VERSION	"SWAD 26.61.2 (2026-12-16)"
+#define Chl_PLATFORM_VERSION	"SWAD 26.62 (2026-12-16)"
 #define Chl_CSS_FILE		"swad26.58.5.css"
 #define Chl_JS_FILE		"swad24.75.js"
 /*
+	Version 26.62:    Dec 16, 2026  Changes in rubrics. (350270 lines)
+	Version 26.61.3:  Dec 16, 2026  Displaying limits (minimum, maximum) in rubric-based grading. (350252 lines)
 	Version 26.61.2:  Dec 16, 2026  Highlight user row in rubric-based grading. (350290 lines)
 	Version 26.61.1:  Dec 16, 2026  Highlight row in criteria edition. (350284 lines)
 	Version 26.61:    Dec 15, 2026  Settings about displaying limits in rubric-based grading. (350279 lines)
-					2 changes necessary in database:
-ALTER TABLE crs_user_settings ADD COLUMN DisplayMinCrit ENUM('N','Y') NOT NULL DEFAULT 'N' AFTER ListWithPhotos;
-ALTER TABLE crs_user_settings ADD COLUMN DisplayMaxCrit ENUM('N','Y') NOT NULL DEFAULT 'N' AFTER DisplayMinCrit;
-					Copy the following icons to icon public directory:
-sudo cp icon/greater-than-equal.svg /var/www/html/swad/icon/
-sudo cp icon/less-than-equal.svg /var/www/html/swad/icon/
+					1 change necessary in database:
+ALTER TABLE crs_user_settings ADD COLUMN DisplayLimCrit ENUM('N','Y') NOT NULL DEFAULT 'N' AFTER ListWithPhotos;
+					Copy the following icon to icon public directory:
+sudo cp icon/arrows-left-right-to-line.svg /var/www/html/swad/icon/
 
 	Version 26.60:    Dec 15, 2026  Setting about displaying weights in rubric-based grading. (350165 lines)
 	Version 26.59:    Dec 15, 2026  Setting about displaying weights in rubric-based grading. (350150 lines)

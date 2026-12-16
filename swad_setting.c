@@ -390,34 +390,23 @@ void Set_FormDisplayPhotos (Act_Action_t NextAction,
   }
 
 /*****************************************************************************/
-/*** Show form to choice whether to display weights in rubric-based grading **/
+/*** Show form to choice whether to display limits in rubric-based grading ***/
 /*****************************************************************************/
 
 void Set_FormDisplayRubLimits (Act_Action_t NextAction,
 			       void (*FuncPars) (const void *Args),const void *Args,
-			       Rub_Display_t DisplayMinCrit,
-			       Rub_Display_t DisplayMaxCrit)
+			       Rub_Display_t DisplayLimCrit)
   {
-   extern const char *Txt_Display_minimum_criterion_values;
-   extern const char *Txt_Display_maximum_criterion_values;
+   extern const char *Txt_Display_minimum_and_maximum_criterion_values;
 
    Set_BeginOneSettingSelector ();
-      Set_BeginPref (DisplayMinCrit == Rub_DISPLAY);
+      Set_BeginPref (DisplayLimCrit == Rub_DISPLAY);
 	 Frm_BeginFormAnchor (NextAction,Usr_USER_LIST_SECTION_ID);
 	    if (FuncPars)
 	       FuncPars (Args);
-	    Set_PutButtonDisplayRubSetting (Txt_Display_minimum_criterion_values,
-					    "DisplayMinCrit",DisplayMinCrit,
-					    "greater-than-equal.svg");
-	 Frm_EndForm ();
-      Set_EndPref ();
-      Set_BeginPref (DisplayMaxCrit == Rub_DISPLAY);
-	 Frm_BeginFormAnchor (NextAction,Usr_USER_LIST_SECTION_ID);
-	    if (FuncPars)
-	       FuncPars (Args);
-	    Set_PutButtonDisplayRubSetting (Txt_Display_maximum_criterion_values,
-					    "DisplayMaxCrit",DisplayMaxCrit,
-					    "less-than-equal.svg");
+	    Set_PutButtonDisplayRubSetting (Txt_Display_minimum_and_maximum_criterion_values,
+					    "DisplayLimCrit",DisplayLimCrit,
+					    "arrows-left-right-to-line.svg");
 	 Frm_EndForm ();
       Set_EndPref ();
    Set_EndOneSettingSelector ();

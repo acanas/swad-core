@@ -857,13 +857,12 @@ static void RubCri_WriteTotalValue (double Total)
 
 Err_SuccessOrError_t RubCri_ComputeAndShowUsrRubricScore (Vie_UsrsViewType_t UsrsViewType,
 							  const struct Usr_Data *UsrDat,
-							  long RubCod,
+							  struct Rub_Rubric *Rubric,
 							  Lay_Show_t ShowRubric,
 							  struct Rub_Node **TOS,
 							  Act_Action_t NextAction,const char *Anchor,
 							  void (*FuncPars) (const void *Args),const void *Args,
-							  const struct Rub_Settings *Settings,
-							  double *RubricScore)
+							  const struct Rub_Settings *Settings)
   {
    static Err_SuccessOrError_t SuccessOrError[Exi_NUM_EXIST] =
      {
@@ -874,24 +873,25 @@ Err_SuccessOrError_t RubCri_ComputeAndShowUsrRubricScore (Vie_UsrsViewType_t Usr
    MYSQL_RES *mysql_res;
    unsigned NumCriteria;
    unsigned NumCriterion;
+   struct Rub_Rubric ChildRubric;
    struct RubCri_Criterion Criterion;
    double CriterionScore;
    double WeightedScore;
    Usr_Can_t ICanFill = (UsrsViewType == Vie_VIEW_SEL_USR);	// TODO: Not finished. It depends on role...
 
    /***** Initialize rubric score *****/
-   *RubricScore = 0.0;
+   Rubric->Score = 0.0;
 
    /***** Check that rubric is not yet in the stack *****/
-   RecursiveTree = SuccessOrError[Rub_FindRubCodInStack (*TOS,RubCod)];
+   RecursiveTree = SuccessOrError[Rub_FindRubCodInStack (*TOS,Rubric->RubCod)];
 
    if (RecursiveTree == Err_SUCCESS)
      {
       /***** Push rubric code in stack *****/
-      Rub_PushRubCod (TOS,RubCod);
+      Rub_PushRubCod (TOS,Rubric->RubCod);
 
       /***** Get data of rubric criteria from database *****/
-      NumCriteria = Rub_DB_GetCriteria (&mysql_res,RubCod);
+      NumCriteria = Rub_DB_GetCriteria (&mysql_res,Rubric->RubCod);
 
       if (ShowRubric == Lay_SHOW)
 	 HTM_TABLE_BeginRightPadding (1);
@@ -919,14 +919,33 @@ Err_SuccessOrError_t RubCri_ComputeAndShowUsrRubricScore (Vie_UsrsViewType_t Usr
 							       Criterion.Link.Cod);	// Game code
 	       break;
 	    case Rsc_RUBRIC:
-	       if (RubCri_ComputeAndShowUsrRubricScore (UsrsViewType,UsrDat,
-							Criterion.Link.Cod, 		// Rubric code
-							Lay_DONT_SHOW,TOS,
-							NextAction,Anchor,
-							FuncPars,Args,
-							Settings,
-							&CriterionScore) == Err_ERROR)
-		  RecursiveTree = Err_ERROR;
+	       /* Allocate memory for child rubric */
+	       Rub_RubricConstructor (&ChildRubric);
+
+		  /* Get child rubric data */
+		  ChildRubric.RubCod = Criterion.Link.Cod;				// Child rubric code
+		  Rub_GetRubricDataByCod (&ChildRubric);
+
+		  /* Compute child rubric score recursively */
+		  // It's not necessary allocate and get child rubric data
+		  switch (RubCri_ComputeAndShowUsrRubricScore (UsrsViewType,UsrDat,
+							       &ChildRubric,
+							       Lay_DONT_SHOW,TOS,
+							       NextAction,Anchor,
+							       FuncPars,Args,
+							       Settings))
+		    {
+		     case Err_SUCCESS:
+			CriterionScore = ChildRubric.Score;
+			break;
+		     case Err_ERROR:
+		     default:
+			RecursiveTree = Err_ERROR;
+			break;
+		    }
+
+	       /* Free memory used for child rubric */
+	       Rub_RubricDestructor (&ChildRubric);
 	       break;
 	    default:
 	       break;
@@ -938,7 +957,7 @@ Err_SuccessOrError_t RubCri_ComputeAndShowUsrRubricScore (Vie_UsrsViewType_t Usr
 	 else if (CriterionScore > Criterion.Values[Rub_MAX])
 	    CriterionScore = Criterion.Values[Rub_MAX];
 	 WeightedScore = Criterion.Weight * CriterionScore;
-	 *RubricScore += WeightedScore;	// Update weighted sum
+	 Rubric->Score += WeightedScore;	// Update weighted sum
 
 	 /***** Show table column with this criterion score *****/
 	 if (ShowRubric == Lay_SHOW)
@@ -951,13 +970,14 @@ Err_SuccessOrError_t RubCri_ComputeAndShowUsrRubricScore (Vie_UsrsViewType_t Usr
 	       HTM_TD_End ();
 
 	       /* Minimum value */
-	       /*
-	       HTM_TD_Begin ("class=\"DAT_SMALL_LIGHT_%s\"",The_GetSuffix ());
-		  HTM_OpenParenthesis ();
-		  HTM_Double2Decimals (Criterion.Values[RubCri_MIN]);
-		  HTM_Txt ("&le;");
-	       HTM_TD_End ();
-	       */
+	       if (Settings->DisplayLimCrit == Rub_DISPLAY)
+	         {
+		  HTM_TD_Begin ("class=\"DAT_SMALL_LIGHT_%s\"",The_GetSuffix ());
+		     HTM_OpenParenthesis ();
+		     HTM_Double2Decimals (Criterion.Values[Rub_MIN]);
+		     HTM_Txt ("&le;");
+		  HTM_TD_End ();
+		 }
 
 	       HTM_TD_Begin (NULL);
 
@@ -1010,13 +1030,14 @@ Err_SuccessOrError_t RubCri_ComputeAndShowUsrRubricScore (Vie_UsrsViewType_t Usr
 	       HTM_TD_End ();
 
 	       /* Maximum value */
-	       /*
-	       HTM_TD_Begin ("class=\"DAT_SMALL_LIGHT_%s\"",The_GetSuffix ());
-		  HTM_Txt ("&le;");
-		  HTM_Double2Decimals (Criterion.Values[RubCri_MAX]);
-		  HTM_CloseParenthesis ();
-	       HTM_TD_End ();
-	       */
+	       if (Settings->DisplayLimCrit == Rub_DISPLAY)
+	         {
+		  HTM_TD_Begin ("class=\"DAT_SMALL_LIGHT_%s\"",The_GetSuffix ());
+		     HTM_Txt ("&le;");
+		     HTM_Double2Decimals (Criterion.Values[Rub_MAX]);
+		     HTM_CloseParenthesis ();
+		  HTM_TD_End ();
+		 }
 
 	       /* Wheight */
 	       HTM_TD_Begin ("class=\"DAT_SMALL_LIGHT_%s\"",The_GetSuffix ());
@@ -1052,6 +1073,12 @@ Err_SuccessOrError_t RubCri_ComputeAndShowUsrRubricScore (Vie_UsrsViewType_t Usr
       /***** Pop rubric code from stack *****/
       Rub_PopRubCod (TOS);
      }
+
+   /***** Limit total rubric score *****/
+   if (Rubric->Score < Rubric->Values[Rub_MIN])
+      Rubric->Score = Rubric->Values[Rub_MIN];
+   else if (Rubric->Score > Rubric->Values[Rub_MAX])
+      Rubric->Score = Rubric->Values[Rub_MAX];
 
    return RecursiveTree;
   }
