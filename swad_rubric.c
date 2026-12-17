@@ -1385,6 +1385,13 @@ static Err_SuccessOrError_t Rub_CheckRubricFieldsReceivedFromForm (const struct 
 
 static void Rub_CreateRubric (struct Rub_Rubric *Rubric)
   {
+   unsigned MaxRubInd;
+
+   /***** Get maximum rubric index *****/
+   MaxRubInd = Rub_DB_GetMaxRubricIndexInThisCrs ();
+
+   /***** Create a new rubric *****/
+   Rubric->RubInd = MaxRubInd + 1;
    Rubric->RubCod = Rub_DB_CreateRubric (Rubric);
   }
 

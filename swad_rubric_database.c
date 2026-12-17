@@ -61,13 +61,14 @@ long Rub_DB_CreateRubric (const struct Rub_Rubric *Rubric)
    return
    DB_QueryINSERTandReturnCode ("can not create new rubric",
 				"INSERT INTO rub_rubrics"
-				" (CrsCod,UsrCod,%s,%s,Title,Txt)"
+				" (CrsCod,UsrCod,RubInd,%s,%s,Title,Txt)"
 				" VALUES"
-				" (%ld,%ld,%.15lg,%.15lg,'%s','%s')",
+				" (%ld,%ld,%u,%.15lg,%.15lg,'%s','%s')",
 				Rub_DB_ValuesFields[Rub_MIN],
 				Rub_DB_ValuesFields[Rub_MAX],
 				Gbl.Hie.Node[Hie_CRS].HieCod,
 				Gbl.Usrs.Me.UsrDat.UsrCod,
+				Rubric->RubInd,
 				Rubric->Values[Rub_MIN],
 				Rubric->Values[Rub_MAX],
 				Rubric->Title,
@@ -182,6 +183,7 @@ long Rub_DB_GetRubCodFromRubInd (unsigned RubInd)
 
    return RubCod;
   }
+
 /*****************************************************************************/
 /******************** Get rubric index given rubric code *********************/
 /*****************************************************************************/
