@@ -187,11 +187,11 @@ static struct
      {&Txt_HIERARCHY_SINGUL_Abc[Hie_INS],HTM_HEAD_LEFT  },
   };
 
-static unsigned Usr_FirstCol[Pho_NUM_PHOTOS] =
+static unsigned Usr_FirstCol[Lay_NUM_SHOW] =
   {
-   [Pho_PHOTOS_UNKNOWN  ] = 1,
-   [Pho_PHOTOS_DONT_DISPLAY] = 1,
-   [Pho_PHOTOS_DISPLAY     ] = 0,
+   [Lay_UNKNOWN  ] = 1,
+   [Lay_DONT_DISPLAY] = 1,
+   [Lay_DISPLAY     ] = 0,
   };
 
 static Usr_PutCheckBox_t Usr_PutCheckbox[Frm_NUM_PUT_FORM] =
@@ -207,7 +207,7 @@ static Usr_PutCheckBox_t Usr_PutCheckbox[Frm_NUM_PUT_FORM] =
 struct Usr_ListingPars
   {
    Hie_Level_t HieLvl;
-   Pho_DisplayPhotos_t DisplayPhotos;
+   Lay_Display_t DisplayPhotos;
   };
 
 /*****************************************************************************/
@@ -273,14 +273,14 @@ static void Usr_PutLabelRole (void);
 static void Usr_PutLinkToLogOut (__attribute__((unused)) const void *Args);
 
 static void Usr_WriteRowGstAllData (struct Usr_Data *UsrDat,
-				    Pho_DisplayPhotos_t DisplayPhotos);
+				    Lay_Display_t DisplayPhotos);
 static void Usr_WriteRowStdAllData (struct Usr_Data *UsrDat,char *GroupNames,
-				    Pho_DisplayPhotos_t DisplayPhotos,
+				    Lay_Display_t DisplayPhotos,
 				    Hie_Level_t HieLvl);
 static void Usr_WriteRowTchAllData (struct Usr_Data *UsrDat,
-				    Pho_DisplayPhotos_t DisplayPhotos);
+				    Lay_Display_t DisplayPhotos);
 static void Usr_WriteRowAdmData (unsigned NumUsr,struct Usr_Data *UsrDat,
-				 Pho_DisplayPhotos_t DisplayPhotos);
+				 Lay_Display_t DisplayPhotos);
 static void Usr_WriteUsrSurnamesAndName (struct Usr_Data *UsrDat);
 static void Usr_WriteEmail (struct Usr_Data *UsrDat);
 static void Usr_WriteUsrData (const char *Data,const char *Link,
@@ -308,22 +308,22 @@ static void Usr_FormToSelectUsrListType (void (*FuncPars) (const void *Args),con
 					 Set_ShowUsrsType_t ShowUsrsType);
 
 static void Usr_ListUsersByRoleToSelect (const struct Usr_SelectedUsrs *SelectedUsrs,
-					 Rol_Role_t Role,Pho_DisplayPhotos_t DisplayPhotos);
+					 Rol_Role_t Role,Lay_Display_t DisplayPhotos);
 static void Usr_ListUsrsForSelection (const struct Usr_SelectedUsrs *SelectedUsrs,
-				      Rol_Role_t Role,Pho_DisplayPhotos_t DisplayPhotos);
+				      Rol_Role_t Role,Lay_Display_t DisplayPhotos);
 static Usr_Sex_t Usr_GetSexOfUsrsLst (Rol_Role_t Role);
 
 static void Usr_ListMainDataGsts (Usr_PutCheckBox_t PutCheckBoxToSelectUsr,
-				  Pho_DisplayPhotos_t DisplayPhotos);
+				  Lay_Display_t DisplayPhotos);
 static void Usr_ListMainDataStds (Usr_PutCheckBox_t PutCheckBoxToSelectUsr,
-				  Pho_DisplayPhotos_t DisplayPhotos);
+				  Lay_Display_t DisplayPhotos);
 static void Usr_ListMainDataTchs (Rol_Role_t Role,
 				  Usr_PutCheckBox_t PutCheckBoxToSelectUsr,
-				  Pho_DisplayPhotos_t DisplayPhotos);
+				  Lay_Display_t DisplayPhotos);
 static void Usr_ListRowsAllDataTchs (Rol_Role_t Role,
                                      const char *FieldNames[Usr_NUM_ALL_FIELDS_DATA_TCH],
                                      unsigned NumColumns,
-                                     Pho_DisplayPhotos_t DisplayPhotos);
+                                     Lay_Display_t DisplayPhotos);
 
 static void Usr_PutLinkToSeeAdmins (void);
 static void Usr_PutLinkToSeeGuests (void);
@@ -340,12 +340,12 @@ static void Usr_PutIconsListGsts (const void *DisplayPhotos);
 static void Usr_PutIconsListStds (const void *DisplayPhotos);
 static void Usr_PutIconsListTchs (const void *ListingPars);
 
-static void Usr_PutIconToPrintGsts (Pho_DisplayPhotos_t DisplayPhotos);
-static void Usr_PutIconToPrintStds (Pho_DisplayPhotos_t DisplayPhotos);
+static void Usr_PutIconToPrintGsts (Lay_Display_t DisplayPhotos);
+static void Usr_PutIconToPrintStds (Lay_Display_t DisplayPhotos);
 static void Usr_PutIconToPrintTchs (struct Usr_ListingPars *ListingPars);
-static void Usr_PutIconToShowGstsAllData (Pho_DisplayPhotos_t DisplayPhotos);
-static void Usr_PutIconToShowStdsAllData (Pho_DisplayPhotos_t DisplayPhotos);
-static void Usr_PutIconToShowTchsAllData (Pho_DisplayPhotos_t DisplayPhotos);
+static void Usr_PutIconToShowGstsAllData (Lay_Display_t DisplayPhotos);
+static void Usr_PutIconToShowStdsAllData (Lay_Display_t DisplayPhotos);
+static void Usr_PutIconToShowTchsAllData (Lay_Display_t DisplayPhotos);
 static void Usr_ShowGstsAllDataPars (const void *DisplayPhotos);
 static void Usr_ShowStdsAllDataPars (const void *DisplayPhotos);
 static void Usr_ShowTchsAllDataPars (const void *ListingPars);
@@ -354,7 +354,7 @@ static void Usr_DrawClassPhoto (const struct Usr_SelectedUsrs *SelectedUsrs,
                                 Rol_Role_t Role,
 				Usr_ClassPhotoType_t ClassPhotoType,
 				Usr_PutCheckBox_t PutCheckBoxToSelectUsr,
-				Pho_DisplayPhotos_t DisplayPhotos);
+				Lay_Display_t DisplayPhotos);
 
 static void Usr_GetAndShowNumUsrsInCrss (Hie_Level_t HieLvl,Rol_Role_t Role);
 static void Usr_GetAndShowNumUsrsNotBelongingToAnyCrs (void);
@@ -1420,7 +1420,7 @@ void Usr_WriteLoggedUsrHead (void)
       HTM_NBSP ();
 
       /***** Show my photo *****/
-      Pho_ShowUsrPhotoIfAllowed (&Gbl.Usrs.Me.UsrDat,
+      Pho_DisplayUsrPhotoIfAllowed (&Gbl.Usrs.Me.UsrDat,
                                  Usr_ClassPhoto21x28[Gbl.Prefs.PhotoShape],Pho_ZOOM);
 
       /***** User's name *****/
@@ -2224,7 +2224,7 @@ void Usr_WriteRowUsrMainData (unsigned NumUsr,struct Usr_Data *UsrDat,
                               Usr_PutCheckBox_t PutCheckBoxToSelectUsr,
                               Rol_Role_t Role,
 			      const struct Usr_SelectedUsrs *SelectedUsrs,
-			      Pho_DisplayPhotos_t DisplayPhotos)
+			      Lay_Display_t DisplayPhotos)
   {
    extern Err_SuccessOrError_t (*Hie_GetDataByCod[Hie_NUM_LEVELS]) (struct Hie_Node *Node);
    struct Hie_Node Ins;
@@ -2258,10 +2258,10 @@ void Usr_WriteRowUsrMainData (unsigned NumUsr,struct Usr_Data *UsrDat,
       HTM_TD_End ();
 
       /***** Show user's photo *****/
-      if (DisplayPhotos == Pho_PHOTOS_DISPLAY)
+      if (DisplayPhotos == Lay_DISPLAY)
 	{
 	 HTM_TD_Begin ("class=\"CM\"");
-	    Pho_ShowUsrPhotoIfAllowed (UsrDat,
+	    Pho_DisplayUsrPhotoIfAllowed (UsrDat,
 	                               Usr_ClassPhoto21x28[Gbl.Prefs.PhotoShape],Pho_ZOOM);
 	 HTM_TD_End ();
 	}
@@ -2278,7 +2278,7 @@ void Usr_WriteRowUsrMainData (unsigned NumUsr,struct Usr_Data *UsrDat,
       Usr_WriteUsrSurnamesAndName (UsrDat);
 
       HTM_TD_Begin ("class=\"LM\"");
-	 Ins_DrawInsLogoWithLink (&Ins,Pho_PHOTOS_DISPLAY,"ICO25x25");
+	 Ins_DrawInsLogoWithLink (&Ins,Lay_DISPLAY,"ICO25x25");
       HTM_TD_End ();
 
    /***** End row *****/
@@ -2290,7 +2290,7 @@ void Usr_WriteRowUsrMainData (unsigned NumUsr,struct Usr_Data *UsrDat,
 /*****************************************************************************/
 
 static void Usr_WriteRowGstAllData (struct Usr_Data *UsrDat,
-				    Pho_DisplayPhotos_t DisplayPhotos)
+				    Lay_Display_t DisplayPhotos)
   {
    extern Err_SuccessOrError_t (*Hie_GetDataByCod[Hie_NUM_LEVELS]) (struct Hie_Node *Node);
    struct Hie_Node Ins;
@@ -2301,11 +2301,11 @@ static void Usr_WriteRowGstAllData (struct Usr_Data *UsrDat,
    /***** Begin row *****/
    HTM_TR_Begin ("class=\"%s\"",The_GetColorRows ());
 
-      if (DisplayPhotos == Pho_PHOTOS_DISPLAY)
+      if (DisplayPhotos == Lay_DISPLAY)
 	{
 	 /***** Show guest's photo *****/
 	 HTM_TD_Begin ("class=\"LM\"");
-	    Pho_ShowUsrPhotoIfAllowed (UsrDat,
+	    Pho_DisplayUsrPhotoIfAllowed (UsrDat,
 	                               Usr_ClassPhoto21x28[Gbl.Prefs.PhotoShape],Pho_NO_ZOOM);
 	 HTM_TD_End ();
 	}
@@ -2366,7 +2366,7 @@ static void Usr_WriteRowGstAllData (struct Usr_Data *UsrDat,
 /*****************************************************************************/
 
 static void Usr_WriteRowStdAllData (struct Usr_Data *UsrDat,char *GroupNames,
-				    Pho_DisplayPhotos_t DisplayPhotos,
+				    Lay_Display_t DisplayPhotos,
 				    Hie_Level_t HieLvl)
   {
    extern Err_SuccessOrError_t (*Hie_GetDataByCod[Hie_NUM_LEVELS]) (struct Hie_Node *Node);
@@ -2378,19 +2378,19 @@ static void Usr_WriteRowStdAllData (struct Usr_Data *UsrDat,char *GroupNames,
    char Text[Cns_MAX_BYTES_TEXT + 1];
    struct Hie_Node Ins;
    __attribute__((unused)) Err_SuccessOrError_t SuccessOrError;
-   Lay_Show_t ShowData = (Gbl.Usrs.Me.Role.Logged == Rol_TCH &&
-			  UsrDat->Accepted == Usr_HAS_ACCEPTED) ||
-			  Gbl.Usrs.Me.Role.Logged >= Rol_DEG_ADM ? Lay_SHOW :
-								   Lay_DONT_SHOW;
+   Lay_Display_t DisplayData = (Gbl.Usrs.Me.Role.Logged == Rol_TCH &&
+				UsrDat->Accepted == Usr_HAS_ACCEPTED) ||
+				Gbl.Usrs.Me.Role.Logged >= Rol_DEG_ADM ? Lay_DISPLAY :
+									 Lay_DONT_DISPLAY;
 
    /***** Begin row *****/
    HTM_TR_Begin ("class=\"%s\"",The_GetColorRows ());
 
-      if (DisplayPhotos == Pho_PHOTOS_DISPLAY)
+      if (DisplayPhotos == Lay_DISPLAY)
 	{
 	 /***** Show student's photo *****/
 	 HTM_TD_Begin ("class=\"LM\"");
-	    Pho_ShowUsrPhotoIfAllowed (UsrDat,
+	    Pho_DisplayUsrPhotoIfAllowed (UsrDat,
 	                               Usr_ClassPhoto21x28[Gbl.Prefs.PhotoShape],Pho_NO_ZOOM);
 	 HTM_TD_End ();
 	}
@@ -2411,15 +2411,15 @@ static void Usr_WriteRowStdAllData (struct Usr_Data *UsrDat,char *GroupNames,
 			NULL,Lay_NON_BR_SPACES,UsrDat->Accepted);
 
       /***** Write the rest of the data of the student *****/
-      Usr_WriteUsrData (UsrDat->Phone[0][0] ? (ShowData == Lay_SHOW ? UsrDat->Phone[0] :
+      Usr_WriteUsrData (UsrDat->Phone[0][0] ? (DisplayData == Lay_DISPLAY ? UsrDat->Phone[0] :
 								      "********") :
 					      NULL,
 			NULL,Lay_NON_BR_SPACES,UsrDat->Accepted);
-      Usr_WriteUsrData (UsrDat->Phone[1][0] ? (ShowData == Lay_SHOW ? UsrDat->Phone[1] :
+      Usr_WriteUsrData (UsrDat->Phone[1][0] ? (DisplayData == Lay_DISPLAY ? UsrDat->Phone[1] :
 								      "********") :
 					      NULL,
 			NULL,Lay_NON_BR_SPACES,UsrDat->Accepted);
-      Usr_WriteUsrData (UsrDat->StrBirthday[0] ? (ShowData == Lay_SHOW ? UsrDat->StrBirthday :
+      Usr_WriteUsrData (UsrDat->StrBirthday[0] ? (DisplayData == Lay_DISPLAY ? UsrDat->StrBirthday :
 									 "********") :
 						 NULL,
 			NULL,Lay_NON_BR_SPACES,UsrDat->Accepted);
@@ -2480,26 +2480,26 @@ static void Usr_WriteRowStdAllData (struct Usr_Data *UsrDat,char *GroupNames,
 /*****************************************************************************/
 
 static void Usr_WriteRowTchAllData (struct Usr_Data *UsrDat,
-				    Pho_DisplayPhotos_t DisplayPhotos)
+				    Lay_Display_t DisplayPhotos)
   {
    extern Err_SuccessOrError_t (*Hie_GetDataByCod[Hie_NUM_LEVELS]) (struct Hie_Node *Node);
    struct Hie_Node Ins;
    struct Hie_Node Ctr;
    struct Dpt_Department Dpt;
    __attribute__((unused)) Err_SuccessOrError_t SuccessOrError;
-   Lay_Show_t ShowData = Usr_ItsMe (UsrDat->UsrCod) == Usr_ME ||
-			 UsrDat->Accepted == Usr_HAS_ACCEPTED ||
-			 Gbl.Usrs.Me.Role.Logged == Rol_DEG_ADM ||
-			 Gbl.Usrs.Me.Role.Logged == Rol_SYS_ADM ? Lay_SHOW :
-								  Lay_DONT_SHOW;
+   Lay_Display_t DisplayData = Usr_ItsMe (UsrDat->UsrCod) == Usr_ME ||
+			       UsrDat->Accepted == Usr_HAS_ACCEPTED ||
+			       Gbl.Usrs.Me.Role.Logged == Rol_DEG_ADM ||
+			       Gbl.Usrs.Me.Role.Logged == Rol_SYS_ADM ? Lay_DISPLAY :
+									Lay_DONT_DISPLAY;
 
    /***** Begin row *****/
    HTM_TR_Begin ("class=\"%s\"",The_GetColorRows ());
-      if (DisplayPhotos == Pho_PHOTOS_DISPLAY)
+      if (DisplayPhotos == Lay_DISPLAY)
 	{
 	 /***** Show teacher's photo *****/
 	 HTM_TD_Begin ("class=\"LM\"");
-	    Pho_ShowUsrPhotoIfAllowed (UsrDat,
+	    Pho_DisplayUsrPhotoIfAllowed (UsrDat,
 	                               Usr_ClassPhoto21x28[Gbl.Prefs.PhotoShape],
 	                               Pho_NO_ZOOM);
 	 HTM_TD_End ();
@@ -2521,29 +2521,29 @@ static void Usr_WriteRowTchAllData (struct Usr_Data *UsrDat,
 			Lay_NON_BR_SPACES,UsrDat->Accepted);
 
       /***** Write the rest of teacher's data *****/
-      if (ShowData == Lay_SHOW && UsrDat->HieCods[Hie_CTR] > 0)
+      if (DisplayData == Lay_DISPLAY && UsrDat->HieCods[Hie_CTR] > 0)
 	{
 	 Ctr.HieCod = UsrDat->HieCods[Hie_CTR];
 	 SuccessOrError = Hie_GetDataByCod[Hie_CTR] (&Ctr);
 	}
-      Usr_WriteUsrData (ShowData == Lay_SHOW &&
+      Usr_WriteUsrData (DisplayData == Lay_DISPLAY &&
 			UsrDat->HieCods[Hie_CTR] > 0 ? Ctr.FullName :
 						       NULL,
 			NULL,Lay_NON_BR_SPACES,UsrDat->Accepted);
-      if (ShowData == Lay_SHOW && UsrDat->Tch.DptCod > 0)
+      if (DisplayData == Lay_DISPLAY && UsrDat->Tch.DptCod > 0)
 	{
 	 Dpt.DptCod = UsrDat->Tch.DptCod;
 	 Dpt_GetDptDataByCod (&Dpt);
 	}
-      Usr_WriteUsrData (ShowData == Lay_SHOW &&
+      Usr_WriteUsrData (DisplayData == Lay_DISPLAY &&
 			UsrDat->Tch.DptCod > 0 ? Dpt.FullName :
 						 NULL,
 			NULL,Lay_NON_BR_SPACES,UsrDat->Accepted);
-      Usr_WriteUsrData (ShowData == Lay_SHOW &&
+      Usr_WriteUsrData (DisplayData == Lay_DISPLAY &&
 			UsrDat->Tch.Office[0] ? UsrDat->Tch.Office :
 						NULL,
 			NULL,Lay_NON_BR_SPACES,UsrDat->Accepted);
-      Usr_WriteUsrData (ShowData == Lay_SHOW &&
+      Usr_WriteUsrData (DisplayData == Lay_DISPLAY &&
 			UsrDat->Tch.OfficePhone[0] ? UsrDat->Tch.OfficePhone :
 						     NULL,
 			NULL,Lay_NON_BR_SPACES,UsrDat->Accepted);
@@ -2556,14 +2556,14 @@ static void Usr_WriteRowTchAllData (struct Usr_Data *UsrDat,
 /*****************************************************************************/
 
 static void Usr_WriteRowAdmData (unsigned NumUsr,struct Usr_Data *UsrDat,
-				 Pho_DisplayPhotos_t DisplayPhotos)
+				 Lay_Display_t DisplayPhotos)
   {
    extern Err_SuccessOrError_t (*Hie_GetDataByCod[Hie_NUM_LEVELS]) (struct Hie_Node *Node);
-   static unsigned ColSpan[Pho_NUM_PHOTOS] =
+   static unsigned ColSpan[Lay_NUM_SHOW] =
      {
-      [Pho_PHOTOS_UNKNOWN  ] = Usr_NUM_MAIN_FIELDS_DATA_ADM - 1,
-      [Pho_PHOTOS_DONT_DISPLAY] = Usr_NUM_MAIN_FIELDS_DATA_ADM - 1,
-      [Pho_PHOTOS_DISPLAY     ] = Usr_NUM_MAIN_FIELDS_DATA_ADM,
+      [Lay_UNKNOWN  ] = Usr_NUM_MAIN_FIELDS_DATA_ADM - 1,
+      [Lay_DONT_DISPLAY] = Usr_NUM_MAIN_FIELDS_DATA_ADM - 1,
+      [Lay_DISPLAY     ] = Usr_NUM_MAIN_FIELDS_DATA_ADM,
      };
    struct Hie_Node Ins;
    __attribute__((unused)) Err_SuccessOrError_t SuccessOrError;
@@ -2576,11 +2576,11 @@ static void Usr_WriteRowAdmData (unsigned NumUsr,struct Usr_Data *UsrDat,
 	 HTM_Unsigned (NumUsr);
       HTM_TD_End ();
 
-      if (DisplayPhotos == Pho_PHOTOS_DISPLAY)
+      if (DisplayPhotos == Lay_DISPLAY)
 	{
 	 /***** Show administrator's photo *****/
 	 HTM_TD_Begin ("class=\"LM\"");
-	    Pho_ShowUsrPhotoIfAllowed (UsrDat,
+	    Pho_DisplayUsrPhotoIfAllowed (UsrDat,
 	                               Usr_ClassPhoto21x28[Gbl.Prefs.PhotoShape],Pho_ZOOM);
 	 HTM_TD_End ();
 	}
@@ -2598,7 +2598,7 @@ static void Usr_WriteRowAdmData (unsigned NumUsr,struct Usr_Data *UsrDat,
       Usr_WriteUsrSurnamesAndName (UsrDat);
 
       HTM_TD_Begin ("class=\"LM\"");
-	 Ins_DrawInsLogoWithLink (&Ins,Pho_PHOTOS_DISPLAY,"ICO25x25");
+	 Ins_DrawInsLogoWithLink (&Ins,Lay_DISPLAY,"ICO25x25");
       HTM_TD_End ();
 
    HTM_TR_End ();
@@ -2999,24 +2999,24 @@ void Usr_FreeUsrsList (Rol_Role_t Role)
 /******** Show form to confirm that I want to see a big list of users ********/
 /*****************************************************************************/
 
-Lay_Show_t Usr_GetIfShowBigList (unsigned NumUsrs,
-				 void (*FuncPars) (const void *Args),const void *Args,
-				 const char *OnSubmit)
+Lay_Display_t Usr_GetIfDisplayBigList (unsigned NumUsrs,
+				       void (*FuncPars) (const void *Args),const void *Args,
+				       const char *OnSubmit)
   {
-   Lay_Show_t ShowBigList;
+   Lay_Display_t DisplayBigList;
 
    /***** If list of users is too big... *****/
    if (NumUsrs > Cfg_MIN_NUM_USERS_TO_CONFIRM_SHOW_BIG_LIST)
      {
       /***** Get parameter with user's confirmation
              to see a big list of users *****/
-      if ((ShowBigList = Lay_GetParShow ("ShowBigList")) == Lay_DONT_SHOW)
+      if ((DisplayBigList = Lay_GetParDisplay ("ShowBigList")) == Lay_DONT_DISPLAY)
 	 Usr_PutButtonToConfirmIWantToSeeBigList (NumUsrs,FuncPars,Args,OnSubmit);
 
-      return ShowBigList;
+      return DisplayBigList;
      }
    else
-      return Lay_SHOW;        // List is not too big ==> show it
+      return Lay_DISPLAY;        // List is not too big ==> show it
   }
 
 /*****************************************************************************/
@@ -3615,7 +3615,7 @@ void Usr_FreeListOtherRecipients (void)
 
 void Usr_ShowFormsToSelectUsrListType (void (*FuncPars) (const void *Args),const void *Args,
 				       const char *OnSubmit,
-				       Pho_DisplayPhotos_t DisplayPhotos)
+				       Lay_Display_t DisplayPhotos)
   {
    Set_BeginSettingsHead ();
 
@@ -3698,7 +3698,7 @@ void Usr_PutFormToSelectUsrsToGoToAct (struct Usr_SelectedUsrs *SelectedUsrs,
       [Dat_STR_TIME] = Dat_HMS_DO_NOT_SET,
       [Dat_END_TIME] = Dat_HMS_DO_NOT_SET
      };
-   Pho_DisplayPhotos_t DisplayPhotos;
+   Lay_Display_t DisplayPhotos;
    Brw_WhichFiles_t WhichFiles;
    unsigned NumUsrs;
 
@@ -3734,7 +3734,7 @@ void Usr_PutFormToSelectUsrsToGoToAct (struct Usr_SelectedUsrs *SelectedUsrs,
 	    /***** Form to select type of list used for select several users *****/
 	    Usr_ShowFormsToSelectUsrListType (FuncPars,Args,NULL,DisplayPhotos);
 
-	    if (Usr_GetIfShowBigList (NumUsrs,FuncPars,Args,NULL) == Lay_SHOW)
+	    if (Usr_GetIfDisplayBigList (NumUsrs,FuncPars,Args,NULL) == Lay_DISPLAY)
 	      {
 	       /***** Link to register students *****/
 	       Enr_CheckStdsAndPutButtonToEnrolStdsInThisCrs ();
@@ -3836,7 +3836,7 @@ void Usr_GetSelectedUsrsAndGoToAct (struct Usr_SelectedUsrs *SelectedUsrs,
 /*****************************************************************************/
 
 void Usr_ListUsersToSelect (struct Usr_SelectedUsrs *SelectedUsrs,
-			    Pho_DisplayPhotos_t DisplayPhotos)
+			    Lay_Display_t DisplayPhotos)
   {
    Rol_Role_t Role;
 
@@ -3873,7 +3873,7 @@ void Usr_ListUsersToSelect (struct Usr_SelectedUsrs *SelectedUsrs,
 /*****************************************************************************/
 
 static void Usr_ListUsersByRoleToSelect (const struct Usr_SelectedUsrs *SelectedUsrs,
-					 Rol_Role_t Role,Pho_DisplayPhotos_t DisplayPhotos)
+					 Rol_Role_t Role,Lay_Display_t DisplayPhotos)
   {
    /***** If there are no users, don't list anything *****/
    if (!Gbl.Usrs.LstUsrs[Role].NumUsrs)
@@ -3899,7 +3899,7 @@ static void Usr_ListUsersByRoleToSelect (const struct Usr_SelectedUsrs *Selected
 /*****************************************************************************/
 
 static void Usr_ListUsrsForSelection (const struct Usr_SelectedUsrs *SelectedUsrs,
-				      Rol_Role_t Role,Pho_DisplayPhotos_t DisplayPhotos)
+				      Rol_Role_t Role,Lay_Display_t DisplayPhotos)
   {
    unsigned NumUsr;
    struct Usr_Data UsrDat;
@@ -4019,13 +4019,13 @@ static Usr_Sex_t Usr_GetSexOfUsrsLst (Rol_Role_t Role)
 /**** Get number of table columns, in classphoto or list, to select users ****/
 /*****************************************************************************/
 
-unsigned Usr_GetColumnsForSelectUsrs (Pho_DisplayPhotos_t DisplayPhotos)
+unsigned Usr_GetColumnsForSelectUsrs (Lay_Display_t DisplayPhotos)
   {
-   static unsigned Cols[Pho_NUM_PHOTOS] =
+   static unsigned Cols[Lay_NUM_SHOW] =
      {
-      [Pho_PHOTOS_UNKNOWN  ] =     Usr_NUM_MAIN_FIELDS_DATA_USR,
-      [Pho_PHOTOS_DONT_DISPLAY] =     Usr_NUM_MAIN_FIELDS_DATA_USR,
-      [Pho_PHOTOS_DISPLAY     ] = 1 + Usr_NUM_MAIN_FIELDS_DATA_USR,
+      [Lay_UNKNOWN  ] =     Usr_NUM_MAIN_FIELDS_DATA_USR,
+      [Lay_DONT_DISPLAY] =     Usr_NUM_MAIN_FIELDS_DATA_USR,
+      [Lay_DISPLAY     ] = 1 + Usr_NUM_MAIN_FIELDS_DATA_USR,
      };
 
    return Cols[DisplayPhotos];
@@ -4075,7 +4075,7 @@ void Usr_PutCheckboxToSelectUser (Rol_Role_t Role,
 /*****************************************************************************/
 
 void Usr_WriteHeaderFieldsUsrDat (Usr_PutCheckBox_t PutCheckBoxToSelectUsr,
-				  Pho_DisplayPhotos_t DisplayPhotos)
+				  Lay_Display_t DisplayPhotos)
   {
    unsigned NumCol;
 
@@ -4089,7 +4089,7 @@ void Usr_WriteHeaderFieldsUsrDat (Usr_PutCheckBox_t PutCheckBoxToSelectUsr,
       for (NumCol = 0;
 	   NumCol < Usr_NUM_MAIN_FIELDS_DATA_USR;
 	   NumCol++)
-	 if (NumCol != 2 || DisplayPhotos == Pho_PHOTOS_DISPLAY)        // Skip photo column if I don't want this column
+	 if (NumCol != 2 || DisplayPhotos == Lay_DISPLAY)        // Skip photo column if I don't want this column
 	    HTM_TH_Span (*Usr_UsrDatMainFieldNames[NumCol].Txt,
 		          Usr_UsrDatMainFieldNames[NumCol].HeadAlign,
 		         1,1,"BG_HIGHLIGHT");
@@ -4102,7 +4102,7 @@ void Usr_WriteHeaderFieldsUsrDat (Usr_PutCheckBox_t PutCheckBoxToSelectUsr,
 /*****************************************************************************/
 
 static void Usr_ListMainDataGsts (Usr_PutCheckBox_t PutCheckBoxToSelectUsr,
-				  Pho_DisplayPhotos_t DisplayPhotos)
+				  Lay_Display_t DisplayPhotos)
   {
    unsigned NumUsr;
    struct Usr_Data UsrDat;
@@ -4151,7 +4151,7 @@ static void Usr_ListMainDataGsts (Usr_PutCheckBox_t PutCheckBoxToSelectUsr,
 /*****************************************************************************/
 
 static void Usr_ListMainDataStds (Usr_PutCheckBox_t PutCheckBoxToSelectUsr,
-				  Pho_DisplayPhotos_t DisplayPhotos)
+				  Lay_Display_t DisplayPhotos)
   {
    unsigned NumUsr;
    struct Usr_Data UsrDat;
@@ -4204,7 +4204,7 @@ static void Usr_ListMainDataStds (Usr_PutCheckBox_t PutCheckBoxToSelectUsr,
 
 static void Usr_ListMainDataTchs (Rol_Role_t Role,
 				  Usr_PutCheckBox_t PutCheckBoxToSelectUsr,
-				  Pho_DisplayPhotos_t DisplayPhotos)
+				  Lay_Display_t DisplayPhotos)
   {
    unsigned NumCol;
    unsigned NumUsr;
@@ -4239,7 +4239,7 @@ static void Usr_ListMainDataTchs (Rol_Role_t Role,
 		 NumCol < Usr_NUM_MAIN_FIELDS_DATA_USR;
 		 NumCol++)
 	       if (NumCol != 2 ||
-		   DisplayPhotos == Pho_PHOTOS_DISPLAY)        // Skip photo column if I don't want this column
+		   DisplayPhotos == Lay_DISPLAY)        // Skip photo column if I don't want this column
 		  HTM_TH_Span (*Usr_UsrDatMainFieldNames[NumCol].Txt,
 				Usr_UsrDatMainFieldNames[NumCol].HeadAlign,
 			       1,1,"BG_HIGHLIGHT");
@@ -4289,7 +4289,7 @@ void Usr_ListAllDataGsts (void)
    extern const char *Txt_Date_of_birth;
    unsigned AllowedLvls;
    Hie_Level_t HieLvl;
-   Pho_DisplayPhotos_t DisplayPhotos;
+   Lay_Display_t DisplayPhotos;
    unsigned NumColumnsCommonCard;
    unsigned NumCol;
    unsigned NumUsr;
@@ -4398,7 +4398,7 @@ void Usr_ListAllDataStds (void)
    extern const char *Txt_RECORD_FIELD_VISIBILITY_RECORD[Rec_NUM_TYPES_VISIBILITY];
    unsigned AllowedLvls;
    Hie_Level_t HieLvl;
-   Pho_DisplayPhotos_t DisplayPhotos;
+   Lay_Display_t DisplayPhotos;
    unsigned NumColsCommonRecord;
    unsigned NumColsRecordAndGroups;
    unsigned NumColsTotal;
@@ -4534,7 +4534,7 @@ void Usr_ListAllDataStds (void)
 			  NumCol < NumColsRecordAndGroups;
 			  NumCol++)
 			if (NumCol != 1 ||
-			    DisplayPhotos == Pho_PHOTOS_DISPLAY)        // Skip photo column if I don't want it in listing
+			    DisplayPhotos == Lay_DISPLAY)        // Skip photo column if I don't want it in listing
 			  {
 			   HTM_TD_Begin ("class=\"LM BG_HIGHLIGHT\"");
 			   HTM_TD_End ();
@@ -4619,7 +4619,7 @@ void Usr_ListAllDataTchs (void)
    extern const char *Txt_Phone;
    unsigned AllowedLvls;
    Hie_Level_t HieLvl;
-   Pho_DisplayPhotos_t DisplayPhotos;
+   Lay_Display_t DisplayPhotos;
    unsigned NumUsrs;
    unsigned NumColumns;
    const char *FieldNames[Usr_NUM_ALL_FIELDS_DATA_TCH];
@@ -4693,7 +4693,7 @@ void Usr_ListAllDataTchs (void)
 static void Usr_ListRowsAllDataTchs (Rol_Role_t Role,
                                      const char *FieldNames[Usr_NUM_ALL_FIELDS_DATA_TCH],
                                      unsigned NumColumns,
-                                     Pho_DisplayPhotos_t DisplayPhotos)
+                                     Lay_Display_t DisplayPhotos)
   {
    unsigned NumCol;
    struct Usr_Data UsrDat;
@@ -4778,7 +4778,7 @@ unsigned Usr_ListUsrsFound (Hie_Level_t HieLvl,Rol_Role_t Role,
          HTM_TABLE_Begin ("TBL_SCROLL");
 
 	    /***** Heading row with column names *****/
-	    Usr_WriteHeaderFieldsUsrDat (Usr_DONT_PUT_CHECKBOX,Pho_PHOTOS_DISPLAY);
+	    Usr_WriteHeaderFieldsUsrDat (Usr_DONT_PUT_CHECKBOX,Lay_DISPLAY);
 
 	    /***** Initialize structure with user's data *****/
 	    Usr_UsrDataConstructor (&UsrDat);
@@ -4799,7 +4799,7 @@ unsigned Usr_ListUsrsFound (Hie_Level_t HieLvl,Rol_Role_t Role,
 	       /* Write data of this user */
 	       Usr_WriteRowUsrMainData (NumUsr + 1,&UsrDat,
 					Usr_DONT_PUT_CHECKBOX,Role,
-					&Gbl.Usrs.Selected,Pho_PHOTOS_DISPLAY);
+					&Gbl.Usrs.Selected,Lay_DISPLAY);
 
 	       /* Write all courses this user belongs to */
 	       if (Role != Rol_GST &&				// Guests do not belong to any course
@@ -4861,7 +4861,7 @@ void Usr_ListDataAdms (void)
    extern const char *Txt_HIERARCHY_SINGUL_Abc[Hie_NUM_LEVELS];
    unsigned AllowedLvls;
    Hie_Level_t HieLvl;
-   Pho_DisplayPhotos_t DisplayPhotos;
+   Lay_Display_t DisplayPhotos;
    unsigned NumCol;
    unsigned NumUsr;
    struct Usr_Data UsrDat;
@@ -4929,7 +4929,7 @@ void Usr_ListDataAdms (void)
 	 /****** Show photos? *****/
 	 Set_BeginSettingsHead ();
 	    Set_BeginOneSettingSelector ();
-	       Set_BeginPref (DisplayPhotos == Pho_PHOTOS_DISPLAY);
+	       Set_BeginPref (DisplayPhotos == Lay_DISPLAY);
 		  Frm_BeginForm (ActLstOth);
 		     Sco_PutParThisScope (&HieLvl);
 		     Set_PutButtonDisplayPhotos (DisplayPhotos,NULL,NULL);
@@ -4946,7 +4946,7 @@ void Usr_ListDataAdms (void)
 		    NumCol < Usr_NUM_MAIN_FIELDS_DATA_ADM;
 		    NumCol++)
 		  if (NumCol != 1 ||
-		      DisplayPhotos == Pho_PHOTOS_DISPLAY)        // Skip photo column if I don't want this column
+		      DisplayPhotos == Lay_DISPLAY)        // Skip photo column if I don't want this column
 		     HTM_TH_Span (FieldNames[NumCol],HTM_HEAD_LEFT,1,1,"BG_HIGHLIGHT");
 
 	    HTM_TR_End ();
@@ -5083,9 +5083,9 @@ void Usr_ListGuests (void)
 	    Usr_ShowFormsToSelectUsrListType (Usr_PutParsSelectUsrListType,&ListingPars.HieLvl,
 					      NULL,ListingPars.DisplayPhotos);
 
-	    if (Usr_GetIfShowBigList (Gbl.Usrs.LstUsrs[Rol_GST].NumUsrs,
+	    if (Usr_GetIfDisplayBigList (Gbl.Usrs.LstUsrs[Rol_GST].NumUsrs,
 				      Sco_PutParThisScope,&ListingPars.HieLvl,
-				      NULL) == Lay_SHOW)
+				      NULL) == Lay_DISPLAY)
 	      {
 	       /***** Draw a class photo with guests *****/
 	       /* Set options allowed */
@@ -5246,9 +5246,9 @@ void Usr_ListStudents (void)
 	    Usr_ShowFormsToSelectUsrListType (Usr_PutParsSelectUsrListType,&ListingPars.HieLvl,
 					      NULL,ListingPars.DisplayPhotos);
 
-	    if (Usr_GetIfShowBigList (Gbl.Usrs.LstUsrs[Rol_STD].NumUsrs,
+	    if (Usr_GetIfDisplayBigList (Gbl.Usrs.LstUsrs[Rol_STD].NumUsrs,
 				      Sco_PutParThisScope,&ListingPars.HieLvl,
-				      NULL) == Lay_SHOW)
+				      NULL) == Lay_DISPLAY)
 	      {
 	       /***** Draw a class photo with students of the course *****/
 	       Lay_WriteHeaderClassPhoto (ListingPars.HieLvl,Vie_VIEW);
@@ -5420,9 +5420,9 @@ void Usr_ListTeachers (void)
 	    Usr_ShowFormsToSelectUsrListType (Usr_PutParsSelectUsrListType,&ListingPars.HieLvl,
 					      NULL,ListingPars.DisplayPhotos);
 
-	    if (Usr_GetIfShowBigList (NumUsrs,
+	    if (Usr_GetIfDisplayBigList (NumUsrs,
 				      Sco_PutParThisScope,&ListingPars.HieLvl,
-				      NULL) == Lay_SHOW)
+				      NULL) == Lay_DISPLAY)
 	      {
 	       /***** Draw a class photo with teachers of the course *****/
 	       Lay_WriteHeaderClassPhoto (ListingPars.HieLvl,Vie_VIEW);
@@ -5896,11 +5896,11 @@ static void Usr_PutIconsListGsts (const void *DisplayPhotos)
       case Set_SHOW_USRS_AS_CLASS_PHOTO:
 	 if (Gbl.Usrs.LstUsrs[Rol_GST].NumUsrs)
 	    /***** Put icon to print guests *****/
-	    Usr_PutIconToPrintGsts (*(Pho_DisplayPhotos_t *) DisplayPhotos);
+	    Usr_PutIconToPrintGsts (*(Lay_Display_t *) DisplayPhotos);
 	 break;
       case Set_SHOW_USRS_AS_LISTING:
 	 /***** Put icon to show all data of guests *****/
-	 Usr_PutIconToShowGstsAllData (*(Pho_DisplayPhotos_t *) DisplayPhotos);
+	 Usr_PutIconToShowGstsAllData (*(Lay_Display_t *) DisplayPhotos);
 	 break;
       default:
 	 break;
@@ -5924,11 +5924,11 @@ static void Usr_PutIconsListStds (const void *DisplayPhotos)
       case Set_SHOW_USRS_AS_CLASS_PHOTO:
 	 if (Gbl.Usrs.LstUsrs[Rol_STD].NumUsrs)
 	    /***** Put icon to print students *****/
-	    Usr_PutIconToPrintStds (*(Pho_DisplayPhotos_t *) DisplayPhotos);
+	    Usr_PutIconToPrintStds (*(Lay_Display_t *) DisplayPhotos);
 	 break;
       case Set_SHOW_USRS_AS_LISTING:
 	 /***** Put icon to show all data of students *****/
-	 Usr_PutIconToShowStdsAllData (*(Pho_DisplayPhotos_t *) DisplayPhotos);
+	 Usr_PutIconToShowStdsAllData (*(Lay_Display_t *) DisplayPhotos);
 	 break;
       default:
 	 break;
@@ -5976,12 +5976,12 @@ static void Usr_PutIconsListTchs (const void *ListingPars)
 /***************** Functions used to print lists of users ********************/
 /*****************************************************************************/
 
-static void Usr_PutIconToPrintGsts (Pho_DisplayPhotos_t DisplayPhotos)
+static void Usr_PutIconToPrintGsts (Lay_Display_t DisplayPhotos)
   {
    Ico_PutContextualIconToPrint (ActPrnGstPho,Usr_ShowGstsAllDataPars,&DisplayPhotos);
   }
 
-static void Usr_PutIconToPrintStds (Pho_DisplayPhotos_t DisplayPhotos)
+static void Usr_PutIconToPrintStds (Lay_Display_t DisplayPhotos)
   {
    Ico_PutContextualIconToPrint (ActPrnStdPho,Usr_ShowStdsAllDataPars,&DisplayPhotos);
   }
@@ -5995,21 +5995,21 @@ static void Usr_PutIconToPrintTchs (struct Usr_ListingPars *ListingPars)
 /**************** Functions used to list all data of users *******************/
 /*****************************************************************************/
 
-static void Usr_PutIconToShowGstsAllData (Pho_DisplayPhotos_t DisplayPhotos)
+static void Usr_PutIconToShowGstsAllData (Lay_Display_t DisplayPhotos)
   {
    Lay_PutContextualLinkOnlyIcon (ActLstGstAll,NULL,
                                   Usr_ShowGstsAllDataPars,&DisplayPhotos,
 				  "table.svg",Ico_BLACK);
   }
 
-static void Usr_PutIconToShowStdsAllData (Pho_DisplayPhotos_t DisplayPhotos)
+static void Usr_PutIconToShowStdsAllData (Lay_Display_t DisplayPhotos)
   {
    Lay_PutContextualLinkOnlyIcon (ActLstStdAll,NULL,
                                   Usr_ShowStdsAllDataPars,&DisplayPhotos,
 			          "table.svg",Ico_BLACK);
   }
 
-static void Usr_PutIconToShowTchsAllData (Pho_DisplayPhotos_t DisplayPhotos)
+static void Usr_PutIconToShowTchsAllData (Lay_Display_t DisplayPhotos)
   {
    Lay_PutContextualLinkOnlyIcon (ActLstTchAll,NULL,
                                   Usr_ShowTchsAllDataPars,&DisplayPhotos,
@@ -6018,13 +6018,13 @@ static void Usr_PutIconToShowTchsAllData (Pho_DisplayPhotos_t DisplayPhotos)
 
 static void Usr_ShowGstsAllDataPars (const void *DisplayPhotos)
   {
-   Set_PutParDisplayPhotos (*(Pho_DisplayPhotos_t *) DisplayPhotos);
+   Set_PutParDisplayPhotos (*(Lay_Display_t *) DisplayPhotos);
   }
 
 static void Usr_ShowStdsAllDataPars (const void *DisplayPhotos)
   {
    Grp_PutParsCodGrps ();
-   Set_PutParDisplayPhotos (*(Pho_DisplayPhotos_t *) DisplayPhotos);
+   Set_PutParDisplayPhotos (*(Lay_Display_t *) DisplayPhotos);
   }
 
 static void Usr_ShowTchsAllDataPars (const void *ListingPars)
@@ -6187,7 +6187,7 @@ static void Usr_DrawClassPhoto (const struct Usr_SelectedUsrs *SelectedUsrs,
                                 Rol_Role_t Role,
 				Usr_ClassPhotoType_t ClassPhotoType,
 				Usr_PutCheckBox_t PutCheckBoxToSelectUsr,
-				Pho_DisplayPhotos_t DisplayPhotos)
+				Lay_Display_t DisplayPhotos)
   {
    static const char *ClassPhoto[Usr_NUM_CLASS_PHOTO_TYPE][PhoSha_NUM_SHAPES] =
      {
@@ -6244,8 +6244,8 @@ static void Usr_DrawClassPhoto (const struct Usr_SelectedUsrs *SelectedUsrs,
 		  Usr_PutCheckboxToSelectUser (Role,&UsrDat,SelectedUsrs);
 
 	       /***** Show photo *****/
-	       if (DisplayPhotos == Pho_PHOTOS_DISPLAY)
-		  Pho_ShowUsrPhotoIfAllowed (&UsrDat,
+	       if (DisplayPhotos == Lay_DISPLAY)
+		  Pho_DisplayUsrPhotoIfAllowed (&UsrDat,
 					     ClassPhoto[ClassPhotoType][Gbl.Prefs.PhotoShape],
 					     Pho_ZOOM);
 
@@ -6378,9 +6378,9 @@ void Usr_WriteAuthor (struct Usr_Data *UsrDat,For_Disabled_t Disabled)
       [PhoSha_SHAPE_OVAL     ] = "PHOTOO30x40",
       [PhoSha_SHAPE_RECTANGLE] = "PHOTOR30x40",
      };
-   Lay_Show_t ShowAuthor = Disabled == For_ENABLED &&
-			   UsrDat->UsrCod > 0 ? Lay_SHOW :
-						Lay_DONT_SHOW;
+   Lay_Display_t DisplayAuthor = Disabled == For_ENABLED &&
+				 UsrDat->UsrCod > 0 ? Lay_DISPLAY :
+						      Lay_DONT_DISPLAY;
 
    /***** Begin table and row *****/
    HTM_TABLE_BeginPadding (2);
@@ -6389,14 +6389,14 @@ void Usr_WriteAuthor (struct Usr_Data *UsrDat,For_Disabled_t Disabled)
 	 /***** Begin first column with author's photo
 		(if author has a web page, put a link to it) *****/
 	 HTM_TD_Begin ("class=\"CT\" style=\"width:30px;\"");
-	    switch (ShowAuthor)
+	    switch (DisplayAuthor)
 	      {
-	       case Lay_SHOW:
-		  Pho_ShowUsrPhotoIfAllowed (UsrDat,
+	       case Lay_DISPLAY:
+		  Pho_DisplayUsrPhotoIfAllowed (UsrDat,
 					     ClassPhoto[Gbl.Prefs.PhotoShape],
 					     Pho_ZOOM);
 		  break;
-	       case Lay_DONT_SHOW:
+	       case Lay_DONT_DISPLAY:
 	       default:
 		  Ico_PutIcon ("usr_bl.jpg",Ico_UNCHANGED,
 			       Txt_Unknown_or_without_photo,
@@ -6407,15 +6407,15 @@ void Usr_WriteAuthor (struct Usr_Data *UsrDat,For_Disabled_t Disabled)
 
 	 /***** Second column with user name
 	        (if author has a web page, put a link to it) *****/
-	 switch (ShowAuthor)
+	 switch (DisplayAuthor)
 	   {
-	    case Lay_SHOW:
+	    case Lay_DISPLAY:
 	       HTM_TD_Begin ("class=\"LT\"");
 		  HTM_DIV_Begin ("class=\"AUTHOR_2_LINES\"");	// Limited width
 		     Usr_WriteFirstNameBRSurnames (UsrDat);
 		  HTM_DIV_End ();
 	       break;
-	    case Lay_DONT_SHOW:
+	    case Lay_DONT_DISPLAY:
 	    default:
 	       HTM_TD_Begin ("class=\"LM\"");
 	       break;
@@ -6441,7 +6441,7 @@ void Usr_WriteAuthor1Line (long UsrCod,HidVis_HiddenOrVisible_t HiddenOrVisible)
       [PhoSha_SHAPE_RECTANGLE] = "PHOTOR15x20",
      };
    extern const char *HidVis_MsgClass[HidVis_NUM_HIDDEN_VISIBLE];
-   Pho_DisplayPhotos_t DisplayPhotos = Pho_PHOTOS_DONT_DISPLAY;
+   Lay_Display_t DisplayPhotos = Lay_DONT_DISPLAY;
    char PhotoURL[WWW_MAX_BYTES_WWW + 1];
    struct Usr_Data UsrDat;
 
@@ -6453,10 +6453,10 @@ void Usr_WriteAuthor1Line (long UsrCod,HidVis_HiddenOrVisible_t HiddenOrVisible)
    if (Usr_ChkUsrCodAndGetAllUsrDataFromUsrCod (&UsrDat,
                                                 Usr_DONT_GET_PREFS,
                                                 Usr_DONT_GET_ROLE_IN_CRS) == Exi_EXISTS)
-      DisplayPhotos = Pho_ShowingUsrPhotoIsAllowed (&UsrDat,PhotoURL);
+      DisplayPhotos = Pho_DisplayingUsrPhotoIsAllowed (&UsrDat,PhotoURL);
 
    /***** Show photo *****/
-   Pho_ShowUsrPhoto (&UsrDat,DisplayPhotos == Pho_PHOTOS_DISPLAY ? PhotoURL :
+   Pho_ShowUsrPhoto (&UsrDat,DisplayPhotos == Lay_DISPLAY ? PhotoURL :
                 					     NULL,
 	             ClassPhoto[Gbl.Prefs.PhotoShape],Pho_ZOOM);
 
@@ -6495,7 +6495,7 @@ void Usr_ShowTableCellWithUsrData (struct Usr_Data *UsrDat,unsigned NumRows)
       HTM_TD_Begin ("rowspan=\"%u\" class=\"LT LINE_BOTTOM\"",NumRows);
    else
       HTM_TD_Begin ("class=\"LT LINE_BOTTOM\"");
-   Pho_ShowUsrPhotoIfAllowed (UsrDat,ClassPhoto[Gbl.Prefs.PhotoShape],Pho_ZOOM);
+   Pho_DisplayUsrPhotoIfAllowed (UsrDat,ClassPhoto[Gbl.Prefs.PhotoShape],Pho_ZOOM);
    HTM_TD_End ();
 
    /***** User's IDs and name *****/

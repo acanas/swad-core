@@ -1269,7 +1269,7 @@ void Exa_DB_RemoveAllSetAnswersFromCrs (long HieCod)
 long Exa_DB_CreateSession (const struct ExaSes_Session *Session)
   {
    extern const char HidVis_Hidden_YN[HidVis_NUM_HIDDEN_VISIBLE];
-   extern const char Set_DB_DisplayPhotos[Pho_NUM_PHOTOS];
+   extern const char Lay_Show_YN[Lay_NUM_SHOW];
 
    return
    DB_QueryINSERTandReturnCode ("can not create exam session",
@@ -1303,7 +1303,7 @@ long Exa_DB_CreateSession (const struct ExaSes_Session *Session)
 				Session->TimeUTC[Dat_END_TIME],		// End time
 				Session->Title,				// Title
 				Session->NumCols,			// Number of columns
-				Set_DB_DisplayPhotos[Session->DisplayPhotos]);// Show users' photos
+				Lay_Show_YN[Session->DisplayPhotos]);	// Show users' photos
   }
 
 /*****************************************************************************/
@@ -1313,7 +1313,6 @@ long Exa_DB_CreateSession (const struct ExaSes_Session *Session)
 void Exa_DB_UpdateSession (const struct ExaSes_Session *Session)
   {
    extern const char HidVis_Hidden_YN[HidVis_NUM_HIDDEN_VISIBLE];
-   extern const char Set_DB_DisplayPhotos[Pho_NUM_PHOTOS];
    extern const char Lay_Show_YN[Lay_NUM_SHOW];
 
    /***** Insert this new exam session into database *****/
@@ -1337,9 +1336,9 @@ void Exa_DB_UpdateSession (const struct ExaSes_Session *Session)
 	           Session->TimeUTC[Dat_STR_TIME],		// Start time
 		   Session->TimeUTC[Dat_END_TIME],		// End time
 		   Session->Title,				// Title
-		   Lay_Show_YN[Session->Show_UsrResults],	// Show user's results?
+		   Lay_Show_YN[Session->DisplayUsrResults],	// Show user's results?
 		   Session->NumCols,				// Number of columns
-		   Set_DB_DisplayPhotos[Session->DisplayPhotos],	// Show users' photos?
+		   Lay_Show_YN[Session->DisplayPhotos],		// Show users' photos?
 		   Session->SesCod,
 		   Session->ExaCod,
 		   Gbl.Hie.Node[Hie_CRS].HieCod);
@@ -1534,7 +1533,7 @@ void Exa_DB_ToggleVisResultsSesUsr (const struct ExaSes_Session *Session)
 		     " AND exa_sessions.ExaCod=%ld"	// Extra check
 		     " AND exa_sessions.ExaCod=exa_exams.ExaCod"
 		     " AND exa_exams.CrsCod=%ld",	// Extra check
-		   Lay_Show_YN[Session->Show_UsrResults],
+		   Lay_Show_YN[Session->DisplayUsrResults],
 		   Session->SesCod,
 		   Session->ExaCod,
 		   Gbl.Hie.Node[Hie_CRS].HieCod);
@@ -1589,7 +1588,7 @@ void Exa_DB_UpdateNumCols (const struct ExaSes_Session *Session)
 
 void Exa_DB_UpdateShowPhotos (const struct ExaSes_Session *Session)
   {
-   extern const char Set_DB_DisplayPhotos[Pho_NUM_PHOTOS];
+   extern const char Lay_Show_YN[Lay_NUM_SHOW];
 
    DB_QueryUPDATE ("can not hide exam sessions",
 		   "UPDATE exa_sessions,"
@@ -1599,7 +1598,7 @@ void Exa_DB_UpdateShowPhotos (const struct ExaSes_Session *Session)
 		     " AND exa_sessions.ExaCod=%ld"		// Extra check
 		     " AND exa_sessions.ExaCod=exa_exams.ExaCod"
 		     " AND exa_exams.CrsCod=%ld",		// Extra check
-		   Set_DB_DisplayPhotos[Session->DisplayPhotos],	// Show users' photos
+		   Lay_Show_YN[Session->DisplayPhotos],		// Show users' photos
 		   Session->SesCod,
 		   Session->ExaCod,
 		   Gbl.Hie.Node[Hie_CRS].HieCod);

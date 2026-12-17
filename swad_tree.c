@@ -405,10 +405,10 @@ static void Tre_WriteRowNode (Tre_ListingType_t ListingType,
    extern const char *CloOpe_Class[CloOpe_NUM_CLOSED_OPEN][HidVis_NUM_HIDDEN_VISIBLE];
    extern const char *HidVis_TreeClass[HidVis_NUM_HIDDEN_VISIBLE];
    static unsigned UniqueId = 0;
-   static Lay_Show_t Show[Exi_NUM_EXIST] =
+   static Lay_Display_t Display[Exi_NUM_EXIST] =
      {
-      [Exi_DOES_NOT_EXIST] = Lay_DONT_SHOW,
-      [Exi_EXISTS        ] = Lay_SHOW,
+      [Exi_DOES_NOT_EXIST] = Lay_DONT_DISPLAY,
+      [Exi_EXISTS        ] = Lay_DISPLAY,
      };
    static Vie_ViewType_t ViewingOrEditingProgram[Tre_NUM_LISTING_TYPES] =
      {
@@ -425,14 +425,14 @@ static void Tre_WriteRowNode (Tre_ListingType_t ListingType,
       [Tre_CHG_SPC_ITEM			] = Vie_EDIT,
       [Tre_END_EDIT_SPC_LIST_ITEMS	] = Vie_EDIT,
      };
-   static Lay_Show_t ShowHiddenResources[Vie_NUM_VIEW_TYPES] =
+   static Lay_Display_t DisplayHiddenResources[Vie_NUM_VIEW_TYPES] =
      {
-      [Vie_VIEW  ] = Lay_DONT_SHOW,
-      [Vie_EDIT  ] = Lay_SHOW,
-      [Vie_CONFIG] = Lay_DONT_SHOW,
-      [Vie_PRINT ] = Lay_DONT_SHOW,
+      [Vie_VIEW  ] = Lay_DONT_DISPLAY,
+      [Vie_EDIT  ] = Lay_DISPLAY,
+      [Vie_CONFIG] = Lay_DONT_DISPLAY,
+      [Vie_PRINT ] = Lay_DONT_DISPLAY,
      };
-   Lay_Show_t ShowIconExpandContract;
+   Lay_Display_t DisplayIconExpandContract;
    HidVis_HiddenOrVisible_t HiddenOrVisible;
    char *Id;
    unsigned ColSpan;
@@ -442,13 +442,13 @@ static void Tre_WriteRowNode (Tre_ListingType_t ListingType,
    Lay_Highlight_t HighlightRow;
 
    /***** Check if icon expand/contract is necessary *****/
-   ShowIconExpandContract = Show[Tre_GetIfNodeHasChildren (NumNode)];
-   if (ShowIconExpandContract == Lay_DONT_SHOW)
+   DisplayIconExpandContract = Display[Tre_GetIfNodeHasChildren (NumNode)];
+   if (DisplayIconExpandContract == Lay_DONT_DISPLAY)
      {
-      ShowIconExpandContract = Show[Tre_DB_CheckIfNodeHasTxt (Node)];
-      if (ShowIconExpandContract == Lay_DONT_SHOW)
-	 ShowIconExpandContract = Show[Tre_DB_CheckListItems (Node,
-							      ShowHiddenResources[ViewingOrEditingProgram[ListingType]])];
+      DisplayIconExpandContract = Display[Tre_DB_CheckIfNodeHasTxt (Node)];
+      if (DisplayIconExpandContract == Lay_DONT_DISPLAY)
+	 DisplayIconExpandContract = Display[Tre_DB_CheckListItems (Node,
+							      DisplayHiddenResources[ViewingOrEditingProgram[ListingType]])];
      }
 
    /***** Check if this node should be shown as hidden *****/
@@ -511,7 +511,7 @@ static void Tre_WriteRowNode (Tre_ListingType_t ListingType,
 
 	 /* Expand/contract this tree node */
 	 HTM_TD_Begin ("class=\"TRE_COL1 RT\" rowspan=\"2\"");
-	    if (ShowIconExpandContract == Lay_SHOW)
+	    if (DisplayIconExpandContract == Lay_DISPLAY)
 	       Tre_PutIconToContractOrExpandNode (Node,ContractedOrExpanded,
 						  ViewingOrEditingProgram[ListingType]);
 	 HTM_TD_End ();

@@ -53,9 +53,9 @@ void Pho_ChangeUsrPhoto2 (void);
 
 unsigned Pho_UpdateMyClicksWithoutPhoto (void);
 
-void Pho_ShowUsrPhotoIfAllowed (struct Usr_Data *UsrDat,
-                                const char *ClassPhoto,Pho_Zoom_t Zoom);
-Pho_DisplayPhotos_t Pho_ShowingUsrPhotoIsAllowed (struct Usr_Data *UsrDat,
+void Pho_DisplayUsrPhotoIfAllowed (struct Usr_Data *UsrDat,
+                                   const char *ClassPhoto,Pho_Zoom_t Zoom);
+Lay_Display_t Pho_DisplayingUsrPhotoIsAllowed (struct Usr_Data *UsrDat,
 					       char PhotoURL[WWW_MAX_BYTES_WWW + 1]);
 Exi_Exist_t Pho_BuildLinkToPhoto (const struct Usr_Data *UsrDat,
 				  char PhotoURL[WWW_MAX_BYTES_WWW + 1]);

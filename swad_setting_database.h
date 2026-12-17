@@ -55,9 +55,9 @@ void Set_DB_InsertUsrInCrsSettings (long UsrCod,long HieCod);
 
 void Set_DB_UpdateGrpMyLastAccZone (const char *FieldNameDB,long GrpCod);
 void Set_DB_UpdateMyUsrListType (void);
-void Set_DB_UpdateMyPrefAboutDisplayPhotos (Pho_DisplayPhotos_t DisplayPhotos);
+void Set_DB_UpdateMyPrefAboutDisplayPhotos (Lay_Display_t DisplayPhotos);
 void Set_DB_UpdateMyPrefAboutDisplaySettingInRubrics (const char *Field,
-						      Rub_Display_t Value);
+						      Lay_Display_t Value);
 
 Exi_Exist_t Set_DB_GetMyUsrListType (MYSQL_RES **mysql_res);
 Exi_Exist_t Set_DB_GetMyPrefAboutDisplayingPhotos (MYSQL_RES **mysql_res);

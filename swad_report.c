@@ -105,7 +105,7 @@ static void Rep_GetAndWriteMyHistoricCrss (Rol_Role_t Role,
                                            struct Rep_Report *Report);
 static void Rep_WriteRowCrsData (long HieCod,Rol_Role_t Role,
                                  struct Rep_Report *Report,
-                                 Lay_Show_t ShowNumUsrs);
+                                 Lay_Display_t DisplayNumUsrs);
 
 static void Rep_ShowMyHitsPerYear (long HieCod,Rol_Role_t Role,
                                    struct Rep_Report *Report);
@@ -930,7 +930,7 @@ static void Rep_GetAndWriteMyCrss (Rol_Role_t Role,struct Rep_Report *Report)
 
 	    /* Write data of this course */
 	    Rep_WriteRowCrsData (HieCod,Role,Report,
-				 Lay_SHOW);	// Write number of users in course
+				 Lay_DISPLAY);	// Write number of users in course
 	   }
 
 	 /* End table */
@@ -961,7 +961,7 @@ static void Rep_GetAndWriteMyHistoricClicsWithoutCrs (struct Rep_Report *Report)
    Rep_WriteRowCrsData (-1L,		// Hits without course (CrsCod == -1L)
                         Rol_UNK,	// Role does not matter
 			Report,
-			Lay_DONT_SHOW);	// Do not write number of users in course
+			Lay_DONT_DISPLAY);	// Do not write number of users in course
 
    /***** End list *****/
    fprintf (Rep_File,"</ol>"
@@ -1005,7 +1005,7 @@ static void Rep_GetAndWriteMyHistoricCrss (Rol_Role_t Role,
 
          /* Write data of this course */
          Rep_WriteRowCrsData (HieCod,Role,Report,
-			      Lay_DONT_SHOW);	// Do not write number of users in course
+			      Lay_DONT_DISPLAY);	// Do not write number of users in course
 	}
 
       /* End list */
@@ -1023,7 +1023,7 @@ static void Rep_GetAndWriteMyHistoricCrss (Rol_Role_t Role,
 
 static void Rep_WriteRowCrsData (long HieCod,Rol_Role_t Role,
                                  struct Rep_Report *Report,
-                                 Lay_Show_t ShowNumUsrs)
+                                 Lay_Display_t DisplayNumUsrs)
   {
    extern Err_SuccessOrError_t (*Hie_GetDataByCod[Hie_NUM_LEVELS]) (struct Hie_Node *Node);
    extern const char *Txt_YEAR_OF_DEGREE[1 + Deg_MAX_YEARS_PER_DEGREE];
@@ -1061,7 +1061,7 @@ static void Rep_WriteRowCrsData (long HieCod,Rol_Role_t Role,
 	 fprintf (Rep_File," %s",Deg.FullName);
 
 	 /***** Write number of teachers / students in course *****/
-	 if (ShowNumUsrs == Lay_SHOW)
+	 if (DisplayNumUsrs == Lay_DISPLAY)
 	    fprintf (Rep_File," (%u %s / %u %s)",
 		     Enr_GetCachedNumUsrsInCrss (Hie_CRS,Crs.HieCod,
 				                 1 << Rol_NET |

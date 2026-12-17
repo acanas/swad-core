@@ -3010,7 +3010,7 @@ static void Brw_ShowDataOwnerAsgWrk (struct Usr_Data *UsrDat)
 
    /***** Show user's photo *****/
    HTM_DIV_Begin ("class=\"OWNER_WORKS_PHOTO\"");
-      Pho_ShowUsrPhotoIfAllowed (UsrDat,
+      Pho_DisplayUsrPhotoIfAllowed (UsrDat,
                                  ClassPhoto[Gbl.Prefs.PhotoShape],Pho_ZOOM);
    HTM_DIV_End ();
 
@@ -5075,7 +5075,7 @@ static void Brw_WriteFileOrFolderPublisher (struct Usr_Data *UsrDat,unsigned Lev
 	{
 	 case Exi_EXISTS:
 	    /***** Show photo *****/
-	    Pho_ShowUsrPhotoIfAllowed (UsrDat,
+	    Pho_DisplayUsrPhotoIfAllowed (UsrDat,
 				       ClassPhoto[Gbl.Prefs.PhotoShape],Pho_ZOOM);
 	    break;
 	 case Exi_DOES_NOT_EXIST:
@@ -7718,7 +7718,7 @@ static void Brw_DoActionShowFileMetadata (struct Brw_FileBrowser *FileBrowser)
    PriPub_PrivateOrPublic_t PrivateOrPublic;
    Exi_Exist_t PublisherExists;
    Brw_License_t License;
-   Lay_Show_t ShowIconToGetLinkToFile;
+   Lay_Display_t DisplayIconToGetLinkToFile;
    unsigned LicenseUnsigned;
 
    /***** Get file / link *****/
@@ -7797,15 +7797,15 @@ static void Brw_DoActionShowFileMetadata (struct Brw_FileBrowser *FileBrowser)
 
 			/***** Begin box *****/
 			// Put icon to get link?
-			ShowIconToGetLinkToFile = (Brw_ActReqLnk[FileBrowser->Zone] != ActUnk &&
+			DisplayIconToGetLinkToFile = (Brw_ActReqLnk[FileBrowser->Zone] != ActUnk &&
 						   (File.Type == Brw_IS_FILE ||	// Only files or links
 						    File.Type == Brw_IS_LINK) &&
-						   Rsc_CheckIfICanGetLink ()) == Usr_CAN ? Lay_SHOW :
-											   Lay_DONT_SHOW;
+						   Rsc_CheckIfICanGetLink ()) == Usr_CAN ? Lay_DISPLAY :
+											   Lay_DONT_DISPLAY;
 			Box_BoxShadowBegin (NULL,
-					    ShowIconToGetLinkToFile == Lay_SHOW ? Brw_PutIconToGetLinkToFile :
+					    DisplayIconToGetLinkToFile == Lay_DISPLAY ? Brw_PutIconToGetLinkToFile :
 										  NULL,
-					    ShowIconToGetLinkToFile == Lay_SHOW ? FileBrowser :
+					    DisplayIconToGetLinkToFile == Lay_DISPLAY ? FileBrowser :
 										  NULL,
 					    NULL,Box_NOT_CLOSABLE);
 
@@ -7853,7 +7853,7 @@ static void Brw_DoActionShowFileMetadata (struct Brw_FileBrowser *FileBrowser)
 				      {
 				       case Exi_EXISTS:
 					  /* Show photo */
-					  Pho_ShowUsrPhotoIfAllowed (&PublisherUsrDat,
+					  Pho_DisplayUsrPhotoIfAllowed (&PublisherUsrDat,
 								     ClassPhoto[Gbl.Prefs.PhotoShape],Pho_ZOOM);
 
 					  /* Write name */

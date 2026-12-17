@@ -876,7 +876,7 @@ static void Enr_PutUsrsClipboard (void)
       /* Data */
       HTM_TD_Begin ("class=\"Frm_C2 LB\"");
 	 UsrClp_ListUsrsInMyClipboard (Frm_PUT_FORM,
-				       Lay_SHOW);	// Show even if empty
+				       Lay_DISPLAY);	// Show even if empty
       HTM_TD_End ();
 
    HTM_TR_End ();
@@ -1558,7 +1558,7 @@ static void Enr_ShowMessageEnroled (unsigned NumUsrsEnroled)
 
 void Enr_PutActionsEnrRemOneUsr (Usr_MeOrOther_t MeOrOther)
   {
-   Lay_Show_t OptionsShown = Lay_DONT_SHOW;
+   Lay_Display_t OptionsDisplayed = Lay_DONT_DISPLAY;
    Usr_Belong_t UsrBelongsToCrs = Usr_DONT_BELONG;
    Exi_Exist_t UsrExistsAsAdmin[Hie_NUM_LEVELS];
    Hie_Level_t HieLvl;
@@ -1600,7 +1600,7 @@ void Enr_PutActionsEnrRemOneUsr (Usr_MeOrOther_t MeOrOther)
       if (Gbl.Hie.Lvl == Hie_CRS && Gbl.Usrs.Me.Role.Logged >= Rol_STD)
 	{
 	 Enr_PutActionModifyOneUsr (&Attributes,UsrBelongsToCrs,MeOrOther);
-	 OptionsShown = Lay_SHOW;
+	 OptionsDisplayed = Lay_DISPLAY;
 	}
 
       if (Gbl.Hie.Node[Hie_INS].HieCod > 0)
@@ -1613,7 +1613,7 @@ void Enr_PutActionsEnrRemOneUsr (Usr_MeOrOther_t MeOrOther)
 		   Gbl.Usrs.Me.Role.Logged >= Rol_CTR_ADM)
 		 {
 		  Enr_PutActionEnrOneDegAdm (&Attributes);
-		  OptionsShown = Lay_SHOW;
+		  OptionsDisplayed = Lay_DISPLAY;
 		 }
 
 	    /***** Enrol user as administrator of center *****/
@@ -1621,7 +1621,7 @@ void Enr_PutActionsEnrRemOneUsr (Usr_MeOrOther_t MeOrOther)
 		Gbl.Usrs.Me.Role.Logged >= Rol_INS_ADM)
 	      {
 	       Enr_PutActionEnrOneCtrAdm (&Attributes);
-	       OptionsShown = Lay_SHOW;
+	       OptionsDisplayed = Lay_DISPLAY;
 	      }
 	   }
 
@@ -1630,7 +1630,7 @@ void Enr_PutActionsEnrRemOneUsr (Usr_MeOrOther_t MeOrOther)
 	     Gbl.Usrs.Me.Role.Logged == Rol_SYS_ADM)
 	   {
 	    Enr_PutActionEnrOneInsAdm (&Attributes);
-	    OptionsShown = Lay_SHOW;
+	    OptionsDisplayed = Lay_DISPLAY;
 	   }
 	}
 
@@ -1653,21 +1653,21 @@ void Enr_PutActionsEnrRemOneUsr (Usr_MeOrOther_t MeOrOther)
 	       Enr_PutActionOverwriteClipboard (Enr_OVERWRITE_CLIPBOARD_OTH,&Attributes);
 	       break;
 	   }
-	 OptionsShown = Lay_SHOW;
+	 OptionsDisplayed = Lay_DISPLAY;
 	}
 
       /***** Report user as possible duplicate *****/
       if (MeOrOther == Usr_OTHER && Gbl.Usrs.Me.Role.Logged >= Rol_TCH)
 	{
 	 Enr_PutActionRepUsrAsDup (&Attributes);
-	 OptionsShown = Lay_SHOW;
+	 OptionsDisplayed = Lay_DISPLAY;
 	}
 
       /***** Remove user from the course *****/
       if (UsrBelongsToCrs == Usr_BELONG)
 	{
 	 Enr_PutActionRemUsrFromCrs (&Attributes,MeOrOther);
-	 OptionsShown = Lay_SHOW;
+	 OptionsDisplayed = Lay_DISPLAY;
 	}
 
       if (Gbl.Hie.Node[Hie_INS].HieCod > 0)
@@ -1680,7 +1680,7 @@ void Enr_PutActionsEnrRemOneUsr (Usr_MeOrOther_t MeOrOther)
 	           (MeOrOther == Usr_ME || Gbl.Usrs.Me.Role.Logged >= Rol_CTR_ADM))
 		 {
 		  Enr_PutActionRemUsrAsDegAdm (&Attributes,MeOrOther);
-		  OptionsShown = Lay_SHOW;
+		  OptionsDisplayed = Lay_DISPLAY;
 		 }
 
 	    /***** Remove user as an administrator of the center *****/
@@ -1688,7 +1688,7 @@ void Enr_PutActionsEnrRemOneUsr (Usr_MeOrOther_t MeOrOther)
 		(MeOrOther == Usr_ME || Gbl.Usrs.Me.Role.Logged >= Rol_INS_ADM))
 	      {
 	       Enr_PutActionRemUsrAsCtrAdm (&Attributes,MeOrOther);
-	       OptionsShown = Lay_SHOW;
+	       OptionsDisplayed = Lay_DISPLAY;
 	      }
 	   }
 
@@ -1697,7 +1697,7 @@ void Enr_PutActionsEnrRemOneUsr (Usr_MeOrOther_t MeOrOther)
 	     (MeOrOther == Usr_ME || Gbl.Usrs.Me.Role.Logged == Rol_SYS_ADM))
 	   {
 	    Enr_PutActionRemUsrAsInsAdm (&Attributes,MeOrOther);
-	    OptionsShown = Lay_SHOW;
+	    OptionsDisplayed = Lay_DISPLAY;
 	   }
 	}
 
@@ -1705,13 +1705,13 @@ void Enr_PutActionsEnrRemOneUsr (Usr_MeOrOther_t MeOrOther)
       if (Acc_CheckIfICanEliminateAccount (Gbl.Usrs.Other.UsrDat.UsrCod) == Usr_CAN)
 	{
 	 Enr_PutActionRemUsrAcc (&Attributes,MeOrOther);
-	 OptionsShown = Lay_SHOW;
+	 OptionsDisplayed = Lay_DISPLAY;
 	}
 
    /***** End list of options *****/
    HTM_UL_End ();
 
-   if (OptionsShown == Lay_SHOW)
+   if (OptionsDisplayed == Lay_DISPLAY)
       Btn_PutButton (Btn_CONFIRM,NULL);
   }
 
@@ -2598,7 +2598,7 @@ static void Enr_ShowEnrolmentRequestsGivenRoles (unsigned RolesSelected)
 		     /***** User photo *****/
 		     HTM_TD_Begin ("class=\"CT DAT_%s\" style=\"width:22px;\"",
 		                   The_GetSuffix ());
-			Pho_ShowUsrPhotoIfAllowed (&UsrDat,
+			Pho_DisplayUsrPhotoIfAllowed (&UsrDat,
 			                           ClassPhoto[Gbl.Prefs.PhotoShape],Pho_ZOOM);
 		     HTM_TD_End ();
 

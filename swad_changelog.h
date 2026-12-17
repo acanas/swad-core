@@ -643,10 +643,11 @@ TODO: José Luis Bernier Villamor: Que al hacer exámenes sólo pueda haber una ses
 TODO: Cuando se elimina una asignatura, ¡no mostrar mensaje para ir a esa asignatura!
 */
 
-#define Chl_PLATFORM_VERSION	"SWAD 26.62 (2026-12-16)"
-#define Chl_CSS_FILE		"swad26.58.5.css"
+#define Chl_PLATFORM_VERSION	"SWAD 26.62.1 (2026-12-16)"
+#define Chl_CSS_FILE		"swad26.62.1.css"
 #define Chl_JS_FILE		"swad24.75.js"
 /*
+	Version 26.62.1:  Dec 17, 2026  Changes in rubrics. (350249 lines)
 	Version 26.62:    Dec 16, 2026  Changes in rubrics. (350270 lines)
 	Version 26.61.3:  Dec 16, 2026  Displaying limits (minimum, maximum) in rubric-based grading. (350252 lines)
 	Version 26.61.2:  Dec 16, 2026  Highlight user row in rubric-based grading. (350290 lines)

@@ -97,11 +97,11 @@ struct Tmt_Timetable
    long GrpCod;		// Group code (-1 if no group selected)
    struct
      {
-      Lay_Show_t EditCrsTT;
-      Lay_Show_t EditOfficeHours;
-      Lay_Show_t GetLink;
-      Lay_Show_t Print;
-     } ShowIcons;
+      Lay_Display_t EditCrsTT;
+      Lay_Display_t EditOfficeHours;
+      Lay_Display_t GetLink;
+      Lay_Display_t Print;
+     } DisplayIcons;
   };
 
 struct Tmt_Column

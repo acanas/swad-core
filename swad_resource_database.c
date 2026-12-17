@@ -177,13 +177,14 @@ long Rsc_DB_CreateRsc (const struct Tre_Node *Node)
 /*****************************************************************************/
 
 unsigned Rsc_DB_GetListRscs (MYSQL_RES **mysql_res,long NodCod,
-                             Lay_Show_t ShowHiddenResources)
+                             Lay_Display_t DisplayHiddenResources)
   {
    extern const char *Tre_DB_Types[Inf_NUM_TYPES];
    static const char *HiddenSubQuery[Lay_NUM_SHOW] =
      {
-      [Lay_DONT_SHOW] = " AND prg_resources.Hidden='N'",
-      [Lay_SHOW     ] = "",
+      [Lay_UNKNOWN     ] = " AND prg_resources.Hidden='N'",
+      [Lay_DONT_DISPLAY] = " AND prg_resources.Hidden='N'",
+      [Lay_DISPLAY     ] = "",
      };
 
    return (unsigned)
@@ -204,7 +205,7 @@ unsigned Rsc_DB_GetListRscs (MYSQL_RES **mysql_res,long NodCod,
 		     " AND tre_nodes.Type='%s'"		// Extra check
 		" ORDER BY prg_resources.ItmInd",
 		   NodCod,
-		   HiddenSubQuery[ShowHiddenResources],
+		   HiddenSubQuery[DisplayHiddenResources],
 		   Gbl.Hie.Node[Hie_CRS].HieCod,
 		   Tre_DB_Types[Inf_PROGRAM]);
   }

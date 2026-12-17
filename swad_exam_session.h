@@ -60,8 +60,8 @@ void ExaSes_ListUsersForSelection (Act_Action_t NextAction,
 void ExaSes_ShowFormSettings (const struct ExaSes_Session *Session);
 unsigned ExaSes_GetParNumCols (unsigned DefaultCols);
 void ExaSes_UpdateNumCols (struct ExaSes_Session *Session,unsigned NumColsFromForm);
-void ExaSes_UpdateShowPhotos (struct ExaSes_Session *Session,
-			      Pho_DisplayPhotos_t ShowPhotosFromForm);
+void ExaSes_UpdateDisplayPhotos (struct ExaSes_Session *Session,
+			         Lay_Display_t DisplayPhotosFromForm);
 
 void ExaSes_GetSessionDataByCod (struct ExaSes_Session *Session);
 

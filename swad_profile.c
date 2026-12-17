@@ -1405,7 +1405,7 @@ static void Prf_ShowUsrInRanking (struct Usr_Data *UsrDat,unsigned Rank,
    HTM_TD_Begin ("class=\"RANK_PHOTO\"");
       if (ICanView == Usr_CAN)
 	 /***** User's photo *****/
-	 Pho_ShowUsrPhotoIfAllowed (UsrDat,
+	 Pho_DisplayUsrPhotoIfAllowed (UsrDat,
 	                            ClassPhoto[Gbl.Prefs.PhotoShape],Pho_ZOOM);
    HTM_TD_End ();
 

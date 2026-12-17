@@ -137,7 +137,7 @@ void Dup_ListDuplicateUsrs (void)
 	 HTM_TABLE_BeginCenterPadding (2);
 
 	    /***** Heading row with column names *****/
-	    Usr_WriteHeaderFieldsUsrDat (Usr_DONT_PUT_CHECKBOX,Pho_PHOTOS_DISPLAY);
+	    Usr_WriteHeaderFieldsUsrDat (Usr_DONT_PUT_CHECKBOX,Lay_DISPLAY);
 
 	    /***** List users *****/
 	    for (NumUsr = 0, The_ResetRowColor ();
@@ -163,7 +163,7 @@ void Dup_ListDuplicateUsrs (void)
 		     /* Write data of this user */
 		     Usr_WriteRowUsrMainData (NumUsrs - NumUsr,&UsrDat,
 					      Usr_DONT_PUT_CHECKBOX,Rol_UNK,
-					      &Gbl.Usrs.Selected,Pho_PHOTOS_DISPLAY);
+					      &Gbl.Usrs.Selected,Lay_DISPLAY);
 
 		     HTM_TR_Begin ("class=\"%s\"",The_GetColorRows ());
 
@@ -263,7 +263,7 @@ static void Dup_ListSimilarUsrs (void)
       HTM_TABLE_BeginCenterPadding (5);
 
 	 /***** Heading row with column names *****/
-	 Usr_WriteHeaderFieldsUsrDat (Usr_DONT_PUT_CHECKBOX,Pho_PHOTOS_DISPLAY);
+	 Usr_WriteHeaderFieldsUsrDat (Usr_DONT_PUT_CHECKBOX,Lay_DISPLAY);
 
 	 /***** List users *****/
 	 for (NumUsr = 0, The_ResetRowColor ();
@@ -286,7 +286,7 @@ static void Dup_ListSimilarUsrs (void)
 	       /***** Write data of this user *****/
 	       Usr_WriteRowUsrMainData (NumUsrs - NumUsr,&UsrDat,
 				        Usr_DONT_PUT_CHECKBOX,Rol_UNK,
-					&Gbl.Usrs.Selected,Pho_PHOTOS_DISPLAY);
+					&Gbl.Usrs.Selected,Lay_DISPLAY);
 
 	       /***** Write user's profile and user's courses *****/
 	       HTM_TR_Begin ("class=\"%s\"",The_GetColorRows ());

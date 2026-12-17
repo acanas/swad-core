@@ -229,7 +229,7 @@ static void TmlUsr_ListSharersOrFavers (MYSQL_RES **mysql_res,
 	 HTM_DIV_Begin ("class=\"Tml_SHARER\"");
 
 	    /* User's photo */
-	    Pho_ShowUsrPhotoIfAllowed (&UsrDat,
+	    Pho_DisplayUsrPhotoIfAllowed (&UsrDat,
 	                               ClassPhoto[Gbl.Prefs.PhotoShape],Pho_ZOOM);
 
 	 /* End container */

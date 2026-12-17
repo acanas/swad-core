@@ -128,8 +128,8 @@ void Mch_DB_UpdateMatchStatus (const struct Mch_Match *Match)
 		   Mch_ShowingStringsDB[Match->Status.Showing],
 		   Match->Status.Countdown,
 		   Match->Status.NumCols,
-		   Lay_Show_YN[Match->Status.Show.QstResults],
-		   Lay_Show_YN[Match->Status.Show.UsrResults],
+		   Lay_Show_YN[Match->Status.Display.QstResults],
+		   Lay_Show_YN[Match->Status.Display.UsrResults],
 		   Match->MchCod,
 		   Gbl.Hie.Node[Hie_CRS].HieCod);
    free (MchSubQuery);
@@ -154,7 +154,7 @@ void Mch_DB_UpdateMatchTitle (long MchCod,
 /******************** Toggle visibility of match results *********************/
 /*****************************************************************************/
 
-void Mch_DB_UpdateVisResultsMchUsr (long MchCod,Lay_Show_t ShowUsrResults)
+void Mch_DB_UpdateVisResultsMchUsr (long MchCod,Lay_Display_t DisplayUsrResults)
   {
    extern const char Lay_Show_YN[Lay_NUM_SHOW];
 
@@ -162,7 +162,7 @@ void Mch_DB_UpdateVisResultsMchUsr (long MchCod,Lay_Show_t ShowUsrResults)
 		   "UPDATE mch_matches"
 		     " SET ShowUsrResults='%c'"
 		   " WHERE MchCod=%ld",
-		   Lay_Show_YN[ShowUsrResults],
+		   Lay_Show_YN[DisplayUsrResults],
 		   MchCod);
   }
 

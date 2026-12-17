@@ -310,7 +310,7 @@ void TmlNot_ShowAuthorPhoto (struct Usr_Data *UsrDat)
    HTM_DIV_Begin ("class=\"Tml_LEFT_PHOTO\"");
 
       /***** Photo *****/
-      Pho_ShowUsrPhotoIfAllowed (UsrDat,
+      Pho_DisplayUsrPhotoIfAllowed (UsrDat,
                                  ClassPhoto[Gbl.Prefs.PhotoShape],Pho_ZOOM);
 
    /***** End container *****/

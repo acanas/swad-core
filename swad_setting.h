@@ -59,39 +59,39 @@ unsigned Set_GetParSideCols (void);
 unsigned Set_GetSideColsFromStr (const char *Str);
 
 //------------------------ My settings on users' list -------------------------
-void Set_GetAndUpdatePrefsAboutUsrList (Pho_DisplayPhotos_t *DisplayPhotos);
+void Set_GetAndUpdatePrefsAboutUsrList (Lay_Display_t *DisplayPhotos);
 void Set_PutParsPrefsAboutUsrList (void);
 
 void Set_PutParShowUsrsType (Set_ShowUsrsType_t ShowUsrsType);
 
 void Set_FormDisplayPhotos (Act_Action_t NextAction,
 			    void (*FuncPars) (const void *Args),const void *Args,
-			    Pho_DisplayPhotos_t DisplayPhotos,
+			    Lay_Display_t DisplayPhotos,
 			    const char *OnSubmit);
 void Set_FormDisplayRubLimits (Act_Action_t NextAction,
 			       void (*FuncPars) (const void *Args),const void *Args,
-			       Rub_Display_t DisplayLimCrit);
+			       Lay_Display_t DisplayLimCrit);
 void Set_FormDisplayRubWeights (Act_Action_t NextAction,
 				void (*FuncPars) (const void *Args),const void *Args,
-				Rub_Display_t DisplayWeights);
+				Lay_Display_t DisplayWeights);
 
-void Set_PutButtonDisplayPhotos (Pho_DisplayPhotos_t DisplayPhotos,
+void Set_PutButtonDisplayPhotos (Lay_Display_t DisplayPhotos,
 			         const char *FormId,const char *OnSubmit);
 void Set_PutButtonDisplayRubSetting (const char *Title,const char *Name,
-				     Rub_Display_t Value,
+				     Lay_Display_t Value,
 				     const char *Icon);
 
-Pho_DisplayPhotos_t Set_GetAndUpdatePrefAboutDisplayPhotos (void);
-Rub_Display_t Set_GetAndUpdatePrefAboutDisplaySettingInRubrics (const char *Field,
+Lay_Display_t Set_GetAndUpdatePrefAboutDisplayPhotos (void);
+Lay_Display_t Set_GetAndUpdatePrefAboutDisplaySettingInRubrics (const char *Field,
 								const char *ParName);
 
-void Set_PutParDisplayPhotos (Pho_DisplayPhotos_t DisplayPhotos);
+void Set_PutParDisplayPhotos (Lay_Display_t DisplayPhotos);
 
-Pho_DisplayPhotos_t Set_GetParDisplayPhotos (void);
-Rub_Display_t Set_GetParDisplaySettingInRubrics (const char *ParName);
+Lay_Display_t Set_GetParDisplayPhotos (void);
+Lay_Display_t Set_GetParDisplaySettingInRubrics (const char *ParName);
 
-Pho_DisplayPhotos_t Set_GetMyPrefAboutDisplayPhotosFromDB (void);
-Rub_Display_t Set_GetMyPrefAboutDisplaySettingInRubricsFromDB (const char *Field);
+Lay_Display_t Set_GetMyPrefAboutDisplayPhotosFromDB (void);
+Lay_Display_t Set_GetMyPrefAboutDisplaySettingInRubricsFromDB (const char *Field);
 
 void Set_BeginSettingsHead (void);
 void Set_EndSettingsHead (void);

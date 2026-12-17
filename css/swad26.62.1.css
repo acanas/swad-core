@@ -35,7 +35,7 @@ body
 .BODY_BLUE,
 .BODY_YELLOW,
 .BODY_PINK	{background-color: white;}
-.BODY_DARK	{background-color: #383838;}
+.BODY_DARK	{background-color: #202020;}
 	
 input	
 	{
@@ -699,33 +699,33 @@ a:hover						/* Default ==> underlined */
 	}
 .HEAD_ROW_3_GREY
 	{
-	background-image: -webkit-linear-gradient(#404040 0,#404040 56px,white 56px,white 100%);	/* Safari */
-	background-image: linear-gradient(#404040 0,#404040 56px,white 56px,white 100%);
+	background-image: -webkit-linear-gradient(#404040 0,#404040 50px,white 50px,white 100%);	/* Safari */
+	background-image: linear-gradient(#404040 0,#404040 50px,white 50px,white 100%);
 	}
 .HEAD_ROW_3_PURPLE
 	{
-	background-image: -webkit-linear-gradient(#a070a1 0,#a070a1 56px,white 56px,white 100%);	/* Safari */
-	background-image: linear-gradient(#a070a1 0,#a070a1 56px,white 56px,white 100%);
+	background-image: -webkit-linear-gradient(#a070a1 0,#a070a1 50px,white 50px,white 100%);	/* Safari */
+	background-image: linear-gradient(#a070a1 0,#a070a1 50px,white 50px,white 100%);
 	}
 .HEAD_ROW_3_BLUE
 	{
-	background-image: -webkit-linear-gradient(#4f90c8 0,#4f90c8 56px,white 56px,white 100%);	/* Safari */
-	background-image: linear-gradient(#4f90c8 0,#4f90c8 56px,white 56px,white 100%);
+	background-image: -webkit-linear-gradient(#4f90c8 0,#4f90c8 50px,white 50px,white 100%);	/* Safari */
+	background-image: linear-gradient(#4f90c8 0,#4f90c8 50px,white 50px,white 100%);
 	}
 .HEAD_ROW_3_YELLOW
 	{
-	background-image: -webkit-linear-gradient(#302830 0,#302830 56px,white 56px,white 100%);	/* Safari */
-	background-image: linear-gradient(#302830 0,#302830 56px,white 56px,white 100%);
+	background-image: -webkit-linear-gradient(#302830 0,#302830 50px,white 50px,white 100%);	/* Safari */
+	background-image: linear-gradient(#302830 0,#302830 50px,white 50px,white 100%);
 	}
 .HEAD_ROW_3_PINK
 	{
-	background-image: -webkit-linear-gradient(#c86b85 0,#c86b85 56px,white 56px,white 100%);	/* Safari */
-	background-image: linear-gradient(#c86b85 0,#c86b85 56px,white 56px,white 100%);
+	background-image: -webkit-linear-gradient(#c86b85 0,#c86b85 50px,white 50px,white 100%);	/* Safari */
+	background-image: linear-gradient(#c86b85 0,#c86b85 50px,white 50px,white 100%);
 	}
 .HEAD_ROW_3_DARK
 	{
-	background-image: -webkit-linear-gradient(#202020 0,#202020 56px,#202020 56px,#202020 100%);	/* Safari */
-	background-image: linear-gradient(#202020 0,#202020 56px,#202020 56px,#202020 100%);
+	background-image: -webkit-linear-gradient(#202020 0,#202020 50px,#202020 50px,#202020 100%);	/* Safari */
+	background-image: linear-gradient(#202020 0,#202020 50px,#202020 50px,#202020 100%);
 	}
 
 .TAB_LIST
@@ -751,8 +751,8 @@ a:hover						/* Default ==> underlined */
 		{
 		display: table-cell;
 		box-sizing: border-box;
-		width: 38px;
-		height: 58px;
+		width: 34px;
+		height: 54px;
 		margin: 0;
 		padding: 0;
 		border-radius: 2px 2px 0 0;
@@ -765,8 +765,8 @@ a:hover						/* Default ==> underlined */
 		{
 		display: table-cell;
 		box-sizing: border-box;
-		width: 38px;
-		height: 58px;
+		width: 34px;
+		height: 54px;
 		margin: 0;
 		padding: 0;
 		border-radius: 2px 2px 0 0;
@@ -777,7 +777,7 @@ a:hover						/* Default ==> underlined */
 		}
 	.TAB_ICO
 		{
-		height: 28px;
+		height: 24px;
 		vertical-align: middle;
 		padding: 4px 0;
 		}
@@ -788,7 +788,7 @@ a:hover						/* Default ==> underlined */
 		max-width: 26px;
 		white-space: nowrap;
 		overflow: hidden;
-		padding-top: 2px;
+		padding-top: 0;
 		text-transform: uppercase;
 		}
 	}
@@ -805,8 +805,8 @@ a:hover						/* Default ==> underlined */
 		{
 		display: table-cell;
 		box-sizing: border-box;
-		width: 58px;
-		height: 58px;
+		width: 54px;
+		height: 54px;
 		margin: 0;
 		padding: 0;
 		border-radius: 2px 2px 0 0;
@@ -819,8 +819,8 @@ a:hover						/* Default ==> underlined */
 		{
 		display: table-cell;
 		box-sizing: border-box;
-		width: 58px;
-		height: 58px;
+		width: 54px;
+		height: 54px;
 		margin: 0;
 		padding: 0;
 		border-radius: 2px 2px 0 0;
@@ -831,7 +831,7 @@ a:hover						/* Default ==> underlined */
 		}
 	.TAB_ICO
 		{
-		height: 28px;
+		height: 24px;
 		vertical-align: middle;
 		padding: 4px 0;
 		}
@@ -842,7 +842,7 @@ a:hover						/* Default ==> underlined */
 		max-width: 50px;
 		white-space: nowrap;
 		overflow: hidden;
-		padding-top: 2px;
+		padding-top: 0;
 		text-transform: uppercase;
 		}
 	}
@@ -859,8 +859,8 @@ a:hover						/* Default ==> underlined */
 		{
 		display: table-cell;
 		box-sizing: border-box;
-		width: 108px;
-		height: 58px;
+		width: 104px;
+		height: 54px;
 		margin: 0;
 		padding: 0;
 		border-radius: 2px 2px 0 0;
@@ -873,8 +873,8 @@ a:hover						/* Default ==> underlined */
 		{
 		display: table-cell;
 		box-sizing: border-box;
-		width: 108px;
-		height: 58px;
+		width: 104px;
+		height: 54px;
 		margin: 0;
 		padding: 0;
 		border-radius: 2px 2px 0 0;
@@ -885,7 +885,7 @@ a:hover						/* Default ==> underlined */
 		}
 	.TAB_ICO
 		{
-		height: 28px;
+		height: 24px;
 		vertical-align: middle;
 		padding: 4px 0;
 		}
@@ -896,7 +896,7 @@ a:hover						/* Default ==> underlined */
 		max-width: 100px;
 		white-space: nowrap;
 		overflow: hidden;
-		padding-top: 2px;
+		padding-top: 0;
 		text-transform: uppercase;
 		}
 	}
@@ -1011,7 +1011,6 @@ a:hover						/* Default ==> underlined */
 		width: 160px;
 		padding: 0 6px;
 		text-align: center;
-		vertical-align: top;
 		position: absolute;
 		right: 0;
 		}
@@ -1089,8 +1088,8 @@ a:hover						/* Default ==> underlined */
 #main_horizontal .MENU_ICO
 	{
 	box-sizing: border-box;
-	padding: 28px 0 0 0;
-	background-size: auto 26px;
+	padding: 26px 0 0 0;
+	background-size: auto 24px;
 	background-repeat: no-repeat;
 	background-position: center top;
 	}
@@ -2311,6 +2310,8 @@ a:hover img.CENTER_PHOTO_SHOW
 	}
 
 /* Apply only to the first level of th and td */
+table.CELLS_PAD_0	> tbody > tr > th {padding: 1px 0;}
+table.CELLS_PAD_0	> tbody > tr > td {padding: 1px 0;}
 table.CELLS_PAD_1	> tbody > tr > th {padding: 1px;}
 table.CELLS_PAD_1	> tbody > tr > td {padding: 1px;}
 table.CELLS_PAD_2	> tbody > tr > th {padding: 2px;}
@@ -2895,40 +2896,40 @@ table.CELLS_PAD_10	> tbody > tr > td {padding: 10px;}
 .DAT_SMALL_PURPLE,
 .DAT_SMALL_BLUE,
 .DAT_SMALL_YELLOW,
-.DAT_SMALL_PINK			{font-family: "Arial Narrow","Nimbus Sans L","DejaVu LGC Sans Condensed",sans-serif; color: #404040; font-size: 10pt;}
-.DAT_SMALL_DARK			{font-family: "Arial Narrow","Nimbus Sans L","DejaVu LGC Sans Condensed",sans-serif; color: #d0d0d0; font-size: 10pt;}
+.DAT_SMALL_PINK			{font-family: "Liberation Sans Narrow", "Arial Narrow", "Nimbus Sans Narrow",sans-serif; color: #404040; font-size: 10pt;}
+.DAT_SMALL_DARK			{font-family: "Liberation Sans Narrow", "Arial Narrow", "Nimbus Sans Narrow",sans-serif; color: #d0d0d0; font-size: 10pt;}
 
 .DAT_SMALL_LIGHT_WHITE,
 .DAT_SMALL_LIGHT_GREY,
 .DAT_SMALL_LIGHT_PURPLE,
 .DAT_SMALL_LIGHT_BLUE,
 .DAT_SMALL_LIGHT_YELLOW,
-.DAT_SMALL_LIGHT_PINK		{font-family: "Arial Narrow","Nimbus Sans L","DejaVu LGC Sans Condensed",sans-serif; color: #a0a0a0; font-size: 10pt;}
-.DAT_SMALL_LIGHT_DARK		{font-family: "Arial Narrow","Nimbus Sans L","DejaVu LGC Sans Condensed",sans-serif; color: #909090; font-size: 10pt;}
+.DAT_SMALL_LIGHT_PINK		{font-family: "Liberation Sans Narrow", "Arial Narrow", "Nimbus Sans Narrow",sans-serif; color: #a0a0a0; font-size: 10pt;}
+.DAT_SMALL_LIGHT_DARK		{font-family: "Liberation Sans Narrow", "Arial Narrow", "Nimbus Sans Narrow",sans-serif; color: #909090; font-size: 10pt;}
 
 .DAT_SMALL_STRONG_WHITE,
 .DAT_SMALL_STRONG_GREY,
 .DAT_SMALL_STRONG_PURPLE,
 .DAT_SMALL_STRONG_BLUE,
 .DAT_SMALL_STRONG_YELLOW,
-.DAT_SMALL_STRONG_PINK		{font-family: "Arial Narrow","Nimbus Sans L","DejaVu LGC Sans Condensed",sans-serif; color: black;   font-size: 10pt; font-weight:bold;}
-.DAT_SMALL_STRONG_DARK		{font-family: "Arial Narrow","Nimbus Sans L","DejaVu LGC Sans Condensed",sans-serif; color: white;   font-size: 10pt; font-weight:bold;}
+.DAT_SMALL_STRONG_PINK		{font-family: "Liberation Sans Narrow", "Arial Narrow", "Nimbus Sans Narrow",sans-serif; color: black;   font-size: 10pt; font-weight:bold;}
+.DAT_SMALL_STRONG_DARK		{font-family: "Liberation Sans Narrow", "Arial Narrow", "Nimbus Sans Narrow",sans-serif; color: white;   font-size: 10pt; font-weight:bold;}
 
 .DAT_SMALL_NOBR_WHITE,
 .DAT_SMALL_NOBR_GREY,
 .DAT_SMALL_NOBR_PURPLE,
 .DAT_SMALL_NOBR_BLUE,
 .DAT_SMALL_NOBR_YELLOW,
-.DAT_SMALL_NOBR_PINK		{font-family: "Arial Narrow","Nimbus Sans L","DejaVu LGC Sans Condensed",sans-serif; color: #404040; font-size: 10pt; white-space: nowrap;}
-.DAT_SMALL_NOBR_DARK		{font-family: "Arial Narrow","Nimbus Sans L","DejaVu LGC Sans Condensed",sans-serif; color: #d0d0d0; font-size: 10pt; white-space: nowrap;}
+.DAT_SMALL_NOBR_PINK		{font-family: "Liberation Sans Narrow", "Arial Narrow", "Nimbus Sans Narrow",sans-serif; color: #404040; font-size: 10pt; white-space: nowrap;}
+.DAT_SMALL_NOBR_DARK		{font-family: "Liberation Sans Narrow", "Arial Narrow", "Nimbus Sans Narrow",sans-serif; color: #d0d0d0; font-size: 10pt; white-space: nowrap;}
 
 .DAT_SMALL_NOBR_STRONG_WHITE,
 .DAT_SMALL_NOBR_STRONG_GREY,
 .DAT_SMALL_NOBR_STRONG_PURPLE,
 .DAT_SMALL_NOBR_STRONG_BLUE,
 .DAT_SMALL_NOBR_STRONG_YELLOW,
-.DAT_SMALL_NOBR_STRONG_PINK	{font-family: "Arial Narrow","Nimbus Sans L","DejaVu LGC Sans Condensed",sans-serif; color: black;   font-size: 10pt; font-weight:bold; white-space: nowrap;}
-.DAT_SMALL_NOBR_STRONG_DARK	{font-family: "Arial Narrow","Nimbus Sans L","DejaVu LGC Sans Condensed",sans-serif; color: white;   font-size: 10pt; font-weight:bold; white-space: nowrap;}
+.DAT_SMALL_NOBR_STRONG_PINK	{font-family: "Liberation Sans Narrow", "Arial Narrow", "Nimbus Sans Narrow",sans-serif; color: black;   font-size: 10pt; font-weight:bold; white-space: nowrap;}
+.DAT_SMALL_NOBR_STRONG_DARK	{font-family: "Liberation Sans Narrow", "Arial Narrow", "Nimbus Sans Narrow",sans-serif; color: white;   font-size: 10pt; font-weight:bold; white-space: nowrap;}
 
 .DAT_GREEN_WHITE,
 .DAT_GREEN_GREY,
@@ -2996,40 +2997,40 @@ table.CELLS_PAD_10	> tbody > tr > td {padding: 10px;}
 .DAT_SMALL_LIGHT_PURPLE,
 .DAT_SMALL_LIGHT_BLUE,
 .DAT_SMALL_LIGHT_YELLOW,
-.DAT_SMALL_LIGHT_PINK	{font-family: "Arial Narrow","Nimbus Sans L","DejaVu LGC Sans Condensed",sans-serif; color: #a0a0a0; font-size: 10pt;}
-.DAT_SMALL_LIGHT_DARK	{font-family: "Arial Narrow","Nimbus Sans L","DejaVu LGC Sans Condensed",sans-serif; color: #a0a0a0; font-size: 10pt;}
+.DAT_SMALL_LIGHT_PINK		{font-family: "Liberation Sans Narrow", "Arial Narrow", "Nimbus Sans Narrow",sans-serif; color: #a0a0a0; font-size: 10pt;}
+.DAT_SMALL_LIGHT_DARK		{font-family: "Liberation Sans Narrow", "Arial Narrow", "Nimbus Sans Narrow",sans-serif; color: #a0a0a0; font-size: 10pt;}
 
 .DAT_SMALL_BLUE_WHITE,
 .DAT_SMALL_BLUE_GREY,
 .DAT_SMALL_BLUE_PURPLE,
 .DAT_SMALL_BLUE_BLUE,
 .DAT_SMALL_BLUE_YELLOW,
-.DAT_SMALL_BLUE_PINK		{font-family: "Arial Narrow","Nimbus Sans L","DejaVu LGC Sans Condensed",sans-serif; color: #0080ff; font-size: 10pt;}
-.DAT_SMALL_BLUE_DARK		{font-family: "Arial Narrow","Nimbus Sans L","DejaVu LGC Sans Condensed",sans-serif; color: #0080ff; font-size: 10pt;}
+.DAT_SMALL_BLUE_PINK		{font-family: "Liberation Sans Narrow", "Arial Narrow", "Nimbus Sans Narrow",sans-serif; color: #0080ff; font-size: 10pt;}
+.DAT_SMALL_BLUE_DARK		{font-family: "Liberation Sans Narrow", "Arial Narrow", "Nimbus Sans Narrow",sans-serif; color: #0080ff; font-size: 10pt;}
 
 .DAT_SMALL_GREEN_WHITE,
 .DAT_SMALL_GREEN_GREY,
 .DAT_SMALL_GREEN_PURPLE,
 .DAT_SMALL_GREEN_BLUE,
 .DAT_SMALL_GREEN_YELLOW,
-.DAT_SMALL_GREEN_PINK		{font-family: "Arial Narrow","Nimbus Sans L","DejaVu LGC Sans Condensed",sans-serif; color: #246600; font-size: 10pt;}
-.DAT_SMALL_GREEN_DARK		{font-family: "Arial Narrow","Nimbus Sans L","DejaVu LGC Sans Condensed",sans-serif; color: #80c040; font-size: 10pt;}
+.DAT_SMALL_GREEN_PINK		{font-family: "Liberation Sans Narrow", "Arial Narrow", "Nimbus Sans Narrow",sans-serif; color: #246600; font-size: 10pt;}
+.DAT_SMALL_GREEN_DARK		{font-family: "Liberation Sans Narrow", "Arial Narrow", "Nimbus Sans Narrow",sans-serif; color: #80c040; font-size: 10pt;}
 
 .DAT_SMALL_RED_WHITE,
 .DAT_SMALL_RED_GREY,
 .DAT_SMALL_RED_PURPLE,
 .DAT_SMALL_RED_BLUE,
 .DAT_SMALL_RED_YELLOW,
-.DAT_SMALL_RED_PINK		{font-family: "Arial Narrow","Nimbus Sans L","DejaVu LGC Sans Condensed",sans-serif; color: #660000; font-size: 10pt;}
-.DAT_SMALL_RED_DARK		{font-family: "Arial Narrow","Nimbus Sans L","DejaVu LGC Sans Condensed",sans-serif; color: #ff8080; font-size: 10pt;}
+.DAT_SMALL_RED_PINK		{font-family: "Liberation Sans Narrow", "Arial Narrow", "Nimbus Sans Narrow",sans-serif; color: #660000; font-size: 10pt;}
+.DAT_SMALL_RED_DARK		{font-family: "Liberation Sans Narrow", "Arial Narrow", "Nimbus Sans Narrow",sans-serif; color: #ff8080; font-size: 10pt;}
 
 .DAT_SMALL_YELLOW_WHITE,
 .DAT_SMALL_YELLOW_GREY,
 .DAT_SMALL_YELLOW_PURPLE,
 .DAT_SMALL_YELLOW_BLUE,
 .DAT_SMALL_YELLOW_YELLOW,
-.DAT_SMALL_YELLOW_PINK		{font-family: "Arial Narrow","Nimbus Sans L","DejaVu LGC Sans Condensed",sans-serif; color: #C0C000; font-size: 10pt;}
-.DAT_SMALL_YELLOW_DARK		{font-family: "Arial Narrow","Nimbus Sans L","DejaVu LGC Sans Condensed",sans-serif; color: #C0C000; font-size: 10pt;}
+.DAT_SMALL_YELLOW_PINK		{font-family: "Liberation Sans Narrow", "Arial Narrow", "Nimbus Sans Narrow",sans-serif; color: #C0C000; font-size: 10pt;}
+.DAT_SMALL_YELLOW_DARK		{font-family: "Liberation Sans Narrow", "Arial Narrow", "Nimbus Sans Narrow",sans-serif; color: #C0C000; font-size: 10pt;}
 
 /******************************** User's IDs *********************************/
 .USR_ID_C_WHITE,
@@ -4404,7 +4405,8 @@ legend {font-size: 12pt; font-weight: bold;}
 /********************************* Rubrics ***********************************/
 .RubCri_TIT
 	{
-	max-width: 60px;
+	max-width: 50px;
+	text-align: left;
 	vertical-align: middle;
 	white-space: nowrap;
 	overflow: hidden;
@@ -5105,24 +5107,24 @@ legend {font-size: 12pt; font-weight: bold;}
 /********************************* Notifications *****************************/
 @media only screen and (max-width: 600px)
 	{	/* For mobile-phones */
-	.Ntf_TYPE		{display: none;}
+	.Ntf_TYPE	{display: none;}
 	.Ntf_LOCATION	{
-					display: inline-block;
-					max-width: 72px;
-					overflow: hidden;
-					text-overflow: ellipsis;
-					text-align: left;
-					vertical-align: bottom;
-					}
+			display: inline-block;
+			max-width: 72px;
+			overflow: hidden;
+			text-overflow: ellipsis;
+			text-align: left;
+			vertical-align: bottom;
+			}
 	}
 @media only screen and (min-width: 600px)
 	{	/* For tablets and desktop */
-	.Ntf_TYPE		{display: inline;}
+	.Ntf_TYPE	{display: inline;}
 	.Ntf_LOCATION	{
-					display: inline-block;
-					text-align: left;
-					vertical-align: bottom;
-					}
+			display: inline-block;
+			text-align: left;
+			vertical-align: bottom;
+			}
 	}
 
 /************************************ Forum **********************************/
@@ -5549,7 +5551,7 @@ table.TBL_WIDE > tbody > tr > th {padding: 2px;}
 		{
 		display: block;
 		overflow-x: auto;
-		width: 900px;
+		width: 880px;
 		margin: 0 auto;
 		}
 	}

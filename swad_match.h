@@ -76,9 +76,9 @@ struct Mch_Match
       unsigned NumCols;		// Number of columns for answers on teacher's screen
       struct
         {
-         Lay_Show_t QstResults;	// Show global results of current question while playing
-         Lay_Show_t UsrResults;	// Show exam with results of all questions for the student
-        } Show;
+         Lay_Display_t QstResults;	// Show global results of current question while playing
+         Lay_Display_t UsrResults;	// Show exam with results of all questions for the student
+        } Display;
       bool Playing;		// Is being played now?
       unsigned NumPlayers;
      } Status;			// Status related to match playing

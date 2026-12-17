@@ -293,7 +293,7 @@ static const char *Ntf_Icons[Ntf_NUM_NOTIFY_EVENTS] =
 /***************************** Private prototypes ****************************/
 /*****************************************************************************/
 
-static void Ntf_PutContextualLinks (Lay_Show_t ShowAllNotifications,
+static void Ntf_PutContextualLinks (Lay_Display_t DisplayAllNotifications,
 				    unsigned NumNotifications);
 static void Ntf_PutIconsNotif (__attribute__((unused)) const void *Args);
 static void Ntf_WriteHeading (void);
@@ -309,7 +309,7 @@ static void Ntf_WriteNotif (Ntf_NotifyEvent_t NotifyEvent,
 			    long Cod,time_t DateTimeUTC,
 			    Ntf_Status_t Status);
 
-static Lay_Show_t Ntf_GetAllNotificationsFromForm (void);
+static Lay_Display_t Ntf_GetAllNotificationsFromForm (void);
 
 static Act_Action_t Ntf_StartFormGoToAction (Ntf_NotifyEvent_t NotifyEvent,
                                              long HieCod,	// Course code
@@ -341,13 +341,14 @@ void Ntf_ShowMyNotifications (void)
    extern const char *Txt_You_have_no_unread_notifications;
    static const char **AlertTxt[Lay_NUM_SHOW] =
      {
-      [Lay_DONT_SHOW] = &Txt_You_have_no_notifications,
-      [Lay_SHOW     ] = &Txt_You_have_no_unread_notifications,
+      [Lay_UNKNOWN  ] = &Txt_You_have_no_notifications,
+      [Lay_DONT_DISPLAY] = &Txt_You_have_no_notifications,
+      [Lay_DISPLAY     ] = &Txt_You_have_no_unread_notifications,
      };
    MYSQL_RES *mysql_res;
    unsigned NumNotif;
    unsigned NumNotifications;
-   Lay_Show_t ShowAllNotifications;
+   Lay_Display_t DisplayAllNotifications;
    Ntf_NotifyEvent_t NotifyEvent = (Ntf_NotifyEvent_t) 0;	// Initialized to avoid warning
    struct Usr_Data UsrDat;
    struct Hie_Node Hie[Hie_NUM_LEVELS];
@@ -356,11 +357,11 @@ void Ntf_ShowMyNotifications (void)
    Ntf_Status_t Status;
 
    /***** Get my notifications from database *****/
-   ShowAllNotifications = Ntf_GetAllNotificationsFromForm ();
-   NumNotifications = Ntf_DB_GetMyNotifications (&mysql_res,ShowAllNotifications);
+   DisplayAllNotifications = Ntf_GetAllNotificationsFromForm ();
+   NumNotifications = Ntf_DB_GetMyNotifications (&mysql_res,DisplayAllNotifications);
 
    /***** Contextual menu *****/
-   Ntf_PutContextualLinks (ShowAllNotifications,NumNotifications);
+   Ntf_PutContextualLinks (DisplayAllNotifications,NumNotifications);
 
    /***** Begin box *****/
    Box_BoxBegin (Txt_Notifications,Ntf_PutIconsNotif,NULL,
@@ -398,7 +399,7 @@ void Ntf_ShowMyNotifications (void)
 	 Usr_UsrDataDestructor (&UsrDat);
 	}
       else
-	 Ale_ShowAlert (Ale_INFO,*AlertTxt[ShowAllNotifications]);
+	 Ale_ShowAlert (Ale_INFO,*AlertTxt[DisplayAllNotifications]);
 
    /***** End box *****/
    Box_BoxEnd ();
@@ -414,7 +415,7 @@ void Ntf_ShowMyNotifications (void)
 /*************************** Put contextual links ****************************/
 /*****************************************************************************/
 
-static void Ntf_PutContextualLinks (Lay_Show_t ShowAllNotifications,
+static void Ntf_PutContextualLinks (Lay_Display_t DisplayAllNotifications,
 				    unsigned NumNotifications)
   {
    extern const char *Txt_Show_all_notifications;
@@ -423,8 +424,9 @@ static void Ntf_PutContextualLinks (Lay_Show_t ShowAllNotifications,
    extern const char *Txt_Domains;
    static HTM_Attributes_t Attributes[Lay_NUM_SHOW] =
      {
-      [Lay_DONT_SHOW] = HTM_NO_ATTR,
-      [Lay_SHOW     ] = HTM_CHECKED,
+      [Lay_UNKNOWN  ] = HTM_NO_ATTR,
+      [Lay_DONT_DISPLAY] = HTM_NO_ATTR,
+      [Lay_DISPLAY     ] = HTM_CHECKED,
      };
 
    Mnu_ContextMenuBegin ();
@@ -433,7 +435,7 @@ static void Ntf_PutContextualLinks (Lay_Show_t ShowAllNotifications,
       Lay_PutContextualCheckbox (ActSeeNtf,
 				 NULL,NULL,
 				 "All",
-				 Attributes[ShowAllNotifications] |
+				 Attributes[DisplayAllNotifications] |
 				 HTM_SUBMIT_ON_CHANGE,
 				 Txt_Show_all_notifications,
 				 Txt_Show_all_NOTIFICATIONS);
@@ -786,10 +788,10 @@ static void Ntf_WriteNotif (Ntf_NotifyEvent_t NotifyEvent,
 /************* Get whether to show all notifications from form ***************/
 /*****************************************************************************/
 
-static Lay_Show_t Ntf_GetAllNotificationsFromForm (void)
+static Lay_Display_t Ntf_GetAllNotificationsFromForm (void)
   {
-   return Par_GetParBool ("All") ? Lay_SHOW :
-				   Lay_DONT_SHOW;
+   return Par_GetParBool ("All") ? Lay_DISPLAY :
+				   Lay_DONT_DISPLAY;
   }
 
 /*****************************************************************************/

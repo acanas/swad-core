@@ -197,7 +197,7 @@ static Act_Action_t Inf_ActionsReqLnk[Inf_NUM_TYPES] =
 static struct
   {
    Inf_MustBeRead_t MustBeRead[Inf_NUM_TYPES];	// Students must read info?
-   Lay_Show_t ShowMsgMustBeRead;
+   Lay_Display_t DisplayMsgMustBeRead;
   } Inf_InfoMustBeRead;
 
 /*****************************************************************************/
@@ -375,10 +375,10 @@ static void Inf_PutFormWhichSyllabus (Inf_Type_t InfoType,Vie_ViewType_t ViewTyp
 void Inf_ShowInfo (void)
   {
    extern const char *Txt_No_information;
-   static Lay_Show_t Show[Exi_NUM_EXIST] =
+   static Lay_Display_t Display[Exi_NUM_EXIST] =
      {
-      [Exi_DOES_NOT_EXIST] = Lay_SHOW,
-      [Exi_EXISTS        ] = Lay_DONT_SHOW,
+      [Exi_DOES_NOT_EXIST] = Lay_DISPLAY,
+      [Exi_EXISTS        ] = Lay_DONT_DISPLAY,
      };
    static Exi_Exist_t (*Inf_CheckAndShow[Inf_NUM_SOURCES]) (Inf_Type_t InfoType) =
      {
@@ -390,7 +390,7 @@ void Inf_ShowInfo (void)
       [Inf_URL       ] = Inf_CheckAndShowURL,
      };
    struct Inf_Info Info;
-   Lay_Show_t ShowWarningNoInfo = Lay_DONT_SHOW;
+   Lay_Display_t DisplayWarningNoInfo = Lay_DONT_DISPLAY;
 
    /***** Begin box *****/
    Inf_BeforeTree (&Info,Vie_VIEW,Inf_SRC_NONE);
@@ -408,8 +408,8 @@ void Inf_ShowInfo (void)
 	       case Inf_FAQ:
 	       case Inf_LINKS:
 	       case Inf_ASSESSMENT:
-		  ShowWarningNoInfo = Tre_ShowTree (Info.Type) == 0 ? Lay_SHOW :
-								      Lay_DONT_SHOW;
+		  DisplayWarningNoInfo = Tre_ShowTree (Info.Type) == 0 ? Lay_DISPLAY :
+								      Lay_DONT_DISPLAY;
 		  break;
 	       case Inf_UNKNOWN_TYPE:
 	       case Inf_PROGRAM:
@@ -422,15 +422,15 @@ void Inf_ShowInfo (void)
 	 case Inf_RICH_TEXT:
 	 case Inf_PAGE:
 	 case Inf_URL:
-	    ShowWarningNoInfo = Show[Inf_CheckAndShow[Info.FromDB.Src] (Info.Type)];
+	    DisplayWarningNoInfo = Display[Inf_CheckAndShow[Info.FromDB.Src] (Info.Type)];
 	    break;
 	 case Inf_SRC_NONE:
 	 default:
-	    ShowWarningNoInfo = Lay_SHOW;
+	    DisplayWarningNoInfo = Lay_DISPLAY;
 	    break;
 	}
 
-      if (ShowWarningNoInfo == Lay_SHOW)
+      if (DisplayWarningNoInfo == Lay_DISPLAY)
 	 Ale_ShowAlert (Ale_INFO,Txt_No_information);
 
    /***** End box *****/
@@ -1237,8 +1237,8 @@ void Inf_GetIfIMustReadAnyCrsInfoInThisCrs (void)
    /***** Free structure that stores the query result *****/
    DB_FreeMySQLResult (&mysql_res);
 
-   Inf_InfoMustBeRead.ShowMsgMustBeRead = NumInfos != 0 ? Lay_SHOW :
-							  Lay_DONT_SHOW;
+   Inf_InfoMustBeRead.DisplayMsgMustBeRead = NumInfos != 0 ? Lay_DISPLAY :
+							  Lay_DONT_DISPLAY;
   }
 
 /*****************************************************************************/
@@ -1265,7 +1265,7 @@ void Inf_WriteMsgYouMustReadInfo (void)
    Inf_Type_t InfoType;
    const char *TitleAction;
 
-   if (Inf_InfoMustBeRead.ShowMsgMustBeRead == Lay_SHOW)
+   if (Inf_InfoMustBeRead.DisplayMsgMustBeRead == Lay_DISPLAY)
      {
       /***** Begin box *****/
       Box_BoxBegin (Txt_Required_reading,NULL,NULL,NULL,Box_CLOSABLE);

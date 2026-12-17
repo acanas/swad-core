@@ -315,17 +315,17 @@ void Tmt_ShowCrsTimeTable (void)
    extern const char *Hlp_COURSE_Timetable;
    extern const char *Hlp_PROFILE_Timetable;
    extern const char *Txt_TIMETABLE_TYPES[Tmt_NUM_TIMETABLE_TYPES];
-   static Lay_Show_t ShowGetLink[Usr_NUM_CAN] =
+   static Lay_Display_t DisplayGetLink[Usr_NUM_CAN] =
      {
-      [Usr_CAN_NOT] = Lay_DONT_SHOW,
-      [Usr_CAN    ] = Lay_SHOW,
+      [Usr_CAN_NOT] = Lay_DONT_DISPLAY,
+      [Usr_CAN    ] = Lay_DISPLAY,
      };
-   static Lay_Show_t ShowPrint[Vie_NUM_VIEW_TYPES] =
+   static Lay_Display_t DisplayPrint[Vie_NUM_VIEW_TYPES] =
      {
-      [Vie_VIEW  ] = Lay_SHOW,
-      [Vie_EDIT  ] = Lay_DONT_SHOW,
-      [Vie_CONFIG] = Lay_DONT_SHOW,
-      [Vie_PRINT ] = Lay_DONT_SHOW,
+      [Vie_VIEW  ] = Lay_DISPLAY,
+      [Vie_EDIT  ] = Lay_DONT_DISPLAY,
+      [Vie_CONFIG] = Lay_DONT_DISPLAY,
+      [Vie_PRINT ] = Lay_DONT_DISPLAY,
      };
    const char *Help[Tmt_NUM_TIMETABLE_TYPES] =
      {
@@ -344,7 +344,7 @@ void Tmt_ShowCrsTimeTable (void)
 	                     Gbl.Action.Act == ActPrnMyTT ? Vie_PRINT :
 	                				    Vie_VIEW;
    Grp_MyAllGrps_t MyAllGrps;
-   Lay_Show_t ShowContextualIcons;
+   Lay_Display_t DisplayContextualIcons;
 
    /***** Initializations *****/
    switch (Gbl.Action.Act)
@@ -364,33 +364,33 @@ void Tmt_ShowCrsTimeTable (void)
 	 Err_WrongActionExit ();
      }
 
-   Timetable.ShowIcons.EditCrsTT       = Timetable.Type == Tmt_COURSE_TIMETABLE &&
+   Timetable.DisplayIcons.EditCrsTT       = Timetable.Type == Tmt_COURSE_TIMETABLE &&
 	                                 ViewType == Vie_VIEW &&
-                                         Gbl.Usrs.Me.Role.Logged >= Rol_TCH ? Lay_SHOW :
-									      Lay_DONT_SHOW;
-   Timetable.ShowIcons.EditOfficeHours = Timetable.Type == Tmt_MY_TIMETABLE &&
+                                         Gbl.Usrs.Me.Role.Logged >= Rol_TCH ? Lay_DISPLAY :
+									      Lay_DONT_DISPLAY;
+   Timetable.DisplayIcons.EditOfficeHours = Timetable.Type == Tmt_MY_TIMETABLE &&
 	                                 ViewType == Vie_VIEW &&
                                          (Gbl.Usrs.Me.Role.Available & (1 << Rol_TCH |
-                                                		        1 << Rol_NET)) ? Lay_SHOW :
-                                                		                	 Lay_DONT_SHOW;
-   Timetable.ShowIcons.GetLink         = ShowGetLink[Rsc_CheckIfICanGetLink ()];
-   Timetable.ShowIcons.Print           = ShowPrint[ViewType];
+                                                		        1 << Rol_NET)) ? Lay_DISPLAY :
+                                                		                	 Lay_DONT_DISPLAY;
+   Timetable.DisplayIcons.GetLink         = DisplayGetLink[Rsc_CheckIfICanGetLink ()];
+   Timetable.DisplayIcons.Print           = DisplayPrint[ViewType];
 
    /***** Get whether to show only my groups or all groups *****/
    MyAllGrps = Grp_GetParMyAllGrps ();
 
    /***** Begin box *****/
-   ShowContextualIcons = Timetable.ShowIcons.EditCrsTT       == Lay_SHOW ||
-			 Timetable.ShowIcons.EditOfficeHours == Lay_SHOW ||
-			 Timetable.ShowIcons.GetLink         == Lay_SHOW ||
-			 Timetable.ShowIcons.Print           == Lay_SHOW ? Lay_SHOW :
-									   Lay_DONT_SHOW;
+   DisplayContextualIcons = Timetable.DisplayIcons.EditCrsTT       == Lay_DISPLAY ||
+			 Timetable.DisplayIcons.EditOfficeHours == Lay_DISPLAY ||
+			 Timetable.DisplayIcons.GetLink         == Lay_DISPLAY ||
+			 Timetable.DisplayIcons.Print           == Lay_DISPLAY ? Lay_DISPLAY :
+									   Lay_DONT_DISPLAY;
    Box_BoxBegin (Txt_TIMETABLE_TYPES[Timetable.Type],
-		 ShowContextualIcons == Lay_SHOW ? Tmt_PutContextualIcons :
+		 DisplayContextualIcons == Lay_DISPLAY ? Tmt_PutContextualIcons :
 						   NULL,
-		 ShowContextualIcons == Lay_SHOW ? &Timetable :
+		 DisplayContextualIcons == Lay_DISPLAY ? &Timetable :
 						   NULL,
-		 ShowContextualIcons == Lay_SHOW ? Help[Timetable.Type] :
+		 DisplayContextualIcons == Lay_DISPLAY ? Help[Timetable.Type] :
 						   NULL,
 		 Box_NOT_CLOSABLE);
 
@@ -450,17 +450,17 @@ static void Tmt_PutContextualIcons (const void *Timetable)
      {
       MyAllGrps = Grp_GetParMyAllGrps ();
 
-      if (((struct Tmt_Timetable *) Timetable)->ShowIcons.EditCrsTT       == Lay_SHOW)
+      if (((struct Tmt_Timetable *) Timetable)->DisplayIcons.EditCrsTT       == Lay_DISPLAY)
 	 Ico_PutContextualIconToEdit (ActEdiCrsTT,NULL,
 				      Grp_PutParMyAllGrps,&MyAllGrps);
 
-      if (((struct Tmt_Timetable *) Timetable)->ShowIcons.EditOfficeHours == Lay_SHOW)
+      if (((struct Tmt_Timetable *) Timetable)->DisplayIcons.EditOfficeHours == Lay_DISPLAY)
 	 Ico_PutContextualIconToEdit (ActEdiTut,NULL,NULL,NULL);
 
-      if (((struct Tmt_Timetable *) Timetable)->ShowIcons.GetLink         == Lay_SHOW)
+      if (((struct Tmt_Timetable *) Timetable)->DisplayIcons.GetLink         == Lay_DISPLAY)
 	 Ico_PutContextualIconToGetLink (ActReqLnkCrsTT,NULL,NULL,NULL);
 
-      if (((struct Tmt_Timetable *) Timetable)->ShowIcons.Print           == Lay_SHOW)
+      if (((struct Tmt_Timetable *) Timetable)->DisplayIcons.Print           == Lay_DISPLAY)
 	 Ico_PutContextualIconToPrint (NextAction[((struct Tmt_Timetable *) Timetable)->Type],
 				       Grp_PutParMyAllGrps,&MyAllGrps);
      }

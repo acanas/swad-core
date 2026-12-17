@@ -151,7 +151,7 @@ static void Exa_CreateExam (struct Exa_Exam *Exam,const char *Txt);
 static void Exa_UpdateExam (struct Exa_Exam *Exam,const char *Txt);
 
 static void Exa_GetAndWriteDescription (long ExaCod);
-static void Exa_ShowStudent (struct Usr_Data *UsrDat,Pho_DisplayPhotos_t ShowPhoto);
+static void Exa_ShowStudent (struct Usr_Data *UsrDat,Lay_Display_t DisplayPhoto);
 
 /*****************************************************************************/
 /******************************* Reset exams *********************************/
@@ -1516,13 +1516,13 @@ static void Exa_UpdateExam (struct Exa_Exam *Exam,const char *Txt)
 /******************************** Exam header ********************************/
 /*****************************************************************************/
 
-void Exa_Header (long ExaCod,struct Usr_Data *UsrDat,Pho_DisplayPhotos_t ShowPhoto)
+void Exa_Header (long ExaCod,struct Usr_Data *UsrDat,Lay_Display_t DisplayPhoto)
   {
    /***** Institution, degree and course *****/
    Lay_WriteHeaderClassPhoto (Hie_CRS,Vie_VIEW);
 
    /***** Show student *****/
-   Exa_ShowStudent (UsrDat,ShowPhoto);
+   Exa_ShowStudent (UsrDat,DisplayPhoto);
 
    /***** Exam description *****/
    Exa_GetAndWriteDescription (ExaCod);
@@ -1552,7 +1552,7 @@ static void Exa_GetAndWriteDescription (long ExaCod)
 /************************** Show student row in exam *************************/
 /*****************************************************************************/
 
-static void Exa_ShowStudent (struct Usr_Data *UsrDat,Pho_DisplayPhotos_t ShowPhoto)
+static void Exa_ShowStudent (struct Usr_Data *UsrDat,Lay_Display_t DisplayPhoto)
   {
    extern const char *Txt_ROLES_SINGUL_Abc[Rol_NUM_ROLES][Usr_NUM_SEXS];
    static const char *ClassPhoto[PhoSha_NUM_SHAPES] =
@@ -1587,11 +1587,11 @@ static void Exa_ShowStudent (struct Usr_Data *UsrDat,Pho_DisplayPhotos_t ShowPho
 	    HTM_Comma (); HTM_SP ();
 	    HTM_Txt (UsrDat->FrstName);
 	   }
-	 if (ShowPhoto == Pho_PHOTOS_DISPLAY)
+	 if (DisplayPhoto == Lay_DISPLAY)
 	   {
 	    HTM_BR ();
-	    Pho_ShowUsrPhotoIfAllowed (UsrDat,
-				       ClassPhoto[Gbl.Prefs.PhotoShape],Pho_ZOOM);
+	    Pho_DisplayUsrPhotoIfAllowed (UsrDat,
+				          ClassPhoto[Gbl.Prefs.PhotoShape],Pho_ZOOM);
 	   }
       HTM_DIV_End ();
 

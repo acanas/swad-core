@@ -57,7 +57,7 @@ static void Ann_GetAnnouncementDataFromRow (MYSQL_RES *mysql_res,
                                             struct Ann_Announcement *Announcement);
 
 static void Ann_DrawAnAnnouncement (struct Ann_Announcement *Announcement,
-                                    Lay_Show_t ShowAll,
+                                    Lay_Display_t DisplayAll,
                                     Usr_Can_t ICanEdit);
 static void Ann_PutParAnnCod (const void *AnnCod);
 static void Ann_PutSubjectMessage (const char *Field,const char *Label,
@@ -111,7 +111,7 @@ void Ann_ShowAllAnnouncements (void)
 
 	 /* Show the announcement */
 	 Ann_DrawAnAnnouncement (&Announcement,
-	                         Lay_SHOW,	// Show all announcements
+	                         Lay_DISPLAY,	// Show all announcements
 	                         ICanEdit);
 	}
 
@@ -160,7 +160,7 @@ void Ann_ShowMyAnnouncementsNotMarkedAsSeen (void)
 
 	    /* Show the announcement */
 	    Ann_DrawAnAnnouncement (&Announcement,
-	                            Lay_DONT_SHOW,	// Don't show all announcements
+	                            Lay_DONT_DISPLAY,	// Don't show all announcements
 	                            Usr_CAN_NOT);	// I can not edit
 	   }
 
@@ -205,7 +205,7 @@ static void Ann_GetAnnouncementDataFromRow (MYSQL_RES *mysql_res,
 /*****************************************************************************/
 
 static void Ann_DrawAnAnnouncement (struct Ann_Announcement *Announcement,
-                                    Lay_Show_t ShowAll,
+                                    Lay_Display_t DisplayAll,
                                     Usr_Can_t ICanEdit)
   {
    extern const char *Txt_Users;
@@ -256,9 +256,9 @@ static void Ann_DrawAnAnnouncement (struct Ann_Announcement *Announcement,
 	 /* Begin container for foot */
 	 HTM_DIV_Begin ("class=\"NOTICE_USERS\"");
 
-	    switch (ShowAll)
+	    switch (DisplayAll)
 	      {
-	       case Lay_SHOW:
+	       case Lay_DISPLAY:
 		  /* Users' roles who can view this announcement */
 		  HTM_Txt (Txt_Users); HTM_Colon ();
 		  for (Role  = Rol_UNK, SomeRolesAreSelected = false;
@@ -273,7 +273,7 @@ static void Ann_DrawAnAnnouncement (struct Ann_Announcement *Announcement,
 			HTM_Txt (Txt_ROLES_PLURAL_abc[Role][Usr_SEX_UNKNOWN]);
 		       }
 		  break;
-	       case Lay_DONT_SHOW:
+	       case Lay_DONT_DISPLAY:
 	       default:
 		  /***** Put form to mark announcement as seen *****/
 		  Lay_PutContextualLinkIconText (ActAnnSee,NULL,

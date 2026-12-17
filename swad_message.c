@@ -243,11 +243,11 @@ static void Msg_PutFormMsgUsrs (struct Msg_Messages *Messages)
    extern const char *Txt_Other_recipients;
    extern const char *Txt_Recipients;
    unsigned NumUsrsInCrs = 0;	// Initialized to avoid warning
-   Lay_Show_t ShowUsrsInCrs = Lay_DONT_SHOW;
+   Lay_Display_t DisplayUsrsInCrs = Lay_DONT_DISPLAY;
    bool GetUsrsInCrs;
    bool OtherRecipientsBefore = false;
    char *ClassInput;
-   Pho_DisplayPhotos_t DisplayPhotos;
+   Lay_Display_t DisplayPhotos;
    __attribute__((unused)) Err_SuccessOrError_t SuccessOrError;
 
    Gbl.Usrs.LstUsrs[Rol_STD].NumUsrs =
@@ -330,11 +330,11 @@ static void Msg_PutFormMsgUsrs (struct Msg_Messages *Messages)
 		  Enr_CheckStdsAndPutButtonToEnrolStdsInThisCrs ();
 
 		  /***** Check if it's a big list *****/
-		  ShowUsrsInCrs = Usr_GetIfShowBigList (NumUsrsInCrs,
+		  DisplayUsrsInCrs = Usr_GetIfDisplayBigList (NumUsrsInCrs,
 							Msg_PutParsWriteMsg,Messages,
 							"CopyMessageToHiddenFields();");
 
-		  if (ShowUsrsInCrs == Lay_SHOW)
+		  if (DisplayUsrsInCrs == Lay_DISPLAY)
 		     /***** Get lists of selected users *****/
 		     Usr_GetListsSelectedEncryptedUsrsCods (&Gbl.Usrs.Selected,
 							    Usr_GET_LIST_ALL_USRS);
@@ -378,14 +378,14 @@ static void Msg_PutFormMsgUsrs (struct Msg_Messages *Messages)
 		     Msg_ShowOneUniqueRecipient ();
 		  else
 		    {
-		     if (ShowUsrsInCrs == Lay_SHOW)
+		     if (DisplayUsrsInCrs == Lay_DISPLAY)
 		       {
 			/***** Show potential recipients *****/
 			Usr_ListUsersToSelect (&Gbl.Usrs.Selected,DisplayPhotos);
 			OtherRecipientsBefore = true;
 		       }
 		     UsrClp_ListUsrsInMyClipboard (Frm_PUT_FORM,
-						   Lay_DONT_SHOW);	// Don't show if empty
+						   Lay_DONT_DISPLAY);	// Don't show if empty
 		     if (!OtherRecipientsBefore)
 		        OtherRecipientsBefore = (Gbl.Usrs.LstUsrs[Rol_UNK].NumUsrs != 0);
 		     Msg_WriteFormUsrsIDsOrNicksOtherRecipients (OtherRecipientsBefore ? Txt_Other_recipients :
@@ -530,7 +530,7 @@ static void Msg_ShowOneUniqueRecipient (void)
      };
 
    /***** Show user's photo *****/
-   Pho_ShowUsrPhotoIfAllowed (&Gbl.Usrs.Other.UsrDat,
+   Pho_DisplayUsrPhotoIfAllowed (&Gbl.Usrs.Other.UsrDat,
                               ClassPhoto[Gbl.Prefs.PhotoShape],Pho_ZOOM);
 
    /****** Write user's IDs ******/
@@ -2423,7 +2423,7 @@ static void Msg_WriteMsgFrom (struct Msg_Messages *Messages,
 
 	 /***** Put user's photo *****/
 	 HTM_TD_Begin ("class=\"CM\" style=\"width:30px;\"");
-	    Pho_ShowUsrPhotoIfAllowed (UsrDat,
+	    Pho_DisplayUsrPhotoIfAllowed (UsrDat,
 	                               ClassPhoto[Gbl.Prefs.PhotoShape],Pho_ZOOM);
 	 HTM_TD_End ();
 
@@ -2521,7 +2521,7 @@ static void Msg_WriteMsgTo (struct Msg_Messages *Messages,long MsgCod)
    Exi_Exist_t DeletedOrExistsByDst;
    CloOpe_ClosedOrOpen_t ClosedOrOpenByDst;
    Exi_Exist_t UsrExists;
-   Pho_DisplayPhotos_t DisplayPhotos;
+   Lay_Display_t DisplayPhotos;
    char PhotoURL[WWW_MAX_BYTES_WWW + 1];
 
    /***** Get number of recipients of a message from database *****/
@@ -2586,9 +2586,9 @@ static void Msg_WriteMsgTo (struct Msg_Messages *Messages,long MsgCod)
 
 	       /* Put user's photo */
 	       HTM_TD_Begin ("class=\"CT\" style=\"width:30px;\"");
-		  DisplayPhotos = UsrExists == Exi_EXISTS ? Pho_ShowingUsrPhotoIsAllowed (&UsrDat,PhotoURL) :
-							 Pho_PHOTOS_DONT_DISPLAY;
-		  Pho_ShowUsrPhoto (&UsrDat,DisplayPhotos == Pho_PHOTOS_DISPLAY ? PhotoURL :
+		  DisplayPhotos = UsrExists == Exi_EXISTS ? Pho_DisplayingUsrPhotoIsAllowed (&UsrDat,PhotoURL) :
+							 Lay_DONT_DISPLAY;
+		  Pho_ShowUsrPhoto (&UsrDat,DisplayPhotos == Lay_DISPLAY ? PhotoURL :
 									    NULL,
 				    ClassPhoto[Gbl.Prefs.PhotoShape],Pho_ZOOM);
 	       HTM_TD_End ();
@@ -2862,7 +2862,7 @@ void Msg_ListBannedUsrs (void)
 
 		     /* Show photo */
 		     HTM_TD_Begin ("class=\"LM\" style=\"width:30px;\"");
-			Pho_ShowUsrPhotoIfAllowed (&UsrDat,
+			Pho_DisplayUsrPhotoIfAllowed (&UsrDat,
 						   ClassPhoto[Gbl.Prefs.PhotoShape],Pho_ZOOM);
 		     HTM_TD_End ();
 

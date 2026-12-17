@@ -37,7 +37,7 @@
 
 long FAQ_DB_CreateQaA (const struct Tre_Node *Node);
 unsigned FAQ_DB_GetListQaAs (MYSQL_RES **mysql_res,long NodCod,
-                             Lay_Show_t ShowHiddenQaAs);
+                             Lay_Display_t DisplayHiddenQaAs);
 Exi_Exist_t FAQ_DB_GetQaADataByCod (MYSQL_RES **mysql_res,long ItmCod);
 
 void FAQ_DB_UpdateQaA (const struct Tre_Node *Node);

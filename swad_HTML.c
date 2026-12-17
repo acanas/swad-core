@@ -130,54 +130,34 @@ void HTM_TABLE_Begin (const char *fmt,...)
 
 void HTM_TABLE_BeginPadding (unsigned CellPadding)
   {
-   HTM_Txt ("<table");
-
-   if (CellPadding)
-      HTM_TxtF (" class=\"CELLS_PAD_%u\"",
-	        CellPadding);	// CellPadding must be 0, 1, 2, 5 or 10
-
-   HTM_Txt (">");
+   // CellPadding must be 0, 1, 2, 5 or 10
+   HTM_TxtF ("<table class=\"CELLS_PAD_%u\">",CellPadding);
 
    HTM_TABLE_NestingLevel++;
   }
 
 void HTM_TABLE_BeginCenterPadding (unsigned CellPadding)
   {
-   if (CellPadding)
-     {
-      HTM_TxtF ("<table class=\"TBL_CENTER CELLS_PAD_%u\">",
-	        CellPadding);	// CellPadding must be 0, 1, 2, 5 or 10
+   // CellPadding must be 0, 1, 2, 5 or 10
+   HTM_TxtF ("<table class=\"TBL_CENTER CELLS_PAD_%u\">",CellPadding);
 
-      HTM_TABLE_NestingLevel++;
-     }
-   else
-      HTM_Txt ("<table class=\"TBL_CENTER\">");
+   HTM_TABLE_NestingLevel++;
   }
 
 void HTM_TABLE_BeginRightPadding (unsigned CellPadding)
   {
-   if (CellPadding)
-     {
-      HTM_TxtF ("<table class=\"TBL_RIGHT CELLS_PAD_%u\">",
-	        CellPadding);	// CellPadding must be 0, 1, 2, 5 or 10
+   // CellPadding must be 0, 1, 2, 5 or 10
+   HTM_TxtF ("<table class=\"TBL_RIGHT CELLS_PAD_%u\">",CellPadding);
 
-      HTM_TABLE_NestingLevel++;
-     }
-   else
-      HTM_Txt ("<table class=\"TBL_RIGHT\">");
+   HTM_TABLE_NestingLevel++;
   }
 
 void HTM_TABLE_BeginWidePadding (unsigned CellPadding)
   {
-   if (CellPadding)
-     {
-      HTM_TxtF ("<table class=\"FRAME_TBL_WIDE CELLS_PAD_%u\">",
-	        CellPadding);	// CellPadding must be 0, 1, 2, 5 or 10
+   // CellPadding must be 0, 1, 2, 5 or 10
+   HTM_TxtF ("<table class=\"FRAME_TBL_WIDE CELLS_PAD_%u\">",CellPadding);
 
-      HTM_TABLE_NestingLevel++;
-     }
-   else
-      HTM_TABLE_BeginWide ();
+   HTM_TABLE_NestingLevel++;
   }
 
 void HTM_TABLE_BeginWide (void)
@@ -189,12 +169,8 @@ void HTM_TABLE_BeginWide (void)
 
 void HTM_TABLE_BeginWideMarginPadding (unsigned CellPadding)
   {
-   if (CellPadding)
-      HTM_TxtF ("<table class=\"FRAME_TBL_WIDE_MARGIN CELLS_PAD_%u\">",
-	        CellPadding);	// CellPadding must be 0, 1, 2, 5, 10, 20
-
-   else
-      HTM_Txt ("<table class=\"FRAME_TBL_WIDE_MARGIN\">");
+   // CellPadding must be 0, 1, 2, 5, 10, 20
+   HTM_TxtF ("<table class=\"FRAME_TBL_WIDE_MARGIN CELLS_PAD_%u\">",CellPadding);
 
    HTM_TABLE_NestingLevel++;
   }

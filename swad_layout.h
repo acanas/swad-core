@@ -36,10 +36,10 @@
 /****************************** Public constants *****************************/
 /*****************************************************************************/
 
-#define Lay_HIDE_BOTH_COLUMNS	0						// 00
-#define Lay_SHOW_RIGHT_COLUMN	1						// 01
-#define Lay_SHOW_LEFT_COLUMN	2						// 10
-#define Lay_SHOW_BOTH_COLUMNS (Lay_SHOW_LEFT_COLUMN | Lay_SHOW_RIGHT_COLUMN)	// 11
+#define Lay_HIDE_BOTH_COLUMNS		0						// 00
+#define Lay_DISPLAY_RIGHT_COLUMN	1						// 01
+#define Lay_DISPLAY_LEFT_COLUMN		2						// 10
+#define Lay_DISPLAY_BOTH_COLUMNS (Lay_DISPLAY_LEFT_COLUMN | Lay_DISPLAY_RIGHT_COLUMN)	// 11
 
 // Used to avoid writing more than once the HTML head or end when aborting program on error
 // Respect the order, because from one state you move to the next
@@ -66,12 +66,13 @@ typedef enum
    Lay_HORIZONTAL_LINE_AT_RIGHT,
   } Lay_HorizontalLineAtRight_t;
 
-#define Lay_NUM_SHOW 2
+#define Lay_NUM_SHOW 3
 typedef enum
   {
-   Lay_DONT_SHOW,
-   Lay_SHOW,
-  } Lay_Show_t;
+   Lay_UNKNOWN,
+   Lay_DONT_DISPLAY,
+   Lay_DISPLAY,
+  } Lay_Display_t;
 
 #define Lay_NUM_SHOWING_ONE_OR_SEVERAL 2
 typedef enum
@@ -140,9 +141,9 @@ void Lay_WriteIndex (unsigned Index,const char *Class);
 void Lay_WriteLinkToUpdate (const char *Txt,const char *OnSubmit);
 
 //--------------------------- Show / don't show -------------------------------
-Lay_Show_t Lay_GetShowFromYN (char Ch);
-Lay_Show_t Lay_GetParShow (const char *ParName);
-Lay_Show_t Lay_ToggleShow (Lay_Show_t Show);
+Lay_Display_t Lay_GetDisplayFromYN (char Ch);
+Lay_Display_t Lay_GetParDisplay (const char *ParName);
+Lay_Display_t Lay_ToggleDisplay (Lay_Display_t Display);
 
 //-------------------------------- Figures ------------------------------------
 void Lay_GetAndShowNumUsrsPerSideColumns (Hie_Level_t HieLvl);

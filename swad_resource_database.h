@@ -49,7 +49,7 @@ void Rsc_DB_RemoveLinkFromClipboard (struct Rsc_Link *Link);
 long Rsc_DB_CreateRsc (const struct Tre_Node *Node);
 
 unsigned Rsc_DB_GetListRscs (MYSQL_RES **mysql_res,long NodCod,
-                             Lay_Show_t ShowHiddenResources);
+                             Lay_Display_t DisplayHiddenResources);
 Exi_Exist_t Rsc_DB_GetRscDataByCod (MYSQL_RES **mysql_res,long ItmCod);
 
 void Rsc_DB_UpdateRsc (const struct Tre_Node *Node);

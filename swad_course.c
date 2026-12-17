@@ -1489,35 +1489,35 @@ void Crs_ChangeCrsStatus (void)
 void Crs_ContEditAfterChgCrs (void)
   {
    extern const char *Txt_Go_to_X_QUESTION;
-   static Lay_Show_t Show[Usr_NUM_BELONG] =
+   static Lay_Display_t Display[Usr_NUM_BELONG] =
      {
-      [Usr_DONT_BELONG] = Lay_SHOW,
-      [Usr_BELONG     ] = Lay_DONT_SHOW,
+      [Usr_DONT_BELONG] = Lay_DISPLAY,
+      [Usr_BELONG     ] = Lay_DONT_DISPLAY,
      };
-   Lay_Show_t ShowButtonToRequestRegistration;
+   Lay_Display_t DisplayButtonToRequestRegistration;
    char *Title;
 
    /***** Begin alert *****/
    Ale_ShowLastAlertAndButtonBegin ();
 
    /***** Put button to request my registration in course *****/
-   ShowButtonToRequestRegistration = Lay_DONT_SHOW;
+   DisplayButtonToRequestRegistration = Lay_DONT_DISPLAY;
    switch (Gbl.Usrs.Me.Role.Logged)
      {
       case Rol_GST:	// I do not belong to any course
-	 ShowButtonToRequestRegistration = Lay_SHOW;
+	 DisplayButtonToRequestRegistration = Lay_DISPLAY;
 	 break;
       case Rol_USR:
-	 ShowButtonToRequestRegistration = Show[Hie_CheckIfUsrBelongsTo (Hie_CRS,
-								         Gbl.Usrs.Me.UsrDat.UsrCod,
-								         Crs_EditingCrs->HieCod,
-								         Hie_DB_ANY_COURSE)];
+	 DisplayButtonToRequestRegistration = Display[Hie_CheckIfUsrBelongsTo (Hie_CRS,
+									       Gbl.Usrs.Me.UsrDat.UsrCod,
+									       Crs_EditingCrs->HieCod,
+									       Hie_DB_ANY_COURSE)];
 	 break;
       case Rol_STD:
       case Rol_NET:
       case Rol_TCH:
 	 if (Crs_EditingCrs->HieCod != Gbl.Hie.Node[Hie_CRS].HieCod)
-	    ShowButtonToRequestRegistration = Show[Hie_CheckIfUsrBelongsTo (Hie_CRS,
+	    DisplayButtonToRequestRegistration = Display[Hie_CheckIfUsrBelongsTo (Hie_CRS,
 									    Gbl.Usrs.Me.UsrDat.UsrCod,
 									    Crs_EditingCrs->HieCod,
 									    Hie_DB_ANY_COURSE)];
@@ -1526,7 +1526,7 @@ void Crs_ContEditAfterChgCrs (void)
 	 break;
 
      }
-   if (ShowButtonToRequestRegistration == Lay_SHOW)
+   if (DisplayButtonToRequestRegistration == Lay_DISPLAY)
       Crs_PutButtonToRegisterInCrs ();
 
    /***** Show question "Go to ... ?" *****/

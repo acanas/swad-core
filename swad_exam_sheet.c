@@ -146,7 +146,7 @@ static void ExaShe_ListOrPrintSheets (Act_Action_t NextAction,
    struct Exa_Exams Exams;
    struct ExaSes_Session Session;
    unsigned NumColsFromForm;
-   Pho_DisplayPhotos_t ShowPhotosFromForm;
+   Lay_Display_t DisplayPhotosFromForm;
    struct Usr_ListUsrCods ListCods;
 
    /***** Reset exams context *****/
@@ -169,8 +169,8 @@ static void ExaShe_ListOrPrintSheets (Act_Action_t NextAction,
    ExaSes_UpdateNumCols (&Session,NumColsFromForm);
 
    /* Get and update whether to display users' photos */
-   ShowPhotosFromForm = Set_GetParDisplayPhotos ();
-   ExaSes_UpdateShowPhotos (&Session,ShowPhotosFromForm);
+   DisplayPhotosFromForm = Set_GetParDisplayPhotos ();
+   ExaSes_UpdateDisplayPhotos (&Session,DisplayPhotosFromForm);
 
    if (ViewType == Vie_VIEW)
      {

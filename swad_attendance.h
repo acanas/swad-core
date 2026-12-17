@@ -80,7 +80,7 @@ struct Att_Events
    unsigned ThisPage;
    struct Att_Event Event;	// Current attendance event
    long SelectedAttCod;		// Selected attendance event code
-   Lay_Show_t ShowDetails;
+   Lay_Display_t DisplayDetails;
    char *StrAttCodsSelected;
   };
 

@@ -57,7 +57,7 @@ void Sco_PutSelectorScope (const char *ParName,HTM_Attributes_t Attributes,
    extern const char *Txt_HIERARCHY_SINGUL_Abc[Hie_NUM_LEVELS];
    Hie_Level_t L;
    unsigned ScopeUnsigned;
-   Lay_Show_t ShowScope;
+   Lay_Display_t DisplayScope;
 
    HTM_SELECT_Begin (Attributes,NULL,
 		     "id=\"%s\" name=\"%s\""
@@ -70,11 +70,11 @@ void Sco_PutSelectorScope (const char *ParName,HTM_Attributes_t Attributes,
 	 if ((AllowedLvls & (1 << L)))
 	   {
 	    /* Don't put forbidden options in selectable list */
-	    ShowScope = Lay_DONT_SHOW;
+	    DisplayScope = Lay_DONT_DISPLAY;
 	    switch (L)
 	      {
 	       case Hie_SYS:
-		  ShowScope = Lay_SHOW;
+		  DisplayScope = Lay_DISPLAY;
 		  break;
 	       case Hie_CTY:
 	       case Hie_INS:
@@ -82,13 +82,13 @@ void Sco_PutSelectorScope (const char *ParName,HTM_Attributes_t Attributes,
 	       case Hie_DEG:
 	       case Hie_CRS:
 		  if (Gbl.Hie.Node[L].HieCod > 0)
-		     ShowScope = Lay_SHOW;
+		     DisplayScope = Lay_DISPLAY;
 		  break;
 	       default:
 		  break;
 	      }
 
-	    if (ShowScope == Lay_SHOW)
+	    if (DisplayScope == Lay_DISPLAY)
 	      {
 	       /***** Write allowed option *****/
 	       ScopeUnsigned = (unsigned) L;

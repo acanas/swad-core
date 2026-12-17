@@ -104,17 +104,17 @@ static void Ins_EditingInsDestructor ();
 static void Ins_FormToGoToMap (struct Hie_Node *Ins);
 
 static void Ins_GetAndShowInssOrderedByNumCtrs (Hie_Level_t HieLvl,
-						Pho_DisplayPhotos_t DisplayPhotos);
+						Lay_Display_t DisplayPhotos);
 static void Ins_GetAndShowInssOrderedByNumDegs (Hie_Level_t HieLvl,
-						Pho_DisplayPhotos_t DisplayPhotos);
+						Lay_Display_t DisplayPhotos);
 static void Ins_GetAndShowInssOrderedByNumCrss (Hie_Level_t HieLvl,
-						Pho_DisplayPhotos_t DisplayPhotos);
+						Lay_Display_t DisplayPhotos);
 static void Ins_GetAndShowInssOrderedByNumUsrsInCrss (Hie_Level_t HieLvl,
-						      Pho_DisplayPhotos_t DisplayPhotos);
+						      Lay_Display_t DisplayPhotos);
 static void Ins_GetAndShowInssOrderedByNumUsrsWhoClaimToBelongToThem (Hie_Level_t HieLvl,
-								      Pho_DisplayPhotos_t DisplayPhotos);
+								      Lay_Display_t DisplayPhotos);
 static void Ins_ShowInss (MYSQL_RES **mysql_res,unsigned NumInss,
-		          const char *TxtFigure,Pho_DisplayPhotos_t DisplayPhotos);
+		          const char *TxtFigure,Lay_Display_t DisplayPhotos);
 static unsigned Ins_GetInsAndStat (struct Hie_Node *Ins,MYSQL_RES *mysql_res);
 
 /*****************************************************************************/
@@ -209,7 +209,7 @@ void Ins_SeeInsWithPendingCtrs (void)
 /*****************************************************************************/
 
 void Ins_DrawInsLogoWithLink (struct Hie_Node *Ins,
-			      Pho_DisplayPhotos_t DisplayPhotos,
+			      Lay_Display_t DisplayPhotos,
 			      const char *IconClass)
   {
    static Hie_PutLink_t PutOrDontPutLink[Frm_NUM_INSIDE] =
@@ -229,11 +229,11 @@ void Ins_DrawInsLogoWithLink (struct Hie_Node *Ins,
 
    switch (DisplayPhotos)
      {
-      case Pho_PHOTOS_DISPLAY:
+      case Lay_DISPLAY:
 	 Lgo_DrawLogo (Hie_INS,Ins,IconClass);
 	 break;
-      case Pho_PHOTOS_UNKNOWN:
-      case Pho_PHOTOS_DONT_DISPLAY:
+      case Lay_UNKNOWN:
+      case Lay_DONT_DISPLAY:
       default:
 	 HTM_Txt (Ins->ShrtName);
 	 break;
@@ -1625,7 +1625,7 @@ void Ins_GetAndShowInssStats (Hie_Level_t HieLvl)
   {
    extern const char *Hlp_ANALYTICS_Figures_institutions;
    extern const char *Txt_HIERARCHY_PLURAL_Abc[Hie_NUM_LEVELS];
-   Pho_DisplayPhotos_t DisplayPhotos;
+   Lay_Display_t DisplayPhotos;
    struct Fig_Figures Figures;
 
    /***** Begin box *****/
@@ -1667,7 +1667,7 @@ void Ins_GetAndShowInssStats (Hie_Level_t HieLvl)
 /*****************************************************************************/
 
 static void Ins_GetAndShowInssOrderedByNumCtrs (Hie_Level_t HieLvl,
-						Pho_DisplayPhotos_t DisplayPhotos)
+						Lay_Display_t DisplayPhotos)
   {
    extern const char *Txt_Institutions_by_number_of_centers;
    extern const char *Txt_HIERARCHY_PLURAL_Abc[Hie_NUM_LEVELS];
@@ -1694,7 +1694,7 @@ static void Ins_GetAndShowInssOrderedByNumCtrs (Hie_Level_t HieLvl,
 /*****************************************************************************/
 
 static void Ins_GetAndShowInssOrderedByNumDegs (Hie_Level_t HieLvl,
-						Pho_DisplayPhotos_t DisplayPhotos)
+						Lay_Display_t DisplayPhotos)
   {
    extern const char *Txt_Institutions_by_number_of_degrees;
    extern const char *Txt_HIERARCHY_PLURAL_Abc[Hie_NUM_LEVELS];
@@ -1723,7 +1723,7 @@ static void Ins_GetAndShowInssOrderedByNumDegs (Hie_Level_t HieLvl,
 /*****************************************************************************/
 
 static void Ins_GetAndShowInssOrderedByNumCrss (Hie_Level_t HieLvl,
-						Pho_DisplayPhotos_t DisplayPhotos)
+						Lay_Display_t DisplayPhotos)
   {
    extern const char *Txt_Institutions_by_number_of_courses;
    extern const char *Txt_HIERARCHY_PLURAL_Abc[Hie_NUM_LEVELS];
@@ -1752,7 +1752,7 @@ static void Ins_GetAndShowInssOrderedByNumCrss (Hie_Level_t HieLvl,
 /*****************************************************************************/
 
 static void Ins_GetAndShowInssOrderedByNumUsrsInCrss (Hie_Level_t HieLvl,
-						      Pho_DisplayPhotos_t DisplayPhotos)
+						      Lay_Display_t DisplayPhotos)
   {
    extern const char *Txt_Institutions_by_number_of_users_in_courses;
    extern const char *Txt_Users;
@@ -1782,7 +1782,7 @@ static void Ins_GetAndShowInssOrderedByNumUsrsInCrss (Hie_Level_t HieLvl,
 /*****************************************************************************/
 
 static void Ins_GetAndShowInssOrderedByNumUsrsWhoClaimToBelongToThem (Hie_Level_t HieLvl,
-								      Pho_DisplayPhotos_t DisplayPhotos)
+								      Lay_Display_t DisplayPhotos)
   {
    extern const char *Txt_Institutions_by_number_of_users_who_claim_to_belong_to_them;
    extern const char *Txt_Users;
@@ -1812,7 +1812,7 @@ static void Ins_GetAndShowInssOrderedByNumUsrsWhoClaimToBelongToThem (Hie_Level_
 /*****************************************************************************/
 
 static void Ins_ShowInss (MYSQL_RES **mysql_res,unsigned NumInss,
-		          const char *TxtFigure,Pho_DisplayPhotos_t DisplayPhotos)
+		          const char *TxtFigure,Lay_Display_t DisplayPhotos)
   {
    extern const char *Txt_HIERARCHY_SINGUL_Abc[Hie_NUM_LEVELS];
    unsigned NumIns;
@@ -1881,7 +1881,7 @@ static void Ins_ShowInss (MYSQL_RES **mysql_res,unsigned NumInss,
 			   ParCod_PutPar (ParCod_Ins,Ins.HieCod);
 			   HTM_BUTTON_Submit_Begin (Ins.ShrtName,NULL,
 						    "class=\"LM BT_LINK\"");
-			      if (DisplayPhotos == Pho_PHOTOS_DISPLAY)
+			      if (DisplayPhotos == Lay_DISPLAY)
 				{
 				 Lgo_DrawLogo (Hie_INS,&Ins,"ICO40x40");
 				 HTM_NBSP ();

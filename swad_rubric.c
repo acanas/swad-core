@@ -89,11 +89,11 @@ const char *Rub_ParValues[Rub_NUM_VALUES] =
 #define Rub_RUBRICS_SELECTOR_ID		"rub_selector"
 #define Rub_RUBRICS_TABLE_ID		"rub_table"
 
-static unsigned Rub_ColSpan[Pho_NUM_PHOTOS] =
+static unsigned Rub_ColSpan[Lay_NUM_SHOW] =
   {
-   [Pho_PHOTOS_UNKNOWN  ] = 3,
-   [Pho_PHOTOS_DONT_DISPLAY] = 3,
-   [Pho_PHOTOS_DISPLAY     ] = 4,
+   [Lay_UNKNOWN     ] = 3,
+   [Lay_DONT_DISPLAY] = 3,
+   [Lay_DISPLAY     ] = 4,
   };
 
 /*****************************************************************************/
@@ -139,7 +139,7 @@ static HTM_Attributes_t Rub_Checked (const struct Rub_ListRubCods *LstRubsSel,
 
 static void Rub_WriteRubricsTableHead (struct Rub_Rubrics *Rubrics,
 				       const struct Rub_ListRubCods *LstRubsSel,
-				       Pho_DisplayPhotos_t DisplayPhotos);
+				       Lay_Display_t DisplayPhotos);
 static void Rub_PutLinkRubric (const struct Rub_Rubric *Rubric);
 static void Rub_WriteRowUsrTableRubrics (struct Rub_Rubrics *Rubrics,
 					 struct Rub_ListRubCods *LstRubsSel,
@@ -2007,7 +2007,7 @@ void Rub_RubricBasedGradesTable (struct Rub_Rubrics *Rubrics,
 
 static void Rub_WriteRubricsTableHead (struct Rub_Rubrics *Rubrics,
 				       const struct Rub_ListRubCods *LstRubsSel,
-				       Pho_DisplayPhotos_t DisplayPhotos)
+				       Lay_Display_t DisplayPhotos)
   {
    extern const char *Txt_ROLES_SINGUL_Abc[Rol_NUM_ROLES][Usr_NUM_SEXS];
    unsigned NumRubric;
@@ -2086,7 +2086,7 @@ static void Rub_WriteRowUsrTableRubrics (struct Rub_Rubrics *Rubrics,
    char *Anchor;
    unsigned NumRubric;
    struct Rub_Rubric Rubric;
-   Lay_Show_t ShowRubric;
+   Lay_Display_t DisplayRubric;
    struct Rub_Node *TOS = NULL;
    Err_SuccessOrError_t RecursiveTree;
    Lay_Highlight_t HighlightRow = UsrDat->UsrCod == Gbl.Usrs.Other.UsrDat.UsrCod ? Lay_HIGHLIGHT :
@@ -2107,10 +2107,10 @@ static void Rub_WriteRowUsrTableRubrics (struct Rub_Rubrics *Rubrics,
       HTM_TD_End ();
 
       /***** Show user's photo *****/
-      if (Settings->DisplayPhotos == Pho_PHOTOS_DISPLAY)
+      if (Settings->DisplayPhotos == Lay_DISPLAY)
 	{
 	 HTM_TD_Begin ("class=\"LM LINE_BOTTOM\"");
-	    Pho_ShowUsrPhotoIfAllowed (UsrDat,
+	    Pho_DisplayUsrPhotoIfAllowed (UsrDat,
 	                               ClassPhoto[Gbl.Prefs.PhotoShape],Pho_ZOOM);
 	 HTM_TD_End ();
 	}
@@ -2140,8 +2140,8 @@ static void Rub_WriteRowUsrTableRubrics (struct Rub_Rubrics *Rubrics,
 	   NumRubric < Rubrics->Num;
 	   NumRubric++)
 	{
-	 ShowRubric = Rub_Checked (LstRubsSel,Rubrics->Lst[NumRubric]) == HTM_CHECKED ? Lay_SHOW :
-										        Lay_DONT_SHOW;
+	 DisplayRubric = Rub_Checked (LstRubsSel,Rubrics->Lst[NumRubric]) == HTM_CHECKED ? Lay_DISPLAY :
+										        Lay_DONT_DISPLAY;
 	 /***** Allocate memory for rubric *****/
 	 Rub_RubricConstructor (&Rubric);
 
@@ -2150,7 +2150,7 @@ static void Rub_WriteRowUsrTableRubrics (struct Rub_Rubrics *Rubrics,
 	    Rub_GetRubricDataByCod (&Rubric);
 
 	    /***** Show table column with the criteria and the total rubric score *****/
-	    if (ShowRubric == Lay_SHOW)
+	    if (DisplayRubric == Lay_DISPLAY)
 	       HTM_TD_Begin ("class=\"RB DAT_SMALL_NOBR_%s LINE_BOTTOM LINE_RIGHT\"",
 			     The_GetSuffix ());
 
@@ -2158,23 +2158,23 @@ static void Rub_WriteRowUsrTableRubrics (struct Rub_Rubrics *Rubrics,
 	    RecursiveTree = RubCri_ComputeAndShowUsrRubricScore (UsrsViewType,
 								 UsrDat,
 								 &Rubric,
-								 ShowRubric,&TOS,
+								 DisplayRubric,&TOS,
 								 NextAction,Anchor,
 								 FuncPars,Args,
 								 Settings);
 	    /* Total rubric score */
-	    if (ShowRubric == Lay_SHOW)
+	    if (DisplayRubric == Lay_DISPLAY)
 	      {
 		  HTM_DIV_Begin ("class=\"LINE_TOP\"");
 		     switch (RecursiveTree)
 		       {
 			case Err_SUCCESS:
 			   /* Minimum value */
-			   if (Settings->DisplayLimCrit == Rub_DISPLAY)
+			   if (Settings->DisplayLimCrit == Lay_DISPLAY)
 			     {
 			      HTM_SPAN_Begin ("class=\"DAT_SMALL_LIGHT_%s\"",The_GetSuffix ());
 				 HTM_OpenParenthesis ();
-				 HTM_Double2Decimals (Rubric.Values[Rub_MIN]);
+				 HTM_DoubleFewDigits (Rubric.Values[Rub_MIN]);
 				 HTM_Txt ("&le;");
 			      HTM_SPAN_End ();
 			     }
@@ -2185,11 +2185,11 @@ static void Rub_WriteRowUsrTableRubrics (struct Rub_Rubrics *Rubrics,
 			   HTM_SPAN_End ();
 
 			   /* Maximum value */
-			   if (Settings->DisplayLimCrit == Rub_DISPLAY)
+			   if (Settings->DisplayLimCrit == Lay_DISPLAY)
 			     {
 			      HTM_SPAN_Begin ("class=\"DAT_SMALL_LIGHT_%s\"",The_GetSuffix ());
 				 HTM_Txt ("&le;");
-				 HTM_Double2Decimals (Rubric.Values[Rub_MAX]);
+				 HTM_DoubleFewDigits (Rubric.Values[Rub_MAX]);
 				 HTM_CloseParenthesis ();
 			      HTM_SPAN_End ();
 			     }

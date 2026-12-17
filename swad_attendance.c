@@ -66,11 +66,11 @@ extern struct Globals Gbl;
 #define Att_ATTENDANCE_TABLE_ID		"att_table"
 #define Att_ATTENDANCE_DETAILS_ID	"att_details"
 
-static unsigned Att_ColSpan[Pho_NUM_PHOTOS] =
+static unsigned Att_ColSpan[Lay_NUM_SHOW] =
   {
-   [Pho_PHOTOS_UNKNOWN  ] = 3,
-   [Pho_PHOTOS_DONT_DISPLAY] = 3,
-   [Pho_PHOTOS_DISPLAY     ] = 4,
+   [Lay_UNKNOWN  ] = 3,
+   [Lay_DONT_DISPLAY] = 3,
+   [Lay_DISPLAY     ] = 4,
   };
 
 /*****************************************************************************/
@@ -112,7 +112,7 @@ static void Att_ListEventStudents (struct Att_Events *Events);
 static void Att_WriteRowUsrToCallTheRoll (unsigned NumUsr,
                                           struct Usr_Data *UsrDat,
                                           struct Att_Event *Event,
-                                          Pho_DisplayPhotos_t DisplayPhotos);
+                                          Lay_Display_t DisplayPhotos);
 static void Att_PutLinkEvent (struct Att_Event *Event,
 			      const char *Title,const char *Txt);
 static unsigned Att_GetNumUsrsFromAListWhoAreInEvent (long AttCod,
@@ -143,10 +143,10 @@ static void Att_ListUsrsAttendanceTable (struct Att_Events *Events,
                                          Vie_UsrsViewType_t UsrsViewType,
 	                                 const struct Usr_ListUsrCods *ListCods);
 static void Att_WriteTableHeadSeveralAttEvents (struct Att_Events *Events,
-						Pho_DisplayPhotos_t DisplayPhotos);
+						Lay_Display_t DisplayPhotos);
 static void Att_WriteRowUsrSeveralAttEvents (const struct Att_Events *Events,
                                              unsigned NumUsr,struct Usr_Data *UsrDat,
-                                             Pho_DisplayPhotos_t DisplayPhotos);
+                                             Lay_Display_t DisplayPhotos);
 static void Att_PutCheckOrCross (Att_AbsentOrPresent_t Present);
 static void Att_ListStdsWithAttEventsDetails (struct Att_Events *Events,
                                               const struct Usr_ListUsrCods *ListCods);
@@ -187,7 +187,7 @@ void Att_ResetEvents (struct Att_Events *Events)
    Events->ThisPage		= 0;
    Events->Event.AttCod		=
    Events->SelectedAttCod	= -1L;
-   Events->ShowDetails		= Lay_DONT_SHOW;
+   Events->DisplayDetails		= Lay_DONT_DISPLAY;
    Events->StrAttCodsSelected	= NULL;
   }
 
@@ -1447,7 +1447,7 @@ static void Att_ListEventOnlyMeAsStudent (struct Att_Event *Event)
    extern const char *Txt_Teachers_comment;
    extern const char *Txt_ROLES_SINGUL_Abc[Rol_NUM_ROLES][Usr_NUM_SEXS];
    static Usr_Can_t ICanMakeAnyChange;
-   Pho_DisplayPhotos_t DisplayPhotos;
+   Lay_Display_t DisplayPhotos;
 
    /***** Set who can edit *****/
    ICanMakeAnyChange = Usr_CAN_NOT;
@@ -1485,7 +1485,7 @@ static void Att_ListEventOnlyMeAsStudent (struct Att_Event *Event)
 	 HTM_TR_Begin (NULL);
 
 	    HTM_TH_Empty (3);
-	    if (DisplayPhotos == Pho_PHOTOS_DISPLAY)
+	    if (DisplayPhotos == Lay_DISPLAY)
 	       HTM_TH_Empty (1);
 	    HTM_TH_Span (Txt_ROLES_SINGUL_Abc[Rol_STD][Usr_SEX_UNKNOWN],HTM_HEAD_LEFT,1,2,NULL);
 	    HTM_TH      (Txt_Student_comment                           ,HTM_HEAD_LEFT);
@@ -1525,7 +1525,7 @@ static void Att_ListEventStudents (struct Att_Events *Events)
    unsigned NumUsr;
    struct Usr_Data UsrDat;
    static Usr_Can_t ICanMakeAnyChange;
-   Pho_DisplayPhotos_t DisplayPhotos;
+   Lay_Display_t DisplayPhotos;
 
    /***** Set who can edit *****/
    switch (Gbl.Usrs.Me.Role.Logged)
@@ -1580,7 +1580,7 @@ static void Att_ListEventStudents (struct Att_Events *Events)
 	       HTM_TR_Begin (NULL);
 
 		  HTM_TH_Empty (3);
-		  if (DisplayPhotos == Pho_PHOTOS_DISPLAY)
+		  if (DisplayPhotos == Lay_DISPLAY)
 		     HTM_TH_Empty (1);
 		  HTM_TH_Span (Txt_ROLES_SINGUL_Abc[Rol_STD][Usr_SEX_UNKNOWN],HTM_HEAD_LEFT,1,2,NULL);
 		  HTM_TH      (Txt_Student_comment                           ,HTM_HEAD_LEFT);
@@ -1651,7 +1651,7 @@ static void Att_PutParAttCod (const void *Events)
 static void Att_WriteRowUsrToCallTheRoll (unsigned NumUsr,
                                           struct Usr_Data *UsrDat,
                                           struct Att_Event *Event,
-                                          Pho_DisplayPhotos_t DisplayPhotos)
+                                          Lay_Display_t DisplayPhotos)
   {
    extern const char *Usr_ClassNum[Usr_NUM_ACCEPTED];
    extern const char *Usr_ClassData[Usr_NUM_ACCEPTED];
@@ -1742,10 +1742,10 @@ static void Att_WriteRowUsrToCallTheRoll (unsigned NumUsr,
       HTM_TD_End ();
 
       /***** Show student's photo *****/
-      if (DisplayPhotos == Pho_PHOTOS_DISPLAY)
+      if (DisplayPhotos == Lay_DISPLAY)
 	{
 	 HTM_TD_Begin ("class=\"LT\"");
-	    Pho_ShowUsrPhotoIfAllowed (UsrDat,
+	    Pho_DisplayUsrPhotoIfAllowed (UsrDat,
 	                               ClassPhoto[Gbl.Prefs.PhotoShape],Pho_ZOOM);
 	 HTM_TD_End ();
 	}
@@ -2196,7 +2196,7 @@ static void Att_ListOrPrintMyAttendanceCrs (Vie_UsrsViewType_t UsrsViewType)
 	 Att_GetListEvents (&Events,Att_OLDEST_FIRST);
 
 	 /***** Get boolean parameter that indicates if details must be shown *****/
-	 Events.ShowDetails = Lay_GetParShow ("ShowDetails");
+	 Events.DisplayDetails = Lay_GetParDisplay ("ShowDetails");
 
 	 /***** Get list of groups selected ******/
 	 Grp_GetParCodsSeveralGrpsToShowUsrs ();
@@ -2235,7 +2235,7 @@ static void Att_ListOrPrintMyAttendanceCrs (Vie_UsrsViewType_t UsrsViewType)
 	 Att_ListUsrsAttendanceTable (&Events,UsrsViewType,&ListCods);
 
 	 /***** Show details or put button to show details *****/
-	 if (Events.ShowDetails == Lay_SHOW)
+	 if (Events.DisplayDetails == Lay_DISPLAY)
 	    Att_ListStdsWithAttEventsDetails (&Events,&ListCods);
 
 	 /***** End box *****/
@@ -2294,7 +2294,7 @@ static void Att_ListOrPrintUsrsAttendanceCrs (void *UsrsViewType)
 
 	 /***** Get parameters *****/
 	 /* Get boolean parameter that indicates if details must be shown */
-	 Events.ShowDetails = Lay_GetParShow ("ShowDetails");
+	 Events.DisplayDetails = Lay_GetParDisplay ("ShowDetails");
 
 	 /* Get list of groups selected */
 	 Grp_GetParCodsSeveralGrpsToShowUsrs ();
@@ -2346,7 +2346,7 @@ static void Att_ListOrPrintUsrsAttendanceCrs (void *UsrsViewType)
 	                                 &ListCods);
 
 	    /***** Show details or put button to show details *****/
-	    if (Events.ShowDetails == Lay_SHOW)
+	    if (Events.DisplayDetails == Lay_DISPLAY)
 	       Att_ListStdsWithAttEventsDetails (&Events,&ListCods);
 
 	    /***** End box *****/
@@ -2499,7 +2499,7 @@ static void Att_PutFormToPrintMyListPars (const void *Events)
   {
    if (Events)
      {
-      if (((struct Att_Events *) Events)->ShowDetails == Lay_SHOW)
+      if (((struct Att_Events *) Events)->DisplayDetails == Lay_DISPLAY)
 	 Par_PutParChar ("ShowDetails",'Y');
       if (((struct Att_Events *) Events)->StrAttCodsSelected)
 	 if (((struct Att_Events *) Events)->StrAttCodsSelected[0])
@@ -2529,7 +2529,7 @@ static void Att_PutParsToPrintStdsList (const void *Events)
   {
    if (Events)
      {
-      if (((struct Att_Events *) Events)->ShowDetails == Lay_SHOW)
+      if (((struct Att_Events *) Events)->DisplayDetails == Lay_DISPLAY)
 	 Par_PutParChar ("ShowDetails",'Y');
       Grp_PutParsCodGrps ();
       Usr_PutParSelectedUsrsCods (&Gbl.Usrs.Selected);
@@ -2708,11 +2708,11 @@ static void Att_ListUsrsAttendanceTable (struct Att_Events *Events,
    unsigned NumUsr;
    unsigned NumAttEvent;
    unsigned Total;
-   Pho_DisplayPhotos_t DisplayPhotos;
-   Lay_Show_t PutButtonShowDetails = (UsrsViewType == Vie_VIEW_ONLY_ME ||
-				      UsrsViewType == Vie_VIEW_SEL_USR) &&
-				     Events->ShowDetails == Lay_DONT_SHOW ? Lay_SHOW :
-									    Lay_DONT_SHOW;
+   Lay_Display_t DisplayPhotos;
+   Lay_Display_t PutButtonDisplayDetails = (UsrsViewType == Vie_VIEW_ONLY_ME ||
+				            UsrsViewType == Vie_VIEW_SEL_USR) &&
+				            Events->DisplayDetails == Lay_DONT_DISPLAY ? Lay_DISPLAY :
+									                 Lay_DONT_DISPLAY;
 
    /***** Get my preference about photos in users' list for current course *****/
    DisplayPhotos = Set_GetMyPrefAboutDisplayPhotosFromDB ();
@@ -2777,7 +2777,7 @@ static void Att_ListUsrsAttendanceTable (struct Att_Events *Events,
       HTM_TABLE_End ();
 
       /***** Button to show more details *****/
-      if (PutButtonShowDetails == Lay_SHOW)
+      if (PutButtonDisplayDetails == Lay_DISPLAY)
 	 Att_PutButtonToShowDetails (Events);
 
    /***** End section with attendance table *****/
@@ -2792,7 +2792,7 @@ static void Att_ListUsrsAttendanceTable (struct Att_Events *Events,
 /*****************************************************************************/
 
 static void Att_WriteTableHeadSeveralAttEvents (struct Att_Events *Events,
-						Pho_DisplayPhotos_t DisplayPhotos)
+						Lay_Display_t DisplayPhotos)
   {
    extern const char *Txt_ROLES_SINGUL_Abc[Rol_NUM_ROLES][Usr_NUM_SEXS];
    extern const char *Txt_Attendance;
@@ -2831,7 +2831,7 @@ static void Att_WriteTableHeadSeveralAttEvents (struct Att_Events *Events,
 
 static void Att_WriteRowUsrSeveralAttEvents (const struct Att_Events *Events,
                                              unsigned NumUsr,struct Usr_Data *UsrDat,
-                                             Pho_DisplayPhotos_t DisplayPhotos)
+                                             Lay_Display_t DisplayPhotos)
   {
    extern const char *Usr_ClassNum[Usr_NUM_ACCEPTED];
    extern const char *Usr_ClassData[Usr_NUM_ACCEPTED];
@@ -2855,10 +2855,10 @@ static void Att_WriteRowUsrSeveralAttEvents (const struct Att_Events *Events,
       HTM_TD_End ();
 
       /***** Show user's photo *****/
-      if (DisplayPhotos == Pho_PHOTOS_DISPLAY)
+      if (DisplayPhotos == Lay_DISPLAY)
 	{
 	 HTM_TD_Begin ("class=\"LM\"");
-	    Pho_ShowUsrPhotoIfAllowed (UsrDat,
+	    Pho_DisplayUsrPhotoIfAllowed (UsrDat,
 	                               ClassPhoto[Gbl.Prefs.PhotoShape],Pho_ZOOM);
 	 HTM_TD_End ();
 	}
@@ -3030,9 +3030,9 @@ static void Att_ListAttEventsForAStd (struct Att_Events *Events,
    Att_AbsentOrPresent_t Present;
    struct
      {
-      Lay_Show_t Std;
-      Lay_Show_t Tch;
-     } ShowComment;
+      Lay_Display_t Std;
+      Lay_Display_t Tch;
+     } DisplayComment;
    char CommentStd[Cns_MAX_BYTES_TEXT + 1];
    char CommentTch[Cns_MAX_BYTES_TEXT + 1];
 
@@ -3047,7 +3047,7 @@ static void Att_ListAttEventsForAStd (struct Att_Events *Events,
 
       /***** Show student's photo *****/
       HTM_TD_Begin ("colspan=\"2\" class=\"RM\"");
-	 Pho_ShowUsrPhotoIfAllowed (UsrDat,
+	 Pho_DisplayUsrPhotoIfAllowed (UsrDat,
 	                            ClassPhoto[Gbl.Prefs.PhotoShape],Pho_ZOOM);
       HTM_TD_End ();
 
@@ -3097,12 +3097,12 @@ static void Att_ListAttEventsForAStd (struct Att_Events *Events,
 	 /***** Get comments for this student *****/
 	 Present = Att_CheckIfUsrIsPresentInEventAndGetComments (Events->Event.AttCod,UsrDat->UsrCod,
 								 CommentStd,CommentTch);
-         ShowComment.Std = CommentStd[0] ? Lay_SHOW :
-					   Lay_DONT_SHOW;
-	 ShowComment.Tch = CommentTch[0] &&
+         DisplayComment.Std = CommentStd[0] ? Lay_DISPLAY :
+					   Lay_DONT_DISPLAY;
+	 DisplayComment.Tch = CommentTch[0] &&
 	                   (Gbl.Usrs.Me.Role.Logged == Rol_TCH ||
-	                    Events->Event.CommentTchVisible == HidVis_VISIBL) ? Lay_SHOW :
-	                							Lay_DONT_SHOW;
+	                    Events->Event.CommentTchVisible == HidVis_VISIBL) ? Lay_DISPLAY :
+	                							Lay_DONT_DISPLAY;
 
 	 /***** Write a row for this event *****/
 	 HTM_TR_Begin ("class=\"CT %s\"",The_GetColorRows ());
@@ -3138,8 +3138,8 @@ static void Att_ListAttEventsForAStd (struct Att_Events *Events,
 	 HTM_TR_End ();
 
 	 /***** Write comments for this student *****/
-	 if (ShowComment.Std == Lay_SHOW ||
-	     ShowComment.Tch == Lay_SHOW)
+	 if (DisplayComment.Std == Lay_DISPLAY ||
+	     DisplayComment.Tch == Lay_DISPLAY)
 	   {
 	    HTM_TR_Begin ("class=\"CT %s\"",The_GetColorRows ());
 
@@ -3151,7 +3151,7 @@ static void Att_ListAttEventsForAStd (struct Att_Events *Events,
 	       HTM_TD_Begin ("class=\"LM DAT_%s\"",The_GetSuffix ());
 
 		  HTM_DL_Begin ();
-		     if (ShowComment.Std == Lay_SHOW)
+		     if (DisplayComment.Std == Lay_DISPLAY)
 		       {
 			Str_ChangeFormat (Str_FROM_HTML,Str_TO_RIGOROUS_HTML,
 					  CommentStd,Cns_MAX_BYTES_TEXT,
@@ -3163,7 +3163,7 @@ static void Att_ListAttEventsForAStd (struct Att_Events *Events,
 			   HTM_Txt (CommentStd);
 			HTM_DD_End ();
 		       }
-		     if (ShowComment.Tch == Lay_SHOW)
+		     if (DisplayComment.Tch == Lay_DISPLAY)
 		       {
 			Str_ChangeFormat (Str_FROM_HTML,Str_TO_RIGOROUS_HTML,
 					  CommentTch,Cns_MAX_BYTES_TEXT,

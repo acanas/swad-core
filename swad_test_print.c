@@ -1260,7 +1260,7 @@ void TstPrn_ShowOnePrint (void)
 		  HTM_Txt (Gbl.Usrs.Other.UsrDat.FrstName);
 	         }
 	       HTM_BR ();
-	       Pho_ShowUsrPhotoIfAllowed (&Gbl.Usrs.Other.UsrDat,
+	       Pho_DisplayUsrPhotoIfAllowed (&Gbl.Usrs.Other.UsrDat,
 					  ClassPhoto[Gbl.Prefs.PhotoShape],Pho_ZOOM);
 	    HTM_TD_End ();
 

@@ -77,8 +77,8 @@ typedef enum
 static void Ind_GetParsIndicators (struct Ind_Indicators *Indicators,
 				   unsigned AllowedLvls);
 static void Ind_GetParNumIndicators (struct Ind_Indicators *Indicators);
-static Lay_Show_t Ind_GetIfShowBigList (struct Ind_Indicators *Indicators,
-					unsigned NumCrss);
+static Lay_Display_t Ind_GetIfDisplayBigList (struct Ind_Indicators *Indicators,
+					      unsigned NumCrss);
 static void Ind_PutButtonToConfirmIWantToSeeBigList (struct Ind_Indicators *Indicators,
                                                      unsigned NumCrss);
 static void Ind_PutParsConfirmIWantToSeeBigList (const void *Indicators);
@@ -224,7 +224,7 @@ void Ind_ReqIndicatorsCourses (void)
 	   Ind++)
 	 if (Indicators.Checked[Ind] == HTM_CHECKED)
 	    NumCrssToList += NumCrssWithIndicatorYes[Ind];
-      if (Ind_GetIfShowBigList (&Indicators,NumCrssToList) == Lay_SHOW)
+      if (Ind_GetIfDisplayBigList (&Indicators,NumCrssToList) == Lay_DISPLAY)
 	{
 	 /* Show table */
 	 Ind_ShowTableOfCoursesWithIndicators (&Indicators,Ind_INDICATORS_BRIEF,
@@ -362,20 +362,20 @@ static void Ind_GetParNumIndicators (struct Ind_Indicators *Indicators)
 /******* Show form to confirm that I want to see a big list of courses *******/
 /*****************************************************************************/
 
-static Lay_Show_t Ind_GetIfShowBigList (struct Ind_Indicators *Indicators,
-					unsigned NumCrss)
+static Lay_Display_t Ind_GetIfDisplayBigList (struct Ind_Indicators *Indicators,
+					      unsigned NumCrss)
   {
-   Lay_Show_t ShowBigList;
+   Lay_Display_t DisplayBigList;
 
    /***** If list of courses is too big... *****/
    if (NumCrss <= Cfg_MIN_NUM_COURSES_TO_CONFIRM_SHOW_BIG_LIST)
-      return Lay_SHOW;	// List is not too big ==> show it
+      return Lay_DISPLAY;	// List is not too big ==> show it
 
    /***** Get parameter with user's confirmation to see a big list of courses *****/
-   if ((ShowBigList = Lay_GetParShow ("ShowBigList")) == Lay_DONT_SHOW)
+   if ((DisplayBigList = Lay_GetParDisplay ("ShowBigList")) == Lay_DONT_DISPLAY)
       Ind_PutButtonToConfirmIWantToSeeBigList (Indicators,NumCrss);
 
-   return ShowBigList;
+   return DisplayBigList;
   }
 
 /*****************************************************************************/

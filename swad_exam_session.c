@@ -77,7 +77,7 @@ const char *ExaSes_ModalityIcon[ExaSes_NUM_MODALITIES] =
 #define ExaSes_MIN_COLS			1
 #define ExaSes_MAX_COLS			4
 #define ExaSes_NUM_COLS_DEFAULT		2
-#define ExaSes_DISPLAY_PHOTOS_DEFAULT	Pho_PHOTOS_DISPLAY
+#define ExaSes_DISPLAY_PHOTOS_DEFAULT	Lay_DISPLAY
 
 #define ExaSes_SESSION_BOX_ID		"exases_box"
 
@@ -107,7 +107,7 @@ static void ExaSes_ShowTableWithSessions (struct Exa_Exams *Exams,
 static void ExaSes_ShowTableWithSessionsHeading (Usr_Can_t ICanEditSessions);
 
 static void ExaSes_ShowFormColumns (unsigned CurrentNumCols);
-static void ExaSes_ShowFormShowPhotos (Pho_DisplayPhotos_t DisplayPhotos);
+static void ExaSes_ShowFormShowPhotos (Lay_Display_t DisplayPhotos);
 
 static void ExaSes_ShowHeaderResults (void);
 static void ExaSes_WriteRowUsrInSession (struct Exa_Exams *Exams,
@@ -182,7 +182,7 @@ void ExaSes_ResetSession (struct ExaSes_Session *Session)
    Session->Title[0]		= '\0';
    Session->Hidden		= HidVis_VISIBL;
    Session->Open		= CloOpe_CLOSED;
-   Session->Show_UsrResults	= Lay_DONT_SHOW;
+   Session->DisplayUsrResults	= Lay_DONT_DISPLAY;
    Session->NumCols		= ExaSes_NUM_COLS_DEFAULT;
    Session->DisplayPhotos		= ExaSes_DISPLAY_PHOTOS_DEFAULT;
   };
@@ -601,10 +601,10 @@ static void ExaSes_ShowFormColumns (unsigned CurrentNumCols)
 /*********** Show form to choice whether to display users' photos ************/
 /*****************************************************************************/
 
-static void ExaSes_ShowFormShowPhotos (Pho_DisplayPhotos_t DisplayPhotos)
+static void ExaSes_ShowFormShowPhotos (Lay_Display_t DisplayPhotos)
   {
    Set_BeginOneSettingSelector ();
-      Set_BeginPref (DisplayPhotos == Pho_PHOTOS_DISPLAY);
+      Set_BeginPref (DisplayPhotos == Lay_DISPLAY);
 	 Set_PutButtonDisplayPhotos (DisplayPhotos,Usr_FORM_TO_SELECT_USRS_ID,NULL);
       Set_EndPref ();
    Set_EndOneSettingSelector ();
@@ -639,13 +639,13 @@ void ExaSes_UpdateNumCols (struct ExaSes_Session *Session,unsigned NumColsFromFo
 /************ Update whether to display users' photos in database ************/
 /*****************************************************************************/
 
-void ExaSes_UpdateShowPhotos (struct ExaSes_Session *Session,
-			      Pho_DisplayPhotos_t ShowPhotosFromForm)
+void ExaSes_UpdateDisplayPhotos (struct ExaSes_Session *Session,
+			         Lay_Display_t DisplayPhotosFromForm)
   {
-   if (ShowPhotosFromForm != Pho_PHOTOS_UNKNOWN &&
-       ShowPhotosFromForm != Session->DisplayPhotos)	// Different from stored in database
+   if (DisplayPhotosFromForm != Lay_UNKNOWN &&
+       DisplayPhotosFromForm != Session->DisplayPhotos)	// Different from stored in database
      {
-      Session->DisplayPhotos = ShowPhotosFromForm;
+      Session->DisplayPhotos = DisplayPhotosFromForm;
       Exa_DB_UpdateShowPhotos (Session);
      }
   }
@@ -1006,7 +1006,7 @@ static Usr_Can_t ExaSes_CheckIfICanEditThisSession (long UsrCod)
 
 static Usr_Can_t ExaSes_CheckIfICanChangeVisibilityOfResults (const struct ExaSes_Session *Session)
   {
-   if (Session->Show_UsrResults == Lay_SHOW ||					// Results are currently visible
+   if (Session->DisplayUsrResults == Lay_DISPLAY ||					// Results are currently visible
        Session->TimeUTC[Dat_END_TIME] < Dat_GetStartExecutionTimeUTC ())	// End of time is in the past
       return ExaSes_CheckIfICanEditThisSession (Session->UsrCod);
 
@@ -1302,16 +1302,16 @@ static void ExaSes_ListOneOrMoreSessionsResultStd (struct Exa_Exams *Exams,
                                                    const struct ExaSes_Session *Session)
   {
    /***** Is exam session result visible or hidden? *****/
-   switch (Session->Show_UsrResults)
+   switch (Session->DisplayUsrResults)
      {
-      case Lay_SHOW:
+      case Lay_DISPLAY:
 	 /* Result is visible by me */
 	 Exams->Exam.ExaCod = Session->ExaCod;
 	 Exams->SesCod = Session->SesCod;
 	 Ico_PutContextualIconToShowResults (ActSeeMyExaResSes,ExaRes_RESULTS_BOX_ID,
 					     Exa_PutParsOneExam,Exams);
 	 break;
-      case Lay_DONT_SHOW:
+      case Lay_DONT_DISPLAY:
       default:
 	 /* Result is forbidden to me */
 	 Ico_PutIconNotVisible ();
@@ -1332,13 +1332,19 @@ static void ExaSes_ListOneOrMoreSessionsResultTch (struct Exa_Exams *Exams,
       const char **Title;
      } IconPars[Lay_NUM_SHOW] =
      {
-      [Lay_DONT_SHOW] =	// Don't show user's results
+      [Lay_UNKNOWN  ] =	// Don't show user's results
         {
          .Icon  = "eye-slash.svg",
          .Color = Ico_RED,
          .Title = &Txt_Hidden_results
         },
-      [Lay_SHOW] =	// Show user's results
+      [Lay_DONT_DISPLAY] =	// Don't show user's results
+        {
+         .Icon  = "eye-slash.svg",
+         .Color = Ico_RED,
+         .Title = &Txt_Hidden_results
+        },
+      [Lay_DISPLAY] =	// Show user's results
         {
          .Icon  = "eye.svg",
          .Color = Ico_GREEN,
@@ -1362,15 +1368,15 @@ static void ExaSes_ListOneOrMoreSessionsResultTch (struct Exa_Exams *Exams,
 	 /***** Put form to change visibility of session results *****/
 	 Lay_PutContextualLinkOnlyIcon (ActChgVisExaRes,NULL,
 					Exa_PutParsOneExam,Exams,
-					IconPars[Session->Show_UsrResults].Icon,
-					IconPars[Session->Show_UsrResults].Color);
+					IconPars[Session->DisplayUsrResults].Icon,
+					IconPars[Session->DisplayUsrResults].Color);
 	 break;
       case Usr_CAN_NOT:	// Don't put form
       default:
 	 /***** Put icon showing the current visibility of session results *****/
-	 Ico_PutIconOff ( IconPars[Session->Show_UsrResults].Icon,
-			  IconPars[Session->Show_UsrResults].Color,
-			 *IconPars[Session->Show_UsrResults].Title);
+	 Ico_PutIconOff ( IconPars[Session->DisplayUsrResults].Icon,
+			  IconPars[Session->DisplayUsrResults].Color,
+			 *IconPars[Session->DisplayUsrResults].Title);
 	 break;
      }
   }
@@ -1397,7 +1403,7 @@ void ExaSes_ToggleVisResultsSesUsr (void)
       Err_NoPermissionExit ();
 
    /***** Toggle visibility of exam session results *****/
-   Session.Show_UsrResults = Lay_ToggleShow (Session.Show_UsrResults);
+   Session.DisplayUsrResults = Lay_ToggleDisplay (Session.DisplayUsrResults);
    Exa_DB_ToggleVisResultsSesUsr (&Session);
 
    /***** Show current exam *****/
@@ -1462,7 +1468,7 @@ static void ExaSes_GetSessionDataFromRow (MYSQL_RES *mysql_res,
    Str_Copy (Session->Title,row[8],sizeof (Session->Title) - 1);
 
    /* Get whether to show user results or not (row(9)) */
-   Session->Show_UsrResults = Lay_GetShowFromYN (row[9][0]);
+   Session->DisplayUsrResults = Lay_GetDisplayFromYN (row[9][0]);
 
    /* Get number of columns (row[10]) */
    Session->NumCols = Str_ConvertStrToUnsigned (row[10]);
@@ -1471,8 +1477,8 @@ static void ExaSes_GetSessionDataFromRow (MYSQL_RES *mysql_res,
       Session->NumCols = ExaSes_NUM_COLS_DEFAULT;
 
    /* Get whether to display users' photos */
-   Session->DisplayPhotos = row[11][0] == 'Y' ? Pho_PHOTOS_DISPLAY :
-					     Pho_PHOTOS_DONT_DISPLAY;
+   Session->DisplayPhotos = row[11][0] == 'Y' ? Lay_DISPLAY :
+					     Lay_DONT_DISPLAY;
   }
 
 /*****************************************************************************/
@@ -1942,7 +1948,7 @@ void ExaSes_ReceiveSession (void)
      {
       case OldNew_OLD:
 	 if (Session.TimeUTC[Dat_END_TIME] >= Dat_GetStartExecutionTimeUTC ())	// End of time is in the future
-	    Session.Show_UsrResults = Lay_DONT_SHOW;	// Force results to be hidden
+	    Session.DisplayUsrResults = Lay_DONT_DISPLAY;	// Force results to be hidden
 	 ExaSes_UpdateSession (&Session);
 	 break;
       case OldNew_NEW:

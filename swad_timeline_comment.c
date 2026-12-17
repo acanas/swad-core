@@ -203,7 +203,7 @@ static void TmlCom_ShowAuthorPhoto (struct Usr_Data *UsrDat)
    HTM_DIV_Begin ("class=\"Tml_COM_PHOTO\"");
 
       /* Author's photo */
-      Pho_ShowUsrPhotoIfAllowed (UsrDat,
+      Pho_DisplayUsrPhotoIfAllowed (UsrDat,
                                  ClassPhoto[Gbl.Prefs.PhotoShape],Pho_ZOOM);
 
    /* End container */

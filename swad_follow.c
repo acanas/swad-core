@@ -609,7 +609,7 @@ static void Fol_ShowFollowedOrFollower (struct Usr_Data *UsrDat)
       /***** Show user's photo *****/
       HTM_DIV_Begin ("class=\"FOLLOW_PHOTO\"");
 	 if (ICanView == Usr_CAN)
-	    Pho_ShowUsrPhotoIfAllowed (UsrDat,
+	    Pho_DisplayUsrPhotoIfAllowed (UsrDat,
 				       ClassPhoto[Gbl.Prefs.PhotoShape],Pho_ZOOM);
       HTM_DIV_End ();
 
@@ -677,7 +677,7 @@ static void Fol_WriteRowUsrToFollowOnRightColumn (struct Usr_Data *UsrDat)
 
       HTM_TD_Begin ("class=\"CON_PHOTO\"");
 	 if (ICanView == Usr_CAN)
-	    Pho_ShowUsrPhotoIfAllowed (UsrDat,
+	    Pho_DisplayUsrPhotoIfAllowed (UsrDat,
 	                               ClassPhoto[Gbl.Prefs.PhotoShape],Pho_ZOOM);
       HTM_TD_End ();
 

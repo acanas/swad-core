@@ -252,7 +252,7 @@ static void UsrClp_ShowClipboard (Rol_Role_t Role)
    Box_BoxShadowBegin (Txt_Clipboard,UsrClp_PutIconsClipboard,&Role,
 		       Hlp_USERS_Clipboard,Box_CLOSABLE);
       UsrClp_ListUsrsInMyClipboard (Frm_DONT_PUT_FORM,
-				    Lay_SHOW);	// Show even if empty
+				    Lay_DISPLAY);	// Show even if empty
    Box_BoxEnd ();
   }
 
@@ -292,7 +292,7 @@ static void UsrClp_PutIconsClipboard (const void *Args)
 /************************* Show users in my clipboard ************************/
 /*****************************************************************************/
 
-void UsrClp_ListUsrsInMyClipboard (Frm_PutForm_t PutForm,Lay_Show_t ShowWhenEmpty)
+void UsrClp_ListUsrsInMyClipboard (Frm_PutForm_t PutForm,Lay_Display_t DisplayWhenEmpty)
   {
    extern const char *Usr_NameSelUnsel[Rol_NUM_ROLES];
    extern const char *Usr_ParUsrCod[Rol_NUM_ROLES];
@@ -310,7 +310,7 @@ void UsrClp_ListUsrsInMyClipboard (Frm_PutForm_t PutForm,Lay_Show_t ShowWhenEmpt
    UsrClp_GetUsrsLst ();
 
    /***** Checkbox to selected/unselect all users *****/
-   if (ShowWhenEmpty == Lay_SHOW || Gbl.Usrs.LstUsrs[Rol_UNK].NumUsrs)
+   if (DisplayWhenEmpty == Lay_DISPLAY || Gbl.Usrs.LstUsrs[Rol_UNK].NumUsrs)
      {
       if (PutForm == Frm_PUT_FORM && Gbl.Usrs.LstUsrs[Rol_UNK].NumUsrs)
         {
@@ -360,7 +360,7 @@ void UsrClp_ListUsrsInMyClipboard (Frm_PutForm_t PutForm,Lay_Show_t ShowWhenEmpt
 				      UsrDat.EnUsrCod,Usr_NameSelUnsel[Rol_UNK]);
 
 	       /* User's photo */
-	       Pho_ShowUsrPhotoIfAllowed (&UsrDat,
+	       Pho_DisplayUsrPhotoIfAllowed (&UsrDat,
 					  ClassPhoto[Gbl.Prefs.PhotoShape],Pho_ZOOM);
 
 	    /* End container */

@@ -182,7 +182,7 @@ void TreSpc_ListNodeItems (Tre_ListingType_t ListingType,
    unsigned NumItems;
    Vie_ViewType_t ViewingOrEditingListItemsOfThisNode;
    static unsigned (*GetListItems[Inf_NUM_TYPES]) (MYSQL_RES **mysql_res,long NodCod,
-						   Lay_Show_t ShowHiddenItems) =
+						   Lay_Display_t DisplayHiddenItems) =
      {
       [Inf_UNKNOWN_TYPE	] = NULL,
       [Inf_INFORMATION	] = NULL,
@@ -279,16 +279,16 @@ void TreSpc_ListNodeItems (Tre_ListingType_t ListingType,
       return;
 
    /***** Get list of node questions & answers from database *****/
-   static Lay_Show_t ShowHiddenItems[Vie_NUM_VIEW_TYPES] =
+   static Lay_Display_t DisplayHiddenItems[Vie_NUM_VIEW_TYPES] =
      {
-      [Vie_VIEW  ] = Lay_DONT_SHOW,
-      [Vie_EDIT  ] = Lay_SHOW,
-      [Vie_CONFIG] = Lay_DONT_SHOW,
-      [Vie_PRINT ] = Lay_DONT_SHOW,
+      [Vie_VIEW  ] = Lay_DONT_DISPLAY,
+      [Vie_EDIT  ] = Lay_DISPLAY,
+      [Vie_CONFIG] = Lay_DONT_DISPLAY,
+      [Vie_PRINT ] = Lay_DONT_DISPLAY,
      };
 
    NumItems = (*GetListItems[Node->InfoType]) (&mysql_res,Node->Hierarchy.NodCod,
-					       ShowHiddenItems[ViewingOrEditingItem[ListingType]]);
+					       DisplayHiddenItems[ViewingOrEditingItem[ListingType]]);
 
    if (NumItems || ViewingOrEditing[ListingType] == Vie_EDIT)
      {

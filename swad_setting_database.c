@@ -48,23 +48,6 @@ const char *Set_DB_StringsUsrListTypes[Set_NUM_SHOW_USRS_TYPES] =
   };
 
 /*****************************************************************************/
-/***************************** Private constants *****************************/
-/*****************************************************************************/
-
-const char Set_DB_DisplayPhotos[Pho_NUM_PHOTOS] =
-  {
-   [Pho_PHOTOS_UNKNOWN	   ] = 'Y',
-   [Pho_PHOTOS_DONT_DISPLAY] = 'N',
-   [Pho_PHOTOS_DISPLAY     ] = 'Y',
-  };
-const char Rub_DB_DisplaySettingYN[Rub_NUM_DISPLAY] =
-  {
-   [Rub_UNKNOWN	    ] = 'Y',
-   [Rub_DONT_DISPLAY] = 'N',
-   [Rub_DISPLAY     ] = 'Y',
-  };
-
-/*****************************************************************************/
 /**************** Update my language to the current language *****************/
 /*****************************************************************************/
 
@@ -275,7 +258,7 @@ void Set_DB_InsertUsrInCrsSettings (long UsrCod,long HieCod)
 	           HieCod,
 	           (long) (time_t) 0,	// The user never accessed to tests in this course
 	           Set_DB_StringsUsrListTypes[Set_SHOW_USRS_TYPE_DEFAULT],
-	           Pho_PHOTOS_DEFAULT == Pho_PHOTOS_DISPLAY ? 'Y' :
+	           Pho_PHOTOS_DEFAULT == Lay_DISPLAY ? 'Y' :
 							   'N');
   }
 
@@ -315,8 +298,10 @@ void Set_DB_UpdateMyUsrListType (void)
 /**** Save my preference about photos in users' list for current course ******/
 /*****************************************************************************/
 
-void Set_DB_UpdateMyPrefAboutDisplayPhotos (Pho_DisplayPhotos_t DisplayPhotos)
+void Set_DB_UpdateMyPrefAboutDisplayPhotos (Lay_Display_t DisplayPhotos)
   {
+   extern const char Lay_Show_YN[Lay_NUM_SHOW];
+
    if (Gbl.Usrs.Me.Logged &&
        Gbl.Hie.Lvl == Hie_CRS)	// Course selected
       DB_QueryUPDATE ("can not update your preference about photos in listing",
@@ -324,7 +309,7 @@ void Set_DB_UpdateMyPrefAboutDisplayPhotos (Pho_DisplayPhotos_t DisplayPhotos)
 		        " SET ListWithPhotos='%c'"
                       " WHERE UsrCod=%ld"
                         " AND CrsCod=%ld",
-		      Set_DB_DisplayPhotos[DisplayPhotos],
+		      Lay_Show_YN[DisplayPhotos],
 		      Gbl.Usrs.Me.UsrDat.UsrCod,
 		      Gbl.Hie.Node[Hie_CRS].HieCod);
   }
@@ -334,8 +319,10 @@ void Set_DB_UpdateMyPrefAboutDisplayPhotos (Pho_DisplayPhotos_t DisplayPhotos)
 /*****************************************************************************/
 
 void Set_DB_UpdateMyPrefAboutDisplaySettingInRubrics (const char *Field,
-						      Rub_Display_t Value)
+						      Lay_Display_t Value)
   {
+   extern const char Lay_Show_YN[Lay_NUM_SHOW];
+
    if (Gbl.Usrs.Me.Logged &&
        Gbl.Hie.Lvl == Hie_CRS)	// Course selected
       DB_QueryUPDATE ("can not update your preference in rubrics",
@@ -343,7 +330,7 @@ void Set_DB_UpdateMyPrefAboutDisplaySettingInRubrics (const char *Field,
 		        " SET %s='%c'"
                       " WHERE UsrCod=%ld"
                         " AND CrsCod=%ld",
-                      Field,Rub_DB_DisplaySettingYN[Value],
+                      Field,Lay_Show_YN[Value],
 		      Gbl.Usrs.Me.UsrDat.UsrCod,
 		      Gbl.Hie.Node[Hie_CRS].HieCod);
   }

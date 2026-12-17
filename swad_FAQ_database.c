@@ -61,13 +61,14 @@ long FAQ_DB_CreateQaA (const struct Tre_Node *Node)
 /*****************************************************************************/
 
 unsigned FAQ_DB_GetListQaAs (MYSQL_RES **mysql_res,long NodCod,
-                             Lay_Show_t ShowHiddenQaAs)
+                             Lay_Display_t DisplayHiddenQaAs)
   {
    extern const char *Tre_DB_Types[Inf_NUM_TYPES];
    static const char *HiddenSubQuery[Lay_NUM_SHOW] =
      {
-      [Lay_DONT_SHOW] = " AND faq_questions.Hidden='N'",
-      [Lay_SHOW     ] = "",
+      [Lay_UNKNOWN  ] = " AND faq_questions.Hidden='N'",
+      [Lay_DONT_DISPLAY] = " AND faq_questions.Hidden='N'",
+      [Lay_DISPLAY     ] = "",
      };
 
    return (unsigned)
@@ -87,7 +88,7 @@ unsigned FAQ_DB_GetListQaAs (MYSQL_RES **mysql_res,long NodCod,
 		     " AND tre_nodes.Type='%s'"		// Extra check
 		" ORDER BY faq_questions.ItmInd",
 		   NodCod,
-		   HiddenSubQuery[ShowHiddenQaAs],
+		   HiddenSubQuery[DisplayHiddenQaAs],
 		   Gbl.Hie.Node[Hie_CRS].HieCod,
 		   Tre_DB_Types[Inf_FAQ]);
   }

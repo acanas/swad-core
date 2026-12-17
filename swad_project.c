@@ -2211,7 +2211,7 @@ static void Prj_ShowProjectMembersWithARole (struct Prj_Projects *Prjs,
 
 			/* Put user's photo */
 			HTM_TD_Begin ("class=\"PRJ_MEMBER_PHO\"");
-			   Pho_ShowUsrPhotoIfAllowed (&UsrDat,
+			   Pho_DisplayUsrPhotoIfAllowed (&UsrDat,
 			                              ClassPhoto[Gbl.Prefs.PhotoShape],
 			                              Pho_ZOOM);
 			HTM_TD_End ();

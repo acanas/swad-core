@@ -586,7 +586,7 @@ void Tre_DB_RemoveNodeFromExpandedNodes (long NodCod)
 /*****************************************************************************/
 
 Exi_Exist_t Tre_DB_CheckListItems (const struct Tre_Node *Node,
-				   Lay_Show_t ShowHiddenResources)
+				   Lay_Display_t DisplayHiddenResources)
   {
    const char *Table = Tre_DB_TablesItems[Node->InfoType];
    char *HiddenSubQuery;
@@ -597,13 +597,13 @@ Exi_Exist_t Tre_DB_CheckListItems (const struct Tre_Node *Node,
       return Exi_DOES_NOT_EXIST;
 
    /***** Create subquery *****/
-   switch (ShowHiddenResources)
+   switch (DisplayHiddenResources)
      {
-      case Lay_SHOW:
+      case Lay_DISPLAY:
 	 if (asprintf (&HiddenSubQuery,"%s","") < 0)
 	    Err_NotEnoughMemoryExit ();
 	 break;
-      case Lay_DONT_SHOW:
+      case Lay_DONT_DISPLAY:
       default:
 	 if (asprintf (&HiddenSubQuery," AND %s.Hidden='N'",Table) < 0)
 	    Err_NotEnoughMemoryExit ();

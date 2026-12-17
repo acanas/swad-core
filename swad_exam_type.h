@@ -161,10 +161,10 @@ struct ExaSes_Session
    time_t TimeUTC[Dat_NUM_START_END_TIME];
    char Title[ExaSes_MAX_BYTES_TITLE + 1];
    HidVis_HiddenOrVisible_t Hidden;
-   CloOpe_ClosedOrOpen_t Open;	// If now is between start and end dates
-   Lay_Show_t Show_UsrResults;		// Show exam with results of all questions for the student
-   unsigned NumCols;		// Number of columns in exam sheets
-   Pho_DisplayPhotos_t DisplayPhotos;	// Whether to display users' photos
+   CloOpe_ClosedOrOpen_t Open;		// If now is between start and end dates
+   Lay_Display_t DisplayUsrResults;	// Display exam with results of all questions for the student
+   unsigned NumCols;			// Number of columns in exam sheets
+   Lay_Display_t DisplayPhotos;		// Whether to display users' photos
   };
 
 #endif

@@ -81,8 +81,9 @@
 /* Show in database fields */
 const char Lay_Show_YN[Lay_NUM_SHOW] =
   {
-   [Lay_DONT_SHOW] = 'N',
-   [Lay_SHOW     ] = 'Y',
+   [Lay_UNKNOWN  ] = 'N',
+   [Lay_DONT_DISPLAY] = 'N',
+   [Lay_DISPLAY     ] = 'Y',
   };
 
 /*****************************************************************************/
@@ -348,7 +349,7 @@ void Lay_WriteStartOfPage (void)
       HTM_DIV_Begin ("id=\"main_zone\"");
 
 	 /* Left column */
-	 if (Gbl.Prefs.SideCols & Lay_SHOW_LEFT_COLUMN)		// Left column visible
+	 if (Gbl.Prefs.SideCols & Lay_DISPLAY_LEFT_COLUMN)		// Left column visible
 	   {
 	    HTM_Txt ("<aside id=\"left_col\">");
 	       Lay_ShowLeftColumn ();
@@ -360,7 +361,7 @@ void Lay_WriteStartOfPage (void)
 	 // but it must be drawn at right using "position:absolute; right:0".
 	 // The reason to write right column before central column
 	 // is that central column may hold a lot of content drawn slowly.
-	 if (Gbl.Prefs.SideCols & Lay_SHOW_RIGHT_COLUMN)	// Right column visible
+	 if (Gbl.Prefs.SideCols & Lay_DISPLAY_RIGHT_COLUMN)	// Right column visible
 	   {
 	    HTM_Txt ("<aside id=\"right_col\">");
 	       Lay_ShowRightColumn ();
@@ -373,13 +374,13 @@ void Lay_WriteStartOfPage (void)
 	    case 0:
 	       HTM_DIV_Begin ("id=\"main_zone_central_none\"");
 	       break;
-	    case Lay_SHOW_LEFT_COLUMN:
+	    case Lay_DISPLAY_LEFT_COLUMN:
 	       HTM_DIV_Begin ("id=\"main_zone_central_left\"");
 	       break;
-	    case Lay_SHOW_RIGHT_COLUMN:
+	    case Lay_DISPLAY_RIGHT_COLUMN:
 	       HTM_DIV_Begin ("id=\"main_zone_central_right\"");
 	       break;
-	    case (Lay_SHOW_LEFT_COLUMN | Lay_SHOW_RIGHT_COLUMN):
+	    case (Lay_DISPLAY_LEFT_COLUMN | Lay_DISPLAY_RIGHT_COLUMN):
 	       HTM_DIV_Begin ("id=\"main_zone_central_both\"");
 	       break;
 	   }
@@ -535,7 +536,7 @@ static void Lay_WriteScripts (void)
    HTM_SCRIPT_End ();
 
    /***** Prepare script to draw months *****/
-   if ((Gbl.Prefs.SideCols & Lay_SHOW_LEFT_COLUMN) ||	// Left column visible
+   if ((Gbl.Prefs.SideCols & Lay_DISPLAY_LEFT_COLUMN) ||	// Left column visible
        Gbl.Action.Act == ActSeeCal ||			// Viewing calendar
        Gbl.Action.Act == ActPrnCal ||			// Printing calendar
        Gbl.Action.Act == ActChgCal1stDay)		// Changing first day
@@ -756,7 +757,7 @@ static void Lay_WriteScriptInit (void)
      } Refresh;
 
    Refresh.Connected   = Act_GetBrowserTab (Gbl.Action.Act) == Act_1ST &&
-	                 (Gbl.Prefs.SideCols & Lay_SHOW_RIGHT_COLUMN);	// Right column visible
+	                 (Gbl.Prefs.SideCols & Lay_DISPLAY_RIGHT_COLUMN);	// Right column visible
    Refresh.LastClicks  = false;
    Refresh.NewTimeline = false;
    Refresh.OldTimeline = false;
@@ -1670,38 +1671,39 @@ void Lay_WriteLinkToUpdate (const char *Txt,const char *OnSubmit)
   }
 
 /*****************************************************************************/
-/******************* Get if show from a 'Y'/'N' character ********************/
+/********** Get whether to display or not from a 'Y'/'N' character ***********/
 /*****************************************************************************/
 
-Lay_Show_t Lay_GetShowFromYN (char Ch)
+Lay_Display_t Lay_GetDisplayFromYN (char Ch)
   {
-   return Ch == 'Y' ? Lay_SHOW :
-		      Lay_DONT_SHOW;
+   return Ch == 'Y' ? Lay_DISPLAY :
+		      Lay_DONT_DISPLAY;
   }
 
 /*****************************************************************************/
-/************* Get parameter don't show/show from a Y/N parameter ************/
+/********* Get parameter don't display/display from a Y/N parameter **********/
 /*****************************************************************************/
 
-Lay_Show_t Lay_GetParShow (const char *ParName)
+Lay_Display_t Lay_GetParDisplay (const char *ParName)
   {
-   return Par_GetParBool (ParName) ? Lay_SHOW :
-				     Lay_DONT_SHOW;
+   return Par_GetParBool (ParName) ? Lay_DISPLAY :
+				     Lay_DONT_DISPLAY;
   }
 
 /*****************************************************************************/
 /***************************** Toggle visibility *****************************/
 /*****************************************************************************/
 
-Lay_Show_t Lay_ToggleShow (Lay_Show_t Show)
+Lay_Display_t Lay_ToggleDisplay (Lay_Display_t Display)
   {
-   static Lay_Show_t ToggleShow[Lay_NUM_SHOW] =
+   static Lay_Display_t ToggleDisplay[Lay_NUM_SHOW] =
      {
-      [Lay_DONT_SHOW] = Lay_SHOW,
-      [Lay_SHOW     ] = Lay_DONT_SHOW,
+      [Lay_UNKNOWN     ] = Lay_UNKNOWN,
+      [Lay_DONT_DISPLAY] = Lay_DISPLAY,
+      [Lay_DISPLAY     ] = Lay_DONT_DISPLAY,
      };
 
-   return ToggleShow[Show];
+   return ToggleDisplay[Display];
   }
 
 /*****************************************************************************/
@@ -1735,7 +1737,7 @@ void Lay_GetAndShowNumUsrsPerSideColumns (Hie_Level_t HieLvl)
 
       /***** For each layout of columns... *****/
       for (SideCols  = 0;
-	   SideCols <= Lay_SHOW_BOTH_COLUMNS;
+	   SideCols <= Lay_DISPLAY_BOTH_COLUMNS;
 	   SideCols++)
 	{
 	 /* Get the number of users who have chosen this layout of columns from database */
@@ -1750,7 +1752,7 @@ void Lay_GetAndShowNumUsrsPerSideColumns (Hie_Level_t HieLvl)
 
       /***** Write number of users who have chosen this layout of columns *****/
       for (SideCols  = 0;
-	   SideCols <= Lay_SHOW_BOTH_COLUMNS;
+	   SideCols <= Lay_DISPLAY_BOTH_COLUMNS;
 	   SideCols++)
 	{
 	 HTM_TR_Begin (NULL);

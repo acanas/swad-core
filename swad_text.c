@@ -8267,27 +8267,27 @@ const char *Txt_Disclaimer_the_files_hosted_here_ =	// Warning: it is very impor
 	" or that violates the law, you can contact %s.";	// Çeviri lazim!
 #endif
 
-const char *Txt_Display_minimum_and_maximum_criterion_values =
+const char *Txt_Display_minimum_and_maximum_values =
 #if   L==1	// ca
-	"Mostrar valors m&iacute;nims i m&agrave;xims de criteris";
+	"Mostrar valors m&iacute;nims i m&agrave;xims";
 #elif L==2	// de
-	"Minimal- und Maximalwerte der Kriterien anzeigen";
+	"Minimal- und Maximalwerte anzeigen";
 #elif L==3	// en
-	"Display minimum and maximum criterion values";
+	"Display minimum and maximum values";
 #elif L==4	// es
-	"Mostrar valores m&iacute;nimos y m&aacute;ximos de criterios";
+	"Mostrar valores m&iacute;nimos y m&aacute;ximos";
 #elif L==5	// fr
-	"Afficher les valeurs minimales et maximales des crit&egrave;res";
+	"Afficher les valeurs minimales et maximales";
 #elif L==6	// gn
-	"Ohechauka umi valor criterio m&iacute;nimo ha m&aacute;ximo rehegua";
+	"Ohechauka umi valor m&iacute;nimo ha m&aacute;ximo rehegua";
 #elif L==7	// it
-	"Visualizza i valori dei criteri minimo e massimo";
+	"Visualizza i valori minimo e massimo";
 #elif L==8	// pl
-	"Wy&sacute;wietl minimalne i maksymalne warto&sacute;ci kryteri&oacute;w";
+	"Wy&sacute;wietl minimalne i maksymalne warto&sacute;ci";
 #elif L==9	// pt
-	"Visualizar valores m&iacute;nimos e m&aacute;ximos dos crit&eacute;rios";
+	"Visualizar valores m&iacute;nimos e m&aacute;ximos";
 #elif L==10	// tr
-	"Minimum ve maksimum kriter de&gbreve;erlerini g&ouml;r&uuml;nt&uuml;le";
+	"Minimum ve maksimum de&gbreve;erlerini g&ouml;r&uuml;nt&uuml;le";
 #endif
 
 const char *Txt_Display_photos =

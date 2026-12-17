@@ -172,7 +172,7 @@ void MchRes_ShowMyMchResultsInGam (void)
 
    /***** Game begin *****/
    Gam_ShowOnlyOneGameBegin (&Games,
-                             Lay_DONT_SHOW,	// Do not show game questions
+                             Lay_DONT_DISPLAY,	// Do not show game questions
 			     Frm_DONT_PUT_FORM);
 
       /***** List my matches results in game *****/
@@ -222,7 +222,7 @@ void MchRes_ShowMyMchResultsInMch (void)
 
    /***** Game begin *****/
    Gam_ShowOnlyOneGameBegin (&Games,
-                             Lay_DONT_SHOW,	// Do not show game questions
+                             Lay_DONT_DISPLAY,	// Do not show game questions
 			     Frm_DONT_PUT_FORM);
 
       /***** List my matches results in match *****/
@@ -365,7 +365,7 @@ void MchRes_ShowAllMchResultsInGam (void)
 
    /***** Game begin *****/
    Gam_ShowOnlyOneGameBegin (&Games,
-                             Lay_DONT_SHOW,	// Do not show game questions
+                             Lay_DONT_DISPLAY,	// Do not show game questions
 			     Frm_DONT_PUT_FORM);
 
       /***** List matches results in game *****/
@@ -440,7 +440,7 @@ void MchRes_ShowAllMchResultsInMch (void)
 
    /***** Game begin *****/
    Gam_ShowOnlyOneGameBegin (&Games,
-                             Lay_DONT_SHOW,	// Do not show game questions
+                             Lay_DONT_DISPLAY,	// Do not show game questions
 			     Frm_DONT_PUT_FORM);
 
       /***** List matches results in match *****/
@@ -1191,7 +1191,7 @@ void MchRes_ShowOneMchResult (void)
 		  HTM_Txt (UsrDat->FrstName);
 	         }
 	       HTM_BR ();
-	       Pho_ShowUsrPhotoIfAllowed (UsrDat,
+	       Pho_DisplayUsrPhotoIfAllowed (UsrDat,
 					  ClassPhoto[Gbl.Prefs.PhotoShape],Pho_ZOOM);
 	    HTM_TD_End ();
 
@@ -1342,7 +1342,7 @@ static void MchRes_CheckIfICanViewMatchResult (const struct Gam_Game *Game,
       case Rol_STD:
 	 // Depends on visibility of game and result (eye icons)
 	 ICanView->Result = Game->Hidden == HidVis_VISIBL &&			// The game is visible
-			    Match->Status.Show.UsrResults == Lay_SHOW &&	// The results of the match are visible to users
+			    Match->Status.Display.UsrResults == Lay_DISPLAY &&	// The results of the match are visible to users
 			    Usr_ItsMe (UsrCod) == Usr_ME ? Usr_CAN :		// The result is mine
 							   Usr_CAN_NOT;
 	 // Whether I belong or not to groups of match is not checked here...

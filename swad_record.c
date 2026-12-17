@@ -86,7 +86,7 @@ extern struct Globals Gbl;
 #define Rec_USR_MIN_AGE  12	// years old
 #define Rec_USR_MAX_AGE 120	// years old
 
-#define Rec_SHOW_OFFICE_HOURS_DEFAULT	Lay_SHOW
+#define Rec_DISPLAY_OFFICE_HOURS_DEFAULT	Lay_DISPLAY
 
 #define Rec_INS_CTR_DPT_SECTION_ID	"ins_ctr_dpt_section"
 
@@ -125,10 +125,10 @@ static void Rec_ShowLinkToPrintPreviewOfRecords (void);
 static void Rec_ShowSelectorRecsPerPag (unsigned RecsPerPag);
 static unsigned Rec_GetParRecordsPerPage (void);
 static void Rec_WriteFormShowOfficeHours (Lay_ShowingOneOrSeveral_t ShowingOneOrSeveral,
-					  Lay_Show_t ShowOfficeHours);
+					  Lay_Display_t DisplayOfficeHours);
 static void Rec_PutParsShowOfficeHoursOneTch (__attribute__((unused)) const void *Args);
 static void Rec_PutParsShowOfficeHoursSeveralTchs (__attribute__((unused)) const void *Args);
-static Lay_Show_t Rec_GetParShowOfficeHours (void);
+static Lay_Display_t Rec_GetParDisplayOfficeHours (void);
 static void Rec_ShowCrsRecord (Rec_CourseRecordViewType_t TypeOfView,
                                struct Usr_Data *UsrDat,const char *Anchor);
 static Usr_Can_t Rec_CheckIfICanEditField (Rec_VisibilityRecordFields_t Visibility);
@@ -145,7 +145,7 @@ static void Rec_ShowPhoto (struct Usr_Data *UsrDat);
 static void Rec_ShowFullName (struct Usr_Data *UsrDat);
 static void Rec_ShowNickname (struct Usr_Data *UsrDat,
 			      Frm_PutForm_t PutFormLinks);
-static void Rec_ShowCountryInHead (struct Usr_Data *UsrDat,Lay_Show_t ShowData);
+static void Rec_ShowCountryInHead (struct Usr_Data *UsrDat,Lay_Display_t DisplayData);
 static void Rec_ShowWebsAndSocialNets (struct Usr_Data *UsrDat,
                                        Rec_SharedRecordViewType_t TypeOfView);
 static void Rec_ShowEmail (struct Usr_Data *UsrDat);
@@ -157,19 +157,19 @@ static void Rec_ShowSurname1 (struct Usr_Data *UsrDat,Vie_ViewType_t ViewType);
 static void Rec_ShowSurname2 (struct Usr_Data *UsrDat,Vie_ViewType_t ViewType);
 static void Rec_ShowFirstNam (struct Usr_Data *UsrDat,Vie_ViewType_t ViewType);
 static void Rec_ShowCountry (struct Usr_Data *UsrDat,Vie_ViewType_t ViewType);
-static void Rec_ShowDateOfBirth (struct Usr_Data *UsrDat,Lay_Show_t ShowData,
+static void Rec_ShowDateOfBirth (struct Usr_Data *UsrDat,Lay_Display_t DisplayData,
 				 Vie_ViewType_t ViewType);
-static void Rec_ShowPhone (struct Usr_Data *UsrDat,Lay_Show_t ShowData,
+static void Rec_ShowPhone (struct Usr_Data *UsrDat,Lay_Display_t DisplayData,
 			   Vie_ViewType_t ViewType,unsigned NumPhone);
-static void Rec_ShowComments (struct Usr_Data *UsrDat,Lay_Show_t ShowData,
+static void Rec_ShowComments (struct Usr_Data *UsrDat,Lay_Display_t DisplayData,
 			      Vie_ViewType_t ViewType);
 static void Rec_ShowTeacherRows (struct Usr_Data *UsrDat,struct Hie_Node *Ins,
-                                 Lay_Show_t ShowData);
-static void Rec_ShowInstitution (struct Hie_Node *Ins,Lay_Show_t ShowData);
-static void Rec_ShowCenter (struct Usr_Data *UsrDat,Lay_Show_t ShowData);
-static void Rec_ShowDepartment (struct Usr_Data *UsrDat,Lay_Show_t ShowData);
-static void Rec_ShowOffice (struct Usr_Data *UsrDat,Lay_Show_t ShowData);
-static void Rec_ShowOfficePhone (struct Usr_Data *UsrDat,Lay_Show_t ShowData);
+                                 Lay_Display_t DisplayData);
+static void Rec_ShowInstitution (struct Hie_Node *Ins,Lay_Display_t DisplayData);
+static void Rec_ShowCenter (struct Usr_Data *UsrDat,Lay_Display_t DisplayData);
+static void Rec_ShowDepartment (struct Usr_Data *UsrDat,Lay_Display_t DisplayData);
+static void Rec_ShowOffice (struct Usr_Data *UsrDat,Lay_Display_t DisplayData);
+static void Rec_ShowOfficePhone (struct Usr_Data *UsrDat,Lay_Display_t DisplayData);
 
 static void Rec_GetUsrExtraDataFromRecordForm (struct Usr_Data *UsrDat);
 static void Rec_GetUsrCommentsFromForm (struct Usr_Data *UsrDat);
@@ -1168,19 +1168,19 @@ void Rec_ShowRecordOneTchCrs (void)
    extern const char *Txt_TIMETABLE_TYPES[Tmt_NUM_TIMETABLE_TYPES];
    extern const char Lay_Show_YN[Lay_NUM_SHOW];
    struct Tmt_Timetable Timetable;
-   Lay_Show_t ShowOfficeHours;
+   Lay_Display_t DisplayOfficeHours;
 
    /***** Get if teacher has accepted enrolment in current course *****/
    Gbl.Usrs.Other.UsrDat.Accepted = Enr_CheckIfUsrHasAcceptedInThisCrs (&Gbl.Usrs.Other.UsrDat);
 
    /***** Get if I want to see teachers' office hours in teachers' records *****/
-   ShowOfficeHours = Rec_GetParShowOfficeHours ();
+   DisplayOfficeHours = Rec_GetParDisplayOfficeHours ();
 
    /***** Contextual menu *****/
    Mnu_ContextMenuBegin ();
 
       /* Show office hours? */
-      Rec_WriteFormShowOfficeHours (Lay_SHOWING_ONLY_ONE,ShowOfficeHours);
+      Rec_WriteFormShowOfficeHours (Lay_SHOWING_ONLY_ONE,DisplayOfficeHours);
 
       /* Print view */
       Frm_BeginForm (ActPrnRecSevTch);
@@ -1189,7 +1189,7 @@ void Rec_ShowRecordOneTchCrs (void)
 	 Usr_PutParSelectedUsrsCods (&Gbl.Usrs.Selected);
 	 Usr_FreeListsSelectedEncryptedUsrsCods (&Gbl.Usrs.Selected);
 	 Par_PutParChar ("ParamOfficeHours",'Y');
-	 Par_PutParChar ("ShowOfficeHours",Lay_Show_YN[ShowOfficeHours]);
+	 Par_PutParChar ("ShowOfficeHours",Lay_Show_YN[DisplayOfficeHours]);
 	 Rec_ShowLinkToPrintPreviewOfRecords ();
       Frm_EndForm ();
 
@@ -1205,7 +1205,7 @@ void Rec_ShowRecordOneTchCrs (void)
       HTM_DIV_End ();
 
       /***** Office hours *****/
-      if (ShowOfficeHours == Lay_SHOW)
+      if (DisplayOfficeHours == Lay_DISPLAY)
 	{
 	 HTM_DIV_Begin ("class=\"REC_RIGHT\"");
 	    Timetable.Type = Tmt_TUTORING_TIMETABLE;
@@ -1247,7 +1247,7 @@ static void Rec_ListRecordsTchs (Rec_SharedRecordViewType_t TypeOfView)
    const char *Ptr;
    struct Usr_Data UsrDat;
    char RecordSectionId[32];
-   Lay_Show_t ShowOfficeHours;
+   Lay_Display_t DisplayOfficeHours;
    unsigned RecsPerPag = Rec_DEF_RECORDS_PER_PAGE;
 
    /***** Get list of selected users if not already got *****/
@@ -1255,7 +1255,7 @@ static void Rec_ListRecordsTchs (Rec_SharedRecordViewType_t TypeOfView)
 					  Usr_GET_LIST_ALL_USRS);
 
    /***** Get if I want to see teachers' office hours in teachers' records *****/
-   ShowOfficeHours = Rec_GetParShowOfficeHours ();
+   DisplayOfficeHours = Rec_GetParDisplayOfficeHours ();
 
    /***** Get parameter with number of user records per page (only for printing) *****/
    if (Gbl.Action.Act == ActPrnRecSevTch)
@@ -1267,13 +1267,13 @@ static void Rec_ListRecordsTchs (Rec_SharedRecordViewType_t TypeOfView)
       Mnu_ContextMenuBegin ();
 
 	 /* Show office hours? */
-	 Rec_WriteFormShowOfficeHours (Lay_SHOWING_SEVERAL,ShowOfficeHours);
+	 Rec_WriteFormShowOfficeHours (Lay_SHOWING_SEVERAL,DisplayOfficeHours);
 
 	 /* Print view */
 	 Frm_BeginForm (ActPrnRecSevTch);
 	    Usr_PutParSelectedUsrsCods (&Gbl.Usrs.Selected);
 	    Par_PutParChar ("ParamOfficeHours",'Y');
-	    Par_PutParChar ("ShowOfficeHours",Lay_Show_YN[ShowOfficeHours]);
+	    Par_PutParChar ("ShowOfficeHours",Lay_Show_YN[DisplayOfficeHours]);
 	    Rec_ShowLinkToPrintPreviewOfRecords ();
 	    Rec_ShowSelectorRecsPerPag (RecsPerPag);
 	 Frm_EndForm ();
@@ -1321,7 +1321,7 @@ static void Rec_ListRecordsTchs (Rec_SharedRecordViewType_t TypeOfView)
 	       HTM_DIV_End ();
 
 	       /* Office hours */
-	       if (ShowOfficeHours == Lay_SHOW)
+	       if (DisplayOfficeHours == Lay_DISPLAY)
 		 {
 		  HTM_DIV_Begin ("class=\"REC_RIGHT\"");
 		     Timetable.Type = Tmt_TUTORING_TIMETABLE;
@@ -1410,7 +1410,7 @@ static unsigned Rec_GetParRecordsPerPage (void)
 /*****************************************************************************/
 
 static void Rec_WriteFormShowOfficeHours (Lay_ShowingOneOrSeveral_t ShowingOneOrSeveral,
-					  Lay_Show_t ShowOfficeHours)
+					  Lay_Display_t DisplayOfficeHours)
   {
    extern const char *Txt_Show_tutoring_hours;
    static struct
@@ -1426,14 +1426,15 @@ static void Rec_WriteFormShowOfficeHours (Lay_ShowingOneOrSeveral_t ShowingOneOr
      };
    static HTM_Attributes_t Attributes[Lay_NUM_SHOW] =
      {
-      [Lay_DONT_SHOW] = HTM_NO_ATTR,
-      [Lay_SHOW     ] = HTM_CHECKED
+      [Lay_UNKNOWN  ] = HTM_NO_ATTR,
+      [Lay_DONT_DISPLAY] = HTM_NO_ATTR,
+      [Lay_DISPLAY     ] = HTM_CHECKED
      };
 
    Lay_PutContextualCheckbox (Actions[ShowingOneOrSeveral].Action,
                               Actions[ShowingOneOrSeveral].FuncPutPars,NULL,
                               "ShowOfficeHours",
-                              Attributes[ShowOfficeHours] | HTM_SUBMIT_ON_CHANGE,
+                              Attributes[DisplayOfficeHours] | HTM_SUBMIT_ON_CHANGE,
                               Txt_Show_tutoring_hours,
                               Txt_Show_tutoring_hours);
   }
@@ -1455,12 +1456,12 @@ static void Rec_PutParsShowOfficeHoursSeveralTchs (__attribute__((unused)) const
 /*****************************************************************************/
 // Returns if office hours must be shown
 
-static Lay_Show_t Rec_GetParShowOfficeHours (void)
+static Lay_Display_t Rec_GetParDisplayOfficeHours (void)
   {
    if (Par_GetParBool ("ParamOfficeHours"))
-      return Lay_GetParShow ("ShowOfficeHours");
+      return Lay_GetParDisplay ("ShowOfficeHours");
 
-   return Rec_SHOW_OFFICE_HOURS_DEFAULT;
+   return Rec_DISPLAY_OFFICE_HOURS_DEFAULT;
   }
 
 /*****************************************************************************/
@@ -1561,7 +1562,7 @@ static void Rec_ShowCrsRecord (Rec_CourseRecordViewType_t TypeOfView,
    unsigned NumField;
    MYSQL_RES *mysql_res;
    MYSQL_ROW row = NULL; // Initialized to avoid warning
-   Lay_Show_t ShowField;
+   Lay_Display_t DisplayField;
    Exi_Exist_t ThisFieldWithTextExists;
    Usr_Can_t ICanEditThisField;
    char Text[Cns_MAX_BYTES_TEXT + 1];
@@ -1652,11 +1653,11 @@ static void Rec_ShowCrsRecord (Rec_CourseRecordViewType_t TypeOfView,
 	   NumField < Gbl.Crs.Records.LstFields.Num;
 	   NumField++, The_ChangeRowColor ())
 	{
-	 ShowField = TypeOfView != Rec_CRS_MY_RECORD_AS_STUDENT ||
-		     Gbl.Crs.Records.LstFields.Lst[NumField].Visibility != Rec_HIDDEN_FIELD ? Lay_SHOW :
-											      Lay_DONT_SHOW;
+	 DisplayField = TypeOfView != Rec_CRS_MY_RECORD_AS_STUDENT ||
+		     Gbl.Crs.Records.LstFields.Lst[NumField].Visibility != Rec_HIDDEN_FIELD ? Lay_DISPLAY :
+											      Lay_DONT_DISPLAY;
 	 // If the field must be shown...
-	 if (ShowField == Lay_SHOW)
+	 if (DisplayField == Lay_DISPLAY)
 	   {
 	    /* Can I edit this field? */
 	    switch (Gbl.Usrs.Me.Role.Logged)
@@ -1994,12 +1995,12 @@ void Rec_ShowSharedUsrRecord (Rec_SharedRecordViewType_t TypeOfView,
    bool CountryForm;
    Vie_ViewType_t ViewType;
    Frm_PutForm_t PutFormLinks;	// Put links (forms) inside record card
-   Lay_Show_t ShowData;
-   Lay_Show_t ShowIDRows;
-   Lay_Show_t ShowAddressRows;
+   Lay_Display_t DisplayData;
+   Lay_Display_t DisplayIDRows;
+   Lay_Display_t DisplayAddressRows;
    bool StudentInThisCrs;
    bool TeacherInThisCrs;
-   Lay_Show_t ShowTeacherRows;
+   Lay_Display_t DisplayTeacherRows;
    struct Hie_Node Ins;
    __attribute__((unused)) Err_SuccessOrError_t SuccessOrError;
    Act_Action_t NextAction = ActUnk;
@@ -2011,29 +2012,29 @@ void Rec_ShowSharedUsrRecord (Rec_SharedRecordViewType_t TypeOfView,
                                  Gbl.Usrs.Me.Role.Logged == Rol_SYS_ADM);	// My current role is system admin
    CountryForm = TypeOfView == Rec_SHA_ME_ACCOUNT_FORM ||
 	         TypeOfView == Rec_SHA_OTHER_ACCOUNT_FORM;
-   ShowData = MeOrOther == Usr_ME ||
+   DisplayData = MeOrOther == Usr_ME ||
 	      Gbl.Usrs.Me.Role.Logged >= Rol_DEG_ADM ||
-	      UsrDat->Accepted == Usr_HAS_ACCEPTED ? Lay_SHOW :
-						     Lay_DONT_SHOW;
-   ShowIDRows = TypeOfView != Rec_SHA_RECORD_PUBLIC ? Lay_SHOW :
-						      Lay_DONT_SHOW;
+	      UsrDat->Accepted == Usr_HAS_ACCEPTED ? Lay_DISPLAY :
+						     Lay_DONT_DISPLAY;
+   DisplayIDRows = TypeOfView != Rec_SHA_RECORD_PUBLIC ? Lay_DISPLAY :
+						      Lay_DONT_DISPLAY;
 
    StudentInThisCrs = UsrDat->Roles.InThisCrs == Rol_STD;
    TeacherInThisCrs = UsrDat->Roles.InThisCrs == Rol_NET ||
 	                 UsrDat->Roles.InThisCrs == Rol_TCH;
 
-   ShowAddressRows = TypeOfView == Rec_SHA_ME_ACCOUNT_FORM  ||
+   DisplayAddressRows = TypeOfView == Rec_SHA_ME_ACCOUNT_FORM  ||
 		     TypeOfView == Rec_SHA_OTHER_ACCOUNT_FORM ||
 		     ((TypeOfView == Rec_SHA_RECORD_LIST   ||
 		       TypeOfView == Rec_SHA_RECORD_PRINT) &&
 		      IAmLoggedAsTeacherOrSysAdm &&
-		      StudentInThisCrs) ? Lay_SHOW :
-					  Lay_DONT_SHOW;		// He/she is a student in the current course
+		      StudentInThisCrs) ? Lay_DISPLAY :
+					  Lay_DONT_DISPLAY;		// He/she is a student in the current course
    Rol_GetRolesInAllCrss (UsrDat);	// Get user's roles if not got
-   ShowTeacherRows = (TypeOfView == Rec_SHA_RECORD_LIST ||
+   DisplayTeacherRows = (TypeOfView == Rec_SHA_RECORD_LIST ||
 		      TypeOfView == Rec_SHA_RECORD_PRINT) &&
-		     TeacherInThisCrs ? Lay_SHOW :
-					Lay_DONT_SHOW;			// He/she is a teacher in the current course
+		     TeacherInThisCrs ? Lay_DISPLAY :
+					Lay_DONT_DISPLAY;			// He/she is a teacher in the current course
 
    /* Data form = I can edit fields like surnames and name */
    switch (TypeOfView)
@@ -2088,20 +2089,20 @@ void Rec_ShowSharedUsrRecord (Rec_SharedRecordViewType_t TypeOfView,
 
 	 /***** User's country, web and social networks *****/
 	 HTM_TR_Begin (NULL);
-	    Rec_ShowCountryInHead (UsrDat,ShowData);
+	    Rec_ShowCountryInHead (UsrDat,DisplayData);
 	    Rec_ShowWebsAndSocialNets (UsrDat,TypeOfView);
 	 HTM_TR_End ();
 
-	 if (ShowIDRows == Lay_SHOW ||
-	     ShowAddressRows == Lay_SHOW ||
-	     ShowTeacherRows == Lay_SHOW)
+	 if (DisplayIDRows == Lay_DISPLAY ||
+	     DisplayAddressRows == Lay_DISPLAY ||
+	     DisplayTeacherRows == Lay_DISPLAY)
 	   {
 	    HTM_TR_Begin (NULL);
 
 	       HTM_TD_Begin ("colspan=\"3\"");
 
 		  /***** Show email and user's IDs *****/
-		  if (ShowIDRows == Lay_SHOW)
+		  if (DisplayIDRows == Lay_DISPLAY)
 		    {
 		     HTM_TABLE_BeginWidePadding (2);
 
@@ -2156,7 +2157,7 @@ void Rec_ShowSharedUsrRecord (Rec_SharedRecordViewType_t TypeOfView,
 
 		  HTM_TABLE_BeginWidePadding (2);
 
-		     if (ShowIDRows == Lay_SHOW)
+		     if (DisplayIDRows == Lay_DISPLAY)
 		       {
 			/***** Role or sex *****/
 			Rec_ShowRole (UsrDat,TypeOfView);
@@ -2172,22 +2173,22 @@ void Rec_ShowSharedUsrRecord (Rec_SharedRecordViewType_t TypeOfView,
 		       }
 
 		     /***** Address rows *****/
-		     if (ShowAddressRows == Lay_SHOW)
+		     if (DisplayAddressRows == Lay_DISPLAY)
 		       {
 			/***** Date of birth *****/
-			Rec_ShowDateOfBirth (UsrDat,ShowData,ViewType);
+			Rec_ShowDateOfBirth (UsrDat,DisplayData,ViewType);
 
 			/***** Phones *****/
-			Rec_ShowPhone (UsrDat,ShowData,ViewType,0);
-			Rec_ShowPhone (UsrDat,ShowData,ViewType,1);
+			Rec_ShowPhone (UsrDat,DisplayData,ViewType,0);
+			Rec_ShowPhone (UsrDat,DisplayData,ViewType,1);
 
 			/***** User's comments *****/
-			Rec_ShowComments (UsrDat,ShowData,ViewType);
+			Rec_ShowComments (UsrDat,DisplayData,ViewType);
 		       }
 
 		     /***** Teacher's rows *****/
-		     if (ShowTeacherRows == Lay_SHOW)
-			Rec_ShowTeacherRows (UsrDat,&Ins,ShowData);
+		     if (DisplayTeacherRows == Lay_DISPLAY)
+			Rec_ShowTeacherRows (UsrDat,&Ins,DisplayData);
 
 		  HTM_TABLE_End ();
 
@@ -2534,7 +2535,7 @@ static void Rec_ShowInstitutionInHead (struct Hie_Node *Ins,
 static void Rec_ShowPhoto (struct Usr_Data *UsrDat)
   {
    HTM_TD_Begin ("rowspan=\"3\" class=\"REC_C3_TOP CT\"");
-      Pho_ShowUsrPhotoIfAllowed (UsrDat,"PHOTO_REC",Pho_ZOOM);
+      Pho_DisplayUsrPhotoIfAllowed (UsrDat,"PHOTO_REC",Pho_ZOOM);
    HTM_TD_End ();
   }
 
@@ -2604,12 +2605,12 @@ static void Rec_ShowNickname (struct Usr_Data *UsrDat,
 /**************************** Show user's country ****************************/
 /*****************************************************************************/
 
-static void Rec_ShowCountryInHead (struct Usr_Data *UsrDat,Lay_Show_t ShowData)
+static void Rec_ShowCountryInHead (struct Usr_Data *UsrDat,Lay_Display_t DisplayData)
   {
 
 
    HTM_TD_Begin ("class=\"REC_C2_MID LT DAT_STRONG_%s\"",The_GetSuffix ());
-      if (ShowData == Lay_SHOW && UsrDat->HieCods[Hie_CTY] > 0)
+      if (DisplayData == Lay_DISPLAY && UsrDat->HieCods[Hie_CTY] > 0)
 	 /* Link to see country information */
 	 Cty_WriteCtyName (UsrDat->HieCods[Hie_CTY]);	// Put link to country
    HTM_TD_End ();
@@ -3191,7 +3192,7 @@ static void Rec_ShowCountry (struct Usr_Data *UsrDat,Vie_ViewType_t ViewType)
 /************************ Show user's date of birth **************************/
 /*****************************************************************************/
 
-static void Rec_ShowDateOfBirth (struct Usr_Data *UsrDat,Lay_Show_t ShowData,
+static void Rec_ShowDateOfBirth (struct Usr_Data *UsrDat,Lay_Display_t DisplayData,
 				 Vie_ViewType_t ViewType)
   {
    extern const char *Txt_Date_of_birth;
@@ -3207,7 +3208,7 @@ static void Rec_ShowDateOfBirth (struct Usr_Data *UsrDat,Lay_Show_t ShowData,
 
       /* Data */
       HTM_TD_Begin ("class=\"REC_C2_BOT LM DAT_STRONG_%s\"",The_GetSuffix ());
-	 if (ShowData == Lay_SHOW)
+	 if (DisplayData == Lay_DISPLAY)
 	    switch (ViewType)
 	      {
 	       case Vie_VIEW:
@@ -3235,7 +3236,7 @@ static void Rec_ShowDateOfBirth (struct Usr_Data *UsrDat,Lay_Show_t ShowData,
 /*****************************************************************************/
 // NumPhone can be 0 or 1
 
-static void Rec_ShowPhone (struct Usr_Data *UsrDat,Lay_Show_t ShowData,
+static void Rec_ShowPhone (struct Usr_Data *UsrDat,Lay_Display_t DisplayData,
 			   Vie_ViewType_t ViewType,unsigned NumPhone)
   {
    extern const char *Txt_Phone;
@@ -3260,7 +3261,7 @@ static void Rec_ShowPhone (struct Usr_Data *UsrDat,Lay_Show_t ShowData,
 
       /* Data */
       HTM_TD_Begin ("class=\"REC_C2_BOT LM DAT_STRONG_%s\"",The_GetSuffix ());
-	 if (ShowData == Lay_SHOW)
+	 if (DisplayData == Lay_DISPLAY)
 	    switch (ViewType)
 	      {
 	       case Vie_VIEW:
@@ -3297,7 +3298,7 @@ static void Rec_ShowPhone (struct Usr_Data *UsrDat,Lay_Show_t ShowData,
 /************************** Show user's comments *****************************/
 /*****************************************************************************/
 
-static void Rec_ShowComments (struct Usr_Data *UsrDat,Lay_Show_t ShowData,
+static void Rec_ShowComments (struct Usr_Data *UsrDat,Lay_Display_t DisplayData,
 			      Vie_ViewType_t ViewType)
   {
    extern const char *Txt_USER_comments;
@@ -3312,7 +3313,7 @@ static void Rec_ShowComments (struct Usr_Data *UsrDat,Lay_Show_t ShowData,
 
       /* Data */
       HTM_TD_Begin ("class=\"REC_C2_BOT LT DAT_STRONG_%s\"",The_GetSuffix ());
-	 if (ShowData == Lay_SHOW)
+	 if (DisplayData == Lay_DISPLAY)
 	    switch (ViewType)
 	      {
 	       case Vie_VIEW:
@@ -3347,29 +3348,29 @@ static void Rec_ShowComments (struct Usr_Data *UsrDat,Lay_Show_t ShowData,
 /*****************************************************************************/
 
 static void Rec_ShowTeacherRows (struct Usr_Data *UsrDat,struct Hie_Node *Ins,
-                                 Lay_Show_t ShowData)
+                                 Lay_Display_t DisplayData)
   {
    /***** Institution *****/
-   Rec_ShowInstitution (Ins,ShowData);
+   Rec_ShowInstitution (Ins,DisplayData);
 
    /***** Center *****/
-   Rec_ShowCenter (UsrDat,ShowData);
+   Rec_ShowCenter (UsrDat,DisplayData);
 
    /***** Department *****/
-   Rec_ShowDepartment (UsrDat,ShowData);
+   Rec_ShowDepartment (UsrDat,DisplayData);
 
    /***** Office *****/
-   Rec_ShowOffice (UsrDat,ShowData);
+   Rec_ShowOffice (UsrDat,DisplayData);
 
    /***** Office phone *****/
-   Rec_ShowOfficePhone (UsrDat,ShowData);
+   Rec_ShowOfficePhone (UsrDat,DisplayData);
   }
 
 /*****************************************************************************/
 /************************** Show user's institution **************************/
 /*****************************************************************************/
 
-static void Rec_ShowInstitution (struct Hie_Node *Ins,Lay_Show_t ShowData)
+static void Rec_ShowInstitution (struct Hie_Node *Ins,Lay_Display_t DisplayData)
   {
    extern const char *Txt_HIERARCHY_SINGUL_Abc[Hie_NUM_LEVELS];
 
@@ -3381,7 +3382,7 @@ static void Rec_ShowInstitution (struct Hie_Node *Ins,Lay_Show_t ShowData)
 
       /* Data */
       HTM_TD_Begin ("class=\"REC_C2_BOT LT DAT_STRONG_%s\"",The_GetSuffix ());
-	 if (ShowData == Lay_SHOW)
+	 if (DisplayData == Lay_DISPLAY)
 	    if (Ins->HieCod > 0)
 	      {
 	       if (Ins->WWW[0])
@@ -3401,7 +3402,7 @@ static void Rec_ShowInstitution (struct Hie_Node *Ins,Lay_Show_t ShowData)
 /*************************** Show user's center ******************************/
 /*****************************************************************************/
 
-static void Rec_ShowCenter (struct Usr_Data *UsrDat,Lay_Show_t ShowData)
+static void Rec_ShowCenter (struct Usr_Data *UsrDat,Lay_Display_t DisplayData)
   {
    extern Err_SuccessOrError_t (*Hie_GetDataByCod[Hie_NUM_LEVELS]) (struct Hie_Node *Node);
    extern const char *Txt_HIERARCHY_SINGUL_Abc[Hie_NUM_LEVELS];
@@ -3416,7 +3417,7 @@ static void Rec_ShowCenter (struct Usr_Data *UsrDat,Lay_Show_t ShowData)
 
       /* Data */
       HTM_TD_Begin ("class=\"REC_C2_BOT LT DAT_STRONG_%s\"",The_GetSuffix ());
-	 if (ShowData == Lay_SHOW)
+	 if (DisplayData == Lay_DISPLAY)
 	    if (UsrDat->HieCods[Hie_CTR] > 0)
 	      {
 	       Ctr.HieCod = UsrDat->HieCods[Hie_CTR];
@@ -3438,7 +3439,7 @@ static void Rec_ShowCenter (struct Usr_Data *UsrDat,Lay_Show_t ShowData)
 /************************* Show user's department ****************************/
 /*****************************************************************************/
 
-static void Rec_ShowDepartment (struct Usr_Data *UsrDat,Lay_Show_t ShowData)
+static void Rec_ShowDepartment (struct Usr_Data *UsrDat,Lay_Display_t DisplayData)
   {
    extern const char *Txt_Department;
    struct Dpt_Department Dpt;
@@ -3451,7 +3452,7 @@ static void Rec_ShowDepartment (struct Usr_Data *UsrDat,Lay_Show_t ShowData)
 
       /* Data */
       HTM_TD_Begin ("class=\"REC_C2_BOT LT DAT_STRONG_%s\"",The_GetSuffix ());
-	 if (ShowData == Lay_SHOW)
+	 if (DisplayData == Lay_DISPLAY)
 	    if (UsrDat->Tch.DptCod > 0)
 	      {
 	       Dpt.DptCod = UsrDat->Tch.DptCod;
@@ -3473,7 +3474,7 @@ static void Rec_ShowDepartment (struct Usr_Data *UsrDat,Lay_Show_t ShowData)
 /*************************** Show user's office ******************************/
 /*****************************************************************************/
 
-static void Rec_ShowOffice (struct Usr_Data *UsrDat,Lay_Show_t ShowData)
+static void Rec_ShowOffice (struct Usr_Data *UsrDat,Lay_Display_t DisplayData)
   {
    extern const char *Txt_Office;
 
@@ -3485,7 +3486,7 @@ static void Rec_ShowOffice (struct Usr_Data *UsrDat,Lay_Show_t ShowData)
 
       /* Data */
       HTM_TD_Begin ("class=\"REC_C2_BOT LT DAT_STRONG_%s\"",The_GetSuffix ());
-	 if (ShowData == Lay_SHOW)
+	 if (DisplayData == Lay_DISPLAY)
 	    HTM_Txt (UsrDat->Tch.Office);
       HTM_TD_End ();
 
@@ -3496,7 +3497,7 @@ static void Rec_ShowOffice (struct Usr_Data *UsrDat,Lay_Show_t ShowData)
 /************************ Show user's office phone ***************************/
 /*****************************************************************************/
 
-static void Rec_ShowOfficePhone (struct Usr_Data *UsrDat,Lay_Show_t ShowData)
+static void Rec_ShowOfficePhone (struct Usr_Data *UsrDat,Lay_Display_t DisplayData)
   {
    extern const char *Txt_Phone;
 
@@ -3508,7 +3509,7 @@ static void Rec_ShowOfficePhone (struct Usr_Data *UsrDat,Lay_Show_t ShowData)
 
       /* Data */
       HTM_TD_Begin ("class=\"REC_C2_BOT LM DAT_STRONG_%s\"",The_GetSuffix ());
-	 if (ShowData == Lay_SHOW)
+	 if (DisplayData == Lay_DISPLAY)
 	   {
 	    HTM_A_Begin ("href=\"tel:%s\" class=\"DAT_STRONG_%s\"",
 			 UsrDat->Tch.OfficePhone,The_GetSuffix ());

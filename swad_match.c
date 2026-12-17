@@ -196,10 +196,10 @@ static void Mch_PutIconToRemoveMyAnswer (const struct Mch_Match *Match);
 static void Mch_ShowQuestionAndAnswersTch (const struct Mch_Match *Match);
 static void Mch_WriteAnswersMatchResult (const struct Mch_Match *Match,
                                          struct Qst_Question *Qst,
-                                         const char *Class,Lay_Show_t ShowResult);
+                                         const char *Class,Lay_Display_t DisplayResult);
 static void Mch_WriteChoiceAnsViewMatch (const struct Mch_Match *Match,
                                          struct Qst_Question *Qst,
-                                         const char *Class,Lay_Show_t ShowResult);
+                                         const char *Class,Lay_Display_t DisplayResult);
 static void Mch_ShowQuestionAndAnswersStd (const struct Mch_Match *Match,
 					   const struct Mch_UsrAnswer *UsrAnswer,
 					   Mch_Update_t Update);
@@ -256,8 +256,8 @@ void Mch_ResetMatch (struct Mch_Match *Match)
    Match->Status.Showing         = Mch_SHOWING_DEFAULT;
    Match->Status.Countdown       = 0;
    Match->Status.NumCols         = 1;
-   Match->Status.Show.QstResults = Lay_DONT_SHOW;
-   Match->Status.Show.UsrResults = Lay_DONT_SHOW;
+   Match->Status.Display.QstResults = Lay_DONT_DISPLAY;
+   Match->Status.Display.UsrResults = Lay_DONT_DISPLAY;
    Match->Status.Playing         = false;
    Match->Status.NumPlayers      = 0;
   };
@@ -547,7 +547,7 @@ static Usr_Can_t Mch_CheckIfICanEditThisMatch (const struct Mch_Match *Match)
 
 static Usr_Can_t Mch_CheckIfICanChangeVisibilityOfResults (const struct Mch_Match *Match)
   {
-   if (Match->Status.Show.UsrResults == Lay_SHOW ||	// Results are currently visible
+   if (Match->Status.Display.UsrResults == Lay_DISPLAY ||	// Results are currently visible
        Match->Status.Showing == Mch_END)		// Match has finished
       return Mch_CheckIfICanEditThisMatch (Match);
 
@@ -819,14 +819,14 @@ static void Mch_ListOneOrMoreMatchesResultStd (struct Gam_Games *Games,
                                                const struct Mch_Match *Match)
   {
    /***** Is match result visible or hidden? *****/
-   switch (Match->Status.Show.UsrResults)
+   switch (Match->Status.Display.UsrResults)
      {
-      case Lay_SHOW:
+      case Lay_DISPLAY:
 	 /* Result is visible by me */
 	 Ico_PutContextualIconToShowResults (ActSeeMyMchResMch,MchRes_RESULTS_BOX_ID,
 					     Mch_PutParsEdit,Games);
 	 break;
-      case Lay_DONT_SHOW:
+      case Lay_DONT_DISPLAY:
       default:
 	 /* Result is forbidden to me */
 	 Ico_PutIconNotVisible ();
@@ -847,13 +847,19 @@ static void Mch_ListOneOrMoreMatchesResultTch (struct Gam_Games *Games,
       const char **Title;
      } IconPars[Lay_NUM_SHOW] =
      {
-      [Lay_DONT_SHOW] =	// Don't show user's results
+      [Lay_UNKNOWN  ] =	// Don't show user's results
         {
          .Icon  = "eye-slash.svg",
          .Color = Ico_RED,
          .Title = &Txt_Hidden_results
         },
-      [Lay_SHOW] =	// Show user's results
+      [Lay_DONT_DISPLAY] =	// Don't show user's results
+        {
+         .Icon  = "eye-slash.svg",
+         .Color = Ico_RED,
+         .Title = &Txt_Hidden_results
+        },
+      [Lay_DISPLAY] =	// Show user's results
         {
          .Icon  = "eye.svg",
          .Color = Ico_GREEN,
@@ -873,15 +879,15 @@ static void Mch_ListOneOrMoreMatchesResultTch (struct Gam_Games *Games,
 	 /* I can edit visibility */
 	 Lay_PutContextualLinkOnlyIcon (ActChgVisResMchUsr,NULL,
 					Mch_PutParsEdit,Games,
-					IconPars[Match->Status.Show.UsrResults].Icon,
-					IconPars[Match->Status.Show.UsrResults].Color);
+					IconPars[Match->Status.Display.UsrResults].Icon,
+					IconPars[Match->Status.Display.UsrResults].Color);
 	 break;
       case Usr_CAN_NOT:
       default:
 	 /* I can not edit visibility */
-	 Ico_PutIconOff ( IconPars[Match->Status.Show.UsrResults].Icon,
-			  IconPars[Match->Status.Show.UsrResults].Color,
-			 *IconPars[Match->Status.Show.UsrResults].Title);
+	 Ico_PutIconOff ( IconPars[Match->Status.Display.UsrResults].Icon,
+			  IconPars[Match->Status.Display.UsrResults].Color,
+			 *IconPars[Match->Status.Display.UsrResults].Title);
 	 break;
      }
   }
@@ -908,12 +914,12 @@ void Mch_ToggleVisResultsMchUsr (void)
       Err_NoPermissionExit ();
 
    /***** Toggle visibility of match results *****/
-   Match.Status.Show.UsrResults = Lay_ToggleShow (Match.Status.Show.UsrResults);
-   Mch_DB_UpdateVisResultsMchUsr (Match.MchCod,Match.Status.Show.UsrResults);
+   Match.Status.Display.UsrResults = Lay_ToggleDisplay (Match.Status.Display.UsrResults);
+   Mch_DB_UpdateVisResultsMchUsr (Match.MchCod,Match.Status.Display.UsrResults);
 
    /***** Show current game *****/
    Gam_ShowOnlyOneGame (&Games,
-                        Lay_DONT_SHOW,		// Do not show game questions
+                        Lay_DONT_DISPLAY,		// Do not show game questions
                         Frm_DONT_PUT_FORM);
   }
 
@@ -988,10 +994,10 @@ static void Mch_GetMatchDataFromRow (MYSQL_RES *mysql_res,
                         	                      (unsigned) LongNum);
 
    /* Get whether to show question results or not (row(11)) */
-   Match->Status.Show.QstResults = Lay_GetShowFromYN (row[11][0]);
+   Match->Status.Display.QstResults = Lay_GetDisplayFromYN (row[11][0]);
 
    /* Get whether to show user results or not (row(12)) */
-   Match->Status.Show.UsrResults = Lay_GetShowFromYN (row[12][0]);
+   Match->Status.Display.UsrResults = Lay_GetDisplayFromYN (row[12][0]);
 
    /***** Get whether the match is being played or not *****/
    if (Match->Status.Showing == Mch_END)	// Match over
@@ -1026,7 +1032,7 @@ void Mch_ReqRemMatch (void)
 
    /***** Show current game *****/
    Gam_ShowOnlyOneGame (&Games,
-                        Lay_DONT_SHOW,		// Do not show game questions
+                        Lay_DONT_DISPLAY,		// Do not show game questions
 			Frm_DONT_PUT_FORM);
 
    /***** Show games again *****/
@@ -1063,7 +1069,7 @@ void Mch_RemoveMatch (void)
 
    /***** Show current game *****/
    Gam_ShowOnlyOneGame (&Games,
-                        Lay_DONT_SHOW,	// Do not list game questions
+                        Lay_DONT_DISPLAY,	// Do not list game questions
 			Frm_DONT_PUT_FORM);
   }
 
@@ -1152,7 +1158,7 @@ void Mch_ReqCreatOrEditMatch (void)
 
    /***** Show game *****/
    Gam_ShowOnlyOneGame (&Games,
-                        Lay_DONT_SHOW,	// Do not show game questions
+                        Lay_DONT_DISPLAY,	// Do not show game questions
                         Frm_PUT_FORM);
 
    /***** Show games again *****/
@@ -1324,7 +1330,7 @@ void Mch_ChangeMatch (void)
 
    /***** Show current game *****/
    Gam_ShowOnlyOneGame (&Games,
-                        Lay_DONT_SHOW,		// Do not show game questions
+                        Lay_DONT_DISPLAY,		// Do not show game questions
 			Frm_DONT_PUT_FORM);
   }
 
@@ -1735,9 +1741,9 @@ void Mch_ToggleVisResultsMchQst (void)
    Mch_GetMatchDataByCod (&Match);
 
    /***** Update status *****/
-   Match.Status.Show.QstResults = Lay_ToggleShow (Match.Status.Show.QstResults);
+   Match.Status.Display.QstResults = Lay_ToggleDisplay (Match.Status.Display.QstResults);
    if (Match.Status.Showing == Mch_RESULTS &&
-       Match.Status.Show.QstResults == Lay_DONT_SHOW)
+       Match.Status.Display.QstResults == Lay_DONT_DISPLAY)
      Match.Status.Showing = Mch_ANSWERS;	// Hide results
 
    /***** Update match status in database *****/
@@ -1839,7 +1845,7 @@ static void Mch_SetMatchStatusToPrev (struct Mch_Match *Match)
    Match->Status.Countdown = -1L;		// No countdown
 
    /***** Force showing results to false when match is not at the end *****/
-   Match->Status.Show.UsrResults = Lay_DONT_SHOW;	// Force results to be hidden
+   Match->Status.Display.UsrResults = Lay_DONT_DISPLAY;	// Force results to be hidden
   }
 
 /*****************************************************************************/
@@ -1850,8 +1856,9 @@ static void Mch_SetMatchStatusToPrevQst (struct Mch_Match *Match)
   {
    static Mch_Showing_t Showing[Lay_NUM_SHOW] =
      {
-      [Lay_DONT_SHOW] = Mch_ANSWERS,
-      [Lay_SHOW     ] = Mch_RESULTS,
+      [Lay_UNKNOWN  ] = Mch_ANSWERS,
+      [Lay_DONT_DISPLAY] = Mch_ANSWERS,
+      [Lay_DISPLAY     ] = Mch_RESULTS,
      };
 
    /***** Get index of the previous question *****/
@@ -1861,7 +1868,7 @@ static void Mch_SetMatchStatusToPrevQst (struct Mch_Match *Match)
      {
       Match->Status.QstCod = Gam_DB_GetQstCodFromQstInd (Match->GamCod,
 						         Match->Status.QstInd);
-      Match->Status.Showing = Showing[Match->Status.Show.QstResults];
+      Match->Status.Showing = Showing[Match->Status.Display.QstResults];
      }
    else					// Start of questions reached
       Mch_SetMatchStatusToStart (Match);
@@ -1895,12 +1902,12 @@ static void Mch_SetMatchStatusToNext (struct Mch_Match *Match)
 	 Match->Status.Showing = Mch_ANSWERS;
 	 break;
       case Mch_ANSWERS:
-	 switch (Match->Status.Show.QstResults)
+	 switch (Match->Status.Display.QstResults)
 	   {
-	    case Lay_SHOW:
+	    case Lay_DISPLAY:
 	       Match->Status.Showing = Mch_RESULTS;
 	       break;
-	    case Lay_DONT_SHOW:
+	    case Lay_DONT_DISPLAY:
 	    default:
 	       Mch_SetMatchStatusToNextQst (Match);
 	       break;
@@ -2585,8 +2592,9 @@ static void Mch_PutCheckboxResult (const struct Mch_Match *Match)
    extern const char *Txt_View_results;
    static const char *Class[Lay_NUM_SHOW] =
      {
-      [Lay_DONT_SHOW] = "fas fa-toggle-off",
-      [Lay_SHOW     ] = "fas fa-toggle-on",
+      [Lay_UNKNOWN  ] = "fas fa-toggle-off",
+      [Lay_DONT_DISPLAY] = "fas fa-toggle-off",
+      [Lay_DISPLAY     ] = "fas fa-toggle-on",
      };
 
    /***** Begin container *****/
@@ -2600,7 +2608,7 @@ static void Mch_PutCheckboxResult (const struct Mch_Match *Match)
 	 HTM_BUTTON_Submit_Begin (Act_GetActTxt (ActChgVisResMchQst),NULL,
 	                          "class=\"BT_LINK ICO_HIGHLIGHT\"");
 	    HTM_TxtF ("<i class=\"%s\"></i>",
-		      Class[Match->Status.Show.QstResults]);
+		      Class[Match->Status.Display.QstResults]);
 	    HTM_NBSP ();
 	    HTM_Txt (Txt_View_results);
 	 HTM_BUTTON_End ();
@@ -2769,7 +2777,7 @@ static void Mch_ShowQuestionAndAnswersTch (const struct Mch_Match *Match)
 			Mch_WriteAnswersMatchResult (Match,
 						     &Qst,
 						     "MCH_TCH_ANS",
-						     Lay_DONT_SHOW);	// Don't show result
+						     Lay_DONT_DISPLAY);	// Don't show result
 		     else				// Match is paused, not being played
 			Mch_ShowWaitImage (Txt_MATCH_Paused);
 		     break;
@@ -2778,7 +2786,7 @@ static void Mch_ShowQuestionAndAnswersTch (const struct Mch_Match *Match)
 		     Mch_WriteAnswersMatchResult (Match,
 						  &Qst,
 						  "MCH_TCH_ANS",
-						  Lay_SHOW);	// Show result
+						  Lay_DISPLAY);	// Show result
 		     break;
 		  default:
 		     /* Don't write anything */
@@ -2804,13 +2812,13 @@ static void Mch_ShowQuestionAndAnswersTch (const struct Mch_Match *Match)
 
 static void Mch_WriteAnswersMatchResult (const struct Mch_Match *Match,
                                          struct Qst_Question *Qst,
-                                         const char *Class,Lay_Show_t ShowResult)
+                                         const char *Class,Lay_Display_t DisplayResult)
   {
    /***** Write answer depending on type *****/
    if (Qst->Answer.Type == Qst_ANS_UNIQUE_CHOICE)
       Mch_WriteChoiceAnsViewMatch (Match,
 				   Qst,
-				   Class,ShowResult);
+				   Class,DisplayResult);
    else
       Err_WrongAnswerTypeExit ();
   }
@@ -2821,7 +2829,7 @@ static void Mch_WriteAnswersMatchResult (const struct Mch_Match *Match,
 
 static void Mch_WriteChoiceAnsViewMatch (const struct Mch_Match *Match,
                                          struct Qst_Question *Qst,
-                                         const char *Class,Lay_Show_t ShowResult)
+                                         const char *Class,Lay_Display_t DisplayResult)
   {
    unsigned NumOpt;
    bool RowIsOpen = false;
@@ -2869,9 +2877,9 @@ static void Mch_WriteChoiceAnsViewMatch (const struct Mch_Match *Match,
 			      "Tst_MED_SHOW_CONT","Tst_MED_SHOW");
 
 	       /* Show result (number of users who answered? */
-	       switch (ShowResult)
+	       switch (DisplayResult)
 		 {
-		  case Lay_SHOW:
+		  case Lay_DISPLAY:
 		     /* Get number of users who selected this answer */
 		     NumRespondersAns = Mch_DB_GetNumUsrsWhoHaveChosenAns (Match->MchCod,Match->Status.QstInd,Indexes[NumOpt]);
 
@@ -2879,7 +2887,7 @@ static void Mch_WriteChoiceAnsViewMatch (const struct Mch_Match *Match,
 		     Mch_DrawBarNumUsrs (NumRespondersAns,NumRespondersQst,
 					 Qst->Answer.Options[Indexes[NumOpt]].Correct);
 		     break;
-		  case Lay_DONT_SHOW:
+		  case Lay_DONT_DISPLAY:
 		  default:
 		     /* Draw empty bar for this answer
 			in order to show the same layout that the one shown with results */

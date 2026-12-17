@@ -62,13 +62,14 @@ long Lnk_DB_CreateLnk (const struct Tre_Node *Node)
 /*****************************************************************************/
 
 unsigned Lnk_DB_GetListLnks (MYSQL_RES **mysql_res,long NodCod,
-                             Lay_Show_t ShowHiddenCrsLinks)
+                             Lay_Display_t DisplayHiddenCrsLinks)
   {
    extern const char *Tre_DB_Types[Inf_NUM_TYPES];
    static const char *HiddenSubQuery[Lay_NUM_SHOW] =
      {
-      [Lay_DONT_SHOW] = " AND crs_links.Hidden='N'",
-      [Lay_SHOW     ] = "",
+      [Lay_UNKNOWN     ] = " AND crs_links.Hidden='N'",
+      [Lay_DONT_DISPLAY] = " AND crs_links.Hidden='N'",
+      [Lay_DISPLAY     ] = "",
      };
 
    return (unsigned)
@@ -89,7 +90,7 @@ unsigned Lnk_DB_GetListLnks (MYSQL_RES **mysql_res,long NodCod,
 		     " AND tre_nodes.Type='%s'"		// Extra check
 		" ORDER BY crs_links.ItmInd",
 		   NodCod,
-		   HiddenSubQuery[ShowHiddenCrsLinks],
+		   HiddenSubQuery[DisplayHiddenCrsLinks],
 		   Gbl.Hie.Node[Hie_CRS].HieCod,
 		   Tre_DB_Types[Inf_LINKS]);
   }

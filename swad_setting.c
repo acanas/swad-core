@@ -45,7 +45,7 @@
 #include "swad_menu.h"
 #include "swad_notification.h"
 #include "swad_parameter.h"
-#include "swad_photo.h"
+#include "swad_photo_type.h"
 #include "swad_privacy.h"
 #include "swad_rubric.h"
 #include "swad_rubric_database.h"
@@ -62,7 +62,7 @@ extern struct Globals Gbl;
 /************************* Private global variables **************************/
 /*****************************************************************************/
 
-static Pho_DisplayPhotos_t Set_DisplayPhotos = Pho_PHOTOS_DEFAULT;
+static Lay_Display_t Set_DisplayPhotos = Pho_PHOTOS_DEFAULT;
 
 /*****************************************************************************/
 /***************************** Private prototypes ****************************/
@@ -186,7 +186,7 @@ static void Set_PutIconsToSelectSideCols (void)
       Set_BeginSettingsHead ();
 	 Set_BeginOneSettingSelector ();
 	    for (SideCols  = 0;
-		 SideCols <= Lay_SHOW_BOTH_COLUMNS;
+		 SideCols <= Lay_DISPLAY_BOTH_COLUMNS;
 		 SideCols++)
 	      {
 	       Set_BeginPref (SideCols == Gbl.Prefs.SideCols);
@@ -236,7 +236,7 @@ void Set_ChangeSideCols (void)
 
 unsigned Set_GetParSideCols (void)
   {
-   return (unsigned) Par_GetParUnsignedLong ("SideCols",0,Lay_SHOW_BOTH_COLUMNS,
+   return (unsigned) Par_GetParUnsignedLong ("SideCols",0,Lay_DISPLAY_BOTH_COLUMNS,
                                              Cfg_DEFAULT_COLUMNS);
   }
 
@@ -249,7 +249,7 @@ unsigned Set_GetSideColsFromStr (const char *Str)
    unsigned UnsignedNum;
 
    if (sscanf (Str,"%u",&UnsignedNum) == 1)
-      if (UnsignedNum <= Lay_SHOW_BOTH_COLUMNS)
+      if (UnsignedNum <= Lay_DISPLAY_BOTH_COLUMNS)
          return UnsignedNum;
 
    return Cfg_DEFAULT_COLUMNS;
@@ -261,7 +261,7 @@ unsigned Set_GetSideColsFromStr (const char *Str)
 /****************** and preference about viewing photos **********************/
 /*****************************************************************************/
 
-void Set_GetAndUpdatePrefsAboutUsrList (Pho_DisplayPhotos_t *DisplayPhotos)
+void Set_GetAndUpdatePrefsAboutUsrList (Lay_Display_t *DisplayPhotos)
   {
    /***** Get and update type of list *****/
    Set_GetAndUpdateUsrListType ();
@@ -375,11 +375,11 @@ static void Set_GetMyUsrListTypeFromDB (void)
 
 void Set_FormDisplayPhotos (Act_Action_t NextAction,
 			    void (*FuncPars) (const void *Args),const void *Args,
-			    Pho_DisplayPhotos_t DisplayPhotos,
+			    Lay_Display_t DisplayPhotos,
 			    const char *OnSubmit)
   {
    Set_BeginOneSettingSelector ();
-      Set_BeginPref (DisplayPhotos == Pho_PHOTOS_DISPLAY);
+      Set_BeginPref (DisplayPhotos == Lay_DISPLAY);
 	 Frm_BeginFormAnchor (NextAction,Usr_USER_LIST_SECTION_ID);
 	    if (FuncPars)
 	       FuncPars (Args);
@@ -395,16 +395,16 @@ void Set_FormDisplayPhotos (Act_Action_t NextAction,
 
 void Set_FormDisplayRubLimits (Act_Action_t NextAction,
 			       void (*FuncPars) (const void *Args),const void *Args,
-			       Rub_Display_t DisplayLimCrit)
+			       Lay_Display_t DisplayLimCrit)
   {
-   extern const char *Txt_Display_minimum_and_maximum_criterion_values;
+   extern const char *Txt_Display_minimum_and_maximum_values;
 
    Set_BeginOneSettingSelector ();
-      Set_BeginPref (DisplayLimCrit == Rub_DISPLAY);
+      Set_BeginPref (DisplayLimCrit == Lay_DISPLAY);
 	 Frm_BeginFormAnchor (NextAction,Usr_USER_LIST_SECTION_ID);
 	    if (FuncPars)
 	       FuncPars (Args);
-	    Set_PutButtonDisplayRubSetting (Txt_Display_minimum_and_maximum_criterion_values,
+	    Set_PutButtonDisplayRubSetting (Txt_Display_minimum_and_maximum_values,
 					    "DisplayLimCrit",DisplayLimCrit,
 					    "arrows-left-right-to-line.svg");
 	 Frm_EndForm ();
@@ -418,12 +418,12 @@ void Set_FormDisplayRubLimits (Act_Action_t NextAction,
 
 void Set_FormDisplayRubWeights (Act_Action_t NextAction,
 				void (*FuncPars) (const void *Args),const void *Args,
-				Rub_Display_t DisplayWeights)
+				Lay_Display_t DisplayWeights)
   {
    extern const char *Txt_Display_weights;
 
    Set_BeginOneSettingSelector ();
-      Set_BeginPref (DisplayWeights == Rub_DISPLAY);
+      Set_BeginPref (DisplayWeights == Lay_DISPLAY);
 	 Frm_BeginFormAnchor (NextAction,Usr_USER_LIST_SECTION_ID);
 	    if (FuncPars)
 	       FuncPars (Args);
@@ -439,7 +439,7 @@ void Set_FormDisplayRubWeights (Act_Action_t NextAction,
 /*********** Show form to choice whether to display users' photos ************/
 /*****************************************************************************/
 
-void Set_PutButtonDisplayPhotos (Pho_DisplayPhotos_t DisplayPhotos,
+void Set_PutButtonDisplayPhotos (Lay_Display_t DisplayPhotos,
 			         const char *FormId,const char *OnSubmit)
   {
    extern const char *Txt_Display_photos;
@@ -451,16 +451,16 @@ void Set_PutButtonDisplayPhotos (Pho_DisplayPhotos_t DisplayPhotos,
 			       "name=\"DisplayPhotos\" value=\"%u\""
 			       " class=\"BT_LINK\" onsubmit=\"%s\"",
 			       (unsigned) (DisplayPhotos ==
-					   Pho_PHOTOS_DISPLAY ? Pho_PHOTOS_DONT_DISPLAY :
-							        Pho_PHOTOS_DISPLAY),
+					   Lay_DISPLAY ? Lay_DONT_DISPLAY :
+							        Lay_DISPLAY),
 			       OnSubmit);
    else
       HTM_BUTTON_Submit_Begin (Txt_Display_photos,FormId,
 			       "name=\"DisplayPhotos\" value=\"%u\""
 			       " class=\"BT_LINK\"",
 			       (unsigned) (DisplayPhotos ==
-					   Pho_PHOTOS_DISPLAY ? Pho_PHOTOS_DONT_DISPLAY :
-							        Pho_PHOTOS_DISPLAY));
+					   Lay_DISPLAY ? Lay_DONT_DISPLAY :
+							        Lay_DISPLAY));
 
    HTM_IMG (Cfg_URL_ICON_PUBLIC,"image-portrait.svg",Txt_Display_photos,
 	    "class=\"ICO_HIGHLIGHT ICOx20 ICO_%s_%s\"",
@@ -474,7 +474,7 @@ void Set_PutButtonDisplayPhotos (Pho_DisplayPhotos_t DisplayPhotos,
 /*****************************************************************************/
 
 void Set_PutButtonDisplayRubSetting (const char *Title,const char *Name,
-				     Rub_Display_t Value,
+				     Lay_Display_t Value,
 				     const char *Icon)
   {
    // Input image can not be used to pass a value to the form,
@@ -482,8 +482,8 @@ void Set_PutButtonDisplayRubSetting (const char *Title,const char *Name,
    HTM_BUTTON_Submit_Begin (Title,NULL,
 			    "name=\"%s\" value=\"%u\" class=\"BT_LINK\"",
 			    Name,
-			    (unsigned) (Value == Rub_DISPLAY ? Rub_DONT_DISPLAY :
-							       Rub_DISPLAY));
+			    (unsigned) (Value == Lay_DISPLAY ? Lay_DONT_DISPLAY :
+							    Lay_DISPLAY));
 
       HTM_IMG (Cfg_URL_ICON_PUBLIC,Icon,Title,
 	       "class=\"ICO_HIGHLIGHT ICOx20 ICO_%s_%s\"",
@@ -496,19 +496,19 @@ void Set_PutButtonDisplayRubSetting (const char *Title,const char *Name,
 /********** Get and update preference about photos in users' list ************/
 /*****************************************************************************/
 
-Pho_DisplayPhotos_t Set_GetAndUpdatePrefAboutDisplayPhotos (void)
+Lay_Display_t Set_GetAndUpdatePrefAboutDisplayPhotos (void)
   {
-   Pho_DisplayPhotos_t DisplayPhotos;
+   Lay_Display_t DisplayPhotos;
 
    /***** Get and update whether to display users' photos *****/
    DisplayPhotos = Set_GetParDisplayPhotos ();
    switch (DisplayPhotos)
      {
-      case Pho_PHOTOS_DONT_DISPLAY:
-      case Pho_PHOTOS_DISPLAY:
+      case Lay_DONT_DISPLAY:
+      case Lay_DISPLAY:
 	 Set_DB_UpdateMyPrefAboutDisplayPhotos (DisplayPhotos);
 	 break;
-      case Pho_PHOTOS_UNKNOWN:
+      case Lay_UNKNOWN:
       default:
 	 /* If parameter can't be retrieved from form,
 	    get my preference from database */
@@ -523,20 +523,20 @@ Pho_DisplayPhotos_t Set_GetAndUpdatePrefAboutDisplayPhotos (void)
 /** Get and update my pref. about displaying weights in rubric-based grading */
 /*****************************************************************************/
 
-Rub_Display_t Set_GetAndUpdatePrefAboutDisplaySettingInRubrics (const char *Field,
+Lay_Display_t Set_GetAndUpdatePrefAboutDisplaySettingInRubrics (const char *Field,
 								const char *ParName)
   {
-   Rub_Display_t Value;
+   Lay_Display_t Value;
 
    /***** Get and update whether to display weights in rubric-based grading *****/
    Value = Set_GetParDisplaySettingInRubrics (ParName);
    switch (Value)
      {
-      case Rub_DONT_DISPLAY:
-      case Rub_DISPLAY:
+      case Lay_DONT_DISPLAY:
+      case Lay_DISPLAY:
 	 Set_DB_UpdateMyPrefAboutDisplaySettingInRubrics (Field,Value);
 	 break;
-      case Rub_UNKNOWN:
+      case Lay_UNKNOWN:
       default:
 	 /* If parameter can't be retrieved from form,
 	    get my preference from database */
@@ -551,9 +551,9 @@ Rub_Display_t Set_GetAndUpdatePrefAboutDisplaySettingInRubrics (const char *Fiel
 /** Put a hidden parameter with the preference about photos in users' list ***/
 /*****************************************************************************/
 
-void Set_PutParDisplayPhotos (Pho_DisplayPhotos_t DisplayPhotos)
+void Set_PutParDisplayPhotos (Lay_Display_t DisplayPhotos)
   {
-   if (DisplayPhotos != Pho_PHOTOS_UNKNOWN)
+   if (DisplayPhotos != Lay_UNKNOWN)
       Par_PutParUnsigned (NULL,"DisplayPhotos",(unsigned) DisplayPhotos);
   }
 
@@ -561,31 +561,31 @@ void Set_PutParDisplayPhotos (Pho_DisplayPhotos_t DisplayPhotos)
 /************** Get from form the preference about users' photos *************/
 /*****************************************************************************/
 
-Pho_DisplayPhotos_t Set_GetParDisplayPhotos (void)
+Lay_Display_t Set_GetParDisplayPhotos (void)
   {
-   return (unsigned) Par_GetParUnsignedLong ("DisplayPhotos",0,Pho_NUM_PHOTOS - 1,
-                                             (unsigned long) Pho_PHOTOS_UNKNOWN);	// If parameter does not exists
+   return (unsigned) Par_GetParUnsignedLong ("DisplayPhotos",0,Lay_NUM_SHOW - 1,
+                                             (unsigned long) Lay_UNKNOWN);	// If parameter does not exists
   }
 
 /*****************************************************************************/
 /* Get from form the pref. about displaying something in rubric-based grading */
 /*****************************************************************************/
 
-Rub_Display_t Set_GetParDisplaySettingInRubrics (const char *ParName)
+Lay_Display_t Set_GetParDisplaySettingInRubrics (const char *ParName)
   {
-   return (unsigned) Par_GetParUnsignedLong (ParName,0,Rub_NUM_DISPLAY - 1,
-                                             (unsigned long) Rub_UNKNOWN);	// If parameter does not exists
+   return (unsigned) Par_GetParUnsignedLong (ParName,0,Lay_NUM_SHOW - 1,
+                                             (unsigned long) Lay_UNKNOWN);	// If parameter does not exists
   }
 
 /*****************************************************************************/
 /***** Get my preference about photos in users' list for current course ******/
 /*****************************************************************************/
 
-Pho_DisplayPhotos_t Set_GetMyPrefAboutDisplayPhotosFromDB (void)
+Lay_Display_t Set_GetMyPrefAboutDisplayPhotosFromDB (void)
   {
    MYSQL_RES *mysql_res;
    MYSQL_ROW row;
-   Pho_DisplayPhotos_t DisplayPhotos = Pho_PHOTOS_DEFAULT;
+   Lay_Display_t DisplayPhotos = Pho_PHOTOS_DEFAULT;
 
    /***** If no user logged or not course selected... *****/
    if (Gbl.Usrs.Me.Logged && Gbl.Hie.Node[Hie_CRS].HieCod)
@@ -594,8 +594,8 @@ Pho_DisplayPhotos_t Set_GetMyPrefAboutDisplayPhotosFromDB (void)
       if (Set_DB_GetMyPrefAboutDisplayingPhotos (&mysql_res) == Exi_EXISTS)
         {
          row = mysql_fetch_row (mysql_res);
-         DisplayPhotos = row[0][0] == 'Y' ? Pho_PHOTOS_DISPLAY :
-					    Pho_PHOTOS_DONT_DISPLAY;
+         DisplayPhotos = row[0][0] == 'Y' ? Lay_DISPLAY :
+					    Lay_DONT_DISPLAY;
         }
 
       /***** Free structure that stores the query result *****/
@@ -609,11 +609,11 @@ Pho_DisplayPhotos_t Set_GetMyPrefAboutDisplayPhotosFromDB (void)
 /**** Get my preference about displaying weights in rubric-based grading *****/
 /*****************************************************************************/
 
-Rub_Display_t Set_GetMyPrefAboutDisplaySettingInRubricsFromDB (const char *Field)
+Lay_Display_t Set_GetMyPrefAboutDisplaySettingInRubricsFromDB (const char *Field)
   {
    MYSQL_RES *mysql_res;
    MYSQL_ROW row;
-   Rub_Display_t Value = Rub_DISPLAY_DEFAULT;
+   Lay_Display_t Value = Rub_DISPLAY_DEFAULT;
 
    /***** If no user logged or not course selected... *****/
    if (Gbl.Usrs.Me.Logged && Gbl.Hie.Node[Hie_CRS].HieCod)
@@ -622,8 +622,8 @@ Rub_Display_t Set_GetMyPrefAboutDisplaySettingInRubricsFromDB (const char *Field
       if (Set_DB_GetMyPrefAboutDisplaySettingInRubrics (&mysql_res,Field) == Exi_EXISTS)
         {
          row = mysql_fetch_row (mysql_res);
-         Value = row[0][0] == 'Y' ? Rub_DISPLAY :
-				    Rub_DONT_DISPLAY;
+         Value = row[0][0] == 'Y' ? Lay_DISPLAY :
+				    Lay_DONT_DISPLAY;
         }
 
       /***** Free structure that stores the query result *****/

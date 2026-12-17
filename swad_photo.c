@@ -138,12 +138,12 @@ static void Pho_PutLinkToCalculateDegreeStats (const struct Pho_DegPhotos *DegPh
 static void Pho_GetMaxStdsPerDegree (struct Pho_DegPhotos *DegPhotos);
 static void Pho_ShowOrPrintClassPhotoDegrees (struct Pho_DegPhotos *DegPhotos,
                                               Pho_AvgPhotoSeeOrPrint_t SeeOrPrint,
-                                              Pho_DisplayPhotos_t DisplayPhotos);
+                                              Lay_Display_t DisplayPhotos);
 static void Pho_GetNumStdsInDegree (long HieCod,Usr_Sex_t Sex,
                                     int *NumStds,int *NumStdsWithPhoto);
 static void Pho_ShowOrPrintListDegrees (struct Pho_DegPhotos *DegPhotos,
                                         Pho_AvgPhotoSeeOrPrint_t SeeOrPrint,
-                                        Pho_DisplayPhotos_t DisplayPhotos);
+                                        Lay_Display_t DisplayPhotos);
 
 static void Pho_ShowDegreeStat (int NumStds,int NumStdsWithPhoto);
 static void Pho_ShowDegreeAvgPhotoAndStat (const struct Hie_Node *Deg,
@@ -151,7 +151,7 @@ static void Pho_ShowDegreeAvgPhotoAndStat (const struct Hie_Node *Deg,
                                            Pho_AvgPhotoSeeOrPrint_t SeeOrPrint,
                                            Usr_Sex_t Sex,
                                            int NumStds,int NumStdsWithPhoto,
-                                           Pho_DisplayPhotos_t DisplayPhotos);
+                                           Lay_Display_t DisplayPhotos);
 static void Pho_ComputePhotoSize (const struct Pho_DegPhotos *DegPhotos,
                                   int NumStds,int NumStdsWithPhoto,
                                   unsigned *PhotoWidth,unsigned *PhotoHeight);
@@ -1064,31 +1064,31 @@ unsigned Pho_UpdateMyClicksWithoutPhoto (void)
 /********************* Show a user's photo if allowed ************************/
 /*****************************************************************************/
 
-void Pho_ShowUsrPhotoIfAllowed (struct Usr_Data *UsrDat,
-                                const char *ClassPhoto,Pho_Zoom_t Zoom)
+void Pho_DisplayUsrPhotoIfAllowed (struct Usr_Data *UsrDat,
+                                   const char *ClassPhoto,Pho_Zoom_t Zoom)
   {
    char PhotoURL[WWW_MAX_BYTES_WWW + 1];
-   Pho_DisplayPhotos_t DisplayPhotos = Pho_ShowingUsrPhotoIsAllowed (UsrDat,PhotoURL);
+   Lay_Display_t DisplayPhotos = Pho_DisplayingUsrPhotoIsAllowed (UsrDat,PhotoURL);
 
-   Pho_ShowUsrPhoto (UsrDat,DisplayPhotos == Pho_PHOTOS_DISPLAY ? PhotoURL :
-							    NULL,
+   Pho_ShowUsrPhoto (UsrDat,DisplayPhotos == Lay_DISPLAY ? PhotoURL :
+							   NULL,
 		     ClassPhoto,Zoom);
   }
 
 /*****************************************************************************/
-/********************* Check if user's photo can be shown ********************/
+/******************* Check if user's photo can be displayed ******************/
 /*****************************************************************************/
 // Returns whether the photo can be shown
 
-Pho_DisplayPhotos_t Pho_ShowingUsrPhotoIsAllowed (struct Usr_Data *UsrDat,
+Lay_Display_t Pho_DisplayingUsrPhotoIsAllowed (struct Usr_Data *UsrDat,
 					       char PhotoURL[WWW_MAX_BYTES_WWW + 1])
   {
    /***** Photo is shown if I can see it, and it exists *****/
    if (Pri_CheckIfICanView (UsrDat->PhotoVisibility,UsrDat) == Usr_CAN)
       if (Pho_BuildLinkToPhoto (UsrDat,PhotoURL) == Exi_EXISTS)
-	 return Pho_PHOTOS_DISPLAY;
+	 return Lay_DISPLAY;
 
-   return Pho_PHOTOS_DONT_DISPLAY;
+   return Lay_DONT_DISPLAY;
   }
 
 /*****************************************************************************/
@@ -1782,13 +1782,13 @@ static void Pho_ShowOrPrintPhotoDegree (Pho_AvgPhotoSeeOrPrint_t SeeOrPrint)
    extern const char *Txt_HIERARCHY_PLURAL_Abc[Hie_NUM_LEVELS];
    static void (*ShowOrPrintDegrees[Set_NUM_SHOW_USRS_TYPES]) (struct Pho_DegPhotos *DegPhotos,
                                                               Pho_AvgPhotoSeeOrPrint_t SeeOrPrint,
-                                                              Pho_DisplayPhotos_t DisplayPhotos) =
+                                                              Lay_Display_t DisplayPhotos) =
      {
       [Set_SHOW_USRS_AS_CLASS_PHOTO] = Pho_ShowOrPrintClassPhotoDegrees,
       [Set_SHOW_USRS_AS_LISTING	  ] = Pho_ShowOrPrintListDegrees,
      };
    struct Pho_DegPhotos DegPhotos;
-   Pho_DisplayPhotos_t DisplayPhotos;
+   Lay_Display_t DisplayPhotos;
 
    /***** Get parameters from form *****/
    DegPhotos.TypeOfAverage       = Pho_GetPhotoAvgTypeFromForm ();
@@ -2203,7 +2203,7 @@ static void Pho_GetMaxStdsPerDegree (struct Pho_DegPhotos *DegPhotos)
 
 static void Pho_ShowOrPrintClassPhotoDegrees (struct Pho_DegPhotos *DegPhotos,
                                               Pho_AvgPhotoSeeOrPrint_t SeeOrPrint,
-                                              Pho_DisplayPhotos_t DisplayPhotos)
+                                              Lay_Display_t DisplayPhotos)
   {
    extern Err_SuccessOrError_t (*Hie_GetDataByCod[Hie_NUM_LEVELS]) (struct Hie_Node *Node);
    MYSQL_RES *mysql_res;
@@ -2269,7 +2269,7 @@ static void Pho_ShowOrPrintClassPhotoDegrees (struct Pho_DegPhotos *DegPhotos,
 
 static void Pho_ShowOrPrintListDegrees (struct Pho_DegPhotos *DegPhotos,
                                         Pho_AvgPhotoSeeOrPrint_t SeeOrPrint,
-                                        Pho_DisplayPhotos_t DisplayPhotos)
+                                        Lay_Display_t DisplayPhotos)
   {
    extern Err_SuccessOrError_t (*Hie_GetDataByCod[Hie_NUM_LEVELS]) (struct Hie_Node *Node);
    extern const char *Txt_No_INDEX;
@@ -2347,7 +2347,7 @@ static void Pho_ShowOrPrintListDegrees (struct Pho_DegPhotos *DegPhotos,
 		  /***** Show average photo of students belonging to this degree *****/
 		  Pho_GetNumStdsInDegree (Deg.HieCod,Sex,&NumStds,&NumStdsWithPhoto);
 		  HTM_TD_Begin ("class=\"RM DAT_SMALL_%s\"",The_GetSuffix ());
-		     if (DisplayPhotos == Pho_PHOTOS_DISPLAY)
+		     if (DisplayPhotos == Lay_DISPLAY)
 			Pho_ShowDegreeAvgPhotoAndStat (&Deg,DegPhotos,
 						       SeeOrPrint,Sex,
 						       NumStds,NumStdsWithPhoto,
@@ -2442,7 +2442,7 @@ static void Pho_ShowDegreeAvgPhotoAndStat (const struct Hie_Node *Deg,
                                            Pho_AvgPhotoSeeOrPrint_t SeeOrPrint,
                                            Usr_Sex_t Sex,
                                            int NumStds,int NumStdsWithPhoto,
-                                           Pho_DisplayPhotos_t DisplayPhotos)
+                                           Lay_Display_t DisplayPhotos)
   {
    extern const char *Usr_StringsSexDB[Usr_NUM_SEXS];
    extern const char *Txt_students_ABBREVIATION;
@@ -2453,7 +2453,7 @@ static void Pho_ShowDegreeAvgPhotoAndStat (const struct Hie_Node *Deg,
    char PathRelAvgPhoto[PATH_MAX + 1];
    char PhotoURL[WWW_MAX_BYTES_WWW + 1];
    char PhotoCaption[1024 + Nam_MAX_BYTES_SHRT_NAME];
-   Lay_Show_t ShowDegPhoto;
+   Lay_Display_t DisplayDegPhoto;
    char IdCaption[Frm_MAX_BYTES_ID + 1];
 
    /***** Initializations *****/
@@ -2478,14 +2478,14 @@ static void Pho_ShowDegreeAvgPhotoAndStat (const struct Hie_Node *Deg,
 
    /***** Check if photo of degree can be shown *****/
    if (Gbl.Usrs.Me.Role.Logged == Rol_SYS_ADM)
-      ShowDegPhoto = NumStds > 0 ? Lay_SHOW :
-				   Lay_DONT_SHOW;
+      DisplayDegPhoto = NumStds > 0 ? Lay_DISPLAY :
+				   Lay_DONT_DISPLAY;
    else
-      ShowDegPhoto = NumStds > 0 &&
-		     NumStdsWithPhoto >= Cfg_MIN_PHOTOS_TO_SHOW_AVERAGE ? Lay_SHOW :
-									  Lay_DONT_SHOW;
+      DisplayDegPhoto = NumStds > 0 &&
+		     NumStdsWithPhoto >= Cfg_MIN_PHOTOS_TO_SHOW_AVERAGE ? Lay_DISPLAY :
+									  Lay_DONT_DISPLAY;
 
-   if (ShowDegPhoto == Lay_SHOW)
+   if (DisplayDegPhoto == Lay_DISPLAY)
      {
       Fil_BuildPath (PathRelAvgPhoto,"%s/%s/%lu_%s.jpg",
 		     Cfg_PATH_PHOTO_PUBLIC,
@@ -2523,7 +2523,7 @@ static void Pho_ShowDegreeAvgPhotoAndStat (const struct Hie_Node *Deg,
      }
 
    /***** Show photo *****/
-   if (DisplayPhotos == Pho_PHOTOS_DISPLAY)
+   if (DisplayPhotos == Lay_DISPLAY)
      {
       if (PhotoURL[0])
 	{

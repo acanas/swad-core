@@ -136,9 +136,9 @@ static unsigned long Con_GetTimeToRefresh (void)
 void Con_RefreshConnected (void)
   {
    unsigned NumUsr;
-   Lay_Show_t ShowConnected = (Gbl.Prefs.SideCols & Lay_SHOW_RIGHT_COLUMN) != 0 &&	// Right column visible
-                              Gbl.Hie.Lvl == Hie_CRS ? Lay_SHOW :		// There is a course selected
-                        					Lay_DONT_SHOW;
+   Lay_Display_t DisplayConnected = (Gbl.Prefs.SideCols & Lay_DISPLAY_RIGHT_COLUMN) != 0 &&	// Right column visible
+				    Gbl.Hie.Lvl == Hie_CRS ? Lay_DISPLAY :			// There is a course selected
+                        				     Lay_DONT_DISPLAY;
 
    /***** Refresh time *****/
    HTM_TxtF ("%lu|",Con_GetTimeToRefresh ());
@@ -153,17 +153,17 @@ void Con_RefreshConnected (void)
    HTM_Char ('|');
 
    /***** Number of course connected users *****/
-   if (ShowConnected == Lay_SHOW)
+   if (DisplayConnected == Lay_DISPLAY)
       Con_ShowConnectedUsrsBelongingToThisCrs ();
    HTM_Char ('|');
 
    /***** Number of users to list *****/
-   if (ShowConnected == Lay_SHOW)
+   if (DisplayConnected == Lay_DISPLAY)
       HTM_Unsigned (Con_Connected.NumUsrsToList);
    HTM_Char ('|');
 
    /***** Time differences *****/
-   if (ShowConnected == Lay_SHOW)
+   if (DisplayConnected == Lay_DISPLAY)
       for (NumUsr = 0;
 	   NumUsr < Con_Connected.NumUsrsToList;
 	   NumUsr++)
@@ -319,7 +319,7 @@ static void Con_ShowGlobalConnectedUsrsRole (Rol_Role_t Role,unsigned UsrsTotal)
 
 void Con_ComputeConnectedUsrsBelongingToThisCrs (void)
   {
-   if ((Gbl.Prefs.SideCols & Lay_SHOW_RIGHT_COLUMN) &&		// Right column visible
+   if ((Gbl.Prefs.SideCols & Lay_DISPLAY_RIGHT_COLUMN) &&		// Right column visible
        Gbl.Hie.Lvl == Hie_CRS &&			// Course selected
        (Gbl.Usrs.Me.IBelongToThis[Hie_CRS] == Usr_BELONG ||	// I can view users
         Gbl.Usrs.Me.Role.Logged == Rol_SYS_ADM))
@@ -668,7 +668,7 @@ static void Con_WriteRowConnectedUsrOnRightColumn (Rol_Role_t Role,unsigned NumU
 
       /***** Show photo *****/
       HTM_TD_Begin ("class=\"CON_PHOTO\"");
-	 Pho_ShowUsrPhotoIfAllowed (UsrDat,
+	 Pho_DisplayUsrPhotoIfAllowed (UsrDat,
 	                            ClassPhoto[Gbl.Prefs.PhotoShape],Pho_ZOOM);
       HTM_TD_End ();
 
@@ -780,7 +780,7 @@ static void Con_ShowConnectedUsrsThisLocationOneByOneOnMainZone (Hie_Level_t Hie
 
 	       /***** Show photo *****/
 	       HTM_TD_Begin ("class=\"CON_PHOTO\"");
-		  Pho_ShowUsrPhotoIfAllowed (&UsrDat,
+		  Pho_DisplayUsrPhotoIfAllowed (&UsrDat,
 		                             ClassPhoto[Gbl.Prefs.PhotoShape],Pho_ZOOM);
 	       HTM_TD_End ();
 

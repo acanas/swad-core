@@ -101,20 +101,13 @@ struct Rub_ListRubCods
   };
 
 /***** Display setting in rubric-based grading? *****/
-#define Rub_NUM_DISPLAY 3
-typedef enum
-  {
-   Rub_UNKNOWN,
-   Rub_DONT_DISPLAY,
-   Rub_DISPLAY,
-  } Rub_Display_t;
-#define Rub_DISPLAY_DEFAULT Rub_DISPLAY
+#define Rub_DISPLAY_DEFAULT Lay_DISPLAY
 
 struct Rub_Settings
   {
-   Pho_DisplayPhotos_t DisplayPhotos;
-   Rub_Display_t DisplayLimCrit;
-   Rub_Display_t DisplayWeights;
+   Lay_Display_t DisplayPhotos;
+   Lay_Display_t DisplayLimCrit;
+   Lay_Display_t DisplayWeights;
   };
 
 #endif

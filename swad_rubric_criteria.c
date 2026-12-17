@@ -858,7 +858,7 @@ static void RubCri_WriteTotalValue (double Total)
 Err_SuccessOrError_t RubCri_ComputeAndShowUsrRubricScore (Vie_UsrsViewType_t UsrsViewType,
 							  const struct Usr_Data *UsrDat,
 							  struct Rub_Rubric *Rubric,
-							  Lay_Show_t ShowRubric,
+							  Lay_Display_t DisplayRubric,
 							  struct Rub_Node **TOS,
 							  Act_Action_t NextAction,const char *Anchor,
 							  void (*FuncPars) (const void *Args),const void *Args,
@@ -893,8 +893,8 @@ Err_SuccessOrError_t RubCri_ComputeAndShowUsrRubricScore (Vie_UsrsViewType_t Usr
       /***** Get data of rubric criteria from database *****/
       NumCriteria = Rub_DB_GetCriteria (&mysql_res,Rubric->RubCod);
 
-      if (ShowRubric == Lay_SHOW)
-	 HTM_TABLE_BeginRightPadding (1);
+      if (DisplayRubric == Lay_DISPLAY)
+	 HTM_TABLE_BeginRightPadding (0);
 
       for (NumCriterion = 0;
 	   NumCriterion < NumCriteria;
@@ -930,7 +930,7 @@ Err_SuccessOrError_t RubCri_ComputeAndShowUsrRubricScore (Vie_UsrsViewType_t Usr
 		  // It's not necessary allocate and get child rubric data
 		  switch (RubCri_ComputeAndShowUsrRubricScore (UsrsViewType,UsrDat,
 							       &ChildRubric,
-							       Lay_DONT_SHOW,TOS,
+							       Lay_DONT_DISPLAY,TOS,
 							       NextAction,Anchor,
 							       FuncPars,Args,
 							       Settings))
@@ -959,112 +959,114 @@ Err_SuccessOrError_t RubCri_ComputeAndShowUsrRubricScore (Vie_UsrsViewType_t Usr
 	 WeightedScore = Criterion.Weight * CriterionScore;
 	 Rubric->Score += WeightedScore;	// Update weighted sum
 
-	 /***** Show table column with this criterion score *****/
-	 if (ShowRubric == Lay_SHOW)
+	 /***** Show table row with this criterion score *****/
+	 if (DisplayRubric == Lay_DISPLAY)
 	   {
 	    /****** Column with the score ******/
 	    HTM_TR_Begin (NULL);
 
+	       /* Criterion title */
 	       HTM_TD_Begin ("class=\"RubCri_TIT\" title=\"%s\"",Criterion.Title);
 		  HTM_Txt (Criterion.Title); HTM_Colon (); HTM_SP ();
 	       HTM_TD_End ();
 
-	       /* Minimum value */
-	       if (Settings->DisplayLimCrit == Rub_DISPLAY)
-	         {
-		  HTM_TD_Begin ("class=\"DAT_SMALL_LIGHT_%s\"",The_GetSuffix ());
-		     HTM_OpenParenthesis ();
-		     HTM_Double2Decimals (Criterion.Values[Rub_MIN]);
-		     HTM_Txt ("&le;");
-		  HTM_TD_End ();
-		 }
+	       HTM_TD_Begin ("class=\"LM\"");
 
-	       HTM_TD_Begin (NULL);
-
-		  switch (Criterion.Link.Type)
+		  /* Minimum value */
+		  if (Settings->DisplayLimCrit == Lay_DISPLAY)
 		    {
-		     case Rsc_NONE:
-			switch (ICanFill)
-			  {
-			   case Usr_CAN:
-				 Frm_BeginFormAnchor (NextAction,Anchor);
-				    if (FuncPars)
-				       FuncPars (Args);
-				    Usr_PutParUsrCodEncrypted (UsrDat->EnUsrCod);
-				    ParCod_PutPar (ParCod_Cri,Criterion.CriCod);
-				    HTM_INPUT_FLOAT ("Score",
-						     Criterion.Values[Rub_MIN],
-						     Criterion.Values[Rub_MAX],
-						     Rub_SCORE_STEP,
-						     CriterionScore,
-						     HTM_REQUIRED | HTM_SUBMIT_ON_CHANGE,
-						     " class=\"INPUT_FLOAT_SMALL INPUT_SMALL_%s\"",
-						     The_GetSuffix ());
-				 Frm_EndForm ();
-			      break;
-			   case Usr_CAN_NOT:
-			   default:
-			      HTM_Double2Decimals (CriterionScore);
-			      break;
-			  }
-			break;
-		     case Rsc_EXAM:
-		     case Rsc_GAME:
-		     case Rsc_RUBRIC:
-			switch (RecursiveTree)
-			  {
-			   case Err_SUCCESS:
-			      HTM_Double2Decimals (CriterionScore);
-			      break;
-			   case Err_ERROR:
-			   default:
-			      Err_RecursiveRubric ();
-			      break;
-			  }
-			break;
-		     default:
-			Err_WrongType ();
-			break;
+		     HTM_SPAN_Begin ("class=\"DAT_SMALL_LIGHT_%s\"",The_GetSuffix ());
+			HTM_OpenParenthesis ();
+			HTM_DoubleFewDigits (Criterion.Values[Rub_MIN]);
+			HTM_Txt ("&le;");
+		     HTM_SPAN_End ();
 		    }
 
-	       HTM_TD_End ();
+		  HTM_SPAN_Begin (NULL);
 
-	       /* Maximum value */
-	       if (Settings->DisplayLimCrit == Rub_DISPLAY)
-	         {
-		  HTM_TD_Begin ("class=\"DAT_SMALL_LIGHT_%s\"",The_GetSuffix ());
-		     HTM_Txt ("&le;");
-		     HTM_Double2Decimals (Criterion.Values[Rub_MAX]);
-		     HTM_CloseParenthesis ();
-		  HTM_TD_End ();
-		 }
+		     switch (Criterion.Link.Type)
+		       {
+			case Rsc_NONE:
+			   switch (ICanFill)
+			     {
+			      case Usr_CAN:
+				    Frm_BeginFormAnchor (NextAction,Anchor);
+				       if (FuncPars)
+					  FuncPars (Args);
+				       Usr_PutParUsrCodEncrypted (UsrDat->EnUsrCod);
+				       ParCod_PutPar (ParCod_Cri,Criterion.CriCod);
+				       HTM_INPUT_FLOAT ("Score",
+							Criterion.Values[Rub_MIN],
+							Criterion.Values[Rub_MAX],
+							Rub_SCORE_STEP,
+							CriterionScore,
+							HTM_REQUIRED | HTM_SUBMIT_ON_CHANGE,
+							" class=\"INPUT_FLOAT_SMALL INPUT_SMALL_%s\"",
+							The_GetSuffix ());
+				    Frm_EndForm ();
+				 break;
+			      case Usr_CAN_NOT:
+			      default:
+				 HTM_Double2Decimals (CriterionScore);
+				 break;
+			     }
+			   break;
+			case Rsc_EXAM:
+			case Rsc_GAME:
+			case Rsc_RUBRIC:
+			   switch (RecursiveTree)
+			     {
+			      case Err_SUCCESS:
+				 HTM_Double2Decimals (CriterionScore);
+				 break;
+			      case Err_ERROR:
+			      default:
+				 Err_RecursiveRubric ();
+				 break;
+			     }
+			   break;
+			default:
+			   Err_WrongType ();
+			   break;
+		       }
 
-	       /* Wheight */
-	       HTM_TD_Begin ("class=\"DAT_SMALL_LIGHT_%s\"",The_GetSuffix ());
-		  switch (Settings->DisplayWeights)
+		  /* Maximum value */
+		  if (Settings->DisplayLimCrit == Lay_DISPLAY)
 		    {
-		     case Rub_DISPLAY:
-			HTM_Txt ("&times;");
-			HTM_Double2Decimals (Criterion.Weight);
-			HTM_Char ('=');
-			break;
-		     case Rub_DONT_DISPLAY:
-		     default:
-			HTM_Txt ("&rarr;");
-			break;
+		     HTM_SPAN_Begin ("class=\"DAT_SMALL_LIGHT_%s\"",The_GetSuffix ());
+			HTM_Txt ("&le;");
+			HTM_DoubleFewDigits (Criterion.Values[Rub_MAX]);
+			HTM_CloseParenthesis ();
+		     HTM_SPAN_End ();
 		    }
+
+		  /* Weight */
+		  HTM_SPAN_Begin ("class=\"DAT_SMALL_LIGHT_%s\"",The_GetSuffix ());
+		     switch (Settings->DisplayWeights)
+		       {
+			case Lay_DISPLAY:
+			   HTM_Txt ("&times;");
+			   HTM_DoubleFewDigits (Criterion.Weight);
+			   break;
+			case Lay_DONT_DISPLAY:
+			default:
+			   break;
+		       }
+		     HTM_Colon ();
+		  HTM_SPAN_End ();
+
 	       HTM_TD_End ();
 
 	       /* Wheighted score */
-	       HTM_TD_Begin (NULL);
-	          HTM_Double2Decimals (WeightedScore);
+	       HTM_TD_Begin ("class=\"RM\"");
+		  HTM_Double2Decimals (WeightedScore);
 	       HTM_TD_End ();
 
 	    HTM_TR_End ();
 	   }
 	}
 
-      if (ShowRubric == Lay_SHOW)
+      if (DisplayRubric == Lay_DISPLAY)
 	 HTM_TABLE_End();
 
       /***** Free structure that stores the query result *****/

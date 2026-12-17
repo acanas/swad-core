@@ -224,7 +224,7 @@ void Ale_ShowAlerts (const char *Section)
   {
    size_t NumAlerts = Ale_GetNumAlerts ();
    size_t NumAlert;
-   Lay_Show_t ShowAlert;
+   Lay_Display_t DisplayAlert;
 
    for (NumAlert = 0;
 	NumAlert < NumAlerts;
@@ -232,12 +232,12 @@ void Ale_ShowAlerts (const char *Section)
       if (Ale_Alerts.List[NumAlert].Type != Ale_NONE)
         {
 	 if (Section)
-	    ShowAlert = strcmp (Ale_Alerts.List[NumAlert].Section,Section) ? Lay_DONT_SHOW :
-									     Lay_SHOW;
+	    DisplayAlert = strcmp (Ale_Alerts.List[NumAlert].Section,Section) ? Lay_DONT_DISPLAY :
+									     Lay_DISPLAY;
 	 else
-	    ShowAlert = Lay_SHOW;
+	    DisplayAlert = Lay_DISPLAY;
 
-	 if (ShowAlert == Lay_SHOW)
+	 if (DisplayAlert == Lay_DISPLAY)
 	   {
 	    Ale_ShowFixAlert (Ale_Alerts.List[NumAlert].Type,
 			      Ale_Alerts.List[NumAlert].Text);

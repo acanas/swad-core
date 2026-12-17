@@ -362,17 +362,17 @@ unsigned Ntf_DB_GetNumNotifSent (MYSQL_RES **mysql_res,
 /*****************************************************************************/
 
 unsigned Ntf_DB_GetMyNotifications (MYSQL_RES **mysql_res,
-				    Lay_Show_t ShowAllNotifications)
+				    Lay_Display_t DisplayAllNotifications)
   {
    char SubQuery[128];
 
    /***** Get my notifications from database *****/
-   switch (ShowAllNotifications)
+   switch (DisplayAllNotifications)
      {
-      case Lay_SHOW:
+      case Lay_DISPLAY:
 	 SubQuery[0] = '\0';
 	 break;
-      case Lay_DONT_SHOW:
+      case Lay_DONT_DISPLAY:
       default:
 	 sprintf (SubQuery," AND (Status&%u)=0",
 		  Ntf_STATUS_BIT_READ |

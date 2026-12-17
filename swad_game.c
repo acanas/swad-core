@@ -423,7 +423,7 @@ void Gam_ShowOneGame (void)
 
    /***** Show game *****/
    Gam_ShowOnlyOneGame (&Games,
-                        Lay_DONT_SHOW,		// Do not list game questions
+                        Lay_DONT_DISPLAY,		// Do not list game questions
 	                Frm_DONT_PUT_FORM);	// Do not put form to start new match
 
    /***** Show games again *****/
@@ -435,15 +435,15 @@ void Gam_ShowOneGame (void)
 /*****************************************************************************/
 
 void Gam_ShowOnlyOneGame (struct Gam_Games *Games,
-			  Lay_Show_t ShowGameQuestions,
+			  Lay_Display_t DisplayGameQuestions,
 			  Frm_PutForm_t PutFormNewMatch)
   {
-   Gam_ShowOnlyOneGameBegin (Games,ShowGameQuestions,PutFormNewMatch);
+   Gam_ShowOnlyOneGameBegin (Games,DisplayGameQuestions,PutFormNewMatch);
    Gam_ShowOnlyOneGameEnd ();
   }
 
 void Gam_ShowOnlyOneGameBegin (struct Gam_Games *Games,
-			       Lay_Show_t ShowGameQuestions,
+			       Lay_Display_t DisplayGameQuestions,
 			       Frm_PutForm_t PutFormNewMatch)
   {
    extern const char *Hlp_ASSESSMENT_Games;
@@ -458,13 +458,13 @@ void Gam_ShowOnlyOneGameBegin (struct Gam_Games *Games,
       /***** Show main data of this game *****/
       Gam_ShowGameMainData (Games,Lay_SHOWING_ONLY_ONE);
 
-      switch (ShowGameQuestions)
+      switch (DisplayGameQuestions)
 	{
-	 case Lay_SHOW:
+	 case Lay_DISPLAY:
 	    /***** Write questions of this game *****/
 	    Gam_ListGameQuestions (Games);
 	    break;
-	 case Lay_DONT_SHOW:
+	 case Lay_DONT_DISPLAY:
 	 default:
 	    /***** List matches *****/
 	    Mch_ListMatches (Games,PutFormNewMatch);
@@ -1208,7 +1208,7 @@ void Gam_ListGame (void)
 
    /***** Show game *****/
    Gam_ShowOnlyOneGame (&Games,
-                        Lay_SHOW,		// Show game questions
+                        Lay_DISPLAY,		// Show game questions
 	                Frm_DONT_PUT_FORM);	// Do not put form to start new match
 
    /***** Show games again *****/
@@ -1565,7 +1565,7 @@ void Gam_ReqSelectQstsToAddToGame (void)
 
    /***** Show current game *****/
    Gam_ShowOnlyOneGame (&Games,
-                        Lay_SHOW,		// Show game questions
+                        Lay_DISPLAY,		// Show game questions
 	                Frm_DONT_PUT_FORM);	// Do not put form to start new match
   }
 
@@ -1938,7 +1938,7 @@ void Gam_AddQstsToGame (void)
 
    /***** Show current game *****/
    Gam_ShowOnlyOneGame (&Games,
-                        Lay_SHOW,		// Show game questions
+                        Lay_DISPLAY,		// Show game questions
 	                Frm_DONT_PUT_FORM);	// Do not put form to start new match
 
    /***** Show games again *****/
@@ -2009,7 +2009,7 @@ void Gam_ReqRemQstFromGame (void)
 
    /***** Show current game *****/
    Gam_ShowOnlyOneGame (&Games,
-                        Lay_SHOW,		// Show game questions
+                        Lay_DISPLAY,		// Show game questions
 	                Frm_DONT_PUT_FORM);	// Do not put form to start new match
 
    /***** Show games again *****/
@@ -2060,7 +2060,7 @@ void Gam_RemoveQstFromGame (void)
 
    /***** Show current game *****/
    Gam_ShowOnlyOneGame (&Games,
-                        Lay_SHOW,		// Show game questions
+                        Lay_DISPLAY,		// Show game questions
 	                Frm_DONT_PUT_FORM);	// Do not put form to start new match
 
    /***** Show games again *****/
@@ -2112,7 +2112,7 @@ void Gam_MoveUpQst (void)
 
    /***** Show current game *****/
    Gam_ShowOnlyOneGame (&Games,
-                        Lay_SHOW,		// Show game questions
+                        Lay_DISPLAY,		// Show game questions
 	                Frm_DONT_PUT_FORM);	// Do not put form to start new match
 
    /***** Show games again *****/
@@ -2168,7 +2168,7 @@ void Gam_MoveDownQst (void)
 
    /***** Show current game *****/
    Gam_ShowOnlyOneGame (&Games,
-                        Lay_SHOW,		// Show game questions
+                        Lay_DISPLAY,		// Show game questions
 	                Frm_DONT_PUT_FORM);	// Do not put form to start new match
 
    /***** Show games again *****/
