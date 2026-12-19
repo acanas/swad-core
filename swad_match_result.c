@@ -530,7 +530,6 @@ static void MchRes_ListGamesToSelect (struct Gam_Games *Games)
   {
    extern const char *Par_CodeStr[Par_NUM_PAR_COD];
    extern const char *Txt_Games;
-   extern const char *Txt_Game;
    extern const char *Txt_Update_results;
    unsigned UniqueId;
    unsigned NumGame;
@@ -547,16 +546,10 @@ static void MchRes_ListGamesToSelect (struct Gam_Games *Games)
 	 Grp_PutParsCodGrps ();
 	 Usr_PutParSelectedUsrsCods (&Gbl.Usrs.Selected);
 
-	 /***** Begin table *****/
-	 HTM_TABLE_BeginWidePadding (2);
+	 /***** Begin list *****/
+	 HTM_UL_Begin ("class=\"LIST_LEFT\"");
 
-	    /***** Heading row *****/
-	    HTM_TR_Begin (NULL);
-	       HTM_TH_Empty (2);
-	       HTM_TH (Txt_Game,HTM_HEAD_LEFT);
-	    HTM_TR_End ();
-
-	    /***** List the events *****/
+	    /***** List the games *****/
 	    for (NumGame = 0, UniqueId = 1, The_ResetRowColor ();
 		 NumGame < Games->Num;
 		 NumGame++, UniqueId++, The_ChangeRowColor ())
@@ -565,31 +558,23 @@ static void MchRes_ListGamesToSelect (struct Gam_Games *Games)
 	       Games->Game.GamCod = Games->Lst[NumGame].GamCod;
 	       Gam_GetGameDataByCod (&Games->Game);
 
-	       /* Write a row for this event */
-	       HTM_TR_Begin ("class=\"%s\"",The_GetColorRows ());
-
-		  HTM_TD_Begin ("class=\"CT DAT_%s\"",The_GetSuffix ());
-		     HTM_INPUT_CHECKBOX (Par_CodeStr[ParCod_Gam],
-					 Games->Lst[NumGame].Checked,
-					 "id=\"Gam%u\" value=\"%ld\"",
-					 NumGame,Games->Lst[NumGame].GamCod);
-		  HTM_TD_End ();
-
-		  HTM_TD_Begin ("class=\"RT DAT_%s\"",The_GetSuffix ());
-		     HTM_LABEL_Begin ("for=\"Gam%u\"",NumGame);
-			HTM_Unsigned (NumGame + 1); HTM_Colon ();
-		     HTM_LABEL_End ();
-		  HTM_TD_End ();
-
-		  HTM_TD_Begin ("class=\"LT DAT_%s\"",The_GetSuffix ());
-		     HTM_Txt (Games->Game.Title);
-		  HTM_TD_End ();
-
-	       HTM_TR_End ();
+	       /* Show checkbox and title of this game */
+	       if (Games->Lst[NumGame].Checked == HTM_CHECKED)
+		  HTM_LI_Begin ("class=\"DAT_%s BG_HIGHLIGHT\"",The_GetSuffix ());
+	       else
+		  HTM_LI_Begin ("class=\"DAT_%s\"",The_GetSuffix ());
+	       HTM_LABEL_Begin (NULL);
+		  HTM_INPUT_CHECKBOX (Par_CodeStr[ParCod_Gam],
+				      Games->Lst[NumGame].Checked,
+				      "id=\"Gam%u\" value=\"%ld\"",
+				      NumGame,Games->Lst[NumGame].GamCod);
+		  HTM_Txt (Games->Game.Title);
+	       HTM_LABEL_End ();
+	       HTM_LI_End ();
 	      }
 
-	 /***** End table *****/
-	 HTM_TABLE_End ();
+	 /***** End list *****/
+	 HTM_UL_End ();
 
 	 /***** Put button to refresh *****/
 	 Lay_WriteLinkToUpdate (Txt_Update_results,NULL);

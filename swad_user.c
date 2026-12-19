@@ -2262,7 +2262,8 @@ void Usr_WriteRowUsrMainData (unsigned NumUsr,struct Usr_Data *UsrDat,
 	{
 	 HTM_TD_Begin ("class=\"CM\"");
 	    Pho_DisplayUsrPhotoIfAllowed (UsrDat,
-	                               Usr_ClassPhoto21x28[Gbl.Prefs.PhotoShape],Pho_ZOOM);
+	                                  Usr_ClassPhoto21x28[Gbl.Prefs.PhotoShape],
+	                                  Pho_ZOOM);
 	 HTM_TD_End ();
 	}
 
@@ -2306,7 +2307,8 @@ static void Usr_WriteRowGstAllData (struct Usr_Data *UsrDat,
 	 /***** Show guest's photo *****/
 	 HTM_TD_Begin ("class=\"LM\"");
 	    Pho_DisplayUsrPhotoIfAllowed (UsrDat,
-	                               Usr_ClassPhoto21x28[Gbl.Prefs.PhotoShape],Pho_NO_ZOOM);
+	                                  Usr_ClassPhoto21x28[Gbl.Prefs.PhotoShape],
+	                                  Pho_NO_ZOOM);
 	 HTM_TD_End ();
 	}
 
@@ -2391,7 +2393,8 @@ static void Usr_WriteRowStdAllData (struct Usr_Data *UsrDat,char *GroupNames,
 	 /***** Show student's photo *****/
 	 HTM_TD_Begin ("class=\"LM\"");
 	    Pho_DisplayUsrPhotoIfAllowed (UsrDat,
-	                               Usr_ClassPhoto21x28[Gbl.Prefs.PhotoShape],Pho_NO_ZOOM);
+	                                  Usr_ClassPhoto21x28[Gbl.Prefs.PhotoShape],
+	                                  Pho_NO_ZOOM);
 	 HTM_TD_End ();
 	}
 
@@ -2500,8 +2503,8 @@ static void Usr_WriteRowTchAllData (struct Usr_Data *UsrDat,
 	 /***** Show teacher's photo *****/
 	 HTM_TD_Begin ("class=\"LM\"");
 	    Pho_DisplayUsrPhotoIfAllowed (UsrDat,
-	                               Usr_ClassPhoto21x28[Gbl.Prefs.PhotoShape],
-	                               Pho_NO_ZOOM);
+	                                  Usr_ClassPhoto21x28[Gbl.Prefs.PhotoShape],
+	                                  Pho_NO_ZOOM);
 	 HTM_TD_End ();
 	}
 
@@ -2581,7 +2584,8 @@ static void Usr_WriteRowAdmData (unsigned NumUsr,struct Usr_Data *UsrDat,
 	 /***** Show administrator's photo *****/
 	 HTM_TD_Begin ("class=\"LM\"");
 	    Pho_DisplayUsrPhotoIfAllowed (UsrDat,
-	                               Usr_ClassPhoto21x28[Gbl.Prefs.PhotoShape],Pho_ZOOM);
+	                                  Usr_ClassPhoto21x28[Gbl.Prefs.PhotoShape],
+	                                  Pho_ZOOM);
 	 HTM_TD_End ();
 	}
 
@@ -4023,7 +4027,7 @@ unsigned Usr_GetColumnsForSelectUsrs (Lay_Display_t DisplayPhotos)
   {
    static unsigned Cols[Lay_NUM_SHOW] =
      {
-      [Lay_UNKNOWN  ] =     Usr_NUM_MAIN_FIELDS_DATA_USR,
+      [Lay_UNKNOWN     ] =     Usr_NUM_MAIN_FIELDS_DATA_USR,
       [Lay_DONT_DISPLAY] =     Usr_NUM_MAIN_FIELDS_DATA_USR,
       [Lay_DISPLAY     ] = 1 + Usr_NUM_MAIN_FIELDS_DATA_USR,
      };
@@ -6246,8 +6250,8 @@ static void Usr_DrawClassPhoto (const struct Usr_SelectedUsrs *SelectedUsrs,
 	       /***** Show photo *****/
 	       if (DisplayPhotos == Lay_DISPLAY)
 		  Pho_DisplayUsrPhotoIfAllowed (&UsrDat,
-					     ClassPhoto[ClassPhotoType][Gbl.Prefs.PhotoShape],
-					     Pho_ZOOM);
+					        ClassPhoto[ClassPhotoType][Gbl.Prefs.PhotoShape],
+					        Pho_ZOOM);
 
 	       /***** Photo foot *****/
 	       HTM_DIV_Begin ("class=\"CLASSPHOTO_CAPTION CLASSPHOTO_%s\"",
@@ -6457,7 +6461,7 @@ void Usr_WriteAuthor1Line (long UsrCod,HidVis_HiddenOrVisible_t HiddenOrVisible)
 
    /***** Show photo *****/
    Pho_ShowUsrPhoto (&UsrDat,DisplayPhotos == Lay_DISPLAY ? PhotoURL :
-                					     NULL,
+                					    NULL,
 	             ClassPhoto[Gbl.Prefs.PhotoShape],Pho_ZOOM);
 
    /***** Write name *****/

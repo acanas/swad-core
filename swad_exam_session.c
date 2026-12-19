@@ -184,7 +184,7 @@ void ExaSes_ResetSession (struct ExaSes_Session *Session)
    Session->Open		= CloOpe_CLOSED;
    Session->DisplayUsrResults	= Lay_DONT_DISPLAY;
    Session->NumCols		= ExaSes_NUM_COLS_DEFAULT;
-   Session->DisplayPhotos		= ExaSes_DISPLAY_PHOTOS_DEFAULT;
+   Session->DisplayPhotos	= ExaSes_DISPLAY_PHOTOS_DEFAULT;
   };
 
 /*****************************************************************************/
@@ -1478,7 +1478,7 @@ static void ExaSes_GetSessionDataFromRow (MYSQL_RES *mysql_res,
 
    /* Get whether to display users' photos */
    Session->DisplayPhotos = row[11][0] == 'Y' ? Lay_DISPLAY :
-					     Lay_DONT_DISPLAY;
+					        Lay_DONT_DISPLAY;
   }
 
 /*****************************************************************************/

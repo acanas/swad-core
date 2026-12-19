@@ -1283,7 +1283,7 @@ long Exa_DB_CreateSession (const struct ExaSes_Session *Session)
 				  "Title,"
 				  "ShowUsrResults,"
 				  "NumCols,"
-				  "DisplayPhotos)"
+				  "ShowPhotos)"
 				" VALUES"
 				" (%ld,"		// ExaCod
                                  "'%c',"		// Hidden
@@ -1326,7 +1326,7 @@ void Exa_DB_UpdateSession (const struct ExaSes_Session *Session)
                           "exa_sessions.Title='%s',"
                           "exa_sessions.ShowUsrResults='%c',"
                           "exa_sessions.NumCols=%u,"
-                          "exa_sessions.DisplayPhotos='%c'"
+                          "exa_sessions.ShowPhotos='%c'"
 		   " WHERE exa_sessions.SesCod=%ld"
 		     " AND exa_sessions.ExaCod=%ld"		// Extra check
 		     " AND exa_sessions.ExaCod=exa_exams.ExaCod"
@@ -1453,7 +1453,7 @@ unsigned Exa_DB_GetSessions (MYSQL_RES **mysql_res,
 			  "Title,"					// row[ 8]
 			  "ShowUsrResults,"				// row[ 9]
 			  "NumCols,"					// row[10]
-			  "DisplayPhotos"					// row[11]
+			  "ShowPhotos"					// row[11]
 		    " FROM exa_sessions"
 		   " WHERE ExaCod=%ld%s%s"
 		" ORDER BY SesCod",
@@ -1487,7 +1487,7 @@ Exi_Exist_t Exa_DB_GetSessionDataByCod (MYSQL_RES **mysql_res,long SesCod)
 				"Title,"				// row[ 8]
 				"ShowUsrResults,"			// row[ 9]
 				"NumCols,"				// row[10]
-				"DisplayPhotos"				// row[11]
+				"ShowPhotos"				// row[11]
 			  " FROM exa_sessions"
 			 " WHERE SesCod=%ld"
 			   " AND ExaCod IN"		// Extra check
@@ -1593,7 +1593,7 @@ void Exa_DB_UpdateShowPhotos (const struct ExaSes_Session *Session)
    DB_QueryUPDATE ("can not hide exam sessions",
 		   "UPDATE exa_sessions,"
 		          "exa_exams"
-		     " SET exa_sessions.DisplayPhotos='%c'"
+		     " SET exa_sessions.ShowPhotos='%c'"
 		   " WHERE exa_sessions.SesCod=%ld"
 		     " AND exa_sessions.ExaCod=%ld"		// Extra check
 		     " AND exa_sessions.ExaCod=exa_exams.ExaCod"

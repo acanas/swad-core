@@ -452,7 +452,7 @@ void Set_PutButtonDisplayPhotos (Lay_Display_t DisplayPhotos,
 			       " class=\"BT_LINK\" onsubmit=\"%s\"",
 			       (unsigned) (DisplayPhotos ==
 					   Lay_DISPLAY ? Lay_DONT_DISPLAY :
-							        Lay_DISPLAY),
+							 Lay_DISPLAY),
 			       OnSubmit);
    else
       HTM_BUTTON_Submit_Begin (Txt_Display_photos,FormId,
@@ -460,7 +460,7 @@ void Set_PutButtonDisplayPhotos (Lay_Display_t DisplayPhotos,
 			       " class=\"BT_LINK\"",
 			       (unsigned) (DisplayPhotos ==
 					   Lay_DISPLAY ? Lay_DONT_DISPLAY :
-							        Lay_DISPLAY));
+							 Lay_DISPLAY));
 
    HTM_IMG (Cfg_URL_ICON_PUBLIC,"image-portrait.svg",Txt_Display_photos,
 	    "class=\"ICO_HIGHLIGHT ICOx20 ICO_%s_%s\"",

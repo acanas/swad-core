@@ -1379,7 +1379,7 @@ mysql> DESCRIBE exa_sessions;
 | Title          | varchar(2047)                 | NO   |     | NULL    |                |
 | ShowUsrResults | enum('N','Y')                 | NO   |     | N       |                |
 | NumCols        | tinyint(4)                    | NO   |     | 0       |                |
-| DisplayPhotos     | enum('N','Y')                 | NO   |     | Y       |                |
+| ShowPhotos     | enum('N','Y')                 | NO   |     | Y       |                |
 +----------------+-------------------------------+------+-----+---------+----------------+
 11 rows in set (0.00 sec)
 */
@@ -1394,7 +1394,7 @@ mysql> DESCRIBE exa_sessions;
 			"Title VARCHAR(2047) NOT NULL,"	// ExaSes_MAX_BYTES_TITLE
 			"ShowUsrResults ENUM('N','Y') NOT NULL DEFAULT 'N',"
 			"NumCols TINYINT NOT NULL DEFAULT 0,"	// 0 means not set ==> use default
-			"DisplayPhotos ENUM('N','Y') NOT NULL DEFAULT 'Y',"
+			"ShowPhotos ENUM('N','Y') NOT NULL DEFAULT 'Y',"
 		   "UNIQUE INDEX(SesCod),"
 		   "INDEX(ExaCod)"
 		   ") ENGINE=MyISAM");

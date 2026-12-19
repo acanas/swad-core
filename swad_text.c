@@ -52233,6 +52233,29 @@ const char *Txt_Update_results =
 	"Update results";		// Çeviri lazim!
 #endif
 
+const char *Txt_Update_rubrics =
+#if   L==1	// ca
+	"Actualitzar r&uacute;briques";
+#elif L==2	// de
+	"Rubriken aktualisieren";
+#elif L==3	// en
+	"Update rubrics";
+#elif L==4	// es
+	"Actualizar r&uacute;bricas";
+#elif L==5	// fr
+	"Mise &agrave; jour les rubriques";
+#elif L==6	// gn
+	"Ombopyahu umi r&uacute;brica";
+#elif L==7	// it
+	"Aggiorna le rubriche";
+#elif L==8	// pl
+	"Aktualizuj rubryki";
+#elif L==9	// pt
+	"Atualizar rubricas";
+#elif L==10	// tr
+	"De&gbreve;erlendirme kriterlerini g&uuml;ncelle";
+#endif
+
 const char *Txt_Update_users =
 #if   L==1	// ca
 	"Actualitzar usuaris";

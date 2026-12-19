@@ -1814,81 +1814,78 @@ void Rub_PutSelectorMyRubrics (const struct Rub_Rubrics *Rubrics,
 			       void (*FuncPars) (const void *Args),const void *Args)
   {
    extern const char *Txt_Visible_rubrics;
+   extern const char *Txt_Update_rubrics;
    struct Rub_Rubric Rubric;
    unsigned NumRubric;
    HTM_Attributes_t AttributesChecked;
-   HTM_Attributes_t AttributesSubmit[Vie_NUM_USRS_VIEW_TYPES] =
+   HTM_Attributes_t AttributesDisabled[Vie_NUM_USRS_VIEW_TYPES] =
      {
       [Vie_VIEW_ONLY_ME] = HTM_NO_ATTR,		// View only me
-      [Vie_VIEW_SEL_USR] = HTM_SUBMIT_ON_CLICK,	// View selected users
+      [Vie_VIEW_SEL_USR] = HTM_NO_ATTR,		// View selected users
       [Vie_PRNT_ONLY_ME] = HTM_DISABLED,	// Print only me
       [Vie_PRNT_SEL_USR] = HTM_DISABLED,	// Print selected users
      };
 
-   /***** Begin table *****/
-   HTM_TABLE_BeginCenterPadding (2);
+   /***** End section *****/
+   HTM_SECTION_Begin (Rub_RUBRICS_SELECTOR_ID);
 
-      /***** Visible rubrics *****/
-      HTM_TR_Begin ("id=\"%s\"",Rub_RUBRICS_SELECTOR_ID);
+      /***** Begin box *****/
+      Box_BoxBegin (Txt_Visible_rubrics,NULL,NULL,NULL,Box_CLOSABLE);
 
-	 /* Label */
-	 Frm_LabelColumn ("Frm_C1 RT","RubCods",Txt_Visible_rubrics);
+	 /***** Begin form *****/
+	 Frm_BeginFormAnchor (NextAction,Rub_RUBRICS_SELECTOR_ID);
+	    if (FuncPars)
+	       FuncPars (Args);
 
-	 /* Data */
-	 HTM_TD_Begin ("class=\"Frm_C2 LT\"");
+	    /***** Begin list *****/
+	    HTM_UL_Begin ("class=\"LIST_LEFT\"");
 
-	    /***** Begin form *****/
-	    Frm_BeginFormAnchor (NextAction,Rub_RUBRICS_SELECTOR_ID);
-	       if (FuncPars)
-		  FuncPars (Args);
+	       /***** Display the list of rubrics to select several of them *****/
+	       for (NumRubric = 0;
+		    NumRubric < Rubrics->Num;
+		    NumRubric++)
+		 {
+		  /***** Allocate memory for rubric *****/
+		  Rub_RubricConstructor (&Rubric);
 
-	       /***** Begin list *****/
-	       HTM_UL_Begin ("class=\"LIST_LEFT\"");
+		     /***** Get rubric data *****/
+		     Rubric.RubCod = Rubrics->Lst[NumRubric];
+		     Rub_GetRubricDataByCod (&Rubric);
 
-		  /***** Display the list of rubrics to select several of them *****/
-		  for (NumRubric = 0;
-		       NumRubric < Rubrics->Num;
-		       NumRubric++)
-		    {
-		     /***** Allocate memory for rubric *****/
-		     Rub_RubricConstructor (&Rubric);
+		     /***** Show checkbox and title of this rubric *****/
+		     AttributesChecked = Rub_Checked (LstRubsSel,Rubric.RubCod);
+		     if (AttributesChecked == HTM_CHECKED)
+			HTM_LI_Begin ("class=\"DAT_%s BG_HIGHLIGHT\"",
+				      The_GetSuffix ());
+		     else
+			HTM_LI_Begin ("class=\"DAT_%s\"",The_GetSuffix ());
+		     HTM_LABEL_Begin (NULL);
+			HTM_INPUT_CHECKBOX ("RubCods",
+					    AttributesChecked |
+					    AttributesDisabled[UsrsViewType],
+					    "value=\"%ld\"",Rubric.RubCod);
+			HTM_Txt (Rubric.Title);
+		     HTM_LABEL_End ();
+		     HTM_LI_End ();
 
-			/***** Get rubric data *****/
-			Rubric.RubCod = Rubrics->Lst[NumRubric];
-			Rub_GetRubricDataByCod (&Rubric);
+		  /***** Free memory used for rubric *****/
+		  Rub_RubricDestructor (&Rubric);
+		 }
 
-			/***** Show checkbox and title of this rubric *****/
-			AttributesChecked = Rub_Checked (LstRubsSel,Rubric.RubCod);
-			if (AttributesChecked == HTM_CHECKED)
-			   HTM_LI_Begin ("class=\"DAT_%s BG_HIGHLIGHT\"",
-					 The_GetSuffix ());
-			else
-			   HTM_LI_Begin ("class=\"DAT_%s\"",The_GetSuffix ());
-			HTM_LABEL_Begin (NULL);
-			   HTM_INPUT_CHECKBOX ("RubCods",
-					       AttributesChecked |
-					       AttributesSubmit[UsrsViewType],
-					       "value=\"%ld\"",Rubric.RubCod);
-			   HTM_Txt (Rubric.Title);
-			HTM_LABEL_End ();
-			HTM_LI_End ();
+	    /***** End list *****/
+	    HTM_UL_End ();
 
-		     /***** Free memory used for rubric *****/
-		     Rub_RubricDestructor (&Rubric);
-		    }
+	    /***** Put link to refresh *****/
+	    Lay_WriteLinkToUpdate (Txt_Update_rubrics,NULL);
 
-	       /***** End list *****/
-	       HTM_UL_End ();
+	 /***** End form *****/
+	 Frm_EndForm ();
 
-	    /***** End form *****/
-	    Frm_EndForm ();
+      /***** End box *****/
+      Box_BoxEnd ();
 
-	 HTM_TD_End ();
-
-      HTM_TR_End ();
-
-   /***** End table *****/
-   HTM_TABLE_End ();
+   /***** End section *****/
+   HTM_SECTION_End ();
   }
 
 /*****************************************************************************/

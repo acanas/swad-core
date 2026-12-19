@@ -564,7 +564,6 @@ static void ExaRes_ListExamsToSelect (struct Exa_Exams *Exams)
   {
    extern const char *Par_CodeStr[Par_NUM_PAR_COD];
    extern const char *Txt_Exams;
-   extern const char *Txt_Exam;
    extern const char *Txt_Update_results;
    unsigned UniqueId;
    unsigned NumExam;
@@ -581,16 +580,10 @@ static void ExaRes_ListExamsToSelect (struct Exa_Exams *Exams)
 	 Grp_PutParsCodGrps ();
 	 Usr_PutParSelectedUsrsCods (&Gbl.Usrs.Selected);
 
-	 /***** Begin table *****/
-	 HTM_TABLE_BeginWidePadding (2);
+	 /***** Begin list *****/
+	 HTM_UL_Begin ("class=\"LIST_LEFT\"");
 
-	    /***** Heading row *****/
-	    HTM_TR_Begin (NULL);
-	       HTM_TH_Empty (2);
-	       HTM_TH (Txt_Exam,HTM_HEAD_LEFT);
-	    HTM_TR_End ();
-
-	    /***** List the sessions *****/
+	    /***** List the exams *****/
 	    for (NumExam = 0, UniqueId = 1, The_ResetRowColor ();
 		 NumExam < Exams->Num;
 		 NumExam++, UniqueId++, The_ChangeRowColor ())
@@ -599,34 +592,26 @@ static void ExaRes_ListExamsToSelect (struct Exa_Exams *Exams)
 	       Exams->Exam.ExaCod = Exams->Lst[NumExam].ExaCod;
 	       Exa_GetExamDataByCod (&Exams->Exam);
 
-	       /* Write a row for this session */
-	       HTM_TR_Begin ("class=\"%s\"",The_GetColorRows ());
-
-		  HTM_TD_Begin ("class=\"CT DAT_%s\"",The_GetSuffix ());
-		     HTM_INPUT_CHECKBOX (Par_CodeStr[ParCod_Exa],
-					 Exams->Lst[NumExam].Checked,
-					 "id=\"Gam%u\" value=\"%ld\"",
-					 NumExam,Exams->Lst[NumExam].ExaCod);
-		  HTM_TD_End ();
-
-		  HTM_TD_Begin ("class=\"RT DAT_%s\"",The_GetSuffix ());
-		     HTM_LABEL_Begin ("for=\"Gam%u\"",NumExam);
-			HTM_Unsigned (NumExam + 1); HTM_Colon ();
-		     HTM_LABEL_End ();
-		  HTM_TD_End ();
-
-		  HTM_TD_Begin ("class=\"LT DAT_%s\"",The_GetSuffix ());
-		     HTM_Txt (Exams->Exam.Title);
-		  HTM_TD_End ();
-
-	       HTM_TR_End ();
+	       /* Show checkbox and title of this game */
+	       if (Exams->Lst[NumExam].Checked == HTM_CHECKED)
+		  HTM_LI_Begin ("class=\"DAT_%s BG_HIGHLIGHT\"",The_GetSuffix ());
+	       else
+		  HTM_LI_Begin ("class=\"DAT_%s\"",The_GetSuffix ());
+	       HTM_LABEL_Begin (NULL);
+		  HTM_INPUT_CHECKBOX (Par_CodeStr[ParCod_Exa],
+				      Exams->Lst[NumExam].Checked,
+				      "id=\"Gam%u\" value=\"%ld\"",
+				      NumExam,Exams->Lst[NumExam].ExaCod);
+		  HTM_Txt (Exams->Exam.Title);
+	       HTM_LABEL_End ();
+	       HTM_LI_End ();
 	      }
 
-	    /***** End table *****/
-	    HTM_TABLE_End ();
+	 /***** End list *****/
+	 HTM_UL_End ();
 
-	    /***** Put link to refresh *****/
-	    Lay_WriteLinkToUpdate (Txt_Update_results,NULL);
+	 /***** Put link to refresh *****/
+	 Lay_WriteLinkToUpdate (Txt_Update_results,NULL);
 
       /***** End form *****/
       Frm_EndForm ();
