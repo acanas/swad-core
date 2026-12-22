@@ -129,7 +129,8 @@ static Err_SuccessOrError_t Rub_CheckIfRecursiveTree (long RubCod,struct Rub_Nod
 //-------------------------- Listing users rubrics -----------------------------
 static void Rub_ReqListOrPrintUsrsRubricsCrs (__attribute__((unused)) void *Args);
 static void Rub_GetUsrsAndListOrPrintRubricsCrs (Vie_UsrsViewType_t UsrsViewType);
-static void Rub_ListOrPrintUsrsRubricsCrs (void *UsrsViewType);
+static void Rub_ViewOrPrintUsrsRubricBasedGrades (void *UsrsViewType);
+static void Rub_ViewOrPrintMyRubricBasedGrades (Vie_UsrsViewType_t UsrsViewType);
 
 static void Rub_GetParCodsSeveralRubs (const struct Rub_Rubrics *Rubrics,
 				       struct Rub_ListRubCods *LstRubsSel);
@@ -148,8 +149,9 @@ static void Rub_WriteRowUsrTableRubrics (struct Rub_Rubrics *Rubrics,
 					 void (*FuncPars) (const void *Args),const void *Args,
 					 unsigned NumUsr,struct Usr_Data *UsrDat,
 					 const struct Rub_Settings *Settings);
-static void Rub_PutIconsUsrsRubrics (__attribute__((unused)) const void *Args);
-static void Rub_PutParsToPrintUsrsRubrics (__attribute__((unused)) const void *Args);
+static void Rub_PutIconsUsrsRubricBasedGrades (__attribute__((unused)) const void *Args);
+static void Rub_PutParsToPrintUsrsRubricBasedGrades (__attribute__((unused)) const void *Args);
+static void Rub_PutIconsMyRubricBasedGrades (__attribute__((unused)) const void *Args);
 
 /*****************************************************************************/
 /*************************** Reset rubrics context ***************************/
@@ -371,9 +373,13 @@ static void Rub_PutIconsReqListUsrs (const void *Rubrics)
 
 static void Rub_PutIconsListRubrics (const void *Rubrics)
   {
+   Usr_Can_t ICanEditRubrics;
+
    if (Rubrics)
      {
-      if (Rub_CheckIfICanEditRubrics () == Usr_CAN)
+      ICanEditRubrics = Rub_CheckIfICanEditRubrics ();
+
+      if (ICanEditRubrics == Usr_CAN)
 	{
          /***** Put icon to create a new rubric *****/
 	 Rub_PutIconToCreateNewRubric ((const struct Rub_Rubrics *) Rubrics);
@@ -400,7 +406,8 @@ static void Rub_PutIconsListRubrics (const void *Rubrics)
 	   }
 
       /***** Put icon to get resource link *****/
-      Ico_PutContextualIconToGetLink (ActReqLnkRub,NULL,Rub_PutPars,Rubrics);
+      if (ICanEditRubrics == Usr_CAN)
+         Ico_PutContextualIconToGetLink (ActReqLnkRub,NULL,Rub_PutPars,Rubrics);
 
       /***** Put icon to show a figure *****/
       Fig_PutIconToShowFigure (Fig_RUBRICS);
@@ -1569,7 +1576,7 @@ static void Rub_ReqListOrPrintUsrsRubricsCrs (__attribute__((unused)) void *Args
   }
 
 /*****************************************************************************/
-/*************** List attendance of users to several events ******************/
+/******************* Rubric-based grades of selected users *******************/
 /*****************************************************************************/
 
 void Rub_ListUsrsRubricsInPrjs (void)
@@ -1591,11 +1598,11 @@ void Rub_PrintUsrsRubricsInRubs (void)
 static void Rub_GetUsrsAndListOrPrintRubricsCrs (Vie_UsrsViewType_t UsrsViewType)
   {
    Usr_GetSelectedUsrsAndGoToAct (&Gbl.Usrs.Selected,
-				  Rub_ListOrPrintUsrsRubricsCrs,&UsrsViewType,
+				  Rub_ViewOrPrintUsrsRubricBasedGrades,&UsrsViewType,
                                   Rub_ReqListOrPrintUsrsRubricsCrs,NULL);
   }
 
-static void Rub_ListOrPrintUsrsRubricsCrs (void *UsrsViewType)
+static void Rub_ViewOrPrintUsrsRubricBasedGrades (void *UsrsViewType)
   {
    extern const char *Hlp_ASSESSMENT_Rubrics;
    extern const char *Txt_Rubric_based_grading;
@@ -1631,7 +1638,7 @@ static void Rub_ListOrPrintUsrsRubricsCrs (void *UsrsViewType)
 	      {
 	       case Vie_VIEW_SEL_USR:
 		  Box_BoxBegin (Txt_Rubric_based_grading,
-				Rub_PutIconsUsrsRubrics,NULL,
+				Rub_PutIconsUsrsRubricBasedGrades,NULL,
 				Hlp_ASSESSMENT_Rubrics,Box_NOT_CLOSABLE);
 		  break;
 	       case Vie_PRNT_SEL_USR:
@@ -1659,10 +1666,11 @@ static void Rub_ListOrPrintUsrsRubricsCrs (void *UsrsViewType)
 			Rub_PutFormsDisplaySettings (ActSeeLstUsrRub,NULL,NULL,&Settings);
 
 		     /***** Show table with rubrics for every student in list *****/
-		     Rub_RubricBasedGradesTable (&Rubrics,&LstRubsSel,
-						 *((Vie_UsrsViewType_t *) UsrsViewType),
-						 ActChgScoCriRub,NULL,NULL,
-						 &Settings,&ListCods);
+		     Rub_UsrsRubricBasedGradesTable (&Rubrics,&LstRubsSel,
+						     *((Vie_UsrsViewType_t *) UsrsViewType),
+						     ActChgScoCriRub,NULL,NULL,
+						     &Settings,&ListCods);
+
 		  /***** End section *****/
 		  HTM_SECTION_End ();
 
@@ -1678,6 +1686,89 @@ static void Rub_ListOrPrintUsrsRubricsCrs (void *UsrsViewType)
 
 	 /***** Free list of groups selected *****/
 	 Grp_FreeListCodSelectedGrps ();
+	 break;
+      default:
+	 Err_WrongTypeExit ();
+	 break;
+     }
+  }
+
+/*****************************************************************************/
+/*************************** My rubric-based grades **************************/
+/*****************************************************************************/
+
+void Rub_ViewMyRubricBasedGrades (void)
+  {
+   Rub_ViewOrPrintMyRubricBasedGrades (Vie_VIEW_ONLY_ME);
+  }
+
+void Rub_PrintMyRubricBasedGrades (void)
+  {
+   Rub_ViewOrPrintMyRubricBasedGrades (Vie_PRNT_ONLY_ME);
+  }
+
+static void Rub_ViewOrPrintMyRubricBasedGrades (Vie_UsrsViewType_t UsrsViewType)
+  {
+   extern const char *Hlp_ASSESSMENT_Rubrics;
+   extern const char *Txt_Rubric_based_grading;
+   struct Rub_Rubrics Rubrics;
+   struct Rub_ListRubCods LstRubsSel;
+   struct Rub_Settings Settings;
+
+   switch (UsrsViewType)
+     {
+      case Vie_VIEW_ONLY_ME:
+      case Vie_PRNT_ONLY_ME:
+	 /***** Reset rubrics *****/
+	 Rub_ResetRubrics (&Rubrics);
+
+	 /***** Get list of rubrics *****/
+	 Rub_GetListRubrics (&Rubrics);
+
+	 /***** Begin box *****/
+	 switch (UsrsViewType)
+	   {
+	    case Vie_VIEW_ONLY_ME:
+	       Box_BoxBegin (Txt_Rubric_based_grading,
+			     Rub_PutIconsMyRubricBasedGrades,NULL,
+			     Hlp_ASSESSMENT_Rubrics,Box_NOT_CLOSABLE);
+	       break;
+	    case Vie_PRNT_ONLY_ME:
+	       Box_BoxBegin (Txt_Rubric_based_grading,NULL,NULL,
+			     NULL,Box_NOT_CLOSABLE);
+	       break;
+	    default:
+	       Err_WrongTypeExit ();
+	   }
+
+	    /***** Get list of my selected rubrics in this course *****/
+	    Rub_GetListMyRubCods (&Rubrics,&LstRubsSel);
+
+	       /***** Begin section *****/
+	       HTM_SECTION_Begin (Usr_USER_LIST_SECTION_ID);
+
+		  /***** Put selector of rubrics *****/
+		  Rub_PutSelectorMyRubrics (&Rubrics,&LstRubsSel,
+					    UsrsViewType,
+					    ActSeeLstMyRub,NULL,NULL);
+
+		  /***** Settings *****/
+		  Rub_GetDisplaySettings (&Settings);
+		  if (UsrsViewType == Vie_VIEW_ONLY_ME)
+		     Rub_PutFormsDisplaySettings (ActSeeLstMyRub,NULL,NULL,&Settings);
+
+		  /***** Show table with my rubric-based grades *****/
+		  Rub_MyRubricBasedGradesTable (&Rubrics,&LstRubsSel,
+						UsrsViewType,&Settings);
+
+	       /***** End section *****/
+	       HTM_SECTION_End ();
+
+	    /***** Free list of my selected rubric codes in this course *****/
+	    Rub_FreeListMyRubCods (&LstRubsSel);
+
+	 /***** End box *****/
+	 Box_BoxEnd ();
 	 break;
       default:
 	 Err_WrongTypeExit ();
@@ -1953,16 +2044,16 @@ void Rub_PutFormsDisplaySettings (Act_Action_t NextAction,
   }
 
 /*****************************************************************************/
-/************ Show table with attendances for every user in list *************/
+/******** Show table with rubric-based grades for every user in list *********/
 /*****************************************************************************/
 
-void Rub_RubricBasedGradesTable (struct Rub_Rubrics *Rubrics,
-			         struct Rub_ListRubCods *LstRubsSel,
-			         Vie_UsrsViewType_t UsrsViewType,
-	                         Act_Action_t NextAction,
-	                         void (*FuncPars) (const void *Args),const void *Args,
-	                         const struct Rub_Settings *Settings,
-	                         const struct Usr_ListUsrCods *ListCods)
+void Rub_UsrsRubricBasedGradesTable (struct Rub_Rubrics *Rubrics,
+				     struct Rub_ListRubCods *LstRubsSel,
+				     Vie_UsrsViewType_t UsrsViewType,
+				     Act_Action_t NextAction,
+				     void (*FuncPars) (const void *Args),const void *Args,
+				     const struct Rub_Settings *Settings,
+				     const struct Usr_ListUsrCods *ListCods)
   {
    struct Usr_Data UsrDat;
    unsigned NumUsr;
@@ -1991,7 +2082,7 @@ void Rub_RubricBasedGradesTable (struct Rub_Rubrics *Rubrics,
 		  /* Get if student has accepted enrolment in current course */
 		  UsrDat.Accepted = Enr_CheckIfUsrHasAcceptedInThisCrs (&UsrDat);
 
-		  /* Write table row of a table with the student attendance */
+		  /* Write table row of a table with the rubric-based grading */
 		  Rub_WriteRowUsrTableRubrics (Rubrics,LstRubsSel,UsrsViewType,
 					       NextAction,FuncPars,Args,
 					       NumUsr,&UsrDat,Settings);
@@ -2003,6 +2094,30 @@ void Rub_RubricBasedGradesTable (struct Rub_Rubrics *Rubrics,
 
    /***** Free memory used for user's data *****/
    Usr_UsrDataDestructor (&UsrDat);
+  }
+
+/*****************************************************************************/
+/******** Show table with rubric-based grades for every user in list *********/
+/*****************************************************************************/
+
+void Rub_MyRubricBasedGradesTable (struct Rub_Rubrics *Rubrics,
+				   struct Rub_ListRubCods *LstRubsSel,
+				   Vie_UsrsViewType_t UsrsViewType,
+				   const struct Rub_Settings *Settings)
+  {
+   /***** Begin table *****/
+   HTM_TABLE_Begin ("TBL_SCROLL");
+
+      /***** Heading row *****/
+      Rub_WriteRubricsTableHead (Rubrics,LstRubsSel,Settings->DisplayPhotos);
+
+      /***** Write table row of a table with the rubric-based grading *****/
+      Rub_WriteRowUsrTableRubrics (Rubrics,LstRubsSel,UsrsViewType,
+				   ActUnk,NULL,NULL,	// No action to update score
+				   1,&Gbl.Usrs.Me.UsrDat,Settings);
+
+   /***** End table *****/
+   HTM_TABLE_End ();
   }
 
 /*****************************************************************************/
@@ -2220,27 +2335,42 @@ static void Rub_WriteRowUsrTableRubrics (struct Rub_Rubrics *Rubrics,
   }
 
 /*****************************************************************************/
-/******************** Put icon to print rubrics of users *********************/
+/************** Put icon to print rubric based grades of users ***************/
 /*****************************************************************************/
 
-static void Rub_PutIconsUsrsRubrics (__attribute__((unused)) const void *Args)
+static void Rub_PutIconsUsrsRubricBasedGrades (__attribute__((unused)) const void *Args)
   {
-   if (Rub_CheckIfICanEditRubrics () == Usr_CAN)
-      /***** Icon to edit rubrics *****/
-      Ico_PutContextualIconToEdit (ActSeeAllRub,NULL,NULL,NULL);
+   /***** Icon to view rubrics *****/
+   Ico_PutContextualIconToView (ActSeeAllRub,NULL,NULL,NULL);
 
    /***** Put icon to print users rubrics *****/
    Ico_PutContextualIconToPrint (ActPrnLstUsrRub,
-				 Rub_PutParsToPrintUsrsRubrics,NULL);
+				 Rub_PutParsToPrintUsrsRubricBasedGrades,NULL);
 
    /***** Put icon to show a figure *****/
    Fig_PutIconToShowFigure (Fig_RUBRICS);
   }
 
-static void Rub_PutParsToPrintUsrsRubrics (__attribute__((unused)) const void *Args)
+static void Rub_PutParsToPrintUsrsRubricBasedGrades (__attribute__((unused)) const void *Args)
   {
    Grp_PutParsCodGrps ();
    Usr_PutParSelectedUsrsCods (&Gbl.Usrs.Selected);
+  }
+
+/*****************************************************************************/
+/**************** Put icon to print my rubric based grades *******************/
+/*****************************************************************************/
+
+static void Rub_PutIconsMyRubricBasedGrades (__attribute__((unused)) const void *Args)
+  {
+   /***** Icon to view rubrics *****/
+   Ico_PutContextualIconToView (ActSeeAllRub,NULL,NULL,NULL);
+
+   /***** Put icon to print users rubrics *****/
+   Ico_PutContextualIconToPrint (ActPrnLstMyRub,NULL,NULL);
+
+   /***** Put icon to show a figure *****/
+   Fig_PutIconToShowFigure (Fig_RUBRICS);
   }
 
 /*****************************************************************************/

@@ -97,6 +97,9 @@ void Rub_ListUsrsRubricsInPrjs (void);
 void Rub_ListUsrsRubricsInRubs (void);
 void Rub_PrintUsrsRubricsInRubs (void);
 
+void Rub_ViewMyRubricBasedGrades (void);
+void Rub_PrintMyRubricBasedGrades (void);
+
 void Rub_GetListMyRubCods (const struct Rub_Rubrics *Rubrics,
 			   struct Rub_ListRubCods *LstRubsSel);
 void Rub_PutSelectorMyRubrics (const struct Rub_Rubrics *Rubrics,
@@ -110,13 +113,17 @@ void Rub_GetDisplaySettings (struct Rub_Settings *Settings);
 void Rub_PutFormsDisplaySettings (Act_Action_t NextAction,
 				  void (*FuncPars) (const void *Args),const void *Args,
 				  const struct Rub_Settings *Settings);
-void Rub_RubricBasedGradesTable (struct Rub_Rubrics *Rubrics,
-			         struct Rub_ListRubCods *LstRubsSel,
-			         Vie_UsrsViewType_t UsrsViewType,
-	                         Act_Action_t NextAction,
-	                         void (*FuncPars) (const void *Args),const void *Args,
-	                         const struct Rub_Settings *Settings,
-	                         const struct Usr_ListUsrCods *ListCods);
+void Rub_UsrsRubricBasedGradesTable (struct Rub_Rubrics *Rubrics,
+				     struct Rub_ListRubCods *LstRubsSel,
+				     Vie_UsrsViewType_t UsrsViewType,
+				     Act_Action_t NextAction,
+				     void (*FuncPars) (const void *Args),const void *Args,
+				     const struct Rub_Settings *Settings,
+				     const struct Usr_ListUsrCods *ListCods);
+void Rub_MyRubricBasedGradesTable (struct Rub_Rubrics *Rubrics,
+				   struct Rub_ListRubCods *LstRubsSel,
+				   Vie_UsrsViewType_t UsrsViewType,
+				   const struct Rub_Settings *Settings);
 
 //-------------------------------- Figures ------------------------------------
 void Rub_GetAndShowRubricsStats (Hie_Level_t HieLvl);

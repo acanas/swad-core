@@ -1021,36 +1021,38 @@ const struct Act_Actions ActLst_Actions[ActLst_NUM_ACTIONS] =
    [ActDwnGamQst	] = {1669, 6,TabAss,NULL			,Gam_MoveDownQst		,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x238}},Act_NORM,Act_1ST},
    [ActReqLnkGam	] = {1935, 6,TabAss,NULL			,GamRsc_GetLinkToGame		,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x220}},Act_NORM,Act_1ST},
 
-   // Rubrics
-   [ActReqLstUsrRub	] = {2216, 7,TabAss,NULL			,Rub_ReqListUsrs		,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x238}},Act_NORM,Act_1ST},
-   [ActSeeLstMyRub	] = {2217, 7,TabAss,NULL			,Rub_SeeAllRubrics /* TODO */	,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,0x008}},Act_NORM,Act_1ST},
-   [ActPrnLstMyRub	] = {2218, 7,TabAss,NULL			,Rub_SeeAllRubrics /* TODO */	,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,0x008}},Act_NORM,Act_NEW},
-   [ActSeeLstUsrRub	] = {2219, 7,TabAss,NULL			,Rub_ListUsrsRubricsInRubs	,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x230}},Act_NORM,Act_1ST},
-   [ActPrnLstUsrRub	] = {2220, 7,TabAss,NULL			,Rub_PrintUsrsRubricsInRubs	,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x230}},Act_NORM,Act_NEW},
-   [ActSeeAllRub	] = {1951, 7,TabAss,NULL			,Rub_SeeAllRubrics		,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x200}},Act_NORM,Act_1ST},
-   [ActSeeOneRub	] = {1952, 7,TabAss,NULL			,Rub_SeeOneRubric		,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x238}},Act_NORM,Act_1ST},
-   [ActFrmNewRub	] = {1953, 7,TabAss,NULL			,Rub_ReqCreatOrEditRubric	,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x220}},Act_NORM,Act_1ST},
-   [ActEdiOneRub	] = {1954, 7,TabAss,NULL			,Rub_ReqCreatOrEditRubric	,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x220}},Act_NORM,Act_1ST},
-   [ActNewRub		] = {1955, 7,TabAss,NULL			,Rub_ReceiveRubric		,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x220}},Act_NORM,Act_1ST},
-   [ActChgRub		] = {1956, 7,TabAss,NULL			,Rub_ReceiveRubric		,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x220}},Act_NORM,Act_1ST},
-   [ActReqRemRub	] = {1957, 7,TabAss,NULL			,Rub_ReqRemRubric		,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x220}},Act_NORM,Act_1ST},
-   [ActRemRub		] = {1958, 7,TabAss,NULL			,Rub_RemoveRubric		,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x220}},Act_NORM,Act_1ST},
-   [ActUp_Rub		] = {2265, 7,TabAss,NULL			,Rub_MoveUpRubric		,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x220}},Act_NORM,Act_1ST},
-   [ActDwnRub		] = {2266, 7,TabAss,NULL			,Rub_MoveDownRubric		,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x220}},Act_NORM,Act_1ST},
-   [ActReqLnkRub	] = {1969, 7,TabAss,NULL			,RubRsc_GetLinkToRubric		,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x220}},Act_NORM,Act_1ST},
-   [ActSeeRscCliRub	] = {1972, 7,TabAss,NULL			,RubRsc_ViewRscClipboard	,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x220}},Act_NORM,Act_1ST},
-   [ActRemRscCliRub	] = {1973, 7,TabAss,NULL			,RubRsc_RemoveRscClipboard	,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x220}},Act_NORM,Act_1ST},
-   [ActNewCri		] = {1959, 7,TabAss,NULL			,RubCri_ReceiveCriterion	,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x220}},Act_NORM,Act_1ST},
-   [ActReqRemCri	] = {1960, 7,TabAss,NULL			,RubCri_ReqRemCriterion		,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x220}},Act_NORM,Act_1ST},
-   [ActRemCri		] = {1961, 7,TabAss,NULL			,RubCri_RemoveCriterion		,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x220}},Act_NORM,Act_1ST},
-   [ActUp_Cri		] = {1962, 7,TabAss,NULL			,RubCri_MoveUpCriterion		,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x220}},Act_NORM,Act_1ST},
-   [ActDwnCri		] = {1963, 7,TabAss,NULL			,RubCri_MoveDownCriterion	,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x220}},Act_NORM,Act_1ST},
-   [ActChgTitCri	] = {1964, 7,TabAss,NULL			,RubCri_ChangeTitle		,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x220}},Act_NORM,Act_1ST},
-   [ActChgLnkCri	] = {1968, 7,TabAss,NULL			,RubCri_ChangeLink		,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x220}},Act_NORM,Act_1ST},
-   [ActChgMinCri	] = {1965, 7,TabAss,NULL			,RubCri_ChangeMinValue		,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x220}},Act_NORM,Act_1ST},
-   [ActChgMaxCri	] = {1966, 7,TabAss,NULL			,RubCri_ChangeMaxValue		,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x220}},Act_NORM,Act_1ST},
-   [ActChgWeiCri	] = {1967, 7,TabAss,NULL			,RubCri_ChangeWeight		,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x220}},Act_NORM,Act_1ST},
-   [ActChgScoCriRub	] = {2264, 7,TabAss,NULL			,RubCri_ChangeCriScoreInRubs	,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x220}},Act_NORM,Act_1ST},
+   // My rubric-based grades
+   [ActSeeLstMyRub	] = {2217, 7,TabAss,NULL			,Rub_ViewMyRubricBasedGrades	,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,0x008}},Act_NORM,Act_1ST},
+   [ActPrnLstMyRub	] = {2218, 7,TabAss,NULL			,Rub_PrintMyRubricBasedGrades	,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,0x008}},Act_NORM,Act_NEW},
+
+   // Rubric-based grades of selected users
+   [ActReqLstUsrRub	] = {2216, 8,TabAss,NULL			,Rub_ReqListUsrs		,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x230}},Act_NORM,Act_1ST},
+   [ActSeeLstUsrRub	] = {2219, 8,TabAss,NULL			,Rub_ListUsrsRubricsInRubs	,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x230}},Act_NORM,Act_1ST},
+   [ActPrnLstUsrRub	] = {2220, 8,TabAss,NULL			,Rub_PrintUsrsRubricsInRubs	,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x230}},Act_NORM,Act_NEW},
+   [ActSeeAllRub	] = {1951, 8,TabAss,NULL			,Rub_SeeAllRubrics		,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x238}},Act_NORM,Act_1ST},
+   [ActSeeOneRub	] = {1952, 8,TabAss,NULL			,Rub_SeeOneRubric		,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x238}},Act_NORM,Act_1ST},
+   [ActFrmNewRub	] = {1953, 8,TabAss,NULL			,Rub_ReqCreatOrEditRubric	,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x220}},Act_NORM,Act_1ST},
+   [ActEdiOneRub	] = {1954, 8,TabAss,NULL			,Rub_ReqCreatOrEditRubric	,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x220}},Act_NORM,Act_1ST},
+   [ActNewRub		] = {1955, 8,TabAss,NULL			,Rub_ReceiveRubric		,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x220}},Act_NORM,Act_1ST},
+   [ActChgRub		] = {1956, 8,TabAss,NULL			,Rub_ReceiveRubric		,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x220}},Act_NORM,Act_1ST},
+   [ActReqRemRub	] = {1957, 8,TabAss,NULL			,Rub_ReqRemRubric		,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x220}},Act_NORM,Act_1ST},
+   [ActRemRub		] = {1958, 8,TabAss,NULL			,Rub_RemoveRubric		,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x220}},Act_NORM,Act_1ST},
+   [ActUp_Rub		] = {2265, 8,TabAss,NULL			,Rub_MoveUpRubric		,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x220}},Act_NORM,Act_1ST},
+   [ActDwnRub		] = {2266, 8,TabAss,NULL			,Rub_MoveDownRubric		,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x220}},Act_NORM,Act_1ST},
+   [ActReqLnkRub	] = {1969, 8,TabAss,NULL			,RubRsc_GetLinkToRubric		,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x220}},Act_NORM,Act_1ST},
+   [ActSeeRscCliRub	] = {1972, 8,TabAss,NULL			,RubRsc_ViewRscClipboard	,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x220}},Act_NORM,Act_1ST},
+   [ActRemRscCliRub	] = {1973, 8,TabAss,NULL			,RubRsc_RemoveRscClipboard	,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x220}},Act_NORM,Act_1ST},
+   [ActNewCri		] = {1959, 8,TabAss,NULL			,RubCri_ReceiveCriterion	,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x220}},Act_NORM,Act_1ST},
+   [ActReqRemCri	] = {1960, 8,TabAss,NULL			,RubCri_ReqRemCriterion		,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x220}},Act_NORM,Act_1ST},
+   [ActRemCri		] = {1961, 8,TabAss,NULL			,RubCri_RemoveCriterion		,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x220}},Act_NORM,Act_1ST},
+   [ActUp_Cri		] = {1962, 8,TabAss,NULL			,RubCri_MoveUpCriterion		,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x220}},Act_NORM,Act_1ST},
+   [ActDwnCri		] = {1963, 8,TabAss,NULL			,RubCri_MoveDownCriterion	,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x220}},Act_NORM,Act_1ST},
+   [ActChgTitCri	] = {1964, 8,TabAss,NULL			,RubCri_ChangeTitle		,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x220}},Act_NORM,Act_1ST},
+   [ActChgLnkCri	] = {1968, 8,TabAss,NULL			,RubCri_ChangeLink		,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x220}},Act_NORM,Act_1ST},
+   [ActChgMinCri	] = {1965, 8,TabAss,NULL			,RubCri_ChangeMinValue		,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x220}},Act_NORM,Act_1ST},
+   [ActChgMaxCri	] = {1966, 8,TabAss,NULL			,RubCri_ChangeMaxValue		,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x220}},Act_NORM,Act_1ST},
+   [ActChgWeiCri	] = {1967, 8,TabAss,NULL			,RubCri_ChangeWeight		,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x220}},Act_NORM,Act_1ST},
+   [ActChgScoCriRub	] = {2264, 8,TabAss,NULL			,RubCri_ChangeCriScoreInRubs	,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x220}},Act_NORM,Act_1ST},
 
    // TabFil ******************************************************************
    // Documents of institution
@@ -1428,12 +1430,12 @@ const struct Act_Actions ActLst_Actions[ActLst_NUM_ACTIONS] =
    [ActChgDatWrkUsr	] = {1042, 9,TabFil,NULL			,Brw_ChgFileMetadata		,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,0x008}},Act_NORM,Act_1ST},
    [ActDowWrkUsr	] = {1118, 9,TabFil,Brw_DownloadFile		,NULL				,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,0x008}},Act_NORM,Act_DWN},
 
-   // Assignments and works of a course
+   // Assignments and works of selected users
    [ActReqAsgWrkCrs	] = { 899,10,TabFil,NULL			,Brw_AskEditWorksCrs		,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x230}},Act_NORM,Act_1ST},
    [ActAdmAsgWrkCrs	] = { 139,10,TabFil,NULL			,Brw_GetSelectedUsrsAndShowWorks,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x238}},Act_NORM,Act_1ST},
    [ActAdmAsgWrkCrsZIP	] = {2221,10,TabFil,NULL			,Brw_GetSelectedUsrsAndShowWorks,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x238}},Act_NORM,Act_1ST},
 
-   // Assignments of a course
+   // Assignments of selected users
    [ActReqRemFilAsgCrs	] = { 837,10,TabFil,NULL			,Brw_ReqRemFile			,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x230}},Act_NORM,Act_1ST},
    [ActRemFilAsgCrs	] = { 838,10,TabFil,NULL			,Brw_RemFile			,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x230}},Act_NORM,Act_1ST},
    [ActRemFolAsgCrs	] = { 820,10,TabFil,NULL			,Brw_TryRemFolder		,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x230}},Act_NORM,Act_1ST},
@@ -1455,7 +1457,7 @@ const struct Act_Actions ActLst_Actions[ActLst_NUM_ACTIONS] =
    [ActChgDatAsgCrs	] = {1044,10,TabFil,NULL			,Brw_ChgFileMetadata		,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x230}},Act_NORM,Act_1ST},
    [ActDowAsgCrs	] = {1119,10,TabFil,Brw_DownloadFile		,NULL				,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x230}},Act_NORM,Act_DWN},
 
-   // Wroks of a course
+   // Wroks of selected users
    [ActReqRemFilWrkCrs	] = { 289,10,TabFil,NULL			,Brw_ReqRemFile			,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x230}},Act_NORM,Act_1ST},
    [ActRemFilWrkCrs	] = { 209,10,TabFil,NULL			,Brw_RemFile			,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x230}},Act_NORM,Act_1ST},
    [ActRemFolWrkCrs	] = { 210,10,TabFil,NULL			,Brw_TryRemFolder		,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x230}},Act_NORM,Act_1ST},

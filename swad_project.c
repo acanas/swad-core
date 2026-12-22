@@ -4666,7 +4666,7 @@ static void Prj_ListOrPrintStdsRubricsCrs (struct Prj_Projects *Prjs)
 	 Rub_PutFormsDisplaySettings (ActSeeLstUsrRubPrj,Prj_PutCurrentPars,Prjs,&Settings);
 
 	 /***** Show table with rubrics for every student in list *****/
-	 Rub_RubricBasedGradesTable (&Rubrics,&LstRubsSel,Vie_VIEW_SEL_USR,
+	 Rub_UsrsRubricBasedGradesTable (&Rubrics,&LstRubsSel,Vie_VIEW_SEL_USR,
 				     ActChgScoCriPrj,Prj_PutCurrentPars,Prjs,
 				     &Settings,&ListCods);
 

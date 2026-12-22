@@ -20888,27 +20888,50 @@ const char *Txt_MENU_TITLE[Tab_NUM_TABS][Act_MAX_OPTIONS_IN_MENU_PER_TAB] =
 	"Oyunlar"
 #endif
 	,
-	//  7: ActReqLstUsrRub
+	//  7: ActSeeLstMyRub
 #if   L==1	// ca
-	"R&uacute;briques"
+	"Qualificacions"
 #elif L==2	// de
-	"Rubriken"
+	"Noten"
 #elif L==3	// en
-	"Rubrics"
+	"Grades"
 #elif L==4	// es
-	"R&uacute;bricas"
+	"Calificaciones"
 #elif L==5	// fr
-	"Rubriques"
+	"Notes"
 #elif L==6	// gn
-	"R&uacute;bricas"	// Okoteve traducción
+	"Nota"
 #elif L==7	// it
-	"Rubriche"
+	"Voti"
 #elif L==8	// pl
-	"Rubryki"
+	"Oceny"
 #elif L==9	// pt
-	"Rubricas"
+	"Notas"
 #elif L==10	// tr
-	"De&gbreve;erlendirme"
+	"Notlar"
+#endif
+	,
+	//  8: ActReqLstUsrRub
+#if   L==1	// ca
+	"Qualificacions"
+#elif L==2	// de
+	"Noten"
+#elif L==3	// en
+	"Grades"
+#elif L==4	// es
+	"Calificaciones"
+#elif L==5	// fr
+	"Notes"
+#elif L==6	// gn
+	"Nota"
+#elif L==7	// it
+	"Voti"
+#elif L==8	// pl
+	"Oceny"
+#elif L==9	// pt
+	"Notas"
+#elif L==10	// tr
+	"Notlar"
 #endif
 	},
 [TabFil] =
@@ -21170,23 +21193,23 @@ const char *Txt_MENU_TITLE[Tab_NUM_TABS][Act_MAX_OPTIONS_IN_MENU_PER_TAB] =
 #if   L==1	// ca
 	"Qualificacions"
 #elif L==2	// de
-	"Bewertungen"
+	"Noten"
 #elif L==3	// en
-	"Marks"
+	"Grades"
 #elif L==4	// es
 	"Calificaciones"
 #elif L==5	// fr
 	"Notes"
 #elif L==6	// gn
-	"Calificaciones"	// Okoteve traducción
+	"Nota"
 #elif L==7	// it
-	"Risultati"
+	"Voti"
 #elif L==8	// pl
-	"Marks"
+	"Oceny"
 #elif L==9	// pt
 	"Notas"
 #elif L==10	// tr
-	"I&scedil;aretler"
+	"Notlar"
 #endif
 	,
 	// 12: ActAdmBrf

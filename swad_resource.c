@@ -130,16 +130,17 @@ void Rsc_PutIconToViewClipboard (void)
       case ActSeePrg:		// Called from program
          NextAction = ActSeeRscCliPrg;
          break;
-      case ActReqLstUsrRub:	// Called from rubrics
+      case ActReqLstUsrRub:	// Called from rubric-based grading
          NextAction = ActSeeRscCliRub;
          break;
       default:
 	 NextAction = ActUnk;
-	 Err_WrongActionExit ();
 	 break;
      }
 
-   Ico_PutContextualIconToViewClipboard (NextAction,NULL,NULL,NULL);
+   /***** Put icon to view clipboard *****/
+   if (NextAction != ActUnk)
+      Ico_PutContextualIconToViewClipboard (NextAction,NULL,NULL,NULL);
   }
 
 /*****************************************************************************/
