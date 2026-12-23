@@ -17749,7 +17749,7 @@ const char *Txt_Actions[ActLst_NUM_ACTIONS] =
 	"Copy link to game(s)"	// Çeviri lazim!
 #endif
 	,
-	[ActReqLstUsrRub] =
+	[ActReqUsrGra] =
 #if   L==1	// ca
 	"Llistat d'assist&egrave;ncia d'estudiants" // !!!! TRADUCIR LAS CINCO ACCIONES SIGUIENTES
 #elif L==2	// de
@@ -17772,7 +17772,7 @@ const char *Txt_Actions[ActLst_NUM_ACTIONS] =
 	"&Ouml;&gbreve;renci devam listesi"
 #endif
 	,
-	[ActSeeLstMyRub] =
+	[ActSeeMyGra] =
 #if   L==1	// ca
 	"List my attendance as student to several events"	// Necessita traducció
 #elif L==2	// de
@@ -17795,7 +17795,7 @@ const char *Txt_Actions[ActLst_NUM_ACTIONS] =
 	"List my attendance as student to several events"	// Çeviri lazim!
 #endif
 	,
-	[ActPrnLstMyRub] =
+	[ActPrnMyGra] =
 #if   L==1	// ca
 	"Print my attendance as student to several events"		// Necessita traducció
 #elif L==2	// de
@@ -17818,7 +17818,53 @@ const char *Txt_Actions[ActLst_NUM_ACTIONS] =
 	"Print my attendance as student to several events"		// Çeviri lazim!
 #endif
 	,
-	[ActSeeLstUsrRub] =
+	[ActSeeAllRubStd] =
+#if   L==1	// ca
+	"Veure r&uacute;briques"
+#elif L==2	// de
+	"Siehe Rubriken"
+#elif L==3	// en
+	"See rubrics"
+#elif L==4	// es
+	"Ver r&uacute;bricas"
+#elif L==5	// fr
+	"Voir les rubriques"
+#elif L==6	// gn
+	"Ehecha umi r&uacute;brica"
+#elif L==7	// it
+	"Vedi le rubriche"
+#elif L==8	// pl
+	"Zobacz rubryki"
+#elif L==9	// pt
+	"Ver rubricas"
+#elif L==10	// tr
+	"De&gbreve;erlendirme &ouml;l&ccedil;&uuml;tlerine bak&indot;n"
+#endif
+	,
+	[ActSeeOneRubStd] =
+#if   L==1	// ca
+	"Veure r&uacute;brica"
+#elif L==2	// de
+	"Siehe Rubrik"
+#elif L==3	// en
+	"See rubric"
+#elif L==4	// es
+	"Ver r&uacute;brica"
+#elif L==5	// fr
+	"Voir rubrique"
+#elif L==6	// gn
+	"Ehecha r&uacute;brica"
+#elif L==7	// it
+	"Vedi rubrica"
+#elif L==8	// pl
+	"Zobacz rubryk&eogon;"
+#elif L==9	// pt
+	"Ver rubrica"
+#elif L==10	// tr
+	"De&gbreve;erlendirme tablosuna bak&inodot;n"
+#endif
+	,
+	[ActSeeUsrGra] =
 #if   L==1	// ca
 	"Veure r&uacute;briques d'estudiants"
 #elif L==2	// de
@@ -17841,7 +17887,7 @@ const char *Txt_Actions[ActLst_NUM_ACTIONS] =
 	"&Ouml;&gbreve;renci de&gbreve;erlendirme kriterlerini g&ouml;r&uuml;nt&uuml;le"
 #endif
 	,
-	[ActPrnLstUsrRub] =
+	[ActPrnUsrGra] =
 #if   L==1	// ca
 	"Imprimir r&uacute;briques d'estudiants"
 #elif L==2	// de
@@ -17864,30 +17910,30 @@ const char *Txt_Actions[ActLst_NUM_ACTIONS] =
 	"&Ouml;&gbreve;renci de&gbreve;erlendirme kriterlerini yazd&inodot;r"
 #endif
 	,
-	[ActSeeAllRub] =
+	[ActSeeAllRubTch] =
 #if   L==1	// ca
-	"See rubrics"		// Necessita traducció
+	"Veure r&uacute;briques"
 #elif L==2	// de
-	"See rubrics"		// Need Übersetzung
+	"Siehe Rubriken"
 #elif L==3	// en
 	"See rubrics"
 #elif L==4	// es
 	"Ver r&uacute;bricas"
 #elif L==5	// fr
-	"See rubrics"		// Besoin de traduction
+	"Voir les rubriques"
 #elif L==6	// gn
-	"Ver r&uacute;bricas"	// Okoteve traducción
+	"Ehecha umi r&uacute;brica"
 #elif L==7	// it
-	"See rubrics"		// Bisogno di traduzione
+	"Vedi le rubriche"
 #elif L==8	// pl
-	"See rubrics"		// Potrzebujesz tlumaczenie
+	"Zobacz rubryki"
 #elif L==9	// pt
-	"See rubrics"		// Precisa de tradução
+	"Ver rubricas"
 #elif L==10	// tr
-	"See rubrics"		// Çeviri lazim!
+	"De&gbreve;erlendirme &ouml;l&ccedil;&uuml;tlerine bak&indot;n"
 #endif
 	,
-	[ActSeeOneRub] =
+	[ActSeeOneRubTch] =
 #if   L==1	// ca
 	"Veure r&uacute;brica"
 #elif L==2	// de

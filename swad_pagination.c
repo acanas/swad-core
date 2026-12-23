@@ -204,7 +204,7 @@ void Pag_WriteLinksToPages (Pag_WhatPaginate_t WhatPaginate,
 		  Grp_PutParMyAllGrps (&MyAllGrps);
                break;
             case Pag_RUBRICS:
-               Frm_BeginFormAnchor (ActSeeAllRub,Pagination->Anchor);
+               Frm_BeginFormAnchor (ActSeeAllRubTch,Pagination->Anchor);
 		  Pag_PutParPagNum (WhatPaginate,1);
                break;
             case Pag_ATT_EVENTS:
@@ -329,7 +329,7 @@ void Pag_WriteLinksToPages (Pag_WhatPaginate_t WhatPaginate,
 		  Grp_PutParMyAllGrps (&MyAllGrps);
                break;
             case Pag_RUBRICS:
-               Frm_BeginFormAnchor (ActSeeAllRub,Pagination->Anchor);
+               Frm_BeginFormAnchor (ActSeeAllRubTch,Pagination->Anchor);
 		  Pag_PutParPagNum (WhatPaginate,Pagination->LeftPage);
                break;
             case Pag_ATT_EVENTS:
@@ -457,7 +457,7 @@ void Pag_WriteLinksToPages (Pag_WhatPaginate_t WhatPaginate,
 		  Grp_PutParMyAllGrps (&MyAllGrps);
 	       break;
 	    case Pag_RUBRICS:
-	       Frm_BeginFormAnchor (ActSeeAllRub,Pagination->Anchor);
+	       Frm_BeginFormAnchor (ActSeeAllRubTch,Pagination->Anchor);
 		  Pag_PutParPagNum (WhatPaginate,NumPage);
 	       break;
 	    case Pag_ATT_EVENTS:
@@ -592,7 +592,7 @@ void Pag_WriteLinksToPages (Pag_WhatPaginate_t WhatPaginate,
 		  Grp_PutParMyAllGrps (&MyAllGrps);
                break;
             case Pag_RUBRICS:
-               Frm_BeginFormAnchor (ActSeeAllRub,Pagination->Anchor);
+               Frm_BeginFormAnchor (ActSeeAllRubTch,Pagination->Anchor);
 		  Pag_PutParPagNum (WhatPaginate,Pagination->RightPage);
                break;
             case Pag_ATT_EVENTS:
@@ -718,7 +718,7 @@ void Pag_WriteLinksToPages (Pag_WhatPaginate_t WhatPaginate,
 		  Grp_PutParMyAllGrps (&MyAllGrps);
                break;
             case Pag_RUBRICS:
-               Frm_BeginFormAnchor (ActSeeAllRub,Pagination->Anchor);
+               Frm_BeginFormAnchor (ActSeeAllRubTch,Pagination->Anchor);
 		  Pag_PutParPagNum (WhatPaginate,Pagination->NumPags);
                break;
             case Pag_ATT_EVENTS:

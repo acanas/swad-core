@@ -951,13 +951,16 @@ typedef enum
 
    // Rubrics -----------------------------------------------------------------
 
-	ActReqLstUsrRub,
-	ActSeeLstMyRub,
-	ActPrnLstMyRub,
-	ActSeeLstUsrRub,
-	ActPrnLstUsrRub,
-	ActSeeAllRub,
-	ActSeeOneRub,
+	ActReqUsrGra,
+	ActSeeMyGra,
+	ActPrnMyGra,
+	ActSeeAllRubStd,
+	ActSeeOneRubStd,
+
+	ActSeeUsrGra,
+	ActPrnUsrGra,
+	ActSeeAllRubTch,
+	ActSeeOneRubTch,
 	ActFrmNewRub,
 	ActEdiOneRub,
 	ActNewRub,
@@ -2053,7 +2056,7 @@ typedef enum
 
 #define ActLst_NUM_ACTIONS		((unsigned) ActChgNtfPrf + 1)
 
-#define ActLst_MAX_ACTION_COD		2268
+#define ActLst_MAX_ACTION_COD		2270
 
 #define ActLst_DEFAULT_ACTION_AFTER_LOGIN ActSeeGblTL
 

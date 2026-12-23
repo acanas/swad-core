@@ -822,8 +822,8 @@ const struct Act_Actions ActLst_Actions[ActLst_NUM_ACTIONS] =
    [ActRemTutPrj	] = {1694, 1,TabAss,NULL			,Prj_RemTut			,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x230}},Act_NORM,Act_1ST},
    [ActRemEvlPrj	] = {1695, 1,TabAss,NULL			,Prj_RemEvl			,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x230}},Act_NORM,Act_1ST},
    [ActReqLnkPrj	] = {1948, 1,TabAss,NULL			,PrjRsc_GetLinkToProject	,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x220}},Act_NORM,Act_1ST},
-   [ActSeeLstUsrRubPrj	] = {2268, 1,TabAss,NULL			,Rub_ListUsrsRubricsInPrjs	,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x230}},Act_NORM,Act_1ST},
-   [ActChgScoCriPrj	] = {2267, 1,TabAss,NULL			,RubCri_ChangeCriScoreInPrjs	,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x220}},Act_NORM,Act_1ST},
+   [ActSeeLstUsrRubPrj	] = {2268, 1,TabAss,NULL			,Rub_SeeRubricBasedGradesInPrj	,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x230}},Act_NORM,Act_1ST},
+   [ActChgScoCriPrj	] = {2267, 1,TabAss,NULL			,RubCri_ChangeCriScoreInPrj	,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x220}},Act_NORM,Act_1ST},
 
    [ActReqRemFilDocPrj	] = {1698, 1,TabAss,NULL			,Brw_ReqRemFile			,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x238}},Act_NORM,Act_1ST},
    [ActRemFilDocPrj	] = {1699, 1,TabAss,NULL			,Brw_RemFile			,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x238}},Act_NORM,Act_1ST},
@@ -1022,15 +1022,17 @@ const struct Act_Actions ActLst_Actions[ActLst_NUM_ACTIONS] =
    [ActReqLnkGam	] = {1935, 6,TabAss,NULL			,GamRsc_GetLinkToGame		,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x220}},Act_NORM,Act_1ST},
 
    // My rubric-based grades
-   [ActSeeLstMyRub	] = {2217, 7,TabAss,NULL			,Rub_ViewMyRubricBasedGrades	,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,0x008}},Act_NORM,Act_1ST},
-   [ActPrnLstMyRub	] = {2218, 7,TabAss,NULL			,Rub_PrintMyRubricBasedGrades	,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,0x008}},Act_NORM,Act_NEW},
+   [ActSeeMyGra		] = {2217, 7,TabAss,NULL			,Rub_SeeMyRubricBasedGrades	,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,0x008}},Act_NORM,Act_1ST},
+   [ActPrnMyGra		] = {2218, 7,TabAss,NULL			,Rub_PrnMyRubricBasedGrades	,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,0x008}},Act_NORM,Act_NEW},
+   [ActSeeAllRubStd	] = {2269, 7,TabAss,NULL			,Rub_SeeAllRubricsStd		,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x238}},Act_NORM,Act_1ST},
+   [ActSeeOneRubStd	] = {2270, 7,TabAss,NULL			,Rub_SeeOneRubricStd		,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x238}},Act_NORM,Act_1ST},
 
    // Rubric-based grades of selected users
-   [ActReqLstUsrRub	] = {2216, 8,TabAss,NULL			,Rub_ReqListUsrs		,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x230}},Act_NORM,Act_1ST},
-   [ActSeeLstUsrRub	] = {2219, 8,TabAss,NULL			,Rub_ListUsrsRubricsInRubs	,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x230}},Act_NORM,Act_1ST},
-   [ActPrnLstUsrRub	] = {2220, 8,TabAss,NULL			,Rub_PrintUsrsRubricsInRubs	,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x230}},Act_NORM,Act_NEW},
-   [ActSeeAllRub	] = {1951, 8,TabAss,NULL			,Rub_SeeAllRubrics		,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x238}},Act_NORM,Act_1ST},
-   [ActSeeOneRub	] = {1952, 8,TabAss,NULL			,Rub_SeeOneRubric		,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x238}},Act_NORM,Act_1ST},
+   [ActReqUsrGra	] = {2216, 8,TabAss,NULL			,Rub_SelectUsrsToSeeGrades	,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x230}},Act_NORM,Act_1ST},
+   [ActSeeUsrGra	] = {2219, 8,TabAss,NULL			,Rub_SeeUsrsRubricBasedGrades	,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x230}},Act_NORM,Act_1ST},
+   [ActPrnUsrGra	] = {2220, 8,TabAss,NULL			,Rub_PrnUsrsRubricBasedGrades	,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x230}},Act_NORM,Act_NEW},
+   [ActSeeAllRubTch	] = {1951, 8,TabAss,NULL			,Rub_SeeAllRubricsTch		,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x238}},Act_NORM,Act_1ST},
+   [ActSeeOneRubTch	] = {1952, 8,TabAss,NULL			,Rub_SeeOneRubricTch		,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x238}},Act_NORM,Act_1ST},
    [ActFrmNewRub	] = {1953, 8,TabAss,NULL			,Rub_ReqCreatOrEditRubric	,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x220}},Act_NORM,Act_1ST},
    [ActEdiOneRub	] = {1954, 8,TabAss,NULL			,Rub_ReqCreatOrEditRubric	,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x220}},Act_NORM,Act_1ST},
    [ActNewRub		] = {1955, 8,TabAss,NULL			,Rub_ReceiveRubric		,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x220}},Act_NORM,Act_1ST},
@@ -4025,8 +4027,8 @@ Act_Action_t ActLst_FromActCodToAction[1 + ActLst_MAX_ACTION_COD] =	// Do not re
 	ActReqLnkPrj,		// #1948
 	ActSeeOnePrj,		// #1949
 	ActChgPrjRev,		// #1950
-	ActSeeAllRub,		// #1951
-	ActSeeOneRub,		// #1952
+	ActSeeAllRubTch,	// #1951
+	ActSeeOneRubTch,	// #1952
 	ActFrmNewRub,		// #1953
 	ActEdiOneRub,		// #1954
 	ActNewRub,		// #1955
@@ -4290,11 +4292,11 @@ Act_Action_t ActLst_FromActCodToAction[1 + ActLst_MAX_ACTION_COD] =	// Do not re
 	ActChgOthOff,		// #2213
 	ActChgOthOffPho,	// #2214
 	ActChgOthNet,		// #2215
-	ActReqLstUsrRub,	// #2216
-	ActSeeLstMyRub,		// #2217
-	ActPrnLstMyRub,		// #2218
-	ActSeeLstUsrRub,	// #2219
-	ActPrnLstUsrRub,	// #2220
+	ActReqUsrGra,		// #2216
+	ActSeeMyGra,		// #2217
+	ActPrnMyGra,		// #2218
+	ActSeeUsrGra,		// #2219
+	ActPrnUsrGra,		// #2220
 	ActAdmAsgWrkCrsZIP,	// #2221
 
 	ActShoCliDocPrj,	// #2222
@@ -4346,4 +4348,6 @@ Act_Action_t ActLst_FromActCodToAction[1 + ActLst_MAX_ACTION_COD] =	// Do not re
 	ActDwnRub,		// #2266
 	ActChgScoCriPrj,	// #2267
 	ActSeeLstUsrRubPrj,	// #2268
+	ActSeeAllRubStd,	// #2269
+	ActSeeOneRubStd,	// #2270
   };

@@ -53,16 +53,16 @@ void Rub_ResetRubrics (struct Rub_Rubrics *Rubrics);
 void Rub_RubricConstructor (struct Rub_Rubric *Rubric);
 void Rub_RubricDestructor (struct Rub_Rubric *Rubric);
 
-void Rub_SeeAllRubrics (void);
-void Rub_ListAllRubrics (struct Rub_Rubrics *Rubrics);
+void Rub_SeeAllRubricsStd (void);
+void Rub_SeeAllRubricsTch (void);
+void Rub_ListAllRubrics (struct Rub_Rubrics *Rubrics,Act_Action_t NextAction);
 Usr_Can_t Rub_CheckIfICanEditRubrics (void);
 Usr_Can_t Rub_CheckIfICanEdit (void);
-void Rub_SeeOneRubric (void);
+void Rub_SeeOneRubricStd (void);
+void Rub_SeeOneRubricTch (void);
 void Rub_ShowOnlyOneRubric (struct Rub_Rubrics *Rubrics,
-			    struct Rub_Rubric *Rubric);
-void Rub_ShowRubricMainData (struct Rub_Rubrics *Rubrics,
-			     struct Rub_Rubric *Rubric,long SelectedRubCod,
-                             Lay_ShowingOneOrSeveral_t ShowingOneOrSeveral);
+			    struct Rub_Rubric *Rubric,
+			    Act_Action_t NextAction);
 
 void Rub_SetCurrentRubCod (long GamCod);
 void Rub_PutPars (const void *Rubrics);
@@ -91,14 +91,14 @@ void Rub_PopRubCod (struct Rub_Node **TOS);
 Exi_Exist_t Rub_FindRubCodInStack (const struct Rub_Node *TOS,long RubCod);
 
 //-------------------------- Listing users rubrics -----------------------------
-void Rub_ReqListUsrs (void);
+void Rub_SelectUsrsToSeeGrades (void);
 
-void Rub_ListUsrsRubricsInPrjs (void);
-void Rub_ListUsrsRubricsInRubs (void);
-void Rub_PrintUsrsRubricsInRubs (void);
+void Rub_SeeRubricBasedGradesInPrj (void);
+void Rub_SeeUsrsRubricBasedGrades (void);
+void Rub_PrnUsrsRubricBasedGrades (void);
 
-void Rub_ViewMyRubricBasedGrades (void);
-void Rub_PrintMyRubricBasedGrades (void);
+void Rub_SeeMyRubricBasedGrades (void);
+void Rub_PrnMyRubricBasedGrades (void);
 
 void Rub_GetListMyRubCods (const struct Rub_Rubrics *Rubrics,
 			   struct Rub_ListRubCods *LstRubsSel);

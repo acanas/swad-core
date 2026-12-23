@@ -78,7 +78,7 @@ void RubRsc_GetLinkToRubric (void)
 
       /***** Show rubrics again *****/
       Rubrics.RubCod = Rubric.RubCod;
-      Rub_ListAllRubrics (&Rubrics);
+      Rub_ListAllRubrics (&Rubrics,ActSeeOneRubTch);
 
    /***** Free memory used for rubric *****/
    Rub_RubricDestructor (&Rubric);
@@ -94,7 +94,7 @@ void RubRsc_ViewRscClipboard (void)
    RubRsc_ShowClipboard ();
 
    /***** Show all rubrics *****/
-   Rub_SeeAllRubrics ();
+   Rub_SeeAllRubricsTch ();
   }
 
 /*****************************************************************************/
@@ -137,5 +137,5 @@ void RubRsc_RemoveRscClipboard (void)
    Ale_ShowAlert (Ale_SUCCESS,Txt_Clipboard_removed);
 
    /***** Show all rubrics *****/
-   Rub_SeeAllRubrics ();
+   Rub_SeeAllRubricsTch ();
   }

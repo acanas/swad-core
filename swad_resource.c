@@ -130,7 +130,7 @@ void Rsc_PutIconToViewClipboard (void)
       case ActSeePrg:		// Called from program
          NextAction = ActSeeRscCliPrg;
          break;
-      case ActReqLstUsrRub:	// Called from rubric-based grading
+      case ActReqUsrGra:	// Called from rubric-based grading
          NextAction = ActSeeRscCliRub;
          break;
       default:
@@ -332,8 +332,8 @@ void Rsc_WriteLinkName (const struct Rsc_Link *Link,Frm_PutForm_t PutFormToGo)
 			     {ActSeeAllExa	,NULL,NULL}},
       [Rsc_GAME		] = {{ActSeeOneGam	,NULL,NULL},
 			     {ActSeeAllGam	,NULL,NULL}},
-      [Rsc_RUBRIC	] = {{ActSeeOneRub	,NULL,NULL},
-			     {ActSeeAllRub	,NULL,NULL}},
+      [Rsc_RUBRIC	] = {{ActSeeOneRubTch	,NULL,NULL},
+			     {ActSeeAllRubTch	,NULL,NULL}},
       [Rsc_DOCUMENT	] = {{ActShoDatSeeDocCrs,NULL,NULL},
 			     {ActSeeAdmDocCrsGrp,NULL,NULL}},
       [Rsc_MARKS	] = {{ActShoDatSeeMrkCrs,NULL,NULL},

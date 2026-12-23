@@ -1089,7 +1089,7 @@ Err_SuccessOrError_t RubCri_ComputeAndShowUsrRubricScore (Vie_UsrsViewType_t Usr
 /***************** Change the score of a rubric criterion ********************/
 /*****************************************************************************/
 
-void RubCri_ChangeCriScoreInPrjs (void)
+void RubCri_ChangeCriScoreInPrj (void)
   {
    RubCri_ChangeCriterionScore ();
 
@@ -1102,7 +1102,7 @@ void RubCri_ChangeCriScoreInRubs (void)
    RubCri_ChangeCriterionScore ();
 
    /***** Show again table of users and rubrics *****/
-   Rub_ListUsrsRubricsInRubs ();
+   Rub_SeeUsrsRubricBasedGrades ();
   }
 
 static void RubCri_ChangeCriterionScore (void)
