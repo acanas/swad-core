@@ -86,9 +86,6 @@ const char *Rub_ParValues[Rub_NUM_VALUES] =
 /****************************** Private constants ****************************/
 /*****************************************************************************/
 
-#define Rub_RUBRICS_SELECTOR_ID		"rub_selector"
-#define Rub_RUBRICS_TABLE_ID		"rub_table"
-
 static unsigned Rub_ColSpan[Lay_NUM_SHOW] =
   {
    [Lay_UNKNOWN     ] = 3,
@@ -1652,13 +1649,13 @@ static void Rub_ViewOrPrintUsrsRubricBasedGrades (void *UsrsViewType)
 	       /***** Get list of my selected rubrics in this course *****/
 	       Rub_GetListMyRubCods (&Rubrics,&LstRubsSel);
 
-		  /***** Begin section *****/
-		  HTM_SECTION_Begin (Usr_USER_LIST_SECTION_ID);
+		  /***** Put selector of rubrics *****/
+		  Rub_PutSelectorMyRubrics (&Rubrics,&LstRubsSel,
+					    *((Vie_UsrsViewType_t *) UsrsViewType),
+					    ActSeeLstUsrRub,NULL,NULL);
 
-		     /***** Put selector of rubrics *****/
-		     Rub_PutSelectorMyRubrics (&Rubrics,&LstRubsSel,
-					       *((Vie_UsrsViewType_t *) UsrsViewType),
-					       ActSeeLstUsrRub,NULL,NULL);
+		  /***** Begin section with user list *****/
+		  HTM_SECTION_Begin (Usr_USER_LIST_SECTION_ID);
 
 		     /***** Settings *****/
 		     Rub_GetDisplaySettings (&Settings);
@@ -1670,8 +1667,7 @@ static void Rub_ViewOrPrintUsrsRubricBasedGrades (void *UsrsViewType)
 						     *((Vie_UsrsViewType_t *) UsrsViewType),
 						     ActChgScoCriRub,NULL,NULL,
 						     &Settings,&ListCods);
-
-		  /***** End section *****/
+		  /***** End section with user list *****/
 		  HTM_SECTION_End ();
 
 	       /***** Free list of my selected rubric codes in this course *****/
@@ -1744,13 +1740,13 @@ static void Rub_ViewOrPrintMyRubricBasedGrades (Vie_UsrsViewType_t UsrsViewType)
 	    /***** Get list of my selected rubrics in this course *****/
 	    Rub_GetListMyRubCods (&Rubrics,&LstRubsSel);
 
+	       /***** Put selector of rubrics *****/
+	       Rub_PutSelectorMyRubrics (&Rubrics,&LstRubsSel,
+					 UsrsViewType,
+					 ActSeeLstMyRub,NULL,NULL);
+
 	       /***** Begin section *****/
 	       HTM_SECTION_Begin (Usr_USER_LIST_SECTION_ID);
-
-		  /***** Put selector of rubrics *****/
-		  Rub_PutSelectorMyRubrics (&Rubrics,&LstRubsSel,
-					    UsrsViewType,
-					    ActSeeLstMyRub,NULL,NULL);
 
 		  /***** Settings *****/
 		  Rub_GetDisplaySettings (&Settings);
@@ -1917,66 +1913,60 @@ void Rub_PutSelectorMyRubrics (const struct Rub_Rubrics *Rubrics,
       [Vie_PRNT_SEL_USR] = HTM_DISABLED,	// Print selected users
      };
 
-   /***** End section *****/
-   HTM_SECTION_Begin (Rub_RUBRICS_SELECTOR_ID);
+   /***** Begin box *****/
+   Box_BoxBegin (Txt_Visible_rubrics,NULL,NULL,NULL,Box_CLOSABLE);
 
-      /***** Begin box *****/
-      Box_BoxBegin (Txt_Visible_rubrics,NULL,NULL,NULL,Box_CLOSABLE);
+      /***** Begin form *****/
+      Frm_BeginFormAnchor (NextAction,Usr_USER_LIST_SECTION_ID);
+	 if (FuncPars)
+	    FuncPars (Args);
 
-	 /***** Begin form *****/
-	 Frm_BeginFormAnchor (NextAction,Rub_RUBRICS_SELECTOR_ID);
-	    if (FuncPars)
-	       FuncPars (Args);
+	 /***** Begin list *****/
+	 HTM_UL_Begin ("class=\"LIST_LEFT\"");
 
-	    /***** Begin list *****/
-	    HTM_UL_Begin ("class=\"LIST_LEFT\"");
+	    /***** Display the list of rubrics to select several of them *****/
+	    for (NumRubric = 0;
+		 NumRubric < Rubrics->Num;
+		 NumRubric++)
+	      {
+	       /***** Allocate memory for rubric *****/
+	       Rub_RubricConstructor (&Rubric);
 
-	       /***** Display the list of rubrics to select several of them *****/
-	       for (NumRubric = 0;
-		    NumRubric < Rubrics->Num;
-		    NumRubric++)
-		 {
-		  /***** Allocate memory for rubric *****/
-		  Rub_RubricConstructor (&Rubric);
+		  /***** Get rubric data *****/
+		  Rubric.RubCod = Rubrics->Lst[NumRubric];
+		  Rub_GetRubricDataByCod (&Rubric);
 
-		     /***** Get rubric data *****/
-		     Rubric.RubCod = Rubrics->Lst[NumRubric];
-		     Rub_GetRubricDataByCod (&Rubric);
+		  /***** Show checkbox and title of this rubric *****/
+		  AttributesChecked = Rub_Checked (LstRubsSel,Rubric.RubCod);
+		  if (AttributesChecked == HTM_CHECKED)
+		     HTM_LI_Begin ("class=\"DAT_%s BG_HIGHLIGHT\"",
+				   The_GetSuffix ());
+		  else
+		     HTM_LI_Begin ("class=\"DAT_%s\"",The_GetSuffix ());
+		  HTM_LABEL_Begin (NULL);
+		     HTM_INPUT_CHECKBOX ("RubCods",
+					 AttributesChecked |
+					 AttributesDisabled[UsrsViewType],
+					 "value=\"%ld\"",Rubric.RubCod);
+		     HTM_Txt (Rubric.Title);
+		  HTM_LABEL_End ();
+		  HTM_LI_End ();
 
-		     /***** Show checkbox and title of this rubric *****/
-		     AttributesChecked = Rub_Checked (LstRubsSel,Rubric.RubCod);
-		     if (AttributesChecked == HTM_CHECKED)
-			HTM_LI_Begin ("class=\"DAT_%s BG_HIGHLIGHT\"",
-				      The_GetSuffix ());
-		     else
-			HTM_LI_Begin ("class=\"DAT_%s\"",The_GetSuffix ());
-		     HTM_LABEL_Begin (NULL);
-			HTM_INPUT_CHECKBOX ("RubCods",
-					    AttributesChecked |
-					    AttributesDisabled[UsrsViewType],
-					    "value=\"%ld\"",Rubric.RubCod);
-			HTM_Txt (Rubric.Title);
-		     HTM_LABEL_End ();
-		     HTM_LI_End ();
+	       /***** Free memory used for rubric *****/
+	       Rub_RubricDestructor (&Rubric);
+	      }
 
-		  /***** Free memory used for rubric *****/
-		  Rub_RubricDestructor (&Rubric);
-		 }
+	 /***** End list *****/
+	 HTM_UL_End ();
 
-	    /***** End list *****/
-	    HTM_UL_End ();
+	 /***** Put link to refresh *****/
+	 Lay_WriteLinkToUpdate (Txt_Update_rubrics,NULL);
 
-	    /***** Put link to refresh *****/
-	    Lay_WriteLinkToUpdate (Txt_Update_rubrics,NULL);
+      /***** End form *****/
+      Frm_EndForm ();
 
-	 /***** End form *****/
-	 Frm_EndForm ();
-
-      /***** End box *****/
-      Box_BoxEnd ();
-
-   /***** End section *****/
-   HTM_SECTION_End ();
+   /***** End box *****/
+   Box_BoxEnd ();
   }
 
 /*****************************************************************************/
