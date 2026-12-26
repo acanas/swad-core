@@ -48,6 +48,9 @@
 /***************************** Private prototypes ****************************/
 /*****************************************************************************/
 
+static void PrgRsc_ShowClipboardToChangeLink (const struct Rsc_Link *CurrentLink,
+					      HTM_Attributes_t Attributes);
+
 static void PrgRsc_ShowClipboard (void);
 static void PrgRsc_PutIconsClipboard (__attribute__((unused)) const void *Args);
 
@@ -133,7 +136,7 @@ void PrgRsc_WriteCellEditRsc (struct Tre_Node *Node,
 
 	    /* Clipboard with resource links */
 	    HTM_BR ();
-	    Rsc_ShowClipboardToChangeLink (&Node->Item.Rsc.Link,HTM_NO_ATTR);
+	    PrgRsc_ShowClipboardToChangeLink (&Node->Item.Rsc.Link,HTM_NO_ATTR);
 
 	    /* Button to save changes */
 	    Btn_PutButtonInline (Btn_SAVE_CHANGES);
@@ -159,10 +162,58 @@ void PrgRsc_WriteCellNewRsc (void)
 
    /***** Clipboard with resource links *****/
    HTM_BR ();
-   Rsc_ShowClipboardToChangeLink (NULL,HTM_NO_ATTR);
+   PrgRsc_ShowClipboardToChangeLink (NULL,HTM_NO_ATTR);
 
    /***** Button to save changes *****/
    Btn_PutButtonInline (Btn_SAVE_CHANGES);
+  }
+
+/*****************************************************************************/
+/***************** Show clipboard to change resource link ********************/
+/*****************************************************************************/
+
+static void PrgRsc_ShowClipboardToChangeLink (const struct Rsc_Link *CurrentLink,
+					      HTM_Attributes_t Attributes)
+  {
+   static struct Rsc_Link EmptyLink =
+     {
+      .Type = Rsc_NONE,
+      .Cod  = -1L,
+     };
+   MYSQL_RES *mysql_res;
+   unsigned NumLink;
+   unsigned NumLinks;
+   struct Rsc_Link Link;
+
+   /***** Begin list *****/
+   HTM_UL_Begin ("class=\"RSC_CLIPBOARD\"");
+
+      if (CurrentLink)	// Editing an existing element
+	{
+         /***** Current link (empty or not) *****/
+	 Rsc_WriteRowClipboard (CurrentLink,HTM_CHECKED);
+
+	 /***** Row with empty link to remove the current link *****/
+	 if (CurrentLink->Type != Rsc_NONE)
+	    Rsc_WriteRowClipboard (&EmptyLink,Attributes);
+	}
+      else		// Inside form to create a new element
+	 /***** Row with empty link *****/
+	 Rsc_WriteRowClipboard (&EmptyLink,HTM_CHECKED);
+
+      /***** Get links in clipboard from database and write them *****/
+      NumLinks = Rsc_DB_GetClipboard (&mysql_res);
+      for (NumLink  = 1;
+	   NumLink <= NumLinks;
+	   NumLink++)
+	{
+	 Rsc_GetLinkDataFromRow (mysql_res,&Link);
+	 Rsc_WriteRowClipboard (&Link,Attributes);
+	}
+      DB_FreeMySQLResult (&mysql_res);
+
+   /***** End list *****/
+   HTM_UL_End ();
   }
 
 /*****************************************************************************/

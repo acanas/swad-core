@@ -164,6 +164,23 @@ Exi_Exist_t Rub_DB_GetRubricDataByCod (MYSQL_RES **mysql_res,long RubCod)
   }
 
 /*****************************************************************************/
+/***************** Check if a rubric belong to this course *******************/
+/*****************************************************************************/
+
+Exi_Exist_t Rub_DB_CheckIfRubricBelongToThisCrs (long RubCod)
+  {
+   return
+   DB_QueryEXISTS ("can not check rubric",
+		   "SELECT EXISTS"
+		   "(SELECT *"
+		     " FROM rub_rubrics"
+		    " WHERE RubCod=%ld"
+		      " AND CrsCod=%ld)",
+		   RubCod,
+		   Gbl.Hie.Node[Hie_CRS].HieCod);
+  }
+
+/*****************************************************************************/
 /************ Get rubric code given rubric index in this course **************/
 /*****************************************************************************/
 

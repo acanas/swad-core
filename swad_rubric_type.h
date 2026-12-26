@@ -29,7 +29,7 @@
 
 #include "swad_date.h"
 #include "swad_hierarchy_type.h"
-#include "swad_program_resource.h"
+#include "swad_resource_type.h"
 #include "swad_string.h"
 
 /*****************************************************************************/
@@ -84,7 +84,7 @@ struct Rub_Rubrics
    long RubCod;				// Selected/current rubric code
    unsigned RubInd;			// Current rubric index
    unsigned MaxRubInd;			// Maximum rubric index in this course
-   struct RubCri_Criterion Criterion;	// Selected/current criterion
+   long CriCod;				// Selected/current criterion code
   };
 
 /* Stack node to check is a rubric is recursive */

@@ -172,6 +172,10 @@ void Rub_ResetRubrics (struct Rub_Rubrics *Rubrics)
    Rubrics->Num           = 0;		// Total number of rubrics
    Rubrics->Lst           = NULL;	// List of rubrics
    Rubrics->ThisPage      = 0;
+   Rubrics->RubCod	  = -1L;
+   Rubrics->RubInd	  = 0;
+   Rubrics->MaxRubInd	  = 0;
+   Rubrics->CriCod	  = -1L;
   }
 
 /*****************************************************************************/
@@ -1137,6 +1141,7 @@ void Rub_ReqCreatOrEditRubric (void)
   {
    struct Rub_Rubrics Rubrics;
    struct Rub_Rubric Rubric;
+   struct RubCri_Criterion Criterion;
    OldNew_OldNew_t OldNewRubric;
 
    /***** Check if I can edit rubrics *****/
@@ -1145,14 +1150,14 @@ void Rub_ReqCreatOrEditRubric (void)
 
    /***** Reset rubrics context *****/
    Rub_ResetRubrics (&Rubrics);
-   RubCri_ResetCriterion (&Rubrics.Criterion);
+   RubCri_ResetCriterion (&Criterion);
 
    /***** Allocate memory for rubric *****/
    Rub_RubricConstructor (&Rubric);
 
       /***** Get parameters *****/
       Rub_GetPars (&Rubrics,&Rubric,Rub_DONT_CHECK_RUB_COD);
-      Rubrics.Criterion.RubCod = Rubric.RubCod;
+      // Rubrics.Criterion.RubCod = Rubric.RubCod;
       OldNewRubric = Rubric.RubCod > 0 ? OldNew_OLD :
 					 OldNew_NEW;
 
@@ -1318,6 +1323,7 @@ void Rub_ReceiveRubric (void)
   {
    struct Rub_Rubrics Rubrics;
    struct Rub_Rubric Rubric;
+   struct RubCri_Criterion Criterion;
    OldNew_OldNew_t OldNewRubric;
 
    /***** Check if I can edit rubrics *****/
@@ -1326,14 +1332,14 @@ void Rub_ReceiveRubric (void)
 
    /***** Reset rubrics context *****/
    Rub_ResetRubrics (&Rubrics);
-   RubCri_ResetCriterion (&Rubrics.Criterion);
+   RubCri_ResetCriterion (&Criterion);
 
    /***** Allocate memory for rubric *****/
    Rub_RubricConstructor (&Rubric);
 
       /***** Get parameters *****/
       Rub_GetPars (&Rubrics,&Rubric,Rub_DONT_CHECK_RUB_COD);
-      Rubrics.Criterion.RubCod = Rubric.RubCod;
+      // Rubrics.Criterion.RubCod = Rubric.RubCod;
       OldNewRubric = Rubric.RubCod > 0 ? OldNew_OLD :
 					 OldNew_NEW;
 
@@ -1355,6 +1361,7 @@ void Rub_ReceiveRubric (void)
 	    case OldNew_NEW:
 	    default:
 	       Rub_CreateRubric (&Rubric);	// Add new rubric to database
+	       Rubrics.RubCod = Rubric.RubCod;
 	       OldNewRubric = OldNew_OLD;
 	       break;
 	   }

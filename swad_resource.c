@@ -51,6 +51,7 @@
 #include "swad_resource_database.h"
 #include "swad_role.h"
 #include "swad_rubric_database.h"
+#include "swad_rubric_type.h"
 #include "swad_survey_database.h"
 #include "swad_tag_database.h"
 #include "swad_theme.h"
@@ -62,32 +63,32 @@
 /***************************** Public constants ******************************/
 /*****************************************************************************/
 
-const char *Rsc_ResourceTypesIcons[Rsc_NUM_TYPES] =
+struct Rsc_Property Rsc_Properties[Rsc_NUM_TYPES] =
   {
-   [Rsc_NONE		] = "link-slash.svg",
-   [Rsc_INFORMATION	] = "info.svg",
-   [Rsc_TEACH_GUIDE	] = "book-open.svg",
-   [Rsc_LECTURES	] = "list-ol.svg",
-   [Rsc_PRACTICALS	] = "list-ol.svg",
-   [Rsc_BIBLIOGRAPHY	] = "book.svg",
-   [Rsc_FAQ		] = "question.svg",
-   [Rsc_LINKS		] = "up-right-from-square.svg",
-   [Rsc_ASSESSMENT	] = "check.svg",
-   [Rsc_TIMETABLE	] = "clock.svg",
-   [Rsc_ASSIGNMENT	] = "edit.svg",
-   [Rsc_PROJECT		] = "file-invoice.svg",
-   [Rsc_CALL_FOR_EXAM	] = "bullhorn.svg",
-   [Rsc_TEST		] = "check.svg",
-   [Rsc_EXAM		] = "file-signature.svg",
-   [Rsc_GAME		] = "gamepad.svg",
-   [Rsc_RUBRIC		] = "tasks.svg",
-   [Rsc_DOCUMENT	] = "file.svg",
-   [Rsc_MARKS		] = "list-alt.svg",
-   [Rsc_GROUPS		] = "sitemap.svg",
-   [Rsc_TEACHER		] = "person-chalkboard.svg",
-   [Rsc_ATT_EVENT	] = "calendar-check.svg",
-   [Rsc_FORUM_THREAD	] = "comments.svg",
-   [Rsc_SURVEY		] = "poll.svg",
+   [Rsc_NONE		] = {"link-slash.svg"		,Rsc_NO_SCORE_FOR_RUBRICS},
+   [Rsc_INFORMATION	] = {"info.svg"			,Rsc_NO_SCORE_FOR_RUBRICS},
+   [Rsc_TEACH_GUIDE	] = {"book-open.svg"		,Rsc_NO_SCORE_FOR_RUBRICS},
+   [Rsc_LECTURES	] = {"list-ol.svg"		,Rsc_NO_SCORE_FOR_RUBRICS},
+   [Rsc_PRACTICALS	] = {"list-ol.svg"		,Rsc_NO_SCORE_FOR_RUBRICS},
+   [Rsc_BIBLIOGRAPHY	] = {"book.svg"			,Rsc_NO_SCORE_FOR_RUBRICS},
+   [Rsc_FAQ		] = {"question.svg"		,Rsc_NO_SCORE_FOR_RUBRICS},
+   [Rsc_LINKS		] = {"up-right-from-square.svg"	,Rsc_NO_SCORE_FOR_RUBRICS},
+   [Rsc_ASSESSMENT	] = {"check.svg"		,Rsc_NO_SCORE_FOR_RUBRICS},
+   [Rsc_TIMETABLE	] = {"clock.svg"		,Rsc_NO_SCORE_FOR_RUBRICS},
+   [Rsc_ASSIGNMENT	] = {"edit.svg"			,Rsc_NO_SCORE_FOR_RUBRICS},
+   [Rsc_PROJECT		] = {"file-invoice.svg"		,Rsc_NO_SCORE_FOR_RUBRICS},
+   [Rsc_CALL_FOR_EXAM	] = {"bullhorn.svg"		,Rsc_NO_SCORE_FOR_RUBRICS},
+   [Rsc_TEST		] = {"check.svg"		,Rsc_NO_SCORE_FOR_RUBRICS},
+   [Rsc_EXAM		] = {"file-signature.svg"	,Rsc_HAS_SCORE_FOR_RUBRICS},
+   [Rsc_GAME		] = {"gamepad.svg"		,Rsc_HAS_SCORE_FOR_RUBRICS},
+   [Rsc_RUBRIC		] = {"tasks.svg"		,Rsc_HAS_SCORE_FOR_RUBRICS},
+   [Rsc_DOCUMENT	] = {"file.svg"			,Rsc_NO_SCORE_FOR_RUBRICS},
+   [Rsc_MARKS		] = {"list-alt.svg"		,Rsc_NO_SCORE_FOR_RUBRICS},
+   [Rsc_GROUPS		] = {"sitemap.svg"		,Rsc_NO_SCORE_FOR_RUBRICS},
+   [Rsc_TEACHER		] = {"person-chalkboard.svg"	,Rsc_NO_SCORE_FOR_RUBRICS},
+   [Rsc_ATT_EVENT	] = {"calendar-check.svg"	,Rsc_NO_SCORE_FOR_RUBRICS},
+   [Rsc_FORUM_THREAD	] = {"comments.svg"		,Rsc_NO_SCORE_FOR_RUBRICS},
+   [Rsc_SURVEY		] = {"poll.svg"			,Rsc_NO_SCORE_FOR_RUBRICS},
   };
 
 /*****************************************************************************/
@@ -100,11 +101,9 @@ extern struct Globals Gbl;
 /*************************** Private prototypes ******************************/
 /*****************************************************************************/
 
-static void Rsc_WriteRowClipboard (const struct Rsc_Link *Link,
-                                   HTM_Attributes_t Attributes);
-
 static void Rsc_GetResourceTitleFromLink (const struct Rsc_Link *Link,
                                           char Title[Rsc_MAX_BYTES_RESOURCE_TITLE + 1]);
+
 /*****************************************************************************/
 /********************* Reset specific fields of resource *********************/
 /*****************************************************************************/
@@ -179,70 +178,21 @@ void Rsc_ShowClipboard (void)
   }
 
 /*****************************************************************************/
-/***************** Show clipboard to change resource link ********************/
-/*****************************************************************************/
-
-void Rsc_ShowClipboardToChangeLink (const struct Rsc_Link *CurrentLink,
-				    HTM_Attributes_t Attributes)
-  {
-   MYSQL_RES *mysql_res;
-   unsigned NumLink;
-   unsigned NumLinks;
-   struct Rsc_Link Link;
-   static struct Rsc_Link EmptyLink =
-     {
-      .Type = Rsc_NONE,
-      .Cod  = -1L,
-     };
-
-   /***** Begin list *****/
-   HTM_UL_Begin ("class=\"RSC_CLIPBOARD\"");
-
-      if (CurrentLink)	// Editing an existing element
-	{
-         /***** Current link (empty or not) *****/
-	 Rsc_WriteRowClipboard (CurrentLink,HTM_CHECKED);
-
-	 /***** Row with empty link to remove the current link *****/
-	 if (CurrentLink->Type != Rsc_NONE)
-	    Rsc_WriteRowClipboard (&EmptyLink,Attributes);
-	}
-      else		// Inside form to create a new element
-	 /***** Row with empty link *****/
-	 Rsc_WriteRowClipboard (&EmptyLink,HTM_CHECKED);
-
-      /***** Get links in clipboard from database and write them *****/
-      NumLinks = Rsc_DB_GetClipboard (&mysql_res);
-      for (NumLink  = 1;
-	   NumLink <= NumLinks;
-	   NumLink++)
-	{
-	 Rsc_GetLinkDataFromRow (mysql_res,&Link);
-	 Rsc_WriteRowClipboard (&Link,Attributes);
-	}
-      DB_FreeMySQLResult (&mysql_res);
-
-   /***** End list *****/
-   HTM_UL_End ();
-  }
-
-/*****************************************************************************/
 /************************ Show one link from clipboard ***********************/
 /*****************************************************************************/
 
-static void Rsc_WriteRowClipboard (const struct Rsc_Link *Link,
-                                   HTM_Attributes_t Attributes)
+void Rsc_WriteRowClipboard (const struct Rsc_Link *Link,
+			    HTM_Attributes_t Attributes)
   {
    extern const char *Rsc_DB_Types[Rsc_NUM_TYPES];
 
    /***** Begin list row *****/
    HTM_LI_Begin ("class=\"ITM_%s\"",The_GetSuffix ());
+
       HTM_LABEL_Begin (NULL);
 
          /***** Radio selector *****/
-	 HTM_INPUT_RADIO ("Link",
-			  Attributes,
-			  "value=\"%s_%ld\"",
+	 HTM_INPUT_RADIO ("Link",Attributes,"value=\"%s_%ld\"",
 			  Rsc_DB_Types[Link->Type],Link->Cod);
 
 	 /***** Name *****/
@@ -255,13 +205,29 @@ static void Rsc_WriteRowClipboard (const struct Rsc_Link *Link,
   }
 
 /*****************************************************************************/
+/************************ Show one link from clipboard ***********************/
+/*****************************************************************************/
+
+void Rsc_WriteInvalidRowClipboard (void)
+  {
+   extern const char *Txt_Invalid_link;
+
+   /***** Begin list row *****/
+   HTM_LI_Begin ("class=\"ITM_%s\"",The_GetSuffix ());
+
+      Ale_ShowAlert (Ale_ERROR,Txt_Invalid_link);
+
+   /***** End list row *****/
+   HTM_LI_End ();
+  }
+
+/*****************************************************************************/
 /************* Write link name (filename, assignment title...) ***************/
 /*****************************************************************************/
 
 void Rsc_WriteLinkName (const struct Rsc_Link *Link,Frm_PutForm_t PutFormToGo)
   {
    extern Inf_Type_t Inf_Types[Inf_NUM_TYPES];
-   extern const char *Rsc_ResourceTypesIcons[Rsc_NUM_TYPES];
    extern const char *Txt_RESOURCE_TYPES[Rsc_NUM_TYPES];
    static struct
      {
@@ -388,7 +354,7 @@ void Rsc_WriteLinkName (const struct Rsc_Link *Link,Frm_PutForm_t PutFormToGo)
      {
       case Frm_DONT_PUT_FORM:
 	 /* Icon and title of resource */
-	 Ico_PutIconOn (Rsc_ResourceTypesIcons[Link->Type],Ico_BLACK,
+	 Ico_PutIconOn (Rsc_Properties[Link->Type].Icon,Ico_BLACK,
 	                Txt_RESOURCE_TYPES[Link->Type]);
 	 HTM_Txt (Title);
 	 break;
@@ -433,7 +399,7 @@ void Rsc_WriteLinkName (const struct Rsc_Link *Link,Frm_PutForm_t PutFormToGo)
 				  The_GetSuffix ());
 
 	    /* Icon and title of resource */
-	    Ico_PutIconLink (Rsc_ResourceTypesIcons[Link->Type],Ico_BLACK,
+	    Ico_PutIconLink (Rsc_Properties[Link->Type].Icon,Ico_BLACK,
 	                     NextAction);
 	    HTM_Txt (Title);
 

@@ -6810,7 +6810,7 @@ const char *Txt_Creating_database_tables_if_they_do_not_exist =
 #elif L==10	// tr
 	"Creating database tables if they do not exist&hellip;";	// Çeviri lazim!
 #endif
-
+/*
 const char *Txt_Criteria =
 #if   L==1	// ca
 	"Criteris";
@@ -6833,7 +6833,7 @@ const char *Txt_Criteria =
 #elif L==10	// tr
 	"Kriterler";
 #endif
-
+*/
 const char *Txt_Criterion =
 #if   L==1	// ca
 	"Criteri";
@@ -18258,6 +18258,29 @@ const char *Txt_Internationalization =
 	"Internacionaliza&ccedil;&atilde;o";
 #elif L==10	// tr
 	"Uluslararas&inodot;la&scedil;ma";
+#endif
+
+const char *Txt_Invalid_link =
+#if   L==1	// ca
+	"Enlla&ccedil; no v&agrave;lid";
+#elif L==2	// de
+	"Ung&uuml;ltiger Link";
+#elif L==3	// en
+	"Invalid link";
+#elif L==4	// es
+	"Enlace no v&aacute;lido";
+#elif L==5	// fr
+	"Lien invalide";
+#elif L==6	// gn
+	"Enlace ndoik&oacute;iva";
+#elif L==7	// it
+	"Link non valido";
+#elif L==8	// pl
+	"Nieprawid&lstrok;owy link";
+#elif L==9	// pt
+	"Link inv&aacute;lido";
+#elif L==10	// tr
+	"Ge&ccedil;ersiz ba&gbreve;lant&inodot;";
 #endif
 
 const char *Txt_Invalid_question =

@@ -91,6 +91,8 @@ static void RubCri_ListOneOrMoreCriteriaForEdition (struct Rub_Rubrics *Rubrics,
 static void RubCri_WriteIndex (const struct RubCri_Criterion *Criterion);
 static void RubCri_WriteTitle (const struct RubCri_Criterion *Criterion);
 static void RubCri_WriteLink (const struct RubCri_Criterion *Criterion);
+static void RubCri_ShowClipboardToChangeLink (const struct Rsc_Link *CurrentLink,
+					      HTM_Attributes_t Attributes);
 static void RubCri_WriteMinimumMaximum (const struct RubCri_Criterion *Criterion);
 static void RubCri_WriteWeight (const struct RubCri_Criterion *Criterion);
 static void RubCri_WriteTotalLabel (unsigned ColSpan);
@@ -102,7 +104,8 @@ static void RubCri_PutTableHeadingForSeeing (void);
 static void RubCri_PutTableHeadingForEdition (void);
 
 static void RubCri_GetAndCheckRubricAndCriterion (struct Rub_Rubrics *Rubrics,
-						  struct Rub_Rubric *Rubric);
+						  struct Rub_Rubric *Rubric,
+						  struct RubCri_Criterion *Criterion);
 
 static void RubCri_ExchangeCriteria (long RubCod,
                                      unsigned CriIndTop,unsigned CriIndBottom);
@@ -116,7 +119,7 @@ static void RubCri_PutParsOneCriterion (const void *Rubrics)
    if (Rubrics)
      {
       Rub_PutPars (Rubrics);
-      ParCod_PutPar (ParCod_Cri,((struct Rub_Rubrics *) Rubrics)->Criterion.CriCod);
+      ParCod_PutPar (ParCod_Cri,((struct Rub_Rubrics *) Rubrics)->CriCod);
      }
   }
 
@@ -161,7 +164,11 @@ static void RubCri_PutFormNewCriterion (struct Rub_Rubrics *Rubrics,
 				        unsigned MaxCriInd)
   {
    extern const char *Rub_ParValues[Rub_NUM_VALUES];
+   struct RubCri_Criterion Criterion;
    Rub_ValueRange_t ValueRange;
+
+   /***** Reset criterion *****/
+   RubCri_ResetCriterion (&Criterion);
 
    /***** Begin form to create *****/
    Frm_BeginFormTable (ActNewCri,NULL,Rub_PutPars,Rubrics,"TBL_SCROLL");
@@ -183,7 +190,7 @@ static void RubCri_PutFormNewCriterion (struct Rub_Rubrics *Rubrics,
 
 	 /***** Title *****/
 	 HTM_TD_Begin ("class=\"LT\"");
-	    HTM_INPUT_TEXT ("Title",RubCri_MAX_CHARS_TITLE,Rubrics->Criterion.Title,
+	    HTM_INPUT_TEXT ("Title",RubCri_MAX_CHARS_TITLE,Criterion.Title,
 			    HTM_REQUIRED,
 			    "id=\"Title\" class=\"INPUT_FULL_NAME INPUT_%s\"",
 			    The_GetSuffix ());
@@ -191,7 +198,7 @@ static void RubCri_PutFormNewCriterion (struct Rub_Rubrics *Rubrics,
 
 	 /***** Link *****/
 	 HTM_TD_Begin ("class=\"LT\"");
-	    Rsc_ShowClipboardToChangeLink (NULL,HTM_NO_ATTR);
+	    RubCri_ShowClipboardToChangeLink (NULL,HTM_NO_ATTR);
 	 HTM_TD_End ();
 
 	 /***** Minimum and maximum values of the criterion *****/
@@ -202,7 +209,7 @@ static void RubCri_PutFormNewCriterion (struct Rub_Rubrics *Rubrics,
 	    HTM_TD_Begin ("class=\"RT\"");
 	       HTM_INPUT_FLOAT (Rub_ParValues[ValueRange],
 				-DBL_MAX,DBL_MAX,Rub_SCORE_STEP,
-				Rubrics->Criterion.Values[ValueRange],
+				Criterion.Values[ValueRange],
 				HTM_REQUIRED,
 				" class=\"INPUT_FLOAT INPUT_%s\"",The_GetSuffix ());
 	    HTM_TD_End ();
@@ -214,7 +221,7 @@ static void RubCri_PutFormNewCriterion (struct Rub_Rubrics *Rubrics,
 			     RubCri_WEIGHT_MIN,
 			     RubCri_WEIGHT_MAX,
 			     RubCri_WEIGHT_STEP,
-			     Rubrics->Criterion.Weight,
+			     Criterion.Weight,
 			     HTM_REQUIRED,
 			     " class=\"INPUT_FLOAT INPUT_%s\"",The_GetSuffix ());
 	 HTM_TD_End ();
@@ -227,24 +234,24 @@ static void RubCri_PutFormNewCriterion (struct Rub_Rubrics *Rubrics,
   }
 
 /*****************************************************************************/
-/**************** Receive form to create a new rubric criterion **************/
+/********** Receive data from form to create a new rubric criterion **********/
 /*****************************************************************************/
 
-void RubCri_ReceiveCriterion (void)
+void RubCri_ReceiveNewCriterion (void)
   {
    struct Rub_Rubrics Rubrics;
    struct Rub_Rubric Rubric;
+   struct RubCri_Criterion Criterion;
 
    /***** Reset rubrics context *****/
    Rub_ResetRubrics (&Rubrics);
-   RubCri_ResetCriterion (&Rubrics.Criterion);
+   RubCri_ResetCriterion (&Criterion);
 
    /***** Allocate memory for rubric *****/
    Rub_RubricConstructor (&Rubric);
 
       /***** Get parameters *****/
       Rub_GetPars (&Rubrics,&Rubric,Rub_CHECK_RUB_COD);
-      Rubrics.Criterion.RubCod = Rubric.RubCod;
 
       /***** Get rubric data from database *****/
       Rub_GetRubricDataByCod (&Rubric);
@@ -254,11 +261,14 @@ void RubCri_ReceiveCriterion (void)
 	 Err_NoPermissionExit ();
 
       /***** If I can edit rubrics ==> receive criterion from form *****/
-      RubCri_ReceiveCriterionFieldsFromForm (&Rubrics.Criterion);
+      RubCri_ReceiveCriterionFieldsFromForm (&Criterion);
 
-      if (RubCri_CheckCriterionTitleReceivedFromForm (&Rubrics.Criterion,
-						      Rubrics.Criterion.Title) == Err_SUCCESS)
-	 RubCri_CreateCriterion (&Rubrics.Criterion);	// Add new criterion to database
+      if (RubCri_CheckCriterionTitleReceivedFromForm (&Criterion,
+						      Criterion.Title) == Err_SUCCESS)
+	{
+	 RubCri_CreateCriterion (&Criterion);	// Add new criterion to database
+	 Rubrics.CriCod = Criterion.CriCod;
+	}
 
       /***** Show current rubric and its criteria *****/
       Rub_PutFormsOneRubric (&Rubrics,&Rubric,OldNew_OLD);
@@ -337,17 +347,18 @@ void RubCri_ChangeTitle (void)
   {
    struct Rub_Rubrics Rubrics;
    struct Rub_Rubric Rubric;
+   struct RubCri_Criterion Criterion;
    char NewTitle[RubCri_MAX_BYTES_TITLE + 1];
 
    /***** Reset rubrics context *****/
    Rub_ResetRubrics (&Rubrics);
-   RubCri_ResetCriterion (&Rubrics.Criterion);
+   RubCri_ResetCriterion (&Criterion);
 
    /***** Allocate memory for rubric *****/
    Rub_RubricConstructor (&Rubric);
 
       /***** Get and check parameters *****/
-      RubCri_GetAndCheckRubricAndCriterion (&Rubrics,&Rubric);
+      RubCri_GetAndCheckRubricAndCriterion (&Rubrics,&Rubric,&Criterion);
 
       /***** Check if rubric is editable *****/
       if (Rub_CheckIfICanEdit () == Usr_CAN_NOT)
@@ -357,13 +368,12 @@ void RubCri_ChangeTitle (void)
       Par_GetParText ("Title",NewTitle,RubCri_MAX_BYTES_TITLE);
 
       /***** Check if title should be changed *****/
-      if (RubCri_CheckCriterionTitleReceivedFromForm (&Rubrics.Criterion,
+      if (RubCri_CheckCriterionTitleReceivedFromForm (&Criterion,
 						      NewTitle) == Err_SUCCESS)
 	{
 	 /* Update title and database table */
-	 Str_Copy (Rubrics.Criterion.Title,NewTitle,
-		   sizeof (Rubrics.Criterion.Title) - 1);
-	 Rub_DB_UpdateCriterionTitle (&Rubrics.Criterion);
+	 Str_Copy (Criterion.Title,NewTitle,sizeof (Criterion.Title) - 1);
+	 Rub_DB_UpdateCriterionTitle (&Criterion);
 	}
 
       /***** Show current rubric and its criteria *****/
@@ -392,22 +402,23 @@ static void RubCri_ChangeValueCriterion (Rub_ValueRange_t ValueRange)
    extern const char *Rub_ParValues[Rub_NUM_VALUES];
    struct Rub_Rubrics Rubrics;
    struct Rub_Rubric Rubric;
+   struct RubCri_Criterion Criterion;
    char ValueStr[64];
 
    /***** Reset rubrics context *****/
    Rub_ResetRubrics (&Rubrics);
-   RubCri_ResetCriterion (&Rubrics.Criterion);
+   RubCri_ResetCriterion (&Criterion);
 
    /***** Allocate memory for rubric *****/
    Rub_RubricConstructor (&Rubric);
 
       /***** Get parameters *****/
       Rub_GetPars (&Rubrics,&Rubric,Rub_CHECK_RUB_COD);
-      Rubrics.Criterion.RubCod = Rubric.RubCod;
-      Rubrics.Criterion.CriCod = ParCod_GetAndCheckPar (ParCod_Cri);
+      // Rubrics.Criterion.RubCod = Rubric.RubCod;
+      Criterion.CriCod = ParCod_GetAndCheckPar (ParCod_Cri);
 
       /***** Get and check parameters *****/
-      RubCri_GetAndCheckRubricAndCriterion (&Rubrics,&Rubric);
+      RubCri_GetAndCheckRubricAndCriterion (&Rubrics,&Rubric,&Criterion);
 
       /***** Check if rubric is editable *****/
       if (Rub_CheckIfICanEdit () == Usr_CAN_NOT)
@@ -416,12 +427,12 @@ static void RubCri_ChangeValueCriterion (Rub_ValueRange_t ValueRange)
       /***** Receive new value from form *****/
       Par_GetParText (Rub_ParValues[ValueRange],ValueStr,sizeof (ValueStr) - 1);
       if (Str_GetDoubleFromStr (ValueStr,
-				&Rubrics.Criterion.Values[ValueRange]) == Err_ERROR)
-	 Rubrics.Criterion.Values[ValueRange] = 0.0;
+				&Criterion.Values[ValueRange]) == Err_ERROR)
+	 Criterion.Values[ValueRange] = 0.0;
 
       /***** Change value *****/
       /* Update the table changing old value by new value */
-      Rub_DB_UpdateCriterionValue (&Rubrics.Criterion,ValueRange);
+      Rub_DB_UpdateCriterionValue (&Criterion,ValueRange);
 
       /***** Show current rubric and its criteria *****/
       Rub_PutFormsOneRubric (&Rubrics,&Rubric,OldNew_OLD);
@@ -438,22 +449,23 @@ void RubCri_ChangeWeight (void)
   {
    struct Rub_Rubrics Rubrics;
    struct Rub_Rubric Rubric;
+   struct RubCri_Criterion Criterion;
    char WeightStr[64];
 
    /***** Reset rubrics context *****/
    Rub_ResetRubrics (&Rubrics);
-   RubCri_ResetCriterion (&Rubrics.Criterion);
+   RubCri_ResetCriterion (&Criterion);
 
    /***** Allocate memory for rubric *****/
    Rub_RubricConstructor (&Rubric);
 
       /***** Get parameters *****/
       Rub_GetPars (&Rubrics,&Rubric,Rub_CHECK_RUB_COD);
-      Rubrics.Criterion.RubCod = Rubric.RubCod;
-      Rubrics.Criterion.CriCod = ParCod_GetAndCheckPar (ParCod_Cri);
+      Criterion.RubCod = Rubric.RubCod;
+      Criterion.CriCod = ParCod_GetAndCheckPar (ParCod_Cri);
 
       /***** Get and check parameters *****/
-      RubCri_GetAndCheckRubricAndCriterion (&Rubrics,&Rubric);
+      RubCri_GetAndCheckRubricAndCriterion (&Rubrics,&Rubric,&Criterion);
 
       /***** Check if rubric is editable *****/
       if (Rub_CheckIfICanEdit () == Usr_CAN_NOT)
@@ -461,12 +473,12 @@ void RubCri_ChangeWeight (void)
 
       /***** Receive new weight from form *****/
       Par_GetParText ("Weight",WeightStr,sizeof (WeightStr) - 1);
-      if (Str_GetDoubleFromStr (WeightStr,&Rubrics.Criterion.Weight) == Err_ERROR)
-	 Rubrics.Criterion.Weight = 0.0;
+      if (Str_GetDoubleFromStr (WeightStr,&Criterion.Weight) == Err_ERROR)
+	 Criterion.Weight = 0.0;
 
       /***** Change value *****/
       /* Update the table changing old weight by new weight */
-      Rub_DB_UpdateCriterionWeight (&Rubrics.Criterion);
+      Rub_DB_UpdateCriterionWeight (&Criterion);
 
       /***** Show current rubric and its criteria *****/
       Rub_PutFormsOneRubric (&Rubrics,&Rubric,OldNew_OLD);
@@ -498,7 +510,7 @@ static void RubCri_CreateCriterion (struct RubCri_Criterion *Criterion)
 void RubCri_ListCriteriaForSeeing (long RubCod)
   {
    extern const char *Hlp_ASSESSMENT_Rubrics_criteria;
-   extern const char *Txt_Criteria;
+   extern const char *Txt_Assessment_criteria;
    MYSQL_RES *mysql_res;
    unsigned NumCriteria;
 
@@ -506,7 +518,7 @@ void RubCri_ListCriteriaForSeeing (long RubCod)
    NumCriteria = Rub_DB_GetCriteria (&mysql_res,RubCod);
 
    /***** Begin box *****/
-   Box_BoxBegin (Txt_Criteria,NULL,NULL,
+   Box_BoxBegin (Txt_Assessment_criteria,NULL,NULL,
 		 Hlp_ASSESSMENT_Rubrics_criteria,Box_NOT_CLOSABLE);
 
       /***** Show table with rubric criteria *****/
@@ -528,7 +540,7 @@ void RubCri_ListCriteriaForEdition (struct Rub_Rubrics *Rubrics,
 				    const struct Rub_Rubric *Rubric)
   {
    extern const char *Hlp_ASSESSMENT_Rubrics_criteria;
-   extern const char *Txt_Criteria;
+   extern const char *Txt_Assessment_criteria;
    MYSQL_RES *mysql_res;
    unsigned MaxCriInd;
    unsigned NumCriteria;
@@ -541,7 +553,7 @@ void RubCri_ListCriteriaForEdition (struct Rub_Rubrics *Rubrics,
    NumCriteria = Rub_DB_GetCriteria (&mysql_res,Rubric->RubCod);
 
    /***** Begin box *****/
-   Box_BoxBegin (Txt_Criteria,NULL,NULL,
+   Box_BoxBegin (Txt_Assessment_criteria,NULL,NULL,
 		 Hlp_ASSESSMENT_Rubrics_criteria,Box_NOT_CLOSABLE);
 
       /***** Show table with rubric criteria *****/
@@ -568,7 +580,6 @@ void RubCri_ListCriteriaForEdition (struct Rub_Rubrics *Rubrics,
 static void RubCri_ListOneOrMoreCriteriaForSeeing (unsigned NumCriteria,
                                                    MYSQL_RES *mysql_res)
   {
-   extern const char *Txt_Criteria;
    unsigned NumCriterion;
    struct RubCri_Criterion Criterion;
    double SumOfWeights = 0.0;
@@ -627,7 +638,6 @@ static void RubCri_ListOneOrMoreCriteriaForEdition (struct Rub_Rubrics *Rubrics,
                                                     MYSQL_RES *mysql_res)
   {
    extern const char *Rub_ParValues[Rub_NUM_VALUES];
-   extern const char *Txt_Criteria;
    // Actions to change minimum/maximum criterion values
    static Act_Action_t RubCri_ActionsValues[Rub_NUM_VALUES] =
      {
@@ -635,10 +645,11 @@ static void RubCri_ListOneOrMoreCriteriaForEdition (struct Rub_Rubrics *Rubrics,
       [Rub_MAX] = ActChgMaxCri,
      };
    unsigned NumCriterion;
+   struct RubCri_Criterion Criterion;
    char *Anchor;
    Rub_ValueRange_t ValueRange;
    double SumOfWeights = 0.0;
-   long SelectedCriCod = Rubrics->Criterion.CriCod;
+   long SelectedCriCod = Rubrics->CriCod;
    Lay_Highlight_t HighlightRow;
 
    /***** Set parameter rubric code *****/
@@ -656,13 +667,14 @@ static void RubCri_ListOneOrMoreCriteriaForEdition (struct Rub_Rubrics *Rubrics,
 	   NumCriterion++, The_ChangeRowColor ())
 	{
 	 /***** Get criterion data *****/
-	 RubCri_GetCriterionDataFromRow (mysql_res,&Rubrics->Criterion);
-	 SumOfWeights += Rubrics->Criterion.Weight;
-	 HighlightRow = Rubrics->Criterion.CriCod == SelectedCriCod ? Lay_HIGHLIGHT :
-								      Lay_DONT_HIGHLIGHT;
+	 RubCri_GetCriterionDataFromRow (mysql_res,&Criterion);
+	 Rubrics->CriCod = Criterion.CriCod;
+	 SumOfWeights += Criterion.Weight;
+	 HighlightRow = Criterion.CriCod == SelectedCriCod ? Lay_HIGHLIGHT :
+							     Lay_DONT_HIGHLIGHT;
 
 	 /***** Build anchor string *****/
-	 Frm_SetAnchorStr (Rubrics->Criterion.CriCod,&Anchor);
+	 Frm_SetAnchorStr (Criterion.CriCod,&Anchor);
 
 	 /***** Begin row *****/
 	 HTM_TR_Begin ("id=\"%s\" class=\"%s\"",
@@ -676,7 +688,7 @@ static void RubCri_ListOneOrMoreCriteriaForEdition (struct Rub_Rubrics *Rubrics,
 					      RubCri_PutParsOneCriterion,Rubrics);
 
 	       /* Put icon to move up the criterion */
-	       if (Rubrics->Criterion.CriInd > 1)
+	       if (Criterion.CriInd > 1)
 	          Ico_PutContextualIconToMove (ActUp_Cri,Anchor,
 					       RubCri_PutParsOneCriterion,Rubrics,
 					       Mov_UP);
@@ -684,7 +696,7 @@ static void RubCri_ListOneOrMoreCriteriaForEdition (struct Rub_Rubrics *Rubrics,
 		  Ico_PutIconMoveNotAllowed (Mov_UP);
 
 	       /* Put icon to move down the criterion */
-	       if (Rubrics->Criterion.CriInd < MaxCriInd)
+	       if (Criterion.CriInd < MaxCriInd)
 		  Ico_PutContextualIconToMove (ActDwnCri,Anchor,
 					       RubCri_PutParsOneCriterion,Rubrics,
 					       Mov_DOWN);
@@ -694,13 +706,14 @@ static void RubCri_ListOneOrMoreCriteriaForEdition (struct Rub_Rubrics *Rubrics,
 	    HTM_TD_End ();
 
 	    /***** Index *****/
-	    RubCri_WriteIndex (&Rubrics->Criterion);
+	    RubCri_WriteIndex (&Criterion);
 
 	    /***** Title *****/
 	    HTM_TD_Begin ("class=\"LT\"");
 		  Frm_BeginFormAnchor (ActChgTitCri,Anchor);
 		     RubCri_PutParsOneCriterion (Rubrics);
-		     HTM_INPUT_TEXT ("Title",RubCri_MAX_CHARS_TITLE,Rubrics->Criterion.Title,
+		     HTM_INPUT_TEXT ("Title",RubCri_MAX_CHARS_TITLE,
+				     Criterion.Title,
 				     HTM_REQUIRED | HTM_SUBMIT_ON_CHANGE,
 				     "id=\"Title\""
 				     " class=\"INPUT_FULL_NAME INPUT_%s\"",
@@ -712,8 +725,8 @@ static void RubCri_ListOneOrMoreCriteriaForEdition (struct Rub_Rubrics *Rubrics,
 	    HTM_TD_Begin ("class=\"LT\"");
 	       Frm_BeginFormAnchor (ActChgLnkCri,Anchor);
 		  RubCri_PutParsOneCriterion (Rubrics);
-		  Rsc_ShowClipboardToChangeLink (&Rubrics->Criterion.Link,
-					         HTM_SUBMIT_ON_CLICK);
+		  RubCri_ShowClipboardToChangeLink (&Criterion.Link,
+					            HTM_SUBMIT_ON_CLICK);
 	       Frm_EndForm ();
 	    HTM_TD_End ();
 
@@ -727,7 +740,7 @@ static void RubCri_ListOneOrMoreCriteriaForEdition (struct Rub_Rubrics *Rubrics,
 		     RubCri_PutParsOneCriterion (Rubrics);
 		     HTM_INPUT_FLOAT (Rub_ParValues[ValueRange],
 		                      -DBL_MAX,DBL_MAX,Rub_SCORE_STEP,
-				      Rubrics->Criterion.Values[ValueRange],
+				      Criterion.Values[ValueRange],
 				      HTM_REQUIRED | HTM_SUBMIT_ON_CHANGE,
 				      " class=\"INPUT_FLOAT INPUT_%s\"",
 				      The_GetSuffix ());
@@ -743,7 +756,7 @@ static void RubCri_ListOneOrMoreCriteriaForEdition (struct Rub_Rubrics *Rubrics,
 				   RubCri_WEIGHT_MIN,
 				   RubCri_WEIGHT_MAX,
 				   RubCri_WEIGHT_STEP,
-				   Rubrics->Criterion.Weight,
+				   Criterion.Weight,
 				   HTM_REQUIRED | HTM_SUBMIT_ON_CHANGE,
 				   " class=\"INPUT_FLOAT INPUT_%s\"",
 				   The_GetSuffix ());
@@ -798,6 +811,65 @@ static void RubCri_WriteLink (const struct RubCri_Criterion *Criterion)
    HTM_TD_Begin ("class=\"LT DAT_%s\"",The_GetSuffix ());
       Rsc_WriteLinkName (&Criterion->Link,Frm_DONT_PUT_FORM);
    HTM_TD_End ();
+  }
+
+/*****************************************************************************/
+/***************** Show clipboard to change resource link ********************/
+/*****************************************************************************/
+
+static void RubCri_ShowClipboardToChangeLink (const struct Rsc_Link *CurrentLink,
+					      HTM_Attributes_t Attributes)
+  {
+   extern struct Rsc_Property Rsc_Properties[Rsc_NUM_TYPES];
+   static struct Rsc_Link EmptyLink =
+     {
+      .Type = Rsc_NONE,
+      .Cod  = -1L,
+     };
+   MYSQL_RES *mysql_res;
+   unsigned NumLink;
+   unsigned NumLinks;
+   struct Rsc_Link Link;
+   bool CurrentLinkValid;
+
+   /***** Begin list *****/
+   HTM_UL_Begin ("class=\"RSC_CLIPBOARD\"");
+
+      if (CurrentLink)	// Editing an existing element
+	{
+	 CurrentLinkValid = CurrentLink->Type == Rsc_NONE ||
+			    (Rsc_Properties[CurrentLink->Type].HasScoreForRubrics == Rsc_HAS_SCORE_FOR_RUBRICS &&
+			     CurrentLink->Cod > 0);	// Only specific links, no generic links
+
+         /***** Current link (empty or not) *****/
+	 if (CurrentLinkValid)
+	    Rsc_WriteRowClipboard (CurrentLink,HTM_CHECKED);
+	 else
+	    Rsc_WriteInvalidRowClipboard ();
+
+	 /***** Row with empty link to remove the current link *****/
+	 if (CurrentLink->Type != Rsc_NONE || !CurrentLinkValid)
+	    Rsc_WriteRowClipboard (&EmptyLink,Attributes);
+	}
+      else		// Inside form to create a new element
+	 /***** Row with empty link *****/
+	 Rsc_WriteRowClipboard (&EmptyLink,HTM_CHECKED);
+
+      /***** Get links in clipboard from database and write them *****/
+      NumLinks = Rsc_DB_GetClipboard (&mysql_res);
+      for (NumLink  = 1;
+	   NumLink <= NumLinks;
+	   NumLink++)
+	{
+	 Rsc_GetLinkDataFromRow (mysql_res,&Link);
+	 if (Rsc_Properties[Link.Type].HasScoreForRubrics == Rsc_HAS_SCORE_FOR_RUBRICS &&
+	     Link.Cod > 0)	// Only specific links, no generic links
+	    Rsc_WriteRowClipboard (&Link,Attributes);
+	}
+      DB_FreeMySQLResult (&mysql_res);
+
+   /***** End list *****/
+   HTM_UL_End ();
   }
 
 /*****************************************************************************/
@@ -1109,7 +1181,7 @@ static void RubCri_ChangeCriterionScore (void)
   {
    long CriCod;
    double Score;
-   // long RubCod;
+   long RubCod;
    Usr_Can_t ICanFill = Usr_CAN;	// TODO: Check
 
    /***** Get user's data *****/
@@ -1125,8 +1197,12 @@ static void RubCri_ChangeCriterionScore (void)
 	 Score = RubCri_GetParScore ();
 
 	 /***** Get which rubric match this criterion *****/
-	 // if ((RubCod = Rub_DB_GetRubCodFromCriCod (CriCod)) <= 0)
-	 //    Err_WrongRubricExit ();
+	 if ((RubCod = Rub_DB_GetRubCodFromCriCod (CriCod)) <= 0)
+	    Err_WrongRubricExit ();
+
+	 /***** Check if rubric belong to this course *****/
+	 if (Rub_DB_CheckIfRubricBelongToThisCrs (RubCod) == Exi_DOES_NOT_EXIST)
+	    Err_WrongRubricExit ();
 
 	 /***** Update review *****/
 	 // switch (Prj_CheckIfICanFillRubric (Prj.PrjCod,WhichRubric))
@@ -1306,16 +1382,17 @@ void RubCri_ReqRemCriterion (void)
    extern const char *Txt_Do_you_really_want_to_remove_the_criterion_X;
    struct Rub_Rubrics Rubrics;
    struct Rub_Rubric Rubric;
+   struct RubCri_Criterion Criterion;
 
    /***** Reset rubrics context *****/
    Rub_ResetRubrics (&Rubrics);
-   RubCri_ResetCriterion (&Rubrics.Criterion);
+   RubCri_ResetCriterion (&Criterion);
 
    /***** Allocate memory for rubric *****/
    Rub_RubricConstructor (&Rubric);
 
       /***** Get and check parameters *****/
-      RubCri_GetAndCheckRubricAndCriterion (&Rubrics,&Rubric);
+      RubCri_GetAndCheckRubricAndCriterion (&Rubrics,&Rubric,&Criterion);
 
       /***** Check if rubric is editable *****/
       if (Rub_CheckIfICanEdit () == Usr_CAN_NOT)
@@ -1326,7 +1403,7 @@ void RubCri_ReqRemCriterion (void)
       Ale_ShowAlertRemove (ActRemCri,NULL,
 			   RubCri_PutParsOneCriterion,&Rubrics,
 			   Txt_Do_you_really_want_to_remove_the_criterion_X,
-			   Rubrics.Criterion.Title);
+			   Criterion.Title);
 
       /***** Show current rubric and its criteria *****/
       Rub_PutFormsOneRubric (&Rubrics,&Rubric,OldNew_OLD);
@@ -1344,31 +1421,28 @@ void RubCri_RemoveCriterion (void)
    extern const char *Txt_Criterion_removed;
    struct Rub_Rubrics Rubrics;
    struct Rub_Rubric Rubric;
+   struct RubCri_Criterion Criterion;
 
    /***** Reset rubrics context *****/
    Rub_ResetRubrics (&Rubrics);
    Rub_RubricConstructor (&Rubric);
-   RubCri_ResetCriterion (&Rubrics.Criterion);
+   RubCri_ResetCriterion (&Criterion);
 
    /***** Allocate memory for rubric *****/
    Rub_RubricConstructor (&Rubric);
 
       /***** Get and check parameters *****/
-      RubCri_GetAndCheckRubricAndCriterion (&Rubrics,&Rubric);
+      RubCri_GetAndCheckRubricAndCriterion (&Rubrics,&Rubric,&Criterion);
 
       /***** Check if rubric is editable *****/
       if (Rub_CheckIfICanEdit () == Usr_CAN_NOT)
 	 Err_NoPermissionExit ();
 
-      /***** Remove the criterion from all tables *****/
-      /* Remove questions associated to criterion */
-      // Exa_DB_RemoveAllSetQuestionsFromSet (Criterion.CriCod,Criterion.RubCod);
+      /***** Remove the criterion *****/
+      Rub_DB_RemoveCriterionFromRubric (&Criterion);
 
-      /* Remove the criterion itself */
-      Rub_DB_RemoveCriterionFromRubric (&Rubrics.Criterion);
-
-      /* Change indexes of criteria greater than this */
-      Rub_DB_UpdateCriteriaIndexesInRubricGreaterThan (&Rubrics.Criterion);
+      /***** Change indexes of criteria greater than this *****/
+      Rub_DB_UpdateCriteriaIndexesInRubricGreaterThan (&Criterion);
 
       /***** Write message *****/
       Ale_ShowAlert (Ale_SUCCESS,Txt_Criterion_removed);
@@ -1388,25 +1462,26 @@ void RubCri_MoveUpCriterion (void)
   {
    struct Rub_Rubrics Rubrics;
    struct Rub_Rubric Rubric;
+   struct RubCri_Criterion Criterion;
    unsigned CriIndTop;
    unsigned CriIndBottom;
 
    /***** Reset rubrics context *****/
    Rub_ResetRubrics (&Rubrics);
-   RubCri_ResetCriterion (&Rubrics.Criterion);
+   RubCri_ResetCriterion (&Criterion);
 
    /***** Allocate memory for rubric *****/
    Rub_RubricConstructor (&Rubric);
 
       /***** Get and check parameters *****/
-      RubCri_GetAndCheckRubricAndCriterion (&Rubrics,&Rubric);
+      RubCri_GetAndCheckRubricAndCriterion (&Rubrics,&Rubric,&Criterion);
 
       /***** Check if rubric is editable *****/
       if (Rub_CheckIfICanEdit () == Usr_CAN_NOT)
 	 Err_NoPermissionExit ();
 
       /***** Get criterion index *****/
-      CriIndBottom = Rub_DB_GetCriIndFromCriCod (Rubric.RubCod,Rubrics.Criterion.CriCod);
+      CriIndBottom = Rub_DB_GetCriIndFromCriCod (Rubric.RubCod,Criterion.CriCod);
 
       /***** Move up criterion *****/
       if (CriIndBottom > 1)
@@ -1437,26 +1512,27 @@ void RubCri_MoveDownCriterion (void)
   {
    struct Rub_Rubrics Rubrics;
    struct Rub_Rubric Rubric;
+   struct RubCri_Criterion Criterion;
    unsigned CriIndTop;
    unsigned CriIndBottom;
    unsigned MaxCriInd;	// 0 if no criteria
 
    /***** Reset rubrics context *****/
    Rub_ResetRubrics (&Rubrics);
-   RubCri_ResetCriterion (&Rubrics.Criterion);
+   RubCri_ResetCriterion (&Criterion);
 
    /***** Allocate memory for rubric *****/
    Rub_RubricConstructor (&Rubric);
 
       /***** Get and check parameters *****/
-      RubCri_GetAndCheckRubricAndCriterion (&Rubrics,&Rubric);
+      RubCri_GetAndCheckRubricAndCriterion (&Rubrics,&Rubric,&Criterion);
 
       /***** Check if rubric is editable *****/
       if (Rub_CheckIfICanEdit () == Usr_CAN_NOT)
 	 Err_NoPermissionExit ();
 
       /***** Get criterion index *****/
-      CriIndTop = Rub_DB_GetCriIndFromCriCod (Rubric.RubCod,Rubrics.Criterion.CriCod);
+      CriIndTop = Rub_DB_GetCriIndFromCriCod (Rubric.RubCod,Criterion.CriCod);
 
       /***** Get maximum criterion index *****/
       MaxCriInd = Rub_DB_GetMaxCriterionIndexInRubric (Rubric.RubCod);
@@ -1487,11 +1563,12 @@ void RubCri_MoveDownCriterion (void)
 /*****************************************************************************/
 
 static void RubCri_GetAndCheckRubricAndCriterion (struct Rub_Rubrics *Rubrics,
-						  struct Rub_Rubric *Rubric)
+						  struct Rub_Rubric *Rubric,
+						  struct RubCri_Criterion *Criterion)
   {
    /***** Get parameters *****/
    Rub_GetPars (Rubrics,Rubric,Rub_CHECK_RUB_COD);
-   Rubrics->Criterion.CriCod = ParCod_GetAndCheckPar (ParCod_Cri);
+   Rubrics->CriCod = Criterion->CriCod = ParCod_GetAndCheckPar (ParCod_Cri);
 
    /***** Get rubric data from database *****/
    Rub_GetRubricDataByCod (Rubric);
@@ -1499,8 +1576,8 @@ static void RubCri_GetAndCheckRubricAndCriterion (struct Rub_Rubrics *Rubrics,
       Err_WrongRubricExit ();
 
    /***** Get criterion data from database *****/
-   RubCri_GetCriterionDataByCod (&Rubrics->Criterion);
-   if (Rubrics->Criterion.RubCod != Rubric->RubCod)
+   RubCri_GetCriterionDataByCod (Criterion);
+   if (Criterion->RubCod != Rubric->RubCod)
       Err_WrongCriterionExit ();
   }
 
@@ -1557,29 +1634,30 @@ void RubCri_ChangeLink (void)
   {
    struct Rub_Rubrics Rubrics;
    struct Rub_Rubric Rubric;
+   struct RubCri_Criterion Criterion;
 
    /***** Reset rubrics context *****/
    Rub_ResetRubrics (&Rubrics);
-   RubCri_ResetCriterion (&Rubrics.Criterion);
+   RubCri_ResetCriterion (&Criterion);
 
    /***** Allocate memory for rubric *****/
    Rub_RubricConstructor (&Rubric);
 
       /***** Get and check parameters *****/
-      RubCri_GetAndCheckRubricAndCriterion (&Rubrics,&Rubric);
+      RubCri_GetAndCheckRubricAndCriterion (&Rubrics,&Rubric,&Criterion);
 
       /***** Check if rubric is editable *****/
       if (Rub_CheckIfICanEdit () == Usr_CAN_NOT)
 	 Err_NoPermissionExit ();
 
       /***** Get link type and code *****/
-      if (Rsc_GetParLink (&Rubrics.Criterion.Link) == Err_SUCCESS)
+      if (Rsc_GetParLink (&Criterion.Link) == Err_SUCCESS)
 	{
 	 /***** Update link to resource in criterion *****/
-	 Rub_DB_UpdateCriterionLink (&Rubrics.Criterion);
+	 Rub_DB_UpdateCriterionLink (&Criterion);
 
 	 /***** Remove link from clipboard *****/
-	 Rsc_DB_RemoveLinkFromClipboard (&Rubrics.Criterion.Link);
+	 Rsc_DB_RemoveLinkFromClipboard (&Criterion.Link);
 	}
 
       /***** Show current rubric and its criteria *****/

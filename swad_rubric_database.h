@@ -45,6 +45,7 @@ void Rub_DB_LockTableRubrics (void);
 
 unsigned Rub_DB_GetListRubrics (MYSQL_RES **mysql_res);
 Exi_Exist_t Rub_DB_GetRubricDataByCod (MYSQL_RES **mysql_res,long RubCod);
+Exi_Exist_t Rub_DB_CheckIfRubricBelongToThisCrs (long RubCod);
 long Rub_DB_GetRubCodFromRubInd (unsigned RubInd);
 unsigned Rub_DB_GetRubIndFromRubCod (long RubCod);
 unsigned Rub_DB_GetPrevRubricIndexInThisCrs (unsigned RubInd);

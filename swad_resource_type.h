@@ -67,6 +67,18 @@ typedef enum
   Rsc_SURVEY,		// Link to survey
   } Rsc_Type_t;
 
+typedef enum
+  {
+   Rsc_NO_SCORE_FOR_RUBRICS,
+   Rsc_HAS_SCORE_FOR_RUBRICS,
+  } Rsc_HasScoreForRubrics;
+
+struct Rsc_Property
+  {
+   const char *Icon;
+   Rsc_HasScoreForRubrics HasScoreForRubrics;
+  };
+
 struct Rsc_Link
   {
    Rsc_Type_t Type;
