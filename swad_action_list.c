@@ -1022,13 +1022,13 @@ const struct Act_Actions ActLst_Actions[ActLst_NUM_ACTIONS] =
    [ActReqLnkGam	] = {1935, 6,TabAss,NULL			,GamRsc_GetLinkToGame		,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x220}},Act_NORM,Act_1ST},
 
    // My rubric-based grades
-   [ActSeeMyGra		] = {2217, 7,TabAss,NULL			,Rub_SeeMyRubricBasedGrades	,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,0x008}},Act_NORM,Act_1ST},
+   [ActSeeMyGra		] = {2217, 7,TabAss,NULL			,Rub_SeeMyRubricBasedGrades	,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,0x200}},Act_NORM,Act_1ST},
    [ActPrnMyGra		] = {2218, 7,TabAss,NULL			,Rub_PrnMyRubricBasedGrades	,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,0x008}},Act_NORM,Act_NEW},
    [ActSeeAllRubStd	] = {2269, 7,TabAss,NULL			,Rub_SeeAllRubricsStd		,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x238}},Act_NORM,Act_1ST},
    [ActSeeOneRubStd	] = {2270, 7,TabAss,NULL			,Rub_SeeOneRubricStd		,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x238}},Act_NORM,Act_1ST},
 
    // Rubric-based grades of selected users
-   [ActReqUsrGra	] = {2216, 8,TabAss,NULL			,Rub_SelectUsrsToSeeGrades	,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x230}},Act_NORM,Act_1ST},
+   [ActReqUsrGra	] = {2216, 8,TabAss,NULL			,Rub_SelectUsrsToSeeGrades	,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x200}},Act_NORM,Act_1ST},
    [ActSeeUsrGra	] = {2219, 8,TabAss,NULL			,Rub_SeeUsrsRubricBasedGrades	,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x230}},Act_NORM,Act_1ST},
    [ActPrnUsrGra	] = {2220, 8,TabAss,NULL			,Rub_PrnUsrsRubricBasedGrades	,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x230}},Act_NORM,Act_NEW},
    [ActSeeAllRubTch	] = {1951, 8,TabAss,NULL			,Rub_SeeAllRubricsTch		,{{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{    0,    0},{0x200,0x238}},Act_NORM,Act_1ST},

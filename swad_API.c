@@ -317,6 +317,8 @@ static void API_GetLocationData (struct soap *soap,
 static void API_ResetLocation (struct soap *soap,
                                struct swad__location *location);
 
+static int API_CheckDisabled (struct soap *soap);
+
 /*****************************************************************************/
 /******* Function called when a web service if required by a plugin **********/
 /*****************************************************************************/
@@ -619,6 +621,10 @@ int swad__createAccount (struct soap *soap,
    int Result;
    int ReturnCode;
 
+   /***** Check if API is disabled *****/
+   if ((ReturnCode = API_CheckDisabled (soap)) != SOAP_OK)
+      return ReturnCode;
+
    /***** Initializations *****/
    API_Set_gSOAP_RuntimeEnv (soap);
    Gbl.WebService.Function = API_createAccount;
@@ -750,6 +756,10 @@ int swad__loginByUserPasswordKey (struct soap *soap,
    char PhotoURL[WWW_MAX_BYTES_WWW + 1];
    __attribute__((unused)) Exi_Exist_t PhotoExists;
    Exi_Exist_t UsrExists;
+
+   /***** Check if API is disabled *****/
+   if ((ReturnCode = API_CheckDisabled (soap)) != SOAP_OK)
+      return ReturnCode;
 
    /***** Initializations *****/
    API_Set_gSOAP_RuntimeEnv (soap);
@@ -903,6 +913,10 @@ int swad__loginBySessionKey (struct soap *soap,
    Exi_Exist_t UsrExists;
    __attribute__((unused)) Err_SuccessOrError_t SuccessOrError;
 
+   /***** Check if API is disabled *****/
+   if ((ReturnCode = API_CheckDisabled (soap)) != SOAP_OK)
+      return ReturnCode;
+
    /***** Initializations *****/
    API_Set_gSOAP_RuntimeEnv (soap);
    Gbl.WebService.Function = API_loginBySessionKey;
@@ -1045,6 +1059,10 @@ int swad__getAvailableRoles (struct soap *soap,
   {
    int ReturnCode;
 
+   /***** Check if API is disabled *****/
+   if ((ReturnCode = API_CheckDisabled (soap)) != SOAP_OK)
+      return ReturnCode;
+
    /***** Initializations *****/
    API_Set_gSOAP_RuntimeEnv (soap);
    Gbl.WebService.Function = API_getAvailableRoles;
@@ -1091,6 +1109,10 @@ int swad__getNewPassword (struct soap *soap,
    int ReturnCode;
    char UsrIDNickOrEmail[Cns_MAX_BYTES_USR_LOGIN + 1];
    char NewRandomPlainPassword[Pwd_MAX_BYTES_PLAIN_PASSWORD + 1];
+
+   /***** Check if API is disabled *****/
+   if ((ReturnCode = API_CheckDisabled (soap)) != SOAP_OK)
+      return ReturnCode;
 
    /***** Initializations *****/
    API_Set_gSOAP_RuntimeEnv (soap);
@@ -1175,6 +1197,10 @@ int swad__getCourses (struct soap *soap,
    unsigned NumCrs;
    unsigned NumCrss;
    Rol_Role_t Role;
+
+   /***** Check if API is disabled *****/
+   if ((ReturnCode = API_CheckDisabled (soap)) != SOAP_OK)
+      return ReturnCode;
 
    /***** Initializations *****/
    API_Set_gSOAP_RuntimeEnv (soap);
@@ -1281,6 +1307,10 @@ int swad__getCourseInfo (struct soap *soap,
       [Inf_PAGE		] = "page",
       [Inf_URL		] = "URL",
      };
+
+   /***** Check if API is disabled *****/
+   if ((ReturnCode = API_CheckDisabled (soap)) != SOAP_OK)
+      return ReturnCode;
 
    /***** Initializations *****/
    API_Set_gSOAP_RuntimeEnv (soap);
@@ -1618,6 +1648,10 @@ int swad__getUsers (struct soap *soap,
    int ReturnCode;
    Rol_Role_t Role;
 
+   /***** Check if API is disabled *****/
+   if ((ReturnCode = API_CheckDisabled (soap)) != SOAP_OK)
+      return ReturnCode;
+
    /***** Initializations *****/
    API_Set_gSOAP_RuntimeEnv (soap);
    Gbl.WebService.Function = API_getUsers;
@@ -1699,6 +1733,10 @@ int swad__findUsers (struct soap *soap,
    Rol_Role_t Role;
    Hie_Level_t HieLvl;
    Err_SuccessOrError_t FilterTooShort = Err_SUCCESS;
+
+   /***** Check if API is disabled *****/
+   if ((ReturnCode = API_CheckDisabled (soap)) != SOAP_OK)
+      return ReturnCode;
 
    /***** Initializations *****/
    API_Set_gSOAP_RuntimeEnv (soap);
@@ -1870,6 +1908,10 @@ int swad__getGroupTypes (struct soap *soap,
    unsigned NumGrpTypes;
    long OpenTime;
 
+   /***** Check if API is disabled *****/
+   if ((ReturnCode = API_CheckDisabled (soap)) != SOAP_OK)
+      return ReturnCode;
+
    /***** Initializations *****/
    API_Set_gSOAP_RuntimeEnv (soap);
    Gbl.WebService.Function = API_getGroupTypes;
@@ -1984,6 +2026,10 @@ int swad__getGroups (struct soap *soap,
    unsigned NumGrp;
    long GrpCod;
    unsigned MaxStudents;
+
+   /***** Check if API is disabled *****/
+   if ((ReturnCode = API_CheckDisabled (soap)) != SOAP_OK)
+      return ReturnCode;
 
    /***** Initializations *****/
    API_Set_gSOAP_RuntimeEnv (soap);
@@ -2114,6 +2160,10 @@ int swad__sendMyGroups (struct soap *soap,
    MYSQL_ROW row;
    long GrpCod;
    unsigned MaxStudents;
+
+   /***** Check if API is disabled *****/
+   if ((ReturnCode = API_CheckDisabled (soap)) != SOAP_OK)
+      return ReturnCode;
 
    /***** Initializations *****/
    API_Set_gSOAP_RuntimeEnv (soap);
@@ -2325,6 +2375,10 @@ int swad__getAttendanceEvents (struct soap *soap,
    __attribute__((unused)) Exi_Exist_t PhotoExists;
    size_t Length;
 
+   /***** Check if API is disabled *****/
+   if ((ReturnCode = API_CheckDisabled (soap)) != SOAP_OK)
+      return ReturnCode;
+
    /***** Initializations *****/
    API_Set_gSOAP_RuntimeEnv (soap);
    Gbl.WebService.Function = API_getAttendanceEvents;
@@ -2515,6 +2569,10 @@ int swad__sendAttendanceEvent (struct soap *soap,
       [OldNew_NEW] = Att_CreateEvent,
      };
 
+   /***** Check if API is disabled *****/
+   if ((ReturnCode = API_CheckDisabled (soap)) != SOAP_OK)
+      return ReturnCode;
+
    /***** Initializations *****/
    API_Set_gSOAP_RuntimeEnv (soap);
    Gbl.WebService.Function = API_sendAttendanceEvent;
@@ -2618,6 +2676,10 @@ int swad__removeAttendanceEvent (struct soap *soap,
    int ReturnCode;
    struct Att_Event Event;
    __attribute__((unused)) Exi_Exist_t AttExists;
+
+   /***** Check if API is disabled *****/
+   if ((ReturnCode = API_CheckDisabled (soap)) != SOAP_OK)
+      return ReturnCode;
 
    /***** Initializations *****/
    API_Set_gSOAP_RuntimeEnv (soap);
@@ -2735,6 +2797,10 @@ int swad__getAttendanceUsers (struct soap *soap,
    char PhotoURL[WWW_MAX_BYTES_WWW + 1];
    __attribute__((unused)) Exi_Exist_t PhotoExists;
    size_t Length;
+
+   /***** Check if API is disabled *****/
+   if ((ReturnCode = API_CheckDisabled (soap)) != SOAP_OK)
+      return ReturnCode;
 
    /***** Initializations *****/
    API_Set_gSOAP_RuntimeEnv (soap);
@@ -2880,6 +2946,10 @@ int swad__sendAttendanceUsers (struct soap *soap,
    Att_SetOthersAsAbsent_t SetOthersAsAbsent = setOthersAsAbsent ? Att_SET_OTHERS_AS_ABSENT :
 								   Att_DONT_SET_OTHERS_AS_ABSENT;
 
+   /***** Check if API is disabled *****/
+   if ((ReturnCode = API_CheckDisabled (soap)) != SOAP_OK)
+      return ReturnCode;
+
    /***** Initializations *****/
    API_Set_gSOAP_RuntimeEnv (soap);
    Gbl.WebService.Function = API_sendAttendanceUsers;
@@ -2962,6 +3032,10 @@ int swad__getNotifications (struct soap *soap,
    size_t Length;
    Hie_Level_t L;
    unsigned Col;
+
+   /***** Check if API is disabled *****/
+   if ((ReturnCode = API_CheckDisabled (soap)) != SOAP_OK)
+      return ReturnCode;
 
    /***** Initializations *****/
    API_Set_gSOAP_RuntimeEnv (soap);
@@ -3211,6 +3285,10 @@ int swad__markNotificationsAsRead (struct soap *soap,
    unsigned NumNtfsMarkedAsRead = 0;
    long NtfCod;
 
+   /***** Check if API is disabled *****/
+   if ((ReturnCode = API_CheckDisabled (soap)) != SOAP_OK)
+      return ReturnCode;
+
    /***** Initializations *****/
    API_Set_gSOAP_RuntimeEnv (soap);
    Gbl.WebService.Function = API_markNotificationsAsRead;
@@ -3273,6 +3351,10 @@ int swad__sendMessage (struct soap *soap,
    unsigned NumUsrs;
    unsigned NumUsr;
    Ntf_NotifyByEmail_t NotifyByEmail;
+
+   /***** Check if API is disabled *****/
+   if ((ReturnCode = API_CheckDisabled (soap)) != SOAP_OK)
+      return ReturnCode;
 
    /***** Initializations *****/
    API_Set_gSOAP_RuntimeEnv (soap);
@@ -3433,6 +3515,10 @@ int swad__sendNotice (struct soap *soap,
    int ReturnCode;
    long NotCod;
 
+   /***** Check if API is disabled *****/
+   if ((ReturnCode = API_CheckDisabled (soap)) != SOAP_OK)
+      return ReturnCode;
+
    /***** Initializations *****/
    API_Set_gSOAP_RuntimeEnv (soap);
    Gbl.WebService.Function = API_sendNotice;
@@ -3495,6 +3581,10 @@ int swad__getTestConfig (struct soap *soap,
                          struct swad__getTestConfigOutput *getTestConfigOut)	// output
   {
    int ReturnCode;
+
+   /***** Check if API is disabled *****/
+   if ((ReturnCode = API_CheckDisabled (soap)) != SOAP_OK)
+      return ReturnCode;
 
    /***** Initializations *****/
    API_Set_gSOAP_RuntimeEnv (soap);
@@ -3590,6 +3680,10 @@ int swad__getTests (struct soap *soap,
                     struct swad__getTestsOutput *getTestsOut)	// output
   {
    int ReturnCode;
+
+   /***** Check if API is disabled *****/
+   if ((ReturnCode = API_CheckDisabled (soap)) != SOAP_OK)
+      return ReturnCode;
 
    /***** Initializations *****/
    API_Set_gSOAP_RuntimeEnv (soap);
@@ -3935,6 +4029,10 @@ int swad__getTrivialQuestion (struct soap *soap,
    Qst_AnswerType_t AnswerType;
    unsigned Index;
 
+   /***** Check if API is disabled *****/
+   if ((ReturnCode = API_CheckDisabled (soap)) != SOAP_OK)
+      return ReturnCode;
+
    /***** Initializations *****/
    API_Set_gSOAP_RuntimeEnv (soap);
    Gbl.WebService.Function = API_getTrivialQuestion;
@@ -4132,6 +4230,10 @@ int swad__getGames (struct soap *soap,
    double DoubleNum;
    size_t Length;
 
+   /***** Check if API is disabled *****/
+   if ((ReturnCode = API_CheckDisabled (soap)) != SOAP_OK)
+      return ReturnCode;
+
    /***** Initializations *****/
    API_Set_gSOAP_RuntimeEnv (soap);
    Gbl.WebService.Function = API_getGames;
@@ -4300,6 +4402,10 @@ int swad__getMatches (struct soap *soap,
    long EndTime;
    size_t Length;
 
+   /***** Check if API is disabled *****/
+   if ((ReturnCode = API_CheckDisabled (soap)) != SOAP_OK)
+      return ReturnCode;
+
    /***** Initializations *****/
    API_Set_gSOAP_RuntimeEnv (soap);
    Gbl.WebService.Function = API_getMatches;
@@ -4456,6 +4562,10 @@ int swad__getMatchStatus (struct soap *soap,
    struct Mch_Match Match;
    struct Mch_UsrAnswer UsrAnswer;
 
+   /***** Check if API is disabled *****/
+   if ((ReturnCode = API_CheckDisabled (soap)) != SOAP_OK)
+      return ReturnCode;
+
    /***** Reset game and match *****/
    Gam_ResetGame (&Game);
    Mch_ResetMatch (&Match);
@@ -4578,6 +4688,10 @@ int swad__answerMatchQuestion (struct soap *soap,
    struct Mch_Match Match;
    unsigned QstInd;	// 0 means that the game has not started. First question has index 1.
    struct Mch_UsrAnswer UsrAnswer;
+
+   /***** Check if API is disabled *****/
+   if ((ReturnCode = API_CheckDisabled (soap)) != SOAP_OK)
+      return ReturnCode;
 
    /***** Reset game and match *****/
    Gam_ResetGame (&Game);
@@ -4715,6 +4829,10 @@ int swad__getDirectoryTree (struct soap *soap,
    unsigned long FileSize;
    unsigned long NumBytesRead;
    long GrpCod;
+
+   /***** Check if API is disabled *****/
+   if ((ReturnCode = API_CheckDisabled (soap)) != SOAP_OK)
+      return ReturnCode;
 
    /***** Initializations *****/
    API_Set_gSOAP_RuntimeEnv (soap);
@@ -5045,6 +5163,10 @@ int swad__getFile (struct soap *soap,
    __attribute__((unused)) Exi_Exist_t FileExists;
    __attribute__((unused)) Exi_Exist_t PhotoExists;
 
+   /***** Check if API is disabled *****/
+   if ((ReturnCode = API_CheckDisabled (soap)) != SOAP_OK)
+      return ReturnCode;
+
    /***** Initializations *****/
    API_Set_gSOAP_RuntimeEnv (soap);
    Gbl.WebService.Function = API_getFile;
@@ -5207,6 +5329,10 @@ int swad__getMarks (struct soap *soap,
    char *ContentStr;
    size_t Length;
 
+   /***** Check if API is disabled *****/
+   if ((ReturnCode = API_CheckDisabled (soap)) != SOAP_OK)
+      return ReturnCode;
+
    /***** Initializations *****/
    API_Set_gSOAP_RuntimeEnv (soap);
    Gbl.WebService.Function = API_getMarks;
@@ -5313,6 +5439,10 @@ int swad__getLocation (struct soap *soap,
    MYSQL_RES *mysql_res;
    Exi_Exist_t LocationExists;
 
+   /***** Check if API is disabled *****/
+   if ((ReturnCode = API_CheckDisabled (soap)) != SOAP_OK)
+      return ReturnCode;
+
    /***** Initializations *****/
    API_Set_gSOAP_RuntimeEnv (soap);
    Gbl.WebService.Function = API_getLocation;
@@ -5362,6 +5492,10 @@ int swad__sendMyLocation (struct soap *soap,
    int ReturnCode;
    long ChkCod;
 
+   /***** Check if API is disabled *****/
+   if ((ReturnCode = API_CheckDisabled (soap)) != SOAP_OK)
+      return ReturnCode;
+
    /***** Initializations *****/
    API_Set_gSOAP_RuntimeEnv (soap);
    Gbl.WebService.Function = API_sendMyLocation;
@@ -5408,6 +5542,10 @@ int swad__getLastLocation (struct soap *soap,
    int ReturnCode;
    MYSQL_RES *mysql_res;
    Exi_Exist_t LocationExists;
+
+   /***** Check if API is disabled *****/
+   if ((ReturnCode = API_CheckDisabled (soap)) != SOAP_OK)
+      return ReturnCode;
 
    /***** Initializations *****/
    API_Set_gSOAP_RuntimeEnv (soap);
@@ -5594,4 +5732,18 @@ static void API_ResetLocation (struct soap *soap,
    location->roomShortName[0]        = '\0';
    location->roomFullName            = soap_malloc (soap,1);
    location->roomFullName[0]         = '\0';
+  }
+
+/*****************************************************************************/
+/************************* Check is API is disabled **************************/
+/*****************************************************************************/
+
+static int API_CheckDisabled (struct soap *soap)
+  {
+   if (API_ENABLED)
+      return SOAP_OK;
+
+   return soap_sender_fault (soap,
+			     "API disabled",
+			     "Web services are temporarily disabled");
   }
