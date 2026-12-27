@@ -314,11 +314,17 @@ Exi_Exist_t Rub_DB_CheckIfSimilarRubricExists (const struct Rub_Rubric *Rubric)
 
 unsigned Rub_DB_GetMaxRubricIndexInThisCrs (void)
   {
-   return DB_QuerySELECTUnsigned ("can not get last rubric index",
-				  "SELECT MAX(RubInd)"
-				   " FROM rub_rubrics"
-				  " WHERE CrsCod=%ld",
-				  Gbl.Hie.Node[Hie_CRS].HieCod);
+   static long MaxRubInd = -1L;	// < 0 ==> value not yet read
+
+   /***** If not yet got, read it from the database *****/
+   if (MaxRubInd < 0)
+      MaxRubInd = (long) DB_QuerySELECTUnsigned ("can not get last rubric index",
+						 "SELECT MAX(RubInd)"
+						  " FROM rub_rubrics"
+						 " WHERE CrsCod=%ld",
+						 Gbl.Hie.Node[Hie_CRS].HieCod);
+
+   return (unsigned) MaxRubInd;
   }
 
 /*****************************************************************************/

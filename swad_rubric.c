@@ -111,9 +111,9 @@ static void Rub_ShowRubricMainData (struct Rub_Rubrics *Rubrics,
 				    long SelectedRubCod,
 				    Lay_ShowingOneOrSeveral_t ShowingOneOrSeveral);
 
-static void Rub_PutIconsViewingOneRubric (const void *Rubrics);
-static void Rub_PutIconsEditingOneRubric (const void *Rubrics);
+static void Rub_PutIconsOneRubric (const void *Rubrics);
 static void Rub_PutIconsToRemEditOneRubric (const struct Rub_Rubrics *Rubrics);
+
 static void Rub_WriteAuthor (const struct Rub_Rubric *Rubric);
 
 static void Rub_ExchangeRubrics (unsigned RubIndTop,unsigned RubIndBottom);
@@ -495,12 +495,17 @@ void Rub_ShowOnlyOneRubric (struct Rub_Rubrics *Rubrics,
    extern const char *Txt_Rubric;
    struct Rub_Node *TOS = NULL;
 
-   /***** Begin box *****/
+   /***** Set parameters for forms *****/
    Rubrics->RubCod = Rubric->RubCod;
    Rubrics->RubInd = Rubric->RubInd;
+
+   /***** Get maximum rubric index in this course *****/
+   Rubrics->MaxRubInd = Rub_DB_GetMaxRubricIndexInThisCrs ();
+
+   /***** Begin box *****/
    Box_BoxShadowBegin (Rubric->Title[0] ? Rubric->Title :
 					  Txt_Rubric,
-		       Rub_PutIconsViewingOneRubric,Rubrics,
+		       Rub_PutIconsOneRubric,Rubrics,
 		       Hlp_ASSESSMENT_Rubrics,Box_NOT_CLOSABLE);
 
       /***** Show main data of this rubric *****/
@@ -642,17 +647,10 @@ static void Rub_ShowRubricMainData (struct Rub_Rubrics *Rubrics,
 /*************** Put icons when viewing or editing one rubric ****************/
 /*****************************************************************************/
 
-static void Rub_PutIconsViewingOneRubric (const void *Rubrics)
+static void Rub_PutIconsOneRubric (const void *Rubrics)
   {
    if (Rubrics)
       Rub_PutIconsToRemEditOneRubric (Rubrics);
-  }
-
-static void Rub_PutIconsEditingOneRubric (const void *Rubrics)
-  {
-   if (Rubrics)
-      /***** Icon to view rubric *****/
-      Ico_PutContextualIconToView (ActSeeOneRubTch,NULL,Rub_PutPars,Rubrics);
   }
 
 static void Rub_PutIconsToRemEditOneRubric (const struct Rub_Rubrics *Rubrics)
@@ -669,6 +667,9 @@ static void Rub_PutIconsToRemEditOneRubric (const struct Rub_Rubrics *Rubrics)
 
       /***** Icon to edit rubric *****/
       Ico_PutContextualIconToEdit (ActEdiOneRub,NULL,Rub_PutPars,Rubrics);
+
+      /***** Icon to view rubric *****/
+      Ico_PutContextualIconToView (ActSeeOneRubTch,NULL,Rub_PutPars,Rubrics);
 
       /***** Icon to move up the rubric *****/
       if (Rubrics->RubInd > 1)
@@ -1152,7 +1153,7 @@ void Rub_PutFormsOneRubric (struct Rub_Rubrics *Rubrics,
    extern const char *Txt_Rubric;
    static void (*FunctionToDrawIcons[OldNew_NUM_OLD_NEW]) (const void *Args) =
      {
-      [OldNew_OLD] = Rub_PutIconsEditingOneRubric,
+      [OldNew_OLD] = Rub_PutIconsOneRubric,
       [OldNew_NEW] = NULL,
      };
    static const char **HelpLink[OldNew_NUM_OLD_NEW] =
@@ -1161,6 +1162,10 @@ void Rub_PutFormsOneRubric (struct Rub_Rubrics *Rubrics,
       [OldNew_NEW] = &Hlp_ASSESSMENT_Rubrics_new_rubric,
      };
    struct Rub_Node *TOS = NULL;
+
+   /***** Set parameters for forms *****/
+   Rubrics->RubCod = Rubric->RubCod;
+   Rubrics->RubInd = Rubric->RubInd;
 
    /***** Begin box *****/
    Box_BoxShadowBegin (Rubric->Title[0] ? Rubric->Title :
@@ -1306,7 +1311,6 @@ void Rub_ReceiveRubric (void)
 
       /***** Get parameters *****/
       Rub_GetPars (&Rubrics,&Rubric,Rub_DONT_CHECK_RUB_COD);
-      // Rubrics.Criterion.RubCod = Rubric.RubCod;
       OldNewRubric = Rubric.RubCod > 0 ? OldNew_OLD :
 					 OldNew_NEW;
 

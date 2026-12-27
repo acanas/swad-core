@@ -119,8 +119,7 @@ static void Exa_PutIconsListExams (const void *Exams);
 static void Exa_ShowExamMainData (struct Exa_Exams *Exams,long SelectedExaCod,
 			          Lay_ShowingOneOrSeveral_t ShowingOneOrSeveral);
 
-static void Exa_PutIconsViewingOneExam (const void *Exams);
-static void Exa_PutIconsEditingOneExam (const void *Exams);
+static void Exa_PutIconsOneExam (const void *Exams);
 static void Exa_WriteAuthor (struct Exa_Exam *Exam);
 
 static void Exa_PutIconsToRemEditOneExam (struct Exa_Exams *Exams,
@@ -329,7 +328,7 @@ Usr_Can_t Exa_CheckIfICanEditExams (void)
   }
 
 /*****************************************************************************/
-/***************** Put contextual icons in list of exams *******************/
+/****************** Put contextual icons in list of exams ********************/
 /*****************************************************************************/
 
 static void Exa_PutIconsListExams (const void *Exams)
@@ -362,7 +361,7 @@ static void Exa_PutIconsListExams (const void *Exams)
   }
 
 /*****************************************************************************/
-/****************************** Show one exam ******************************/
+/******************************** Show one exam ******************************/
 /*****************************************************************************/
 
 void Exa_ShowOneExam (void)
@@ -407,7 +406,7 @@ void Exa_ShowOnlyOneExamBegin (struct Exa_Exams *Exams,
    /***** Begin box *****/
    Box_BoxShadowBegin (Exams->Exam.Title[0] ? Exams->Exam.Title :
 					      Txt_Exam,
-		       Exa_PutIconsViewingOneExam,Exams,
+		       Exa_PutIconsOneExam,Exams,
 		       Hlp_ASSESSMENT_Exams,Box_NOT_CLOSABLE);
 
       /***** Show main data of this exam *****/
@@ -600,10 +599,10 @@ static void Exa_ShowExamMainData (struct Exa_Exams *Exams,long SelectedExaCod,
   }
 
 /*****************************************************************************/
-/***************** Put icons when viewing/editing an exam ********************/
+/*************** Put icons when viewing or editing an exam *******************/
 /*****************************************************************************/
 
-static void Exa_PutIconsViewingOneExam (const void *Exams)
+static void Exa_PutIconsOneExam (const void *Exams)
   {
    char *Anchor;
 
@@ -618,22 +617,6 @@ static void Exa_PutIconsViewingOneExam (const void *Exams)
       /***** Free anchor string *****/
       Frm_FreeAnchorStr (&Anchor);
      }
-  }
-
-static void Exa_PutIconsEditingOneExam (const void *Exams)
-  {
-   if (Exams)
-      /***** Icon to view exam *****/
-      Ico_PutContextualIconToView (ActSeeOneExa,NULL,Exa_PutParsOneExam,Exams);
-  }
-
-/*****************************************************************************/
-/*********************** Write the author of an exam ************************/
-/*****************************************************************************/
-
-static void Exa_WriteAuthor (struct Exa_Exam *Exam)
-  {
-   Usr_WriteAuthor1Line (Exam->UsrCod,Exam->Hidden);
   }
 
 /*****************************************************************************/
@@ -671,6 +654,9 @@ static void Exa_PutIconsToRemEditOneExam (struct Exa_Exams *Exams,
       Ico_PutContextualIconToEdit (ActEdiOneExa,NULL,Exa_PutParsOneExam,Exams);
      }
 
+   /***** Icon to view exam *****/
+   Ico_PutContextualIconToView (ActSeeOneExa,NULL,Exa_PutParsOneExam,Exams);
+
    /***** Put icon to view results of sessions in exam *****/
    if (ActionShowResults[Gbl.Usrs.Me.Role.Logged])
       Ico_PutContextualIconToShowResults (ActionShowResults[Gbl.Usrs.Me.Role.Logged],
@@ -682,7 +668,16 @@ static void Exa_PutIconsToRemEditOneExam (struct Exa_Exams *Exams,
   }
 
 /*****************************************************************************/
-/******************* Put parameters to create a new exam *******************/
+/*********************** Write the author of an exam *************************/
+/*****************************************************************************/
+
+static void Exa_WriteAuthor (struct Exa_Exam *Exam)
+  {
+   Usr_WriteAuthor1Line (Exam->UsrCod,Exam->Hidden);
+  }
+
+/*****************************************************************************/
+/******************* Put parameters to create a new exam *********************/
 /*****************************************************************************/
 
 static void Exa_PutParsAllExams (const void *Exams)
@@ -1254,7 +1249,7 @@ void Exa_PutFormsOneExam (struct Exa_Exams *Exams,OldNew_OldNew_t OldNewExam)
    extern const char *Txt_Exam;
    static void (*FunctionToDrawIcons[OldNew_NUM_OLD_NEW]) (const void *Args) =
      {
-      [OldNew_OLD] = Exa_PutIconsEditingOneExam,
+      [OldNew_OLD] = Exa_PutIconsOneExam,
       [OldNew_NEW] = NULL,
      };
    static const char **HelpLink[OldNew_NUM_OLD_NEW] =

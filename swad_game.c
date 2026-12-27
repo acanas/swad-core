@@ -121,11 +121,11 @@ static void Gam_PutParsAllGames (const void *Games);
 static void Gam_ShowGameMainData (struct Gam_Games *Games,
 				  Lay_ShowingOneOrSeveral_t ShowingOneOrSeveral);
 
-static void Gam_PutIconsViewingOneGame (const void *Games);
-static void Gam_WriteAuthor (const struct Gam_Game *Game);
-
+static void Gam_PutIconsOneGame (const void *Games);
 static void Gam_PutIconsToRemEditOneGame (const struct Gam_Games *Games,
 					  const char *Anchor);
+
+static void Gam_WriteAuthor (const struct Gam_Game *Game);
 
 static void Gam_PutParsOneQst (const void *Games);
 static void Gam_PutParsAllGames (const void *Games);
@@ -136,6 +136,8 @@ static void Gam_RemoveGameFromAllTables (long GamCod);
 
 static void Gam_HideUnhideGame (HidVis_HiddenOrVisible_t HiddenOrVisible);
 
+static void Gam_PutFormsOneGame (struct Gam_Games *Games,
+				 OldNew_OldNew_t OldNewGame);
 static void Gam_PutFormEditionGame (struct Gam_Games *Games,
 				    char Txt[Cns_MAX_BYTES_TEXT + 1],
 			            OldNew_OldNew_t OldNewGame);
@@ -452,7 +454,7 @@ void Gam_ShowOnlyOneGameBegin (struct Gam_Games *Games,
    /***** Begin box *****/
    Box_BoxShadowBegin (Games->Game.Title[0] ? Games->Game.Title :
 					      Txt_Game,
-		       Gam_PutIconsViewingOneGame,Games,
+		       Gam_PutIconsOneGame,Games,
 		       Hlp_ASSESSMENT_Games,Box_NOT_CLOSABLE);
 
       /***** Show main data of this game *****/
@@ -670,7 +672,7 @@ static void Gam_ShowGameMainData (struct Gam_Games *Games,
 /**************** Put icons when viewing or editing one game *****************/
 /*****************************************************************************/
 
-static void Gam_PutIconsViewingOneGame (const void *Games)
+static void Gam_PutIconsOneGame (const void *Games)
   {
    char *Anchor = NULL;
 
@@ -685,15 +687,6 @@ static void Gam_PutIconsViewingOneGame (const void *Games)
       /***** Free anchor string *****/
       Frm_FreeAnchorStr (&Anchor);
      }
-  }
-
-/*****************************************************************************/
-/************************ Write the author of a game *************************/
-/*****************************************************************************/
-
-static void Gam_WriteAuthor (const struct Gam_Game *Game)
-  {
-   Usr_WriteAuthor1Line (Game->UsrCod,Game->Hidden);
   }
 
 /*****************************************************************************/
@@ -743,6 +736,15 @@ static void Gam_PutIconsToRemEditOneGame (const struct Gam_Games *Games,
 
    /***** Link to get resource link *****/
    Ico_PutContextualIconToGetLink (ActReqLnkGam,NULL,Gam_PutParsOneGame,Games);
+  }
+
+/*****************************************************************************/
+/************************ Write the author of a game *************************/
+/*****************************************************************************/
+
+static void Gam_WriteAuthor (const struct Gam_Game *Game)
+  {
+   Usr_WriteAuthor1Line (Game->UsrCod,Game->Hidden);
   }
 
 /*****************************************************************************/
@@ -1266,15 +1268,15 @@ void Gam_ReqCreatOrEditGame (void)
 /********************* Put forms to create/edit a game ***********************/
 /*****************************************************************************/
 
-void Gam_PutFormsOneGame (struct Gam_Games *Games,
-			  OldNew_OldNew_t OldNewGame)
+static void Gam_PutFormsOneGame (struct Gam_Games *Games,
+				 OldNew_OldNew_t OldNewGame)
   {
    extern const char *Hlp_ASSESSMENT_Games_edit_game;
    extern const char *Hlp_ASSESSMENT_Games_new_game;
    extern const char *Txt_Game;
    static void (*FunctionToDrawIcons[OldNew_NUM_OLD_NEW]) (const void *Args) =
      {
-      [OldNew_OLD] = Gam_PutIconsViewingOneGame,
+      [OldNew_OLD] = Gam_PutIconsOneGame,
       [OldNew_NEW] = NULL,
      };
    static const char **HelpLink[OldNew_NUM_OLD_NEW] =

@@ -136,7 +136,6 @@ void Gam_UnhideGame (void);
 void Gam_ListGame (void);
 
 void Gam_ReqCreatOrEditGame (void);
-void Gam_PutFormsOneGame (struct Gam_Games *Games,OldNew_OldNew_t OldNewGame);
 void Gam_ReceiveGame (void);
 
 void Gam_ReqSelectQstsToAddToGame (void);
