@@ -434,6 +434,7 @@ static void Rsc_GetResourceTitleFromLink (const struct Rsc_Link *Link,
    extern const char *Txt_Control_of_class_attendance;
    extern const char *Txt_Course_forum;
    extern const char *Txt_Surveys;
+   extern const char *Txt_Invalid_link;
    static void (*GetTitle[Rsc_NUM_TYPES]) (long Cod,char *Title,size_t TitleSize) =
      {
       [Rsc_NONE		] = NULL,
@@ -500,14 +501,14 @@ static void Rsc_GetResourceTitleFromLink (const struct Rsc_Link *Link,
 	 if (GetTitle[Link->Type])
 	    GetTitle[Link->Type] (Link->Cod,Title,Rsc_MAX_BYTES_RESOURCE_TITLE);
 	 else
-	    Ale_ShowAlert (Ale_ERROR,"Not implemented!");
+	    Ale_ShowAlert (Ale_ERROR,Txt_Invalid_link);
 	}
       else
 	{
 	 if (GenericTitle[Link->Type])
 	    Str_Copy (Title,*(GenericTitle[Link->Type]),Rsc_MAX_BYTES_RESOURCE_TITLE);
 	 else
-	    Ale_ShowAlert (Ale_ERROR,"Not implemented!");
+	    Ale_ShowAlert (Ale_ERROR,Txt_Invalid_link);
 	}
      }
   }

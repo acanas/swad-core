@@ -80,7 +80,6 @@ struct Rub_Rubrics
 					// ...or it needs to be read?
    unsigned Num;			// Total number of rubrics
    long *Lst;				// List of rubric codes
-   unsigned ThisPage;
    long RubCod;				// Selected/current rubric code
    unsigned RubInd;			// Current rubric index
    unsigned MaxRubInd;			// Maximum rubric index in this course

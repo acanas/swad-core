@@ -91,8 +91,10 @@ static void RubCri_ListOneOrMoreCriteriaForEdition (struct Rub_Rubrics *Rubrics,
 static void RubCri_WriteIndex (const struct RubCri_Criterion *Criterion);
 static void RubCri_WriteTitle (const struct RubCri_Criterion *Criterion);
 static void RubCri_WriteLink (const struct RubCri_Criterion *Criterion);
+static bool RubCri_CheckIfLinkIsValid (const struct Rsc_Link *Link);
 static void RubCri_ShowClipboardToChangeLink (const struct Rsc_Link *CurrentLink,
 					      HTM_Attributes_t Attributes);
+static bool RubCri_CheckIfLinkIsValid (const struct Rsc_Link *Link);
 static void RubCri_WriteMinimumMaximum (const struct RubCri_Criterion *Criterion);
 static void RubCri_WriteWeight (const struct RubCri_Criterion *Criterion);
 static void RubCri_WriteTotalLabel (unsigned ColSpan);
@@ -808,8 +810,13 @@ static void RubCri_WriteTitle (const struct RubCri_Criterion *Criterion)
 
 static void RubCri_WriteLink (const struct RubCri_Criterion *Criterion)
   {
+   extern const char *Txt_Invalid_link;
+
    HTM_TD_Begin ("class=\"LT DAT_%s\"",The_GetSuffix ());
-      Rsc_WriteLinkName (&Criterion->Link,Frm_DONT_PUT_FORM);
+      if (RubCri_CheckIfLinkIsValid (&Criterion->Link))
+         Rsc_WriteLinkName (&Criterion->Link,Frm_DONT_PUT_FORM);
+      else
+         Ale_ShowAlert (Ale_ERROR,Txt_Invalid_link);
    HTM_TD_End ();
   }
 
@@ -820,7 +827,6 @@ static void RubCri_WriteLink (const struct RubCri_Criterion *Criterion)
 static void RubCri_ShowClipboardToChangeLink (const struct Rsc_Link *CurrentLink,
 					      HTM_Attributes_t Attributes)
   {
-   extern struct Rsc_Property Rsc_Properties[Rsc_NUM_TYPES];
    static struct Rsc_Link EmptyLink =
      {
       .Type = Rsc_NONE,
@@ -830,26 +836,30 @@ static void RubCri_ShowClipboardToChangeLink (const struct Rsc_Link *CurrentLink
    unsigned NumLink;
    unsigned NumLinks;
    struct Rsc_Link Link;
-   bool CurrentLinkValid;
 
    /***** Begin list *****/
    HTM_UL_Begin ("class=\"RSC_CLIPBOARD\"");
 
       if (CurrentLink)	// Editing an existing element
 	{
-	 CurrentLinkValid = CurrentLink->Type == Rsc_NONE ||
-			    (Rsc_Properties[CurrentLink->Type].HasScoreForRubrics == Rsc_HAS_SCORE_FOR_RUBRICS &&
-			     CurrentLink->Cod > 0);	// Only specific links, no generic links
-
          /***** Current link (empty or not) *****/
-	 if (CurrentLinkValid)
+	 if (RubCri_CheckIfLinkIsValid (CurrentLink))
+	   {
+	    /* Current (valid) link */
 	    Rsc_WriteRowClipboard (CurrentLink,HTM_CHECKED);
+
+	    if (CurrentLink->Type != Rsc_NONE)
+	       /* Row with empty link to remove the current link */
+	       Rsc_WriteRowClipboard (&EmptyLink,Attributes);
+	   }
 	 else
+	   {
+	    /* Current (invalid) link */
 	    Rsc_WriteInvalidRowClipboard ();
 
-	 /***** Row with empty link to remove the current link *****/
-	 if (CurrentLink->Type != Rsc_NONE || !CurrentLinkValid)
+	    /* Row with empty link to remove the current link */
 	    Rsc_WriteRowClipboard (&EmptyLink,Attributes);
+	   }
 	}
       else		// Inside form to create a new element
 	 /***** Row with empty link *****/
@@ -862,14 +872,26 @@ static void RubCri_ShowClipboardToChangeLink (const struct Rsc_Link *CurrentLink
 	   NumLink++)
 	{
 	 Rsc_GetLinkDataFromRow (mysql_res,&Link);
-	 if (Rsc_Properties[Link.Type].HasScoreForRubrics == Rsc_HAS_SCORE_FOR_RUBRICS &&
-	     Link.Cod > 0)	// Only specific links, no generic links
+	 if (RubCri_CheckIfLinkIsValid (&Link))
 	    Rsc_WriteRowClipboard (&Link,Attributes);
 	}
       DB_FreeMySQLResult (&mysql_res);
 
    /***** End list *****/
    HTM_UL_End ();
+  }
+
+/*****************************************************************************/
+/******** Check if a resource link is valid as criterion in a rubric *********/
+/*****************************************************************************/
+
+static bool RubCri_CheckIfLinkIsValid (const struct Rsc_Link *Link)
+  {
+   extern struct Rsc_Property Rsc_Properties[Rsc_NUM_TYPES];
+
+   return Link->Type == Rsc_NONE ||	// Criterion filled out by hand by a teacher
+	  (Rsc_Properties[Link->Type].HasScoreForRubrics == Rsc_HAS_SCORE_FOR_RUBRICS &&
+	   Link->Cod > 0);		// Only specific links, no generic links
   }
 
 /*****************************************************************************/

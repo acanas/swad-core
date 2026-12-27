@@ -69,7 +69,6 @@ static const char *Pag_ParNumPag[Pag_NUM_WHAT_PAGINATE] =
    [Pag_PROJECTS         ] = "NumPagPrj",
    [Pag_EXAMS            ] = "NumPagExa",
    [Pag_GAMES            ] = "NumPagGam",
-   [Pag_RUBRICS          ] = "NumPagRub",
    [Pag_ATT_EVENTS       ] = "NumPagAtt",
    [Pag_THREADS_FORUM    ] = "NumPagThr",
    [Pag_POSTS_FORUM      ] = "NumPagPst",
@@ -203,10 +202,6 @@ void Pag_WriteLinksToPages (Pag_WhatPaginate_t WhatPaginate,
 		  MyAllGrps = Grp_GetParMyAllGrps ();
 		  Grp_PutParMyAllGrps (&MyAllGrps);
                break;
-            case Pag_RUBRICS:
-               Frm_BeginFormAnchor (ActSeeAllRubTch,Pagination->Anchor);
-		  Pag_PutParPagNum (WhatPaginate,1);
-               break;
             case Pag_ATT_EVENTS:
                Frm_BeginFormAnchor (ActSeeAllAtt,Pagination->Anchor);
 		  Pag_PutParPagNum (WhatPaginate,1);
@@ -327,10 +322,6 @@ void Pag_WriteLinksToPages (Pag_WhatPaginate_t WhatPaginate,
 				   ((struct Gam_Games *) Context)->SelectedOrder);
 		  MyAllGrps = Grp_GetParMyAllGrps ();
 		  Grp_PutParMyAllGrps (&MyAllGrps);
-               break;
-            case Pag_RUBRICS:
-               Frm_BeginFormAnchor (ActSeeAllRubTch,Pagination->Anchor);
-		  Pag_PutParPagNum (WhatPaginate,Pagination->LeftPage);
                break;
             case Pag_ATT_EVENTS:
                Frm_BeginFormAnchor (ActSeeAllAtt,Pagination->Anchor);
@@ -455,10 +446,6 @@ void Pag_WriteLinksToPages (Pag_WhatPaginate_t WhatPaginate,
 				   ((struct Gam_Games *) Context)->SelectedOrder);
 		  MyAllGrps = Grp_GetParMyAllGrps ();
 		  Grp_PutParMyAllGrps (&MyAllGrps);
-	       break;
-	    case Pag_RUBRICS:
-	       Frm_BeginFormAnchor (ActSeeAllRubTch,Pagination->Anchor);
-		  Pag_PutParPagNum (WhatPaginate,NumPage);
 	       break;
 	    case Pag_ATT_EVENTS:
 	       Frm_BeginFormAnchor (ActSeeAllAtt,Pagination->Anchor);
@@ -591,10 +578,6 @@ void Pag_WriteLinksToPages (Pag_WhatPaginate_t WhatPaginate,
 		  MyAllGrps = Grp_GetParMyAllGrps ();
 		  Grp_PutParMyAllGrps (&MyAllGrps);
                break;
-            case Pag_RUBRICS:
-               Frm_BeginFormAnchor (ActSeeAllRubTch,Pagination->Anchor);
-		  Pag_PutParPagNum (WhatPaginate,Pagination->RightPage);
-               break;
             case Pag_ATT_EVENTS:
                Frm_BeginFormAnchor (ActSeeAllAtt,Pagination->Anchor);
 		  Pag_PutParPagNum (WhatPaginate,Pagination->RightPage);
@@ -716,10 +699,6 @@ void Pag_WriteLinksToPages (Pag_WhatPaginate_t WhatPaginate,
 				   ((struct Gam_Games *) Context)->SelectedOrder);
 		  MyAllGrps = Grp_GetParMyAllGrps ();
 		  Grp_PutParMyAllGrps (&MyAllGrps);
-               break;
-            case Pag_RUBRICS:
-               Frm_BeginFormAnchor (ActSeeAllRubTch,Pagination->Anchor);
-		  Pag_PutParPagNum (WhatPaginate,Pagination->NumPags);
                break;
             case Pag_ATT_EVENTS:
                Frm_BeginFormAnchor (ActSeeAllAtt,Pagination->Anchor);

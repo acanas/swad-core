@@ -40,7 +40,6 @@
 #include "swad_form.h"
 #include "swad_global.h"
 #include "swad_ID.h"
-#include "swad_pagination.h"
 #include "swad_parameter.h"
 #include "swad_parameter_code.h"
 #include "swad_photo.h"
@@ -101,8 +100,7 @@ static void Rub_SeeAllRubrics (Act_Action_t NextAction);
 
 static void Rub_PutIconsSelectUsrs (const void *Rubrics);
 static void Rub_PutIconsListRubrics (const void *Rubrics);
-static void Rub_PutIconToCreateNewRubric (const struct Rub_Rubrics *Rubrics);
-static void Rub_PutParsToCreateNewRubric (const void *Rubrics);
+static void Rub_PutIconToCreateNewRubric (void);
 static void Rub_PutParsToListUsrsRubrics (__attribute__((unused)) const void *Args);
 
 static void Rub_SeeOneRubric (Act_Action_t NextAction);
@@ -171,7 +169,6 @@ void Rub_ResetRubrics (struct Rub_Rubrics *Rubrics)
    Rubrics->LstReadStatus = Cac_INVALID;// List not read from database
    Rubrics->Num           = 0;		// Total number of rubrics
    Rubrics->Lst           = NULL;	// List of rubrics
-   Rubrics->ThisPage      = 0;
    Rubrics->RubCod	  = -1L;
    Rubrics->RubInd	  = 0;
    Rubrics->MaxRubInd	  = 0;
@@ -254,7 +251,6 @@ void Rub_ListAllRubrics (struct Rub_Rubrics *Rubrics,Act_Action_t NextAction)
    extern const char *Txt_Rubrics;
    extern const char *Txt_Rubric;
    extern const char *Txt_No_rubrics;
-   struct Pag_Pagination Pagination;
    unsigned NumRubric;
    struct Rub_Rubric Rubric;
    long SelectedRubCod = Rubrics->RubCod;
@@ -265,18 +261,9 @@ void Rub_ListAllRubrics (struct Rub_Rubrics *Rubrics,Act_Action_t NextAction)
    /***** Get maximum rubric index *****/
    Rubrics->MaxRubInd = Rub_DB_GetMaxRubricIndexInThisCrs ();
 
-   /***** Compute variables related to pagination *****/
-   Pagination.NumItems = Rubrics->Num;
-   Pagination.ThisPage = Rubrics->ThisPage;
-   Pag_CalculatePagination (&Pagination);
-   Rubrics->ThisPage = Pagination.ThisPage;
-
    /***** Begin box *****/
    Box_BoxBegin (Txt_Rubrics,Rub_PutIconsListRubrics,Rubrics,
                  Hlp_ASSESSMENT_Rubrics,Box_NOT_CLOSABLE);
-
-      /***** Write links to pages *****/
-      Pag_WriteLinksToPagesCentered (Pag_RUBRICS,&Pagination,Rubrics,-1L);
 
       if (Rubrics->Num)
 	{
@@ -292,15 +279,15 @@ void Rub_ListAllRubrics (struct Rub_Rubrics *Rubrics,Act_Action_t NextAction)
 	    HTM_TR_End ();
 
 	    /***** Write all rubrics *****/
-	    for (NumRubric  = Pagination.FirstItemVisible;
-		 NumRubric <= Pagination.LastItemVisible;
+	    for (NumRubric = 0;
+		 NumRubric < Rubrics->Num;
 		 NumRubric++)
 	      {
 	       /***** Allocate memory for rubric *****/
 	       Rub_RubricConstructor (&Rubric);
 
 		  /***** Get rubric data *****/
-		  Rubric.RubCod = Rubrics->Lst[NumRubric - 1];
+		  Rubric.RubCod = Rubrics->Lst[NumRubric];
 		  Rub_GetRubricDataByCod (&Rubric);
 
 		  /***** Show main data of this rubric *****/
@@ -316,9 +303,6 @@ void Rub_ListAllRubrics (struct Rub_Rubrics *Rubrics,Act_Action_t NextAction)
 	}
       else	// No rubrics created
 	 Ale_ShowAlert (Ale_INFO,Txt_No_rubrics);
-
-      /***** Write again links to pages *****/
-      Pag_WriteLinksToPagesCentered (Pag_RUBRICS,&Pagination,Rubrics,-1L);
 
    /***** End box *****/
    Box_BoxEnd ();
@@ -404,7 +388,7 @@ static void Rub_PutIconsListRubrics (const void *Rubrics)
       if (ICanEditRubrics == Usr_CAN)
 	{
          /***** Put icon to create a new rubric *****/
-	 Rub_PutIconToCreateNewRubric ((const struct Rub_Rubrics *) Rubrics);
+	 Rub_PutIconToCreateNewRubric ();
 
 	 /***** Put icon to view resource clipboard *****/
 	 Rsc_PutIconToViewClipboard ();
@@ -440,20 +424,9 @@ static void Rub_PutIconsListRubrics (const void *Rubrics)
 /********************** Put icon to create a new rubric **********************/
 /*****************************************************************************/
 
-static void Rub_PutIconToCreateNewRubric (const struct Rub_Rubrics *Rubrics)
+static void Rub_PutIconToCreateNewRubric (void)
   {
-   Ico_PutContextualIconToAdd (ActFrmNewRub,NULL,
-                               Rub_PutParsToCreateNewRubric,Rubrics);
-  }
-
-/*****************************************************************************/
-/******************* Put parameters to create a new rubric *******************/
-/*****************************************************************************/
-
-static void Rub_PutParsToCreateNewRubric (const void *Rubrics)
-  {
-   if (Rubrics)
-      Pag_PutParPagNum (Pag_RUBRICS,((struct Rub_Rubrics *) Rubrics)->ThisPage);
+   Ico_PutContextualIconToAdd (ActFrmNewRub,NULL,NULL,NULL);
   }
 
 /*****************************************************************************/
@@ -732,10 +705,7 @@ static void Rub_WriteAuthor (const struct Rub_Rubric *Rubric)
 void Rub_PutPars (const void *Rubrics)
   {
    if (Rubrics)
-     {
       ParCod_PutPar (ParCod_Rub,((struct Rub_Rubrics *) Rubrics)->RubCod);
-      Pag_PutParPagNum (Pag_RUBRICS,((struct Rub_Rubrics *) Rubrics)->ThisPage);
-     }
   }
 
 /*****************************************************************************/
@@ -750,9 +720,6 @@ void Rub_GetPars (struct Rub_Rubrics *Rubrics,struct Rub_Rubric *Rubric,
       [Rub_DONT_CHECK_RUB_COD] = ParCod_GetPar,
       [Rub_CHECK_RUB_COD     ] = ParCod_GetAndCheckPar,
      };
-
-   /***** Get other parameters *****/
-   Rubrics->ThisPage = Pag_GetParPagNum (Pag_RUBRICS);
 
    /***** Get rubric code *****/
    Rubrics->RubCod = Rubric->RubCod = GetRubCod[CheckRubCod] (ParCod_Rub);
