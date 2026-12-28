@@ -31,7 +31,6 @@
 
 #include "swad_action_list.h"
 #include "swad_button.h"
-// #include "swad_constant.h"
 #include "swad_cryptography.h"
 #include "swad_language.h"
 #include "swad_parameter_code.h"

@@ -28,6 +28,8 @@
 /********************************** Headers **********************************/
 /*****************************************************************************/
 
+#include <stdbool.h>		// For boolean type
+
 #include "swad_cache.h"
 #include "swad_config.h"
 #include "swad_constant.h"
@@ -336,12 +338,6 @@ struct Usr_SelectedUsrs
    Cac_Status_t Status;		// If lists are already filled/readed
    char *ParSuffix;
    Usr_ListUsrsAction_t Action;	// What action I have selected to do with these selected users
-  };
-
-struct Usr_ListUsrCods
-  {
-   long *Lst;		// List of users' codes
-   unsigned NumUsrs;	// Number of users in the list
   };
 
 #endif
