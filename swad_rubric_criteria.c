@@ -72,7 +72,8 @@ extern struct Globals Gbl;
 static void RubCri_PutParsOneCriterion (const void *Rubrics);
 
 static void RubCri_PutFormNewCriterion (struct Rub_Rubrics *Rubrics,
-				        unsigned MaxCriInd);
+				        unsigned MaxCriInd,
+				        const struct RubCri_Criterion *LastEditedCriterion);
 static void RubCri_ReceiveCriterionFieldsFromForm (struct RubCri_Criterion *Criterion);
 static Err_SuccessOrError_t RubCri_CheckCriterionTitleReceivedFromForm (const struct RubCri_Criterion *Criterion,
                                      					const char NewTitle[RubCri_MAX_BYTES_TITLE + 1]);
@@ -161,9 +162,11 @@ void RubCri_GetCriterionDataByCod (struct RubCri_Criterion *Criterion)
 /*****************************************************************************/
 /*************** Put a form to create/edit a rubric criterion ****************/
 /*****************************************************************************/
+// The new criterion is filled with the values of the last edited criterion
 
 static void RubCri_PutFormNewCriterion (struct Rub_Rubrics *Rubrics,
-				        unsigned MaxCriInd)
+				        unsigned MaxCriInd,
+				        const struct RubCri_Criterion *LastEditedCriterion)
   {
    extern const char *Rub_ParValues[Rub_NUM_VALUES];
    struct RubCri_Criterion Criterion;
@@ -192,7 +195,7 @@ static void RubCri_PutFormNewCriterion (struct Rub_Rubrics *Rubrics,
 
 	 /***** Title *****/
 	 HTM_TD_Begin ("class=\"LT\"");
-	    HTM_INPUT_TEXT ("Title",RubCri_MAX_CHARS_TITLE,Criterion.Title,
+	    HTM_INPUT_TEXT ("Title",RubCri_MAX_CHARS_TITLE,LastEditedCriterion->Title,
 			    HTM_REQUIRED,
 			    "id=\"Title\" class=\"INPUT_FULL_NAME INPUT_%s\"",
 			    The_GetSuffix ());
@@ -211,7 +214,7 @@ static void RubCri_PutFormNewCriterion (struct Rub_Rubrics *Rubrics,
 	    HTM_TD_Begin ("class=\"RT\"");
 	       HTM_INPUT_FLOAT (Rub_ParValues[ValueRange],
 				-DBL_MAX,DBL_MAX,Rub_SCORE_STEP,
-				Criterion.Values[ValueRange],
+				LastEditedCriterion->Values[ValueRange],
 				HTM_REQUIRED,
 				" class=\"INPUT_FLOAT INPUT_%s\"",The_GetSuffix ());
 	    HTM_TD_End ();
@@ -223,7 +226,7 @@ static void RubCri_PutFormNewCriterion (struct Rub_Rubrics *Rubrics,
 			     RubCri_WEIGHT_MIN,
 			     RubCri_WEIGHT_MAX,
 			     RubCri_WEIGHT_STEP,
-			     Criterion.Weight,
+			     LastEditedCriterion->Weight,
 			     HTM_REQUIRED,
 			     " class=\"INPUT_FLOAT INPUT_%s\"",The_GetSuffix ());
 	 HTM_TD_End ();
@@ -264,6 +267,7 @@ void RubCri_ReceiveNewCriterion (void)
 
       /***** If I can edit rubrics ==> receive criterion from form *****/
       RubCri_ReceiveCriterionFieldsFromForm (&Criterion);
+      Criterion.RubCod = Rubric.RubCod;
 
       if (RubCri_CheckCriterionTitleReceivedFromForm (&Criterion,
 						      Criterion.Title) == Err_SUCCESS)
@@ -273,7 +277,7 @@ void RubCri_ReceiveNewCriterion (void)
 	}
 
       /***** Show current rubric and its criteria *****/
-      Rub_PutFormsOneRubric (&Rubrics,&Rubric,OldNew_OLD);
+      Rub_PutFormsOneRubric (&Rubrics,&Rubric,&Criterion,OldNew_OLD);
 
    /***** Free memory used for rubric *****/
    Rub_RubricDestructor (&Rubric);
@@ -320,17 +324,14 @@ static Err_SuccessOrError_t RubCri_CheckCriterionTitleReceivedFromForm (const st
    /***** Check if title is correct *****/
    if (NewTitle[0])	// If there's an criterion title
      {
-      /***** Check if old and new titles are the same
-	     (this happens when return is pressed without changes) *****/
-      if (strcmp (Criterion->Title,NewTitle))	// Different titles
-	 /* If title of criterion was in database... */
-	 if (Rub_DB_CheckIfSimilarCriterionExists (Criterion,NewTitle) == Exi_EXISTS)
-	   {
-	    SuccessOrError = Err_ERROR;
-	    Ale_ShowAlert (Ale_WARNING,
-			   Txt_Already_existed_a_criterion_in_this_rubric_with_the_title_X,
-			   Criterion->Title);
-	   }
+      /* If title of criterion was in database... */
+      if (Rub_DB_CheckIfSimilarCriterionExists (Criterion,NewTitle) == Exi_EXISTS)
+	{
+	 SuccessOrError = Err_ERROR;
+	 Ale_ShowAlert (Ale_WARNING,
+			Txt_Already_existed_a_criterion_in_this_rubric_with_the_title_X,
+			Criterion->Title);
+	}
      }
    else	// If there is not a criterion title
      {
@@ -379,7 +380,7 @@ void RubCri_ChangeTitle (void)
 	}
 
       /***** Show current rubric and its criteria *****/
-      Rub_PutFormsOneRubric (&Rubrics,&Rubric,OldNew_OLD);
+      Rub_PutFormsOneRubric (&Rubrics,&Rubric,&Criterion,OldNew_OLD);
 
    /***** Free memory used for rubric *****/
    Rub_RubricDestructor (&Rubric);
@@ -437,7 +438,7 @@ static void RubCri_ChangeValueCriterion (Rub_ValueRange_t ValueRange)
       Rub_DB_UpdateCriterionValue (&Criterion,ValueRange);
 
       /***** Show current rubric and its criteria *****/
-      Rub_PutFormsOneRubric (&Rubrics,&Rubric,OldNew_OLD);
+      Rub_PutFormsOneRubric (&Rubrics,&Rubric,&Criterion,OldNew_OLD);
 
    /***** Free memory used for rubric *****/
    Rub_RubricDestructor (&Rubric);
@@ -483,7 +484,7 @@ void RubCri_ChangeWeight (void)
       Rub_DB_UpdateCriterionWeight (&Criterion);
 
       /***** Show current rubric and its criteria *****/
-      Rub_PutFormsOneRubric (&Rubrics,&Rubric,OldNew_OLD);
+      Rub_PutFormsOneRubric (&Rubrics,&Rubric,&Criterion,OldNew_OLD);
 
    /***** Free memory used for rubric *****/
    Rub_RubricDestructor (&Rubric);
@@ -539,7 +540,8 @@ void RubCri_ListCriteriaForSeeing (long RubCod)
 /*****************************************************************************/
 
 void RubCri_ListCriteriaForEdition (struct Rub_Rubrics *Rubrics,
-				    const struct Rub_Rubric *Rubric)
+				    const struct Rub_Rubric *Rubric,
+				    const struct RubCri_Criterion *LastEditedCriterion)
   {
    extern const char *Hlp_ASSESSMENT_Rubrics_criteria;
    extern const char *Txt_Assessment_criteria;
@@ -566,7 +568,7 @@ void RubCri_ListCriteriaForEdition (struct Rub_Rubrics *Rubrics,
 
       /***** Put forms to create/edit a criterion *****/
       if (ICanEditCriteria == Usr_CAN)
-	 RubCri_PutFormNewCriterion (Rubrics,MaxCriInd);
+	 RubCri_PutFormNewCriterion (Rubrics,MaxCriInd,LastEditedCriterion);
 
    /***** End box *****/
    Box_BoxEnd ();
@@ -1428,7 +1430,7 @@ void RubCri_ReqRemCriterion (void)
 			   Criterion.Title);
 
       /***** Show current rubric and its criteria *****/
-      Rub_PutFormsOneRubric (&Rubrics,&Rubric,OldNew_OLD);
+      Rub_PutFormsOneRubric (&Rubrics,&Rubric,&Criterion,OldNew_OLD);
 
    /***** Free memory used for rubric *****/
    Rub_RubricDestructor (&Rubric);
@@ -1470,7 +1472,7 @@ void RubCri_RemoveCriterion (void)
       Ale_ShowAlert (Ale_SUCCESS,Txt_Criterion_removed);
 
       /***** Show current rubric and its criteria *****/
-      Rub_PutFormsOneRubric (&Rubrics,&Rubric,OldNew_OLD);
+      Rub_PutFormsOneRubric (&Rubrics,&Rubric,&Criterion,OldNew_OLD);
 
    /***** Free memory used for rubric *****/
    Rub_RubricDestructor (&Rubric);
@@ -1520,7 +1522,7 @@ void RubCri_MoveUpCriterion (void)
 	 Err_MovementNotAllowed ();
 
       /***** Show current rubric and its criteria *****/
-      Rub_PutFormsOneRubric (&Rubrics,&Rubric,OldNew_OLD);
+      Rub_PutFormsOneRubric (&Rubrics,&Rubric,&Criterion,OldNew_OLD);
 
    /***** Free memory used for rubric *****/
    Rub_RubricDestructor (&Rubric);
@@ -1574,7 +1576,7 @@ void RubCri_MoveDownCriterion (void)
 	 Err_MovementNotAllowed ();
 
       /***** Show current rubric and its criteria *****/
-      Rub_PutFormsOneRubric (&Rubrics,&Rubric,OldNew_OLD);
+      Rub_PutFormsOneRubric (&Rubrics,&Rubric,&Criterion,OldNew_OLD);
 
    /***** Free memory used for rubric *****/
    Rub_RubricDestructor (&Rubric);
@@ -1594,8 +1596,6 @@ static void RubCri_GetAndCheckRubricAndCriterion (struct Rub_Rubrics *Rubrics,
 
    /***** Get rubric data from database *****/
    Rub_GetRubricDataByCod (Rubric);
-   if (Rubric->HieCod != Gbl.Hie.Node[Hie_CRS].HieCod)
-      Err_WrongRubricExit ();
 
    /***** Get criterion data from database *****/
    RubCri_GetCriterionDataByCod (Criterion);
@@ -1683,7 +1683,7 @@ void RubCri_ChangeLink (void)
 	}
 
       /***** Show current rubric and its criteria *****/
-      Rub_PutFormsOneRubric (&Rubrics,&Rubric,OldNew_OLD);
+      Rub_PutFormsOneRubric (&Rubrics,&Rubric,&Criterion,OldNew_OLD);
 
    /***** Free memory used for rubric *****/
    Rub_RubricDestructor (&Rubric);

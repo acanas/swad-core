@@ -236,10 +236,8 @@ static API_Role_t API_RolRole_to_SvcRole[Rol_NUM_ROLES] =
 static void API_Set_gSOAP_RuntimeEnv (struct soap *soap);
 static void API_FreeSoapContext (struct soap *soap);
 
-static int API_GetPlgCodFromAppKey (struct soap *soap,
-                                    const char *appKey);
-static int API_CheckIdSession (struct soap *soap,
-			       const char *IdSes);
+static int API_GetPlgCodFromAppKey (struct soap *soap,const char *appKey);
+static int API_CheckIdSession (struct soap *soap,const char *IdSes);
 static int API_CheckAPIKey (char APIKey[API_BYTES_KEY + 1]);
 
 static int API_CheckCourseAndGroupCodes (struct soap *soap,
@@ -390,14 +388,35 @@ static void API_FreeSoapContext (struct soap *soap)
 /****** is one of the application keys allowed in the plugins          *******/
 /*****************************************************************************/
 
-static int API_GetPlgCodFromAppKey (struct soap *soap,
-                                    const char *appKey)
+static int API_GetPlgCodFromAppKey (struct soap *soap,const char *appKey)
   {
+   char *appKeyDB;
+   size_t MaxBytes;
+
+   /***** Escape appKey to use it in database query *****/
+   if (appKey)
+      MaxBytes = strlen (appKey) * Cns_MAX_BYTES_PER_CHAR;
+   else
+      MaxBytes = 0;
+   if ((appKeyDB = malloc (MaxBytes + 1)) == NULL)
+      Err_NotEnoughMemoryExit ();
+   if (appKey)
+     {
+      Str_Copy (appKeyDB,appKey,MaxBytes);
+      Str_ChangeFormat (Str_FROM_TEXT,Str_TO_TEXT,
+			appKeyDB,MaxBytes,Str_REMOVE_SPACES);	// Avoid SQL injection
+     }
+   else
+      appKeyDB[0] = '\0';
+
    /***** Get plugin code from application key *****/
    if ((Gbl.WebService.PlgCod = Plg_DB_GetPlgCodFromAppKey (appKey)) <= 0)
       return soap_sender_fault (soap,
 	                        "Unknown application key",
 	                        "Unknown application");
+
+   /***** Free app key for database *****/
+   free (appKeyDB);
 
    return SOAP_OK;
   }
@@ -417,8 +436,7 @@ const char *API_GetFunctionNameFromFunCod (long FunCod)
 /****** Check if a session identifier is valid and exists in database ********/
 /*****************************************************************************/
 
-static int API_CheckIdSession (struct soap *soap,
-			       const char *IdSes)
+static int API_CheckIdSession (struct soap *soap,const char *IdSes)
   {
    const char *Ptr;
    unsigned i;
@@ -475,6 +493,9 @@ static int API_CheckAPIKey (char APIKey[API_BYTES_KEY + 1])
    Gbl.WebService.PlgCod = -1L;
 
    /***** Check that key does not exist in database *****/
+   /* Change format to avoid SQL code injection */
+   Str_ChangeFormat (Str_FROM_TEXT,Str_TO_TEXT,
+		     APIKey,API_BYTES_KEY,Str_REMOVE_SPACES);
    if (API_DB_GetDataFromAPIKey (&mysql_res,APIKey) == Exi_EXISTS)
      {
       row = mysql_fetch_row (mysql_res);
@@ -642,10 +663,10 @@ int swad__createAccount (struct soap *soap,
 
    /***** Check parameters used to create the new account *****/
    Result = API_CheckParsNewAccount (userNickname,		// Input
-                                       NewNickWithoutArr,	// Output
-                                       userEmail,		// Input-output
-                                       userPassword,		// Input
-                                       NewEncryptedPassword);	// Output
+                                     NewNickWithoutArr,		// Output
+                                     userEmail,			// Input-output
+                                     userPassword,		// Input
+                                     NewEncryptedPassword);	// Output
    if (Result < 0)
      {
       createAccountOut->userCode = Result;

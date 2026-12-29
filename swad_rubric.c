@@ -780,6 +780,10 @@ void Rub_GetRubricDataByCod (struct Rub_Rubric *Rubric)
    MYSQL_ROW row;
    Rub_ValueRange_t ValueRange;
 
+   /***** Rubric code must be valid *****/
+   if (Rubric->RubCod < 0)
+      Err_WrongRubricExit ();
+
    /***** Get data of rubric from database *****/
    switch (Rub_DB_GetRubricDataByCod (&mysql_res,Rubric->RubCod))
      {
@@ -819,7 +823,11 @@ void Rub_GetRubricDataByCod (struct Rub_Rubric *Rubric)
 	 break;
       case Exi_DOES_NOT_EXIST:
       default:
-	 /***** Initialize to empty rubric *****/
+	 /* Initialize to empty rubric */
+	 Rubric->RubCod   = -1L;
+
+	 /* Initialize to empty rubric */
+	 /*
 	 Rubric->RubCod   = -1L;
 	 Rubric->HieCod   = -1L;
 	 Rubric->UsrCod   = -1L;
@@ -830,11 +838,16 @@ void Rub_GetRubricDataByCod (struct Rub_Rubric *Rubric)
 	    Rubric->Values[ValueRange] = Rub_DefaultValues[ValueRange];
 	 Rubric->Title[0] = '\0';
 	 Rubric->Txt[0]   = '\0';
+	 */
 	 break;
      }
 
    /* Free structure that stores the query result */
    DB_FreeMySQLResult (&mysql_res);
+
+   /***** Rubric must be valid and belong to this course *****/
+   if (Rubric->RubCod < 0 || Rubric->HieCod != Gbl.Hie.Node[Hie_CRS].HieCod)
+      Err_WrongRubricExit ();
   }
 
 /*****************************************************************************/
@@ -1136,7 +1149,7 @@ void Rub_ReqCreatOrEditRubric (void)
 	 Rub_GetRubricDataByCod (&Rubric);
 
       /***** Put form to create/edit a rubric and show criteria *****/
-      Rub_PutFormsOneRubric (&Rubrics,&Rubric,OldNewRubric);
+      Rub_PutFormsOneRubric (&Rubrics,&Rubric,&Criterion,OldNewRubric);
 
    /***** Free memory used for rubric *****/
    Rub_RubricDestructor (&Rubric);
@@ -1148,6 +1161,7 @@ void Rub_ReqCreatOrEditRubric (void)
 
 void Rub_PutFormsOneRubric (struct Rub_Rubrics *Rubrics,
 			    struct Rub_Rubric *Rubric,
+			    const struct RubCri_Criterion *LastEditedCriterion,
 			    OldNew_OldNew_t OldNewRubric)
   {
    extern const char *Hlp_ASSESSMENT_Rubrics_new_rubric;
@@ -1184,7 +1198,7 @@ void Rub_PutFormsOneRubric (struct Rub_Rubrics *Rubrics,
 
       /***** Show list of criteria inside box *****/
       if (OldNewRubric == OldNew_OLD)
-	 RubCri_ListCriteriaForEdition (Rubrics,Rubric);
+	 RubCri_ListCriteriaForEdition (Rubrics,Rubric,LastEditedCriterion);
 
    /***** End box ****/
    Box_BoxEnd ();
@@ -1343,7 +1357,7 @@ void Rub_ReceiveRubric (void)
       Ale_ShowAlerts (NULL);
 
       /***** Show current rubric and its criteria *****/
-      Rub_PutFormsOneRubric (&Rubrics,&Rubric,OldNewRubric);
+      Rub_PutFormsOneRubric (&Rubrics,&Rubric,&Criterion,OldNewRubric);
 
    /***** Free memory used for rubric *****/
    Rub_RubricDestructor (&Rubric);

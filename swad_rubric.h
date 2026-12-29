@@ -82,6 +82,7 @@ void Rub_RemoveCrsRubrics (long HieCod);
 void Rub_ReqCreatOrEditRubric (void);
 void Rub_PutFormsOneRubric (struct Rub_Rubrics *Rubrics,
 			    struct Rub_Rubric *Rubric,
+			    const struct RubCri_Criterion *LastEditedCriterion,
 			    OldNew_OldNew_t OldNewRubric);
 
 void Rub_ReceiveRubric (void);

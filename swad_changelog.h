@@ -643,10 +643,14 @@ TODO: José Luis Bernier Villamor: Que al hacer exámenes sólo pueda haber una ses
 TODO: Cuando se elimina una asignatura, ¡no mostrar mensaje para ir a esa asignatura!
 */
 
-#define Chl_PLATFORM_VERSION	"SWAD 26.65.1 (2026-12-28)"
+#define Chl_PLATFORM_VERSION	"SWAD 26.66 (2026-12-29)"
 #define Chl_CSS_FILE		"swad26.62.1.css"
 #define Chl_JS_FILE		"swad24.75.js"
 /*
+	Version 26.66:    Dec 29, 2026  Fixed issues in creation of rubric criteria. (350768 lines)
+					1 change necessary in database:
+DELETE FROM rub_criteria WHERE RubCod<=0;
+
 	Version 26.65.1:  Dec 28, 2026  Changes in API. (350737 lines)
 	Version 26.65:    Dec 28, 2026  API temporarily disabled. (350705 lines)
 	Version 26.64.3:  Dec 27, 2026  Changes in contextual icons in exams, games and rubrics. (350589 lines)

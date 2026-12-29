@@ -756,7 +756,7 @@ void Str_ChangeFormat (Str_ChangeFrom_t ChangeFrom,Str_ChangeTo_t ChangeTo,
 			   SpecialChar = 0x20;
 			   break;
 			case '%':	/* Change "%XX" --> "&#decimal_number;" (from 0 to 255) */
-				   /* Change "%uXXXX" --> "&#decimal number;  (from 0 to 65535) */
+				     /* Change "%uXXXX" --> "&#decimal number;  (from 0 to 65535) */
 			   IsSpecialChar = true;
 			   if (*(PtrSrc + 1) == 'u')
 			     {

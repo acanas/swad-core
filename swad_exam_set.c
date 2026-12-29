@@ -283,18 +283,15 @@ static Err_SuccessOrError_t ExaSet_CheckSetTitleReceivedFromForm (const struct E
    Err_SuccessOrError_t SuccessOrError = Err_SUCCESS;
 
    /***** Check if title is correct *****/
-   if (NewTitle[0])	// If there's an set title
+   if (NewTitle[0])	// If there's a set title
      {
-      /***** Check if old and new titles are the same
-	     (this happens when return is pressed without changes) *****/
-      if (strcmp (Set->Title,NewTitle))	// Different titles
-	 /* If title of set was in database... */
-	 if (Exa_DB_CheckIfSimilarSetExists (Set,NewTitle) == Exi_EXISTS)
-	   {
-	    SuccessOrError = Err_ERROR;
-	    Ale_ShowAlert (Ale_WARNING,Txt_Already_existed_a_set_of_questions_in_this_exam_with_the_title_X,
-			   Set->Title);
-	   }
+      /* If title of set was in database... */
+      if (Exa_DB_CheckIfSimilarSetExists (Set,NewTitle) == Exi_EXISTS)
+	{
+	 SuccessOrError = Err_ERROR;
+	 Ale_ShowAlert (Ale_WARNING,Txt_Already_existed_a_set_of_questions_in_this_exam_with_the_title_X,
+			Set->Title);
+	}
      }
    else	// If there is not a set title
      {
